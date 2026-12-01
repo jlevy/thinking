@@ -16,15 +16,16 @@ status: draft
 
 Build `ultimate-explainer` for readers who need to understand, evaluate, or improve a
 difficult technical work.
-Given a paper, repository, document, or bundle of sources, the skill produces a
-first-principles explainer, a cited glossary, an independent critical review, and linked
-views that let readers trace claims back to their evidence.
+Given a paper, software codebase, Lean project, or bundle of sources, the skill produces
+a first-principles explainer, a cited glossary, an independent critical review, and
+linked views that let readers trace claims back to their evidence.
 The explainer shows what problem the original work tackles, why its approach is
 plausible, what it establishes, and where the argument or evidence stops.
 
 A full run produces a tabbed KPress site, readable Markdown, a linked PDF, and
 machine-readable records.
-The author of the original gets specific findings and suggested fixes.
+The author of the original gets specific findings, suggested fixes, and any unresolved
+questions that could change the explanation.
 A reader gets an intelligible path through the work, with enough detail to check its
 central results. Existing single-purpose skills still serve a quick summary, an isolated
 copy edit, or a format conversion.
@@ -102,6 +103,7 @@ Ojoshe’s catalogs and source dialect adapters belong to its host.
 | Normalized source bundle | Inspect an accessible transcription or conversion, jump to the original, and identify any inaccessible or uncertain passages. |
 | Explainer | Read a standalone paper with a question, result, worked examples, prior work, derivation or mechanism, and calibrated limitations. |
 | Critical review | See what was checked, which issues matter, what the author could clarify or fix, and what remains unresolved. |
+| Clarifications register | Give the author or reviewer a working list of consequential questions, the evidence already checked, the passages affected, and the next action. |
 | Glossary | Find a cited definition in context, distinguish nearby concepts, and follow related terms. |
 | Crosswalk and figures | Navigate between claims and source sections, formal declarations, code, data, or experiments. Use a diagram, comparison, or interactive when the relationship is easier to see than to read. |
 | Edition bundle | Read the tabbed site, download the explainer PDF and Markdown, or inspect machine-readable records and schemas. |
@@ -131,7 +133,7 @@ the selected task have been checked.
 
 | Order | Recipe | Start with | Deliver |
 | --- | --- | --- | --- |
-| 1 | Prepare Sources | Originals, URLs, or an existing source inventory | Accessible Markdown, source locators, and an extraction and access report |
+| 1 | Prepare Sources | Originals, repositories, URLs, or an existing source inventory | Accessible sources, a source map or normalized Markdown as appropriate, and an access and verification report |
 | 2 | Research Context and Evidence | A source set and research scope | A cited account of prior work, a source register, and evidence and claim records |
 | 3 | Write the Explainer | The source and enough evidence for its central claims | A first-principles paper draft and its remaining evidence questions |
 | 4a | Build a Glossary | Source text, a draft, or a term list | Cited term records and a readable glossary |
@@ -170,6 +172,35 @@ Keep the catalog, selection rules, and default order in `SKILL.md`. Give each re
 own short reference with a trigger, inputs, steps, output, and check.
 Share the editorial, evidence, and publishing guidance by reference.
 The recipes use the seven-stage workflow below as their common handoff model.
+
+### Codebase and Lean Inputs
+
+Prepare Sources selects the repository profile when a codebase or Lean development is
+the primary source. Begin with a representative behavior or theorem and bound the review
+to the entry points and dependencies needed to explain it.
+Keep the source files as primary evidence.
+Build a Markdown source map and cite selected excerpts at the pinned revision.
+Keep intended, implemented, and observed software behavior distinct.
+
+For a Lean-only input, derive the explanation from named declarations and their
+statements.
+Give the reader the problem, a small instance, the essential definitions, and
+a proof map.
+Mark whether an edge represents an import, an evidenced proof dependency, or
+the explainer’s correspondence.
+Give each declaration its precise hypotheses and conclusion, the target diagnostic and
+axiom report if available, and the reviewer’s assessment of which prose claim it
+supports. The same crosswalk works when there is no manuscript.
+Link the pinned declaration and present unchecked or partial correspondences next to the
+claim.
+
+Treat a repository’s build configuration, dependencies, and custom tools as executable
+input. Preserve the source checkout.
+Use an authorized, isolated environment for execution and retain the exact effective
+toolchain, dependency revisions, target, inputs, and diagnostics.
+Source inspection remains useful when a check cannot run.
+[Lean proof validation](https://lean-lang.org/doc/reference/latest/ValidatingProofs/) ·
+[Lake reference](https://lean-lang.org/doc/reference/latest/Build-Tools-and-Distribution/Lake/)
 
 ### Run Sequence
 
@@ -210,7 +241,8 @@ stabilize.
    State what an analogy explains and where its correspondence ends.
 4. **Develop the glossary and crosswalk.** Inventory terms, symbols, aliases, and
    concepts that carry the argument.
-   Give each term a stable ID, a definition in the source’s sense, and a citation.
+   Give each term a stable ID, a defining sentence in the source’s sense, and a
+   citation. Include the full boldfaced term in the sentence so it reads on its own.
    Add a simpler reading, example, or related term where useful.
    Link the first useful mention and repeat links only where readers need help.
    Connect claims to precise source locators and any available implementation,
@@ -268,16 +300,17 @@ Compiled-schema validation needs no executable source model.
 | --- | --- |
 | Source and research candidate | ID, canonical URL or local pointer, revision or access date, kind, extraction status, reading status, and locators. Record relevance, reason, and relationships for considered sources. |
 | Evidence and claim | Claim ID, exact scope, evidence links with locators and their role, assumptions, and verification status or limits. Evidence may be a source passage, a replayable check, or a stated assumption. |
-| Glossary term | ID, canonical label, context-specific definition, sources with locators, and optional aliases, notation, related terms, and example. |
+| Glossary term | ID, canonical label, defining sentence with Markdown emphasis, sources with locators, and optional displayed alternates, search aliases, notation, related terms, and example. |
 | Review finding and crosswalk link | Finding or link ID, claim ID, target and scope, evidence, and coverage or disposition. Findings also carry severity, consequence, and a concrete fix or check. |
+| Clarification | ID, kind, state, source snapshot, affected claims or passages, evidence checked, one question, consequence, and any work it blocks. |
 | Edition manifest | Source identities, edition and build identity, skill and guidance versions, selected recipes, artifact paths, dependency IDs and fingerprints, check results, and access or publication settings. |
 
 Check unique IDs, resolvable links, and registry membership across files.
 Reject generated glossary and crosswalk pages that drift from their source records.
 A schema can check whether a citation is present.
 A reviewer still checks that it supports the assertion.
-Use the same opening definition in the glossary and any preview, and put preview
-behavior behind an accessible opt-in pattern.
+Use the same defining sentence and emphasis in the full entry, print, and any preview.
+Put preview behavior behind an accessible opt-in pattern.
 
 Maintain two independent axes.
 The **evidence status** records what supports a claim, such as source-reported, derived,
@@ -290,6 +323,117 @@ conjecture or speculative relevance in visibly qualified prose.
 Use internal rung tags where they aid audit.
 A formal result can support an observation about what was proved while leaving the
 application-level interpretation open.
+
+#### Clarifications Register
+
+Use the register across recipes when uncertainty could change a claim, a reader’s
+understanding, or an editorial decision.
+Search the available sources and logs first.
+Ask the user only for information or choices they can supply and that would change the
+result. Group independent questions where possible.
+Continue unaffected work and mark any narrower claim the evidence supports.
+A requested clarification list can be empty.
+
+Use `clarification-needed` for a missing fact, intent, or preference, `review-needed`
+for a judgment an author or reviewer should check, `research-needed` for evidence the
+agent can seek, and `check-blocked` for a specific unavailable check.
+A `blocks` value names the affected claim, recipe, or release gate and uses an empty
+list for optional work.
+The register keeps questions and responses in the working files.
+An author view can list them by state and passage.
+Readers see only separately approved notes that affect how they should read the
+published result.
+
+Suggested `work/clarifications.md` with one fictional item:
+
+~~~markdown
+---
+title: Unresolved Questions
+softschema:
+  contract: ultimate_explainer:ClarificationRegister/v1
+  schema: schemas/clarifications.schema.yaml
+  envelope: clarifications
+  status: enforced
+clarifications:
+  items:
+    - id: Q-007
+      kind: clarification-needed
+      state: open
+      snapshot: source-demo-v1
+      affects: [claim-api-order, passage-order]
+      evidence_checked: [src-sort-entry, doc-api-contract]
+      question: Is preserving input order for tied keys part of the public API?
+      consequence: Determines whether the guide can promise stable ordering.
+      blocks: [claim-api-order]
+      reader_note: The example preserves the input order of ties. The API guarantee is unresolved.
+---
+# Unresolved Questions
+
+The example covers the observed ordering. The API contract leaves the guarantee open.
+~~~
+
+Suggested compiled structural binding at `work/schemas/clarifications.schema.yaml`:
+
+~~~yaml
+$schema: https://json-schema.org/draft/2020-12/schema
+x-softschema:
+  contract: ultimate_explainer:ClarificationRegister/v1
+type: object
+additionalProperties: false
+required: [items]
+properties:
+  items:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [id, kind, state, snapshot, affects, evidence_checked, question, consequence, blocks]
+      properties:
+        id: { $ref: '#/$defs/text' }
+        kind: { enum: [clarification-needed, review-needed, research-needed, check-blocked] }
+        state: { enum: [open, resolved, deferred] }
+        snapshot: { $ref: '#/$defs/text' }
+        affects: { $ref: '#/$defs/ids', minItems: 1 }
+        evidence_checked: { $ref: '#/$defs/ids' }
+        question: { $ref: '#/$defs/text' }
+        consequence: { $ref: '#/$defs/text' }
+        blocks: { $ref: '#/$defs/ids' }
+        request_ref: { $ref: '#/$defs/text' }
+        resolution:
+          type: object
+          additionalProperties: false
+          required: [summary, evidence_refs, checked_snapshot]
+          properties:
+            summary: { $ref: '#/$defs/text' }
+            evidence_refs: { $ref: '#/$defs/ids', minItems: 1 }
+            checked_snapshot: { $ref: '#/$defs/text' }
+        revisit_when: { $ref: '#/$defs/text' }
+        reader_note: { $ref: '#/$defs/text' }
+$defs:
+  text: { type: string, minLength: 1 }
+  ids:
+    type: array
+    uniqueItems: true
+    items: { $ref: '#/$defs/text' }
+~~~
+
+Run `softschema validate work/clarifications.md --require structural`. Check unique item
+IDs, resolvable snapshots and references, and valid state transitions across records.
+Use `request_ref` to point to the question sent and its snapshot.
+A resolved item needs a `resolution`, and a deferred item needs `revisit_when`. Attach
+the answer and recheck the affected claim and its dependent views before resolving it.
+Keep IDs across revisions and reopen items whose recorded resolution no longer applies.
+Treat `reader_note` as a draft field.
+Require explicit approval of the individual reader note before exporting it, and test
+bundles, search data, and downloads for exposure of the working register.
+
+For a material gap, place an ordinary Markdown block beside the affected passage, with
+the supported portion and the unresolved limit.
+Preserve it across HTML, Markdown, and PDF, with a text label that works without
+scripts:
+
+> **Under construction.** The example preserves the input order of ties.
+> The API guarantee is unresolved.
 
 ### Squares Publication Profile
 
@@ -336,6 +480,7 @@ the expected behavior in ordinary, customized, and embedded documents.
 | --- | --- |
 | Footnote previews and returns | [KPress #89][kpress-mobile-pr] covers the shared mobile width and direct return behavior. Check short and long previews, repeated references, and script-free anchors on the pin a consumer adopts. [Ojoshe #13][ojoshe-upgrade-pr] exercises native KPress heading IDs and footnote anchors in that host. |
 | Definitions, callouts, and icons | Use the Ojoshe guide and gallery to evaluate semantic treatments and fallbacks. Keep device names, dialects, and vocabulary with the host. Propose a separately selectable presentation feature only when another consumer needs the same behavior. Keep labels readable without icons and preserve the callout body in print and script-free views. |
+| Definition checks | Paper 1 pilots the defining sentence in a Softschema field and validates its Markdown with a local `--check-glossary` command. Ojoshe marks definition blocks with `🄳`. If the shared checks prove useful in both hosts, propose a host-neutral `kpress.definitions` subpackage and an optional `kpress definitions check` command. Use local validation until a shared interface ships. |
 | Definition previews | Prototype with the existing behavior registry and the Paper 1 annotation plan. If a second consumer needs the same behavior, propose a documented, opt-in preview with real anchor navigation, keyboard focus and dismissal, touch support, and theme inheritance. Use authored term IDs for glossary links. Keep glossary data, term matching, and page markup specific to each consumer. |
 | TOC, tabs, and downloads | Reuse the newer docking and viewport-lock fixes on a verified pin. Upstream a layout, navigation, or format-action hook only if existing slots and tokens cannot express the common need. Verify short and long documents, host-wrapped fragments, centering with and without a rail, and drawer-to-dock resize. Keep Squares tab styling, tab labels, and view routing in the publication profile. |
 | PDF and custom figures | Contribute to the existing [print research][kpress-print]. Test that generic print hooks preserve static meaning for figures and interactive components, clickable external and internal links, and a legible reading measure. Keep Letter dimensions, typography overrides, and figure geometry in the profile. Check browser print and generated PDF on both long-form and small fixtures. |
@@ -525,6 +670,8 @@ Publication and repository mutations follow the authorization for the run.
   to the generated documents.
 - [ ] Define evidence and glossary contracts, validation, and a resumable run manifest.
   Exercise extraction and evidence checks on a pinned Paper 1 slice.
+  Add a software-only fixture, a Lean-only fixture, and the clarification register and
+  publication checks.
 - [ ] Exercise the revision recipe first with changed editorial guidance and then with a
   changed source. Verify that stale checks are invalidated and that any reused result has
   recorded evidence of equivalence.
@@ -558,8 +705,12 @@ Publication and repository mutations follow the authorization for the run.
 | --- | --- |
 | Source fidelity | Inventory accounts for all supplied items. Check representative and all central equations, tables, figures, citations, and locators against the pinned source. A seeded OCR or equation defect is surfaced with its locator. |
 | Evidence and contracts | Payload checks ran and passed. A bad URL target ID, duplicate ID, missing definition citation, or unsupported claim-to-evidence jump is detected by the appropriate structural, cross-record, or reviewer check. |
+| Glossary definitions | The checker rejects missing or extra bold spans and misformatted displayed alternates. The reviewer reads the sentence without the heading, confirms the cited sense and scope, checks for circularity, and records any deliberate exception. Full entries, print, and previews preserve the same sentence and emphasis. |
+| Repository inputs | A software-only fixture traces a public entry point to a caller-visible result. The source map distinguishes two same-named symbols, detects an out-of-date guide, and scopes test evidence to the case exercised. If execution is unavailable, the result remains source-inspected. |
+| Lean verification and correspondence | A Lean-only fixture locates a theorem outside the default target, records a transitive `sorryAx` and a custom axiom, and shows that a checked statement can be weaker than the proposed explanation. A separate native-evaluation case names the additional reliance on compiled evaluation. A revision changes a declaration and an assumption and triggers dependent rechecks. |
+| Clarification and release checks | Ask one targeted question for a blocking item, continue work on an optional review item, and resume without repeating the pending question. Record the answer and rechecks before retiring the note. Seed private text in the question and reply. Check HTML, PDF, Markdown, search data, and downloadable records for leaks, and verify the approved note beside the affected claim. A run with no public gap adds no assets or requests. |
 | Reader and author tasks | A reader can state the problem, explain the worked example, distinguish the result from its assumptions, find a prior work, and trace a claim to its evidence. The author can locate and act on a substantive finding. |
-| Recipe selection | Given adequate inputs, a glossary-only request produces the cited glossary and its records. A render-only request reuses the supplied prose. A full local run completes without creating an external release. |
+| Recipe selection | A paper-only run needs no repository or clarification records. Given adequate inputs, a glossary-only request produces the cited glossary and its records. A render-only request reuses the supplied prose. A full local run completes without creating an external release. |
 | Revision | New guidance at the same source revision updates only affected outputs and checks. In a new source revision, a moved citation, changed assumption, renamed term, and removed claim trigger the appropriate dependent rechecks. Publishable views have no stale support, and a failed rebuild leaves the prior bundle usable. |
 | Publishing | Web and PDF share the same edition and source. Tabs, deep links, downloads, preview dismissal, and return links work. Check phone and wide desktop, both themes, long terms, no-script fallback, and full PDF pages for overflow, legibility, and clickable links. |
 | Optional feature cost | With a feature enabled elsewhere in the project, an unused page adds zero bytes or requests for it. A page that uses the feature receives its required support. KPress owns the minimal fixtures, and consumers check their own upgrade pins. |
@@ -610,7 +761,7 @@ Scripts, schemas, build assets, and test fixtures are implementation work.
 ~~~markdown
 ---
 name: ultimate-explainer
-description: Explain, review, or revise a difficult technical work from source. Use the full workflow or choose a recipe for source preparation, prior-work research, a cited glossary, a claim crosswalk, a figure, or web and PDF editions.
+description: Explain, review, or revise a technical paper, codebase, or Lean project. Use the full workflow or select a recipe for source preparation, prior work, a cited glossary, a crosswalk, visuals, or web and PDF editions. Track consequential questions and limits.
 ---
 # Ultimate Explainer
 
@@ -629,7 +780,7 @@ and which requested output is partial.
 
 | Order | Recipe | Use it to |
 | --- | --- | --- |
-| 1 | [Prepare Sources](references/prepare-sources.md) | Convert source material to readable, traceable Markdown. |
+| 1 | [Prepare Sources](references/prepare-sources.md) | Make the source material readable and traceable, including repository source maps. |
 | 2 | [Research Context and Evidence](references/research-context-and-evidence.md) | Explain prior work and match central claims to evidence. |
 | 3 | [Write the Explainer](references/write-the-explainer.md) | Build a first-principles paper around the problem, mechanism, and result. |
 | 4a | [Build a Glossary](references/build-a-glossary.md) | Define domain terms in context and link to their sources. |
@@ -640,6 +791,10 @@ and which requested output is partial.
 | 6 | [Build Local Editions](references/build-local-editions.md) | Package the selected views as HTML, PDF, Markdown, and data downloads. |
 | Optional | [Publish to GitHub Pages](references/publish-to-github-pages.md) | Stage or publish a checked bundle at an authorized destination. |
 | Return | [Revise an Explainer](references/revise-an-explainer.md) | Apply new guidance or a new source revision and reconcile earlier checks. |
+
+For a codebase or Lean project, use [Read a Repository](references/read-a-repository.md)
+with source preparation. Use [Track Clarifications](references/track-clarifications.md)
+when an unresolved question could change the explanation.
 
 A technical review of the original can run alongside drafting.
 Develop the glossary, crosswalk, and visuals in parallel once their inputs are stable.
@@ -679,6 +834,8 @@ See github.com/jlevy/practical-prose and review guidelines before editing.
 
 Use this recipe when source material needs conversion, cleanup, or an accessible working
 copy. Start with the originals, repository revisions, URLs, or a supplied inventory.
+If the primary input is a codebase or Lean project, use
+[Read a Repository](read-a-repository.md) to select and map the relevant source files.
 
 1. Inventory supplied items and the linked resources needed for this task.
    Record originals or stable pointers with document identity, revision or access date,
@@ -693,8 +850,94 @@ copy. Start with the originals, repository revisions, URLs, or a supplied invent
    Flag unreadable text, missing resources, moved captions, and uncertain symbols at
    their locators. Keep normalization edits distinct from editorial interpretation.
 
-Deliver normalized Markdown, the inventory, and an extraction report with checks and
-gaps. Link to the originals.
+Deliver accessible source material, the inventory, and a report of extraction or
+inspection checks and gaps. Use normalized Markdown for documents and a Markdown
+source map for a repository. Link to the originals.
+
+<!-- This document follows common-doc-guidelines.md.
+See github.com/jlevy/practical-prose and review guidelines before editing.
+-->
+~~~
+
+### `references/read-a-repository.md`
+
+~~~markdown
+# Read a Repository
+
+Use this profile when readers want to understand what a codebase does or what a Lean
+project establishes. Start with the behavior or result the reader wants to understand.
+
+1. Identify the revision, component, and public entry point or central declaration.
+   Record relevant local edits and untracked inputs in the snapshot. Record the
+   applicable project instructions, toolchain, dependency lock or manifest, target,
+   and configuration. Preserve the source files as primary evidence.
+2. Write a source map for the selected path. Cite the revision, path, and qualified
+   symbol. Add a signature or source span when a name is ambiguous. Mark generated and
+   external code at the boundary. Link scope-defining documentation and tests.
+3. For software, follow one representative input through the entry point, state
+   changes, output, and relevant failure path. Attribute intended behavior to the
+   specification, implemented behavior to the code, and observed behavior to a recorded
+   run with that input. Label a hand-worked trace. Give the reader a diagram or table
+   when execution order, data flow, or dependencies are hard to follow in prose.
+4. For Lean, cite each central declaration by module and fully qualified name. Give
+   the exact statement and unpack its binders, hypotheses, typeclass assumptions, and
+   conclusion. Connect the proof’s material steps to definitions and lemmas. Distinguish
+   imports, observed proof dependencies, and correspondences proposed by the explainer.
+   Compare the formal statement with the prose claim in both directions. Record stronger
+   hypotheses, weaker conclusions, and claims with no identified counterpart.
+5. Inspect build instructions before using them. Run project code or build hooks only
+   in an authorized, isolated environment. Record the working directory, command,
+   inputs, target, effective toolchain and dependency revisions, outcome, and relevant
+   diagnostics. In Lean, record the requested toolchain and the effective Lean and Lake
+   versions. Use the same execution boundary for editor integrations and interactive
+   queries as for builds. Check the specific module or target and retain `#print axioms`
+   output for each central declaration checked. Report standard logical axioms,
+   additional assumptions, dependence on native evaluation, and direct or transitive
+   `sorryAx` by declaration. Interpret native-evaluation axioms using the checked
+   toolchain’s documentation and state the reliance on compiled evaluation. If a check cannot run, give the reason and continue with
+   source inspection. [Validating a Lean proof](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)
+   · [Lake reference](https://lean-lang.org/doc/reference/latest/Build-Tools-and-Distribution/Lake/)
+
+Deliver the source map, the representative trace or proof map, and the available check
+records. Cite what each check establishes at the recorded revision.
+
+<!-- This document follows common-doc-guidelines.md.
+See github.com/jlevy/practical-prose and review guidelines before editing.
+-->
+~~~
+
+### `references/track-clarifications.md`
+
+~~~markdown
+# Track Clarifications
+
+Use this reference when a gap could change the explanation. Start with the affected
+claim, the decision it changes, and the evidence already checked.
+
+1. Investigate questions the available sources can answer. In the working register,
+   mark a missing fact or preference as `clarification-needed`, an interpretive or
+   technical judgment for an author or reviewer as `review-needed`, further evidence as
+   `research-needed`, and an unavailable check as `check-blocked`.
+2. Ask the user the smallest question that would change the result. Ask promptly when
+   the answer controls the next meaningful step. Group independent questions when that
+   saves an interruption, and say what each answer changes. Record the sent question
+   and its snapshot so a resumed run can avoid asking it again. Continue unaffected work.
+   Write the narrower claim where it is supported. Hold the affected claim, recipe, or
+   release only when its acceptance condition requires an answer or check.
+3. Keep an author-facing list by state and passage. Preserve item IDs across revisions,
+   attach answers or new evidence, and recheck the dependent claims and views before
+   resolving an item. Record when to revisit a deferred item, and reopen an item when a
+   changed dependency invalidates its resolution.
+4. Keep the working register and responses private. For a gap readers need to understand
+   the published passage, write a separate reader note and include it in the release
+   approval.
+   Give the supported result and its outstanding limit. Place the note beside the
+   passage using plain Markdown, such as `> **Under construction.** …`, and carry the
+   same text into HTML and PDF. Remove or revise the note after rechecking the passage.
+
+Deliver the checked list when the user asks for it or the run identifies a material gap.
+Verify that public pages, print, Markdown, search data, and downloads contain only
+approved reader notes.
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
@@ -775,18 +1018,28 @@ Start with the source, explainer, or term list and the relevant source locators.
 
 1. Collect unfamiliar terms, symbols, aliases, and similarly named concepts that affect
    the argument. Identify where each should first be defined in the prose.
-2. Give each entry a stable ID, a short definition in the relevant sense, and one or
-   more precise citations.
-   Add notation, an example, alternative usage, or related terms when they clarify a
-   likely confusion. Flag uncertain definitions for review.
+2. Give each entry a stable ID, a short defining sentence in the relevant sense, and
+   one or more precise citations. Make the full term a grammatical part of the sentence
+   and bold it at its first appearance. Reserve boldface in the sentence for the term
+   and its displayed alternates. Bold the entire parenthetical, including `or` for a
+   synonym. A **closed cochain (or cocycle)** has zero coboundary. Write an initialism
+   without `or`, as in **Harmonic Cochain Problem (HCP)**. Keep the citation and any notation, example,
+   usage note, or related term with the full entry. Flag uncertain definitions for
+   review. [Common Documentation Guidelines §5](https://github.com/jlevy/practical-prose/blob/main/docs/common-doc-guidelines.md#5-formatting)
+   · [Holloway’s definition style](https://www.holloway.com/g/editorial-style#elements-of-a-definition)
 3. Generate the readable glossary from the records.
    Link useful mentions to their entries and check that the links resolve.
-   Use the same opening definition when rendering a preview.
-   Keep definitions in the prose where readers need them to understand the next step.
+   Use the same defining sentence and emphasis in the full entry, print, and any
+   preview. Keep definitions in the prose where readers need them to understand the
+   next step.
 
 Deliver the cited glossary and validated term records.
-Check that central terms have entries, aliases resolve correctly, and preview text
-matches its definition.
+Check that central terms have entries and aliases resolve correctly. Use a Markdown
+check to reject missing or extra bold spans or misformatted displayed alternates.
+Read each defining sentence with its heading hidden. Check that it stands alone, that
+the cited source supports its scope and sense, and that the definition avoids explaining
+the term with itself. Record any deliberate editorial exception with the term ID and the
+reason.
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
@@ -805,7 +1058,8 @@ passages, tests, data, or experiments.
 
 1. Give each claim a stable ID and its exact source locator.
    State the target’s assertion or behavior and its scope.
-   Link directly to the target at the checked revision.
+   Link directly to the target at the checked revision. For repository-only input,
+   trace the explainer’s claim to its source and check without assuming a manuscript.
 2. Record whether the target covers the claim, covers part of it, or has no identified
    counterpart. Explain material differences in scope, assumptions, inputs, or success
    conditions. Report whether you ran a check or inspected another party’s result.
@@ -941,6 +1195,9 @@ KPress pin.
    Keep the prose centered as the contents rail changes.
    Preserve useful captions, glossary links, and footnotes across views.
 2. Render the approved views and data downloads to a fresh output directory.
+   Publish only approved reader notes from the
+   [clarification workflow](track-clarifications.md). Check the bundle and downloads
+   for private working records.
    Use a readable print measure, static versions of important interactives, and
    clickable citation links.
    Keep the paper slug, edition, source revision, authorship, and tooling credits
@@ -1016,6 +1273,8 @@ Start with the last complete edition and its sources and manifest where availabl
    Compare headings, locators, assumptions, statements, figures, and checking inputs.
    Identify added, changed, moved, and removed material.
 2. Inventory every published claim, citation, term, mapping, visual, and check.
+   Reconcile open questions and reopen resolved items when their evidence no longer
+   holds. Recheck affected passages and reader notes.
    On a new source revision, mark prior results for reconciliation before carrying
    anything forward. Invalidate changed or uncertain dependencies and their dependents.
    A moved locator must resolve again even when its meaning is unchanged.
@@ -1061,8 +1320,9 @@ Store observations about a cited passage or check at the revision where they wer
 | --- | --- |
 | Source | ID, canonical URL or local pointer, revision or access date, locators, access and reading status, and relevance when considered |
 | Claim | ID, scope, assumptions, evidence and locators, evidence status, and any unsupported inference or remaining check |
-| Glossary term | ID, label, definition in context, and cited source locators, with aliases, notation, or related terms as useful |
+| Glossary term | ID, label, defining sentence with Markdown emphasis, and cited source locators, with displayed alternates, search aliases, notation, or related terms as useful |
 | Crosswalk or finding | Claim ID, target or finding ID, locator, scope or severity, evidence, and disposition |
+| Clarification | Stable ID, kind, state, snapshot, question, consequence, checked evidence, affected IDs, blocking IDs, and the relevant request, resolution, or revisit condition |
 | Run and edition | Selected recipes, inputs and versions, artifact paths, dependency links, checks with status, edition and build identities, and publication details when applicable |
 
 Keep evidence status and inference separate.

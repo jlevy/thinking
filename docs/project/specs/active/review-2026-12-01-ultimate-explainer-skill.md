@@ -4,13 +4,15 @@
 
 This review covers the plan, the copy intended to ship, and upstream ownership.
 It serves the skill implementer and editors assessing the two pilots.
-The comparison uses Practical Prose revision `9ce79e5`. Pilot outcomes remain untested.
+The comparison uses Practical Prose revision `9ce79e5`. End-to-end pilot runs of the
+skill remain pending.
 
 | Finding | Editorial decision |
 | --- | --- |
 | **R1, G1 and G2.** The plan already separates evidence status from inference. A theorem check and a claim about the theorem’s application have different warrants. | Keep both axes. Require the technical reviewer to record the evidence and first verdict before reconciliation. |
 | **P1 and P4.** The original reader gate named tasks but gave no way to distinguish recognizing an answer from applying it. | Add an unfamiliar example, record help given, and distinguish a simulated reader from an observed human attempt. |
 | **E1–E3 and F1–F3.** Terminology, captions, links, and staged disclosure already have editorial owners. | Cross-reference the dimension rules and guide playbook. Keep format and navigation implementation in KPress. |
+| **E1, F3 and G1.** A glossary sentence travels outside its entry heading. A syntax check can validate emphasis and alternates, while a reviewer can judge meaning. | Read the sentence without the heading. Verify source, scope, and circularity, record deliberate exceptions, and check that print, full entry, and preview preserve its emphasis. [Holloway’s definition style](https://www.holloway.com/g/editorial-style#boldface-usage) |
 | **J1 and G2.** A higher score could follow from dropping a hard claim, or from comparing unlike artifacts. | Keep the brief, claim sample, and assessment scope visible. Preserve failed checks alongside scores. |
 
 Two decisions remain for the pilot owner.
@@ -19,9 +21,30 @@ withholding the writer’s verdict helps expose a misattributed check.
 The plan names a before/after criterion for each.
 Any upstream proposal depends on observations in two genres.
 
+## Codebase, Lean, and Clarification Review
+
+Astra 6.2 reviewed the repository and Lean profiles, the clarification workflow, and
+their acceptance cases.
+The review kept the paper workflow intact and gave each repository route an evidence
+path from a reader-visible result to the source and the checks that bear on it.
+In Lean, an imports graph can guide navigation.
+An edge that claims proof dependence needs declaration-level evidence.
+The build outcome, axiom report, and judgment about correspondence each answer a
+different question.
+[Lean proof validation](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)
+
+Separate the kind of help from the item’s state.
+A focused question can block one claim while the agent continues other work.
+Record the sent question to support resumption.
+Keep requests and replies in the working register.
+Give a reader only the approved limit beside the affected passage, then remove or revise
+it once its evidence changes.
+The skill owns this workflow and uses ordinary Markdown for the block.
+Consider a shared renderer feature after two consumers demonstrate a common need.
+
 ## Review of the Copy Intended to Ship
 
-Read the entry point and all thirteen reference blocks as an implementer receiving only
+Read the entry point and all fifteen reference blocks as an implementer receiving only
 the copied files. The specimen routes a glossary-only request directly to source
 definitions, accepts existing prose for rendering, and reserves live release for an
 authorized destination.
