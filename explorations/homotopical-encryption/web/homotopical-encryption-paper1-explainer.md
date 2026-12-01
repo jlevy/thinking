@@ -1,17 +1,25 @@
 ---
 title: How Homotopical Encryption Hides a Hodge Projection
 description: Why hide the geometry used to decrypt a message? A first-principles guide to Chloe van der Vlugt’s construction, its cryptographic precedents, and the guarantees it proves
-author: OpenAI Codex
+author: Astra 6.2 and Sol 6.2
 research_date: 2026-11-30
 last_updated: 2026-11-30
 ---
 # How Homotopical Encryption Hides a Hodge Projection
 
-*An explainer for Paper 1 of Chloe van der Vlugt’s Homotopical Encryption.
-Explainer v0.1.1. Researched and updated November 30, 2026, Pacific time, against
-revision **eac922d4**.*\
+<div class="edition-front">
+
+Human oversight by **[Joshua Levy][oversight]**\
+Written entirely by **Astra 6.2** and **Sol 6.2**\
+Explainer v0.1.2
+
+First published November 30, 2026
+
+Paper 1 by Chloe van der Vlugt · Source revision **eac922d4**\
 [Original paper (PDF)][paper] · [Author’s GitHub repository][author-repo] ·
 [Glossary](glossary.md)
+
+</div>
 
 ## Motivation and Main Result
 
@@ -1061,6 +1069,7 @@ This review inspected the source and the upstream records.
 
 [paper]: https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf
 [author-repo]: https://github.com/what-social-construct/homotopical-encrypt
+[oversight]: https://squaremath.org/profiles/joshua-levy.html
 [primitives]: https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-primitives.tex
 [byte-lean]: https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Storage/CoupledRecovery.lean
 [demo]: https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Storage/CoupledRecovery/Demo.lean
