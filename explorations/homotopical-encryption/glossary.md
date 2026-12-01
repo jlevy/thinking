@@ -1,24 +1,84 @@
-<!-- Reader view of glossary.yaml. Update the structured record before editing this view. -->
+<!-- Generated from glossary.yaml by build_reading_edition.py. -->
 
 # Glossary for Homotopical Encryption
 
-Terms and notation for Chloe van der Vlugt’s *Homotopical Encryption*. The
-[explainer](homotopical-encryption-paper1-explainer.md) introduces them in the order the
-construction needs them.
-Entries labeled *Paper usage* define conventions or results specific to the manuscript.
-[Paper 1, revision `eac922d4`](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf).
+Look up a term as the paper uses it.
+Each entry gives a short definition, source locators, and related concepts.
+Entries marked *Paper usage* describe this construction or its conventions.
 
-**Source review and last update** December 1, 2026.
+[Explainer](homotopical-encryption-paper1-explainer.md) ·
+[Paper 1, revision `eac922d4`](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf)
 
-- [Cellular Cochains and Hodge Geometry](#cellular-cochains-and-hodge-geometry)
-- [Public Class and Hidden Witness](#public-class-and-hidden-witness)
-- [Coupled Construction and Encodings](#coupled-construction-and-encodings)
-- [Privacy and Integrity](#privacy-and-integrity)
-- [Nearest Points, Complexity, and Verification](#nearest-points-complexity-and-verification)
+## Start With the Decoding Problem
+
+The ciphertext is a [cochain](#cochain).
+The sender’s model fixes a [Hodge projection](#hodge-projection).
+The [public classifier](#public-classifier) can assign one label to several models.
+Recovering the projection for the actual hidden model is the
+[Harmonic Cochain Problem](#harmonic-cochain-problem).
+
+## Find a Term
+
+<details>
+<summary>Alphabetical index</summary>
+
+- **A** [Adjoint](#adjoint) · [Authentication](#authentication) ·
+  [Axiom Audit](#axiom-audit)
+- **B** [Bounded Integer Lift](#bounded-integer-lift) ·
+  [Bounded Witness](#bounded-witness) · [Byte-Query Budget](#byte-query-budget)
+- **C** [Canonical Encoding](#canonical-encoding) · [Cellular Sheaf](#cellular-sheaf) ·
+  [Checked Decoder](#checked-decoder) · [Chordal Distance](#chordal-distance) ·
+  [Ciphertext Fiber](#ciphertext-fiber) · [Ciphertext Transport](#ciphertext-transport)
+  · [Closed Cochain](#closed-cochain) · [Closed Test](#closed-test) ·
+  [Closest Vector Problem](#closest-vector-problem) ·
+  [Closest-Vector Oracle](#closest-vector-oracle) · [Coboundary](#coboundary) ·
+  [Cochain](#cochain) · [Cochain Blocks](#cochain-blocks) ·
+  [Cochain Isomorphism](#cochain-isomorphism) · [Cohomology](#cohomology) ·
+  [Commitment Binding and Hiding](#commitment-binding-and-hiding) ·
+  [Coupling Matrix](#coupling-matrix)
+- **D** [Domain Separation](#domain-separation)
+- **E** [Exact and Coexact](#exact-and-coexact)
+- **F** [Finite Disclosure](#finite-disclosure) ·
+  [Fixed-Pair Indistinguishability](#fixed-pair-indistinguishability) ·
+  [Fresh-Sign Profile](#fresh-sign-profile)
+- **G** [Gram Matrix](#gram-matrix) · [Graph Basis](#graph-basis)
+- **H** [Harmonic Cochain](#harmonic-cochain) ·
+  [Harmonic Cochain Problem](#harmonic-cochain-problem) ·
+  [Hidden Hodge Witness](#hidden-hodge-witness) ·
+  [Hodge Decomposition](#hodge-decomposition) · [Hodge Laplacian](#hodge-laplacian) ·
+  [Hodge Opening](#hodge-opening) · [Hodge Projection](#hodge-projection) ·
+  [Homomorphic Encryption](#homomorphic-encryption) ·
+  [Homotopy Equivalence](#homotopy-equivalence)
+- **I** [Intrinsic Harmonic Lattice](#intrinsic-harmonic-lattice) ·
+  [Isometry](#isometry)
+- **K** [Kernel and Image](#kernel-and-image)
+- **L** [Lattice](#lattice) · [Learning with Errors](#learning-with-errors) ·
+  [Lossiness and Kernel Ambiguity](#lossiness-and-kernel-ambiguity)
+- **N** [Normal Equations](#normal-equations) · [NP-Completeness](#np-completeness)
+- **O** [One-Time Pad](#one-time-pad) · [Operative Recovery](#operative-recovery) ·
+  [Operator Commitment](#operator-commitment) · [Operator Nonce](#operator-nonce) ·
+  [Orthogonal Projection](#orthogonal-projection)
+- **P** [Perfect Secrecy](#perfect-secrecy) ·
+  [Polynomial-Time Reduction](#polynomial-time-reduction) ·
+  [Post-Quantum Cryptography](#post-quantum-cryptography) ·
+  [Presentation](#presentation) · [Prime Field](#prime-field) ·
+  [Public Classifier](#public-classifier) ·
+  [Public-Key Encryption](#public-key-encryption)
+- **R** [Random Oracle](#random-oracle) · [Rank-One Constraint](#rank-one-constraint) ·
+  [Residual and Closest-Point Gap](#residual-and-closest-point-gap) ·
+  [Restriction Map](#restriction-map)
+- **S** [Shear](#shear) · [Sign Mask](#sign-mask) ·
+  [Signed Incidence](#signed-incidence) · [Stalk](#stalk) ·
+  [Statement–Lean Correspondence](#statement-lean-correspondence) ·
+  [Subset Sum](#subset-sum)
+- **V** [Versioned Public Instance](#versioned-public-instance)
+- **W** [Worst Case and Average Case](#worst-case-and-average-case)
+
+</details>
 
 ## Cellular Cochains and Hodge Geometry
 
-### Signed Incidence
+<h3 id="signed-incidence">Signed Incidence</h3>
 
 The integer coefficient with which a lower-dimensional cell enters the boundary of a
 higher-dimensional one.
@@ -30,7 +90,7 @@ See [Cellular Sheaf](#cellular-sheaf), [Coboundary](#coboundary).
 [Paper 1, §1](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-primitives.tex),
 [Hansen and Ghrist, §2.1](https://arxiv.org/html/1808.01513v2).
 
-### Cellular Sheaf
+<h3 id="cellular-sheaf">Cellular Sheaf</h3>
 
 A vector space on each cell and a compatible linear map along each face-to-coface
 inclusion. Paper 1 uses the algebraic version on signed incidence data.
@@ -41,7 +101,7 @@ See [Stalk](#stalk), [Restriction Map](#restriction-map).
 [Paper 1, §1](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-primitives.tex),
 [Hansen and Ghrist, §2.2](https://arxiv.org/html/1808.01513v2).
 
-### Stalk
+<h3 id="stalk">Stalk</h3>
 
 The vector space assigned to one cell.
 The coupled family uses scalar edge and face stalks with standard integral coordinates.
@@ -51,7 +111,7 @@ See [Cellular Sheaf](#cellular-sheaf), [Restriction Map](#restriction-map).
 [Paper 1, §3.2](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex),
 [Hansen and Ghrist, §2.2](https://arxiv.org/html/1808.01513v2).
 
-### Restriction Map
+<h3 id="restriction-map">Restriction Map</h3>
 
 A map $R_{c\to c'}$ carrying local data from a lower-dimensional cell to a
 higher-dimensional incident cell in the paper’s convention.
@@ -62,18 +122,24 @@ See [Stalk](#stalk), [Signed Incidence](#signed-incidence).
 [Paper 1, §1](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-primitives.tex),
 [Hansen and Ghrist, §2.2](https://arxiv.org/html/1808.01513v2).
 
-### Cochain
+<h3 id="cochain">Cochain</h3>
 
-An assignment of one stalk vector to each cell of a given degree.
-The degree-one cochain space is the direct sum of the edge stalks.
+A cochain assigns one value to each cell of a fixed dimension.
+In Paper 1, the value is a vector from the space attached to that cell.
+
+A degree-zero cochain assigns vertex values.
+A degree-one cochain assigns edge values.
+The degree-one space is the direct sum of the edge stalks.
 Paper 1 compares different degree-one spaces in common Euclidean coordinates $V$.
 
 See [Stalk](#stalk), [Coboundary](#coboundary).
 
+[See this in the explainer](homotopical-encryption-paper1-explainer.md#a-cochain-as-a-list-of-measurements).
+
 [Paper 1, §1](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-primitives.tex),
 [Hansen and Ghrist, §2.2.2](https://arxiv.org/html/1808.01513v2).
 
-### Coboundary
+<h3 id="coboundary">Coboundary</h3>
 
 The linear map $\delta_j$ from degree-$j$ to degree-$(j+1)$ cochains, formed by adding
 the restriction maps with their incidence coefficients.
@@ -84,7 +150,7 @@ See [Cochain](#cochain), [Cohomology](#cohomology).
 [Paper 1, §1](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-primitives.tex),
 [Hansen and Ghrist, §2.2.2](https://arxiv.org/html/1808.01513v2).
 
-### Kernel and Image
+<h3 id="kernel-and-image">Kernel and Image</h3>
 
 The kernel $\ker T$ consists of inputs that map to zero.
 The image $\operatorname{im}T$ consists of possible outputs.
@@ -95,19 +161,23 @@ See [Adjoint](#adjoint), [Orthogonal Projection](#orthogonal-projection).
 [Paper 1, Proposition 1.2](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-primitives.tex),
 [Hansen and Ghrist, §3.2.1](https://arxiv.org/html/1808.01513v2).
 
-### Cohomology
+<h3 id="cohomology">Cohomology</h3>
 
-The quotient $H^j=\ker\delta_j/\operatorname{im}\delta_{j-1}$. It records cochains
-satisfying the next constraint while identifying those whose difference is an output of
-the previous coboundary.
+Cohomology groups together closed cochains that differ by an exact cochain.
+A single class can contain many different vectors.
+
+In degree one, $H^1=\ker\delta_1/\operatorname{im}\delta_0$. Once inner products are
+fixed, there is one harmonic representative of each class.
 
 See [Coboundary](#coboundary), [Harmonic Cochain](#harmonic-cochain),
 [Closed Test](#closed-test), [Closed Cochain](#closed-cochain).
 
+[See this in the explainer](homotopical-encryption-paper1-explainer.md#a-cochain-as-a-list-of-measurements).
+
 [Hansen and Ghrist, §2.2.2 and Theorem 3.1](https://arxiv.org/html/1808.01513v2),
 [Paper 1, Definition 2.8](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-harmonic-cochain-problem.tex).
 
-### Adjoint
+<h3 id="adjoint">Adjoint</h3>
 
 The map $T^*$ characterized by $\langle Tv,w\rangle=\langle v,T^*w\rangle$. Its matrix
 is the transpose $T^{\mathsf T}$ in real orthonormal coordinates.
@@ -118,7 +188,7 @@ See [Hodge Laplacian](#hodge-laplacian), [Kernel and Image](#kernel-and-image).
 [Hansen and Ghrist, §3.1](https://arxiv.org/html/1808.01513v2),
 [Paper 1, §1](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-primitives.tex).
 
-### Orthogonal Projection
+<h3 id="orthogonal-projection">Orthogonal Projection</h3>
 
 The map $P_W$ sends a vector $b$ to the unique nearest point of the real subspace $W$.
 The residual $b-P_Wb$ is perpendicular to $W$.
@@ -129,7 +199,7 @@ See [Harmonic Cochain](#harmonic-cochain),
 [Paper 1, Definition 1.1 and Proposition 1.2](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-primitives.tex),
 [Paper 1, Proposition 4.2](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex).
 
-### Hodge Laplacian
+<h3 id="hodge-laplacian">Hodge Laplacian</h3>
 
 The degree-one operator $\Delta=\delta_0\delta_0^*+\delta_1^*\delta_1$. The inner
 product $\langle b,\Delta b\rangle$ sums the squared norms of $\delta_0^*b$ and
@@ -140,7 +210,7 @@ See [Adjoint](#adjoint), [Harmonic Cochain](#harmonic-cochain).
 [Paper 1, §1 and Proposition 1.2](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-primitives.tex),
 [Hansen and Ghrist, §3.2.1](https://arxiv.org/html/1808.01513v2).
 
-### Harmonic Cochain
+<h3 id="harmonic-cochain">Harmonic Cochain</h3>
 
 A cochain in the kernel of the Hodge Laplacian.
 In degree one it satisfies $\delta_0^*h=0$ and $\delta_1h=0$. Each cohomology class has
@@ -151,7 +221,26 @@ See [Hodge Laplacian](#hodge-laplacian), [Cohomology](#cohomology).
 [Paper 1, Definition 1.1](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-primitives.tex),
 [Hansen and Ghrist, Theorem 3.1](https://arxiv.org/html/1808.01513v2).
 
-### Exact and Coexact
+<h3 id="hodge-projection">Hodge Projection</h3>
+
+The Hodge projection takes a cochain to the harmonic part of its orthogonal
+decomposition. Paper 1 uses this operation to recover the message from the ciphertext.
+
+For fixed inner products the projector $P$ onto $\ker\Delta$ keeps the harmonic
+component and kills the exact and coexact components.
+The projection acts on the real cochain space.
+Searching a discrete lattice for a nearest point is a different problem.
+
+See [Orthogonal Projection](#orthogonal-projection),
+[Harmonic Cochain](#harmonic-cochain), [Hodge Decomposition](#hodge-decomposition),
+[Closest Vector Problem](#closest-vector-problem).
+
+[See this in the explainer](homotopical-encryption-paper1-explainer.md#a-cochain-as-a-list-of-measurements).
+
+[Paper 1, Definition 1.1 and Proposition 1.2](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-primitives.tex),
+[Hansen and Ghrist, §3.2.1](https://arxiv.org/html/1808.01513v2).
+
+<h3 id="exact-and-coexact">Exact and Coexact</h3>
 
 An exact degree-one cochain is an image $\delta_0a$. A coexact degree-one cochain is an
 image $\delta_1^*u$. The two image subspaces are perpendicular.
@@ -161,7 +250,7 @@ See [Adjoint](#adjoint), [Hodge Decomposition](#hodge-decomposition).
 [Paper 1, Proposition 1.2 and §1.1](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-primitives.tex),
 [Hansen and Ghrist, §3.2.1](https://arxiv.org/html/1808.01513v2).
 
-### Hodge Decomposition
+<h3 id="hodge-decomposition">Hodge Decomposition</h3>
 
 The unique expression of a cochain as a sum of pairwise perpendicular harmonic, exact,
 and coexact components.
@@ -174,7 +263,7 @@ See [Harmonic Cochain](#harmonic-cochain), [Exact and Coexact](#exact-and-coexac
 [Paper 1, Proposition 1.2 and §1.1](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-primitives.tex),
 [Hansen and Ghrist, §3.2.1](https://arxiv.org/html/1808.01513v2).
 
-### Chordal Distance
+<h3 id="chordal-distance">Chordal Distance</h3>
 
 A metric between equal-dimensional subspaces, here the Frobenius norm of their projector
 difference divided by $\sqrt2$. The Frobenius norm squares and sums the entries, then
@@ -187,7 +276,7 @@ See [Orthogonal Projection](#orthogonal-projection),
 
 [Paper 1, Proposition 3.9](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex).
 
-### Closed Cochain
+<h3 id="closed-cochain">Closed Cochain</h3>
 
 A degree-$j$ cochain in $\ker\delta_j$, also called a cocycle.
 It satisfies all next-degree constraints.
@@ -202,7 +291,7 @@ See [Cohomology](#cohomology), [Exact and Coexact](#exact-and-coexact),
 
 ## Public Class and Hidden Witness
 
-### Cochain Isomorphism
+<h3 id="cochain-isomorphism">Cochain Isomorphism</h3>
 
 Invertible maps in each degree that commute with adjacent coboundaries.
 They induce isomorphisms on cohomology.
@@ -214,7 +303,7 @@ See [Cohomology](#cohomology), [Closed Test](#closed-test), [Shear](#shear).
 [Paper 1, Proposition 2.9](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-harmonic-cochain-problem.tex),
 [Paper 1, Theorem 3.3](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex).
 
-### Homotopy Equivalence
+<h3 id="homotopy-equivalence">Homotopy Equivalence</h3>
 
 Equivalence of models in the declared homotopical setting.
 Paper 1 follows Helfer in using invariance of selected tests, and gives an explicit
@@ -226,7 +315,7 @@ See [Closed Test](#closed-test), [Cochain Isomorphism](#cochain-isomorphism).
 [Paper 1, Proposition 2.9](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-harmonic-cochain-problem.tex),
 [Paper 1, Theorem 3.3](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex).
 
-### Closed Test
+<h3 id="closed-test">Closed Test</h3>
 
 A property tested on a model without free input variables.
 In Paper 1’s cochain realization each test asks whether one $H^j$ is nonzero.
@@ -238,20 +327,24 @@ See [Cohomology](#cohomology), [Public Classifier](#public-classifier).
 [Paper 1, Definition 2.8 and Proposition 2.9](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-harmonic-cochain-problem.tex),
 [Helfer, Theorem 12.3](https://arxiv.org/abs/1908.08944v2).
 
-### Public Classifier
+<h3 id="public-classifier">Public Classifier</h3>
 
-The map $\pi$ assigning a label $\alpha$ to each presentation from its selected tests.
-Its fiber $\pi^{-1}(\alpha)$ is the set of presentations with that label.
-Invariance gives equal labels for equivalent presentations.
-Completeness for the declared equivalence gives the reverse implication.
+A public classifier assigns the same label to every presentation that gives the same
+answers to the selected tests.
+
+The fiber $\pi^{-1}(\alpha)$ contains every presentation with label $\alpha$. In Paper
+1’s coupled family the label records which degrees have nonzero cohomology.
+These tests do not determine the harmonic projection.
 
 See [Closed Test](#closed-test), [Hidden Hodge Witness](#hidden-hodge-witness).
+
+[See this in the explainer](homotopical-encryption-paper1-explainer.md#what-the-public-class-remembers).
 
 *Paper usage.*
 [Paper 1, §1](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-primitives.tex),
 [Paper 1, Definitions 2.5 and 2.8, Proposition 2.9](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-harmonic-cochain-problem.tex).
 
-### Lossiness and Kernel Ambiguity
+<h3 id="lossiness-and-kernel-ambiguity">Lossiness and Kernel Ambiguity</h3>
 
 The operator classifier is lossy when different operators share a label.
 Kernel ambiguity requires different harmonic kernels at the same label, so some common
@@ -262,7 +355,7 @@ See [Public Classifier](#public-classifier), [Hodge Laplacian](#hodge-laplacian)
 *Paper usage.*
 [Paper 1, Definitions 2.5–2.7 and Proposition 2.10](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-harmonic-cochain-problem.tex).
 
-### Hidden Hodge Witness
+<h3 id="hidden-hodge-witness">Hidden Hodge Witness</h3>
 
 The presentation $x$ used for an observation with label $\alpha$, with $\pi(x)=\alpha$.
 It fixes an operator $\Delta_x$ and thus a harmonic projection of the observed cochain
@@ -274,22 +367,27 @@ See [Public Classifier](#public-classifier),
 *Paper usage.*
 [Paper 1, Definitions 2.1–2.4](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-harmonic-cochain-problem.tex).
 
-### Harmonic Cochain Problem
+<h3 id="harmonic-cochain-problem">Harmonic Cochain Problem</h3>
 
-HCP asks for the operative target $P_{\ker\Delta_x}b$ given the public observation
-$(\alpha,b)$ while the witness $x$ stays hidden.
-The target is unique once $x$ is fixed.
-Several targets may be consistent with the same public inputs.
+Given a ciphertext and its public class, recover the vector obtained by projecting that
+ciphertext in the hidden model that generated it.
+Several hidden models can agree with those inputs and require different answers.
+
+The observation is $(\alpha,b)$ and the target for a fixed witness $x$ is
+$P_{\ker\Delta_x}b$. A success probability also needs a distribution on the generating
+choices.
 
 See [Hidden Hodge Witness](#hidden-hodge-witness),
 [Lossiness and Kernel Ambiguity](#lossiness-and-kernel-ambiguity),
 [Closest Vector Problem](#closest-vector-problem).
 
+[See this in the explainer](homotopical-encryption-paper1-explainer.md#what-the-public-class-remembers).
+
 *Paper usage.*
 [Paper 1, Definitions 2.1–2.4](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-harmonic-cochain-problem.tex),
 [Paper 1, Definition 4.6](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex).
 
-### Isometry
+<h3 id="isometry">Isometry</h3>
 
 A map preserving Euclidean distances.
 An invertible cochain isometry preserves the adjoints and carries each harmonic
@@ -304,7 +402,7 @@ See [Adjoint](#adjoint), [Cochain Isomorphism](#cochain-isomorphism), [Shear](#s
 
 ## Coupled Construction and Encodings
 
-### Coupling Matrix
+<h3 id="coupling-matrix">Coupling Matrix</h3>
 
 The integer matrix $B\in\mathbb Z^{m\times n}$ coupling $n$ information coordinates to
 $m$ parity coordinates.
@@ -317,7 +415,7 @@ See [Cochain Blocks](#cochain-blocks), [Graph Basis](#graph-basis).
 *Paper usage.*
 [Paper 1, §§3.1–3.2](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex).
 
-### Cochain Blocks
+<h3 id="cochain-blocks">Cochain Blocks</h3>
 
 The exact, information, and parity coordinates in
 $\mathbb R\oplus\mathbb R^n\oplus\mathbb R^m$. A cochain $(a,x,y)$ is harmonic when
@@ -330,7 +428,7 @@ See [Coupling Matrix](#coupling-matrix),
 *Paper usage.*
 [Paper 1, §3.2 and Proposition 3.1](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex).
 
-### Hodge Opening
+<h3 id="hodge-opening">Hodge Opening</h3>
 
 A pair $(a,u)$ specifying the exact and coexact terms $\delta_0a+\delta_1^*u$ added to
 the harmonic vector.
@@ -344,7 +442,7 @@ See [Exact and Coexact](#exact-and-coexact), [Coupling Matrix](#coupling-matrix)
 [Paper 1, §1.1](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-primitives.tex),
 [Paper 1, §§3.1 and 3.4](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex).
 
-### Intrinsic Harmonic Lattice
+<h3 id="intrinsic-harmonic-lattice">Intrinsic Harmonic Lattice</h3>
 
 The intersection of the harmonic subspace with the integral cochains.
 In the coupled family $\Lambda_B=\{(0,z,Bz):z\in\mathbb Z^n\}$ spans the full real
@@ -357,7 +455,7 @@ See [Harmonic Cochain](#harmonic-cochain), [Graph Basis](#graph-basis),
 [Paper 1, §1.1](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-primitives.tex),
 [Paper 1, Propositions 3.1–3.2](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex).
 
-### Lattice
+<h3 id="lattice">Lattice</h3>
 
 The discrete set of integer linear combinations of a linearly independent set of
 vectors. Changing the basis can preserve the same lattice.
@@ -369,7 +467,7 @@ See [Intrinsic Harmonic Lattice](#intrinsic-harmonic-lattice),
 [Micciancio, §1](https://cseweb.ucsd.edu/~daniele/papers/CVPP.pdf),
 [Paper 1, §3.2](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex).
 
-### Graph Basis
+<h3 id="graph-basis">Graph Basis</h3>
 
 The columns of $G_B=[0;I;B]$, generating the graph of $B$ over real coefficients and its
 full intrinsic lattice over integer coefficients.
@@ -381,7 +479,7 @@ See [Intrinsic Harmonic Lattice](#intrinsic-harmonic-lattice),
 *Paper usage.*
 [Paper 1, Propositions 3.1–3.2](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex).
 
-### Gram Matrix
+<h3 id="gram-matrix">Gram Matrix</h3>
 
 The matrix of pairwise inner products of the columns of a basis.
 Here $G_B^{\mathsf T}G_B=I+B^{\mathsf T}B$ converts a coefficient error into a squared
@@ -393,7 +491,7 @@ See [Graph Basis](#graph-basis),
 [Paper 1, Proposition 3.1](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex),
 [Paper 1, Proposition 4.3](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex).
 
-### Normal Equations
+<h3 id="normal-equations">Normal Equations</h3>
 
 Linear equations for an orthogonal projection.
 They require the difference between the target and projected point to be perpendicular
@@ -404,7 +502,7 @@ See [Orthogonal Projection](#orthogonal-projection), [Gram Matrix](#gram-matrix)
 
 [Paper 1, §3.4](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex).
 
-### Shear
+<h3 id="shear">Shear</h3>
 
 The map $(a,x,y)\mapsto(a,x,y+(C-B)x)$ that gives a cochain isomorphism between the $B$
 and $C$ presentations.
@@ -416,7 +514,7 @@ See [Cochain Isomorphism](#cochain-isomorphism),
 *Paper usage.*
 [Paper 1, Theorem 3.3](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex).
 
-### Ciphertext Transport
+<h3 id="ciphertext-transport">Ciphertext Transport</h3>
 
 The map that preserves the message coefficient and Hodge opening coordinates when it
 moves a ciphertext from the $B$ presentation to the $C$ presentation.
@@ -428,7 +526,7 @@ See [Shear](#shear), [Hodge Opening](#hodge-opening),
 *Paper usage.*
 [Paper 1, Propositions 3.4–3.5](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex).
 
-### Canonical Encoding
+<h3 id="canonical-encoding">Canonical Encoding</h3>
 
 A byte representation with a unique allowed string for each mathematical value.
 The matrix and ciphertext codecs use distinct system-specified markers and reject
@@ -440,7 +538,7 @@ See [Checked Decoder](#checked-decoder),
 
 [Paper 1, §3.4 and Proposition 3.6](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex).
 
-### Checked Decoder
+<h3 id="checked-decoder">Checked Decoder</h3>
 
 A decoder that accepts only bytes belonging to the declared profile.
 The fresh-sign decoder reconstructs the canonical ciphertext for the parsed mask and
@@ -452,7 +550,7 @@ See [Canonical Encoding](#canonical-encoding), [Authentication](#authentication)
 *Paper usage.*
 [Paper 1, Proposition 3.8 and §3.8](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex).
 
-### Rank-One Constraint
+<h3 id="rank-one-constraint">Rank-One Constraint</h3>
 
 An equation setting the product of two affine expressions in field variables equal to a
 third affine expression.
@@ -463,7 +561,7 @@ See [Bounded Integer Lift](#bounded-integer-lift).
 
 [Paper 1, §3.5 and Proposition 3.7](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex).
 
-### Bounded Integer Lift
+<h3 id="bounded-integer-lift">Bounded Integer Lift</h3>
 
 An integer in a declared range representing a wire value modulo the prime $p$. If $p>2K$
 there is at most one representative in $[-K,K]$. Paper 1’s range gates ensure existence,
@@ -475,7 +573,7 @@ See [Rank-One Constraint](#rank-one-constraint),
 
 [Paper 1, Proposition 3.7](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex).
 
-### Bounded Witness
+<h3 id="bounded-witness">Bounded Witness</h3>
 
 The private tuple $(S,B,z,a,u,\rho,r)$ containing source and operative matrices, message
 coefficients, Hodge opening, credential salt, and operator nonce.
@@ -490,7 +588,7 @@ See [Hodge Opening](#hodge-opening),
 [Paper 1, §3.6](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex),
 [Paper 1, §3.9](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-commitment.tex).
 
-### Fresh-Sign Profile
+<h3 id="fresh-sign-profile">Fresh-Sign Profile</h3>
 
 The specialization with a public integer matrix $A$ satisfying $A^{\mathsf T}A=dI$ for
 $d>0$, a public exact coordinate, and a uniform secret sign key $k\in\{-1,1\}^n$ sampled
@@ -504,7 +602,7 @@ See [Coupling Matrix](#coupling-matrix), [Sign Mask](#sign-mask),
 *Paper usage.*
 [Paper 1, §3.7](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex).
 
-### Sign Mask
+<h3 id="sign-mask">Sign Mask</h3>
 
 The product $\tau=k\odot s$ of key signs and message signs, multiplying corresponding
 entries. With parameters fixed the ciphertext is a reversible encoding of $\tau$ as
@@ -516,7 +614,7 @@ See [Fresh-Sign Profile](#fresh-sign-profile), [One-Time Pad](#one-time-pad),
 *Paper usage.*
 [Paper 1, §3.7 and Equation (3)](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex).
 
-### Presentation
+<h3 id="presentation">Presentation</h3>
 
 The concrete data used to describe a cochain model and perform its Hodge calculation.
 The coupled presentation comprises cellular maps, inner products, and compatible
@@ -529,7 +627,7 @@ See [Cellular Sheaf](#cellular-sheaf), [Coupling Matrix](#coupling-matrix),
 [Paper 1, §1](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-primitives.tex),
 [Paper 1, §§3.1–3.2](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex).
 
-### Prime Field
+<h3 id="prime-field">Prime Field</h3>
 
 The integers modulo a prime $p$, denoted $\mathbb F_p$, with addition and multiplication
 modulo $p$. Every nonzero residue has a multiplicative inverse.
@@ -543,7 +641,7 @@ See [Rank-One Constraint](#rank-one-constraint),
 
 ## Privacy and Integrity
 
-### One-Time Pad
+<h3 id="one-time-pad">One-Time Pad</h3>
 
 A shared-key scheme that masks each plaintext bit with one independent uniform secret
 bit used once. Under a fresh key, each mask is equally likely for every fixed plaintext.
@@ -556,7 +654,7 @@ See [Sign Mask](#sign-mask), [Ciphertext Fiber](#ciphertext-fiber),
 [Shannon, §10](https://www.cs.virginia.edu/~evans/greatworks/shannon1949.pdf),
 [Paper 1, §§3.7–3.8](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex).
 
-### Ciphertext Fiber
+<h3 id="ciphertext-fiber">Ciphertext Fiber</h3>
 
 The set of key–message pairs producing one ciphertext with public parameters fixed.
 In the fresh-sign family the ciphertext fixes one mask, so each of the $2^n$ keys
@@ -570,7 +668,7 @@ See [Sign Mask](#sign-mask), [Finite Disclosure](#finite-disclosure),
 *Paper usage.*
 [Paper 1, Propositions 4.10 and 4.12](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex).
 
-### Authentication
+<h3 id="authentication">Authentication</h3>
 
 Assurance that ciphertext comes from an authorized sender, with a corresponding
 integrity guarantee against unauthorized changes.
@@ -583,7 +681,7 @@ See [Checked Decoder](#checked-decoder),
 [Paper 1, §3.8](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex),
 [Paper 1, Proposition 3.11 and discussion](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-commitment.tex).
 
-### Operator Nonce
+<h3 id="operator-nonce">Operator Nonce</h3>
 
 A secret 32-byte value sampled independently and uniformly in the one-use game.
 It is part of the operator commitment preimage and is distinct from the source
@@ -595,7 +693,7 @@ See [Operator Commitment](#operator-commitment), [Bounded Witness](#bounded-witn
 [Paper 1, §3.9](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-commitment.tex),
 [Paper 1, §3.10](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-random-oracle.tex).
 
-### Operator Commitment
+<h3 id="operator-commitment">Operator Commitment</h3>
 
 The hash of a tagged, unambiguously framed pair of canonical operator bytes and the
 operator nonce. Two distinct canonical preimages with the same digest constitute a
@@ -612,7 +710,7 @@ See [Operator Nonce](#operator-nonce),
 [Paper 1, Proposition 3.11 and Theorem 3.12](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-commitment.tex),
 [Paper 1, Theorem 3.13](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-random-oracle.tex).
 
-### Versioned Public Instance
+<h3 id="versioned-public-instance">Versioned Public Instance</h3>
 
 The tagged tuple containing the source credential digest, the operator commitment, and
 the ciphertext digest.
@@ -625,7 +723,7 @@ See [Operator Commitment](#operator-commitment),
 [Paper 1, §3.9, Equation (4)](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-commitment.tex),
 [Paper 1, §3.10](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-random-oracle.tex).
 
-### Random Oracle
+<h3 id="random-oracle">Random Oracle</h3>
 
 An ideal shared function returning an independent uniform response to each new input and
 repeating that response for the same input later.
@@ -638,7 +736,7 @@ See [Byte-Query Budget](#byte-query-budget),
 [Bellare and Rogaway, Abstract](https://www.cs.ucdavis.edu/~rogaway/papers/ro-abstract.html),
 [Paper 1, §3.10 and Theorem 3.13](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-random-oracle.tex).
 
-### Byte-Query Budget
+<h3 id="byte-query-budget">Byte-Query Budget</h3>
 
 The maximum $Q$ postrelease byte-oracle calls a decoder can make on any path.
 Two additional constructor digest calls give the error term $(Q+2)2^{-256}$. The budget
@@ -650,7 +748,7 @@ See [Random Oracle](#random-oracle), [Closest-Vector Oracle](#closest-vector-ora
 [Paper 1, Theorem 3.13](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-random-oracle.tex),
 [Paper 1, Theorem 4.13](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex).
 
-### Fixed-Pair Indistinguishability
+<h3 id="fixed-pair-indistinguishability">Fixed-Pair Indistinguishability</h3>
 
 The game fixes two messages before sampling a fair bit and encrypting the selected
 message with a fresh key and nonce.
@@ -663,7 +761,7 @@ See [Random Oracle](#random-oracle), [Byte-Query Budget](#byte-query-budget),
 *Paper usage.*
 [Paper 1, Theorem 3.14](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-random-oracle.tex).
 
-### Finite Disclosure
+<h3 id="finite-disclosure">Finite Disclosure</h3>
 
 A revealed function value of the uniformly drawn hidden state.
 Optimal complete-target guessing picks the most frequent target in each disclosure
@@ -676,7 +774,7 @@ See [Ciphertext Fiber](#ciphertext-fiber), [Operative Recovery](#operative-recov
 [Paper 1, Proposition 4.12](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex),
 [Paper 1, Corollary 3.15](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-random-oracle.tex).
 
-### Public-Key Encryption
+<h3 id="public-key-encryption">Public-Key Encryption</h3>
 
 Encryption in which anyone can encrypt with a published key, while the recipient
 decrypts with a corresponding secret key.
@@ -685,9 +783,9 @@ The paper’s fresh-sign example assumes the sender and recipient already share 
 See [Learning with Errors](#learning-with-errors), [One-Time Pad](#one-time-pad).
 
 [Regev, §1](https://cims.nyu.edu/~regev/papers/qcrypto.pdf),
-[Paper 1, fresh-sign profile](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex).
+[Paper 1, Fresh-sign profile](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex).
 
-### Post-Quantum Cryptography
+<h3 id="post-quantum-cryptography">Post-Quantum Cryptography</h3>
 
 Cryptography designed to resist adversaries with quantum computers as well as classical
 ones. Security depends on the particular construction, parameters, and assumptions.
@@ -695,9 +793,9 @@ ones. Security depends on the particular construction, parameters, and assumptio
 See [Learning with Errors](#learning-with-errors),
 [Worst Case and Average Case](#worst-case-and-average-case).
 
-[NIST FIPS 203, abstract and §1](https://csrc.nist.gov/pubs/fips/203/final).
+[NIST, Abstract and §1](https://csrc.nist.gov/pubs/fips/203/final).
 
-### Learning with Errors
+<h3 id="learning-with-errors">Learning with Errors</h3>
 
 LWE asks for a secret given modular linear equations with independently sampled errors.
 Regev relates specified LWE distributions to worst-case lattice problems and uses LWE
@@ -709,7 +807,7 @@ See [Hodge Opening](#hodge-opening), [Closest Vector Problem](#closest-vector-pr
 [Regev, §1](https://cims.nyu.edu/~regev/papers/qcrypto.pdf),
 [Paper 1, §1.1](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-primitives.tex).
 
-### Homomorphic Encryption
+<h3 id="homomorphic-encryption">Homomorphic Encryption</h3>
 
 Encryption that supports evaluating functions on ciphertexts so decryption gives the
 function of the underlying plaintexts.
@@ -721,7 +819,7 @@ See [Ciphertext Transport](#ciphertext-transport).
 [Gentry, Abstract](https://crypto.stanford.edu/craig/craig-thesis.pdf),
 [Paper 1, Propositions 3.4–3.5](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex).
 
-### Perfect Secrecy
+<h3 id="perfect-secrecy">Perfect Secrecy</h3>
 
 The ciphertext gives no probabilistic information about the plaintext: observing it
 leaves the prior message distribution unchanged.
@@ -735,7 +833,7 @@ See [One-Time Pad](#one-time-pad), [Sign Mask](#sign-mask),
 [Paper 1, §§3.7–3.8](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex),
 [Paper 1, Theorem 3.13](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-random-oracle.tex).
 
-### Commitment Binding and Hiding
+<h3 id="commitment-binding-and-hiding">Commitment Binding and Hiding</h3>
 
 Binding concerns whether an accepted commitment can open to two different values.
 Hiding concerns whether the commitment reveals its value before opening.
@@ -747,7 +845,7 @@ See [Operator Commitment](#operator-commitment), [Operator Nonce](#operator-nonc
 [Paper 1, Proposition 3.11 and Theorem 3.12](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-commitment.tex),
 [Paper 1, Theorem 3.13](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-random-oracle.tex).
 
-### Domain Separation
+<h3 id="domain-separation">Domain Separation</h3>
 
 Using different tags to distinguish otherwise similar byte inputs used for different
 purposes. Paper 1 separates operator openings, source credentials, and matrix and
@@ -763,7 +861,7 @@ See [Canonical Encoding](#canonical-encoding),
 
 ## Nearest Points, Complexity, and Verification
 
-### Closest Vector Problem
+<h3 id="closest-vector-problem">Closest Vector Problem</h3>
 
 CVP asks for a closest lattice point given a lattice basis and a target in Euclidean
 space. Orthogonal projection solves the continuous subspace problem and gives the
@@ -777,7 +875,7 @@ See [Orthogonal Projection](#orthogonal-projection),
 [Micciancio, §1](https://cseweb.ucsd.edu/~daniele/papers/CVPP.pdf),
 [Paper 1, §4.1 and Proposition 4.2](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex).
 
-### Closest-Vector Oracle
+<h3 id="closest-vector-oracle">Closest-Vector Oracle</h3>
 
 An ideal callable solver that takes a basis and target and returns one lattice
 minimizer, using a fixed choice if several exist.
@@ -789,7 +887,7 @@ See [Closest Vector Problem](#closest-vector-problem),
 
 [Paper 1, §§4.1 and 4.5, Theorem 4.13](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex).
 
-### Residual and Closest-Point Gap
+<h3 id="residual-and-closest-point-gap">Residual and Closest-Point Gap</h3>
 
 The residual is a ciphertext minus its harmonic projection.
 Every compatible fresh-sign lattice has the same minimum squared distance $a^2+d(d+1)n$.
@@ -802,7 +900,7 @@ See [Hodge Opening](#hodge-opening), [Gram Matrix](#gram-matrix),
 *Paper usage.*
 [Paper 1, Propositions 4.3 and 4.11](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex).
 
-### Operative Recovery
+<h3 id="operative-recovery">Operative Recovery</h3>
 
 Returning the harmonic cochain selected by the sampled witness, or equivalently here the
 entire original fresh-sign message for positive scale.
@@ -816,7 +914,7 @@ See [Ciphertext Fiber](#ciphertext-fiber), [Finite Disclosure](#finite-disclosur
 [Paper 1, Definitions 2.3–2.4](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-harmonic-cochain-problem.tex),
 [Paper 1, Propositions 4.10–4.12 and Theorem 4.13](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex).
 
-### Polynomial-Time Reduction
+<h3 id="polynomial-time-reduction">Polynomial-Time Reduction</h3>
 
 A transformation or oracle algorithm that solves one problem using a solver for another
 with overhead polynomial in input bit length.
@@ -829,7 +927,7 @@ See [Closest Vector Problem](#closest-vector-problem),
 [Karp, §2](https://doi.org/10.1007/978-1-4684-2001-2_9),
 [Paper 1, Proposition 4.4](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex).
 
-### NP-Completeness
+<h3 id="np-completeness">NP-Completeness</h3>
 
 A decision problem is NP-complete if yes answers have polynomial-time verifiable
 certificates and every problem in NP reduces to it in polynomial time.
@@ -843,7 +941,7 @@ See [Polynomial-Time Reduction](#polynomial-time-reduction), [Subset Sum](#subse
 [Karp, §2](https://doi.org/10.1007/978-1-4684-2001-2_9),
 [Paper 1, §4.4 and Corollary 4.5](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex).
 
-### Subset Sum
+<h3 id="subset-sum">Subset Sum</h3>
 
 Given binary-encoded integer weights and an integer target, decide whether some subset
 of weights sums to the target.
@@ -855,7 +953,7 @@ See [NP-Completeness](#np-completeness).
 [Micciancio, §3](https://cseweb.ucsd.edu/~daniele/papers/CVPP.pdf),
 [Paper 1, Corollary 4.5](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex).
 
-### Statement–Lean Correspondence
+<h3 id="statement-lean-correspondence">Statement–Lean Correspondence</h3>
 
 A table mapping selected manuscript claims to their Lean declarations and premises.
 The complexity row distinguishes checked binary reduction and verifier facts from the
@@ -867,19 +965,19 @@ See [Axiom Audit](#axiom-audit), [NP-Completeness](#np-completeness).
 [Paper 1, Appendix A.1, entry P1-N09 (decision)](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/appendices.tex),
 [Lean Language Reference, Validating a Lean Proof](https://lean-lang.org/doc/reference/latest/ValidatingProofs/).
 
-### Axiom Audit
+<h3 id="axiom-audit">Axiom Audit</h3>
 
 An inspection of the axioms a formal theorem relies on, including through dependencies.
 Paper 1 records an audit of the historical Palomar selection at its own pin.
 Whether a Lean theorem captures the intended informal claim is a separate question.
 
-See [Statement–Lean Correspondence](#statementlean-correspondence).
+See [Statement–Lean Correspondence](#statement-lean-correspondence).
 
 [Paper 1, Appendix A.2](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/appendices.tex),
 [Paper 1 repository, Historical Palomar verification record](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Palomar/PaperOne/README.md),
 [Lean Language Reference, Printing Axioms](https://lean-lang.org/doc/reference/latest/ValidatingProofs/).
 
-### Worst Case and Average Case
+<h3 id="worst-case-and-average-case">Worst Case and Average Case</h3>
 
 A worst-case result concerns the hardest inputs at a given size.
 An average-case result concerns inputs drawn from a specified distribution.
@@ -894,11 +992,8 @@ See [NP-Completeness](#np-completeness), [Fresh-Sign Profile](#fresh-sign-profil
 
 ## Structured Glossary
 
-The [structured glossary](glossary.yaml) records the definition, scope, source locators,
-and related terms for each entry.
-Its [schema](glossary.schema.json) requires at least one citation per term.
-Validate it with `softschema validate glossary.yaml --require structural` from this
-directory.
+Last source check 2026-12-01. The [records](glossary.yaml) and
+[schema](glossary.schema.json) define the term IDs and required citations.
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

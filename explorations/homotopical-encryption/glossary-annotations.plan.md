@@ -38,10 +38,32 @@ If a long or notation-heavy definition needs a shorter opening sentence, edit th
 sentence in the glossary record so readers see the same wording in both places.
 Keep citations and related terms with the full entry.
 
+## Where Definitions Belong
+
+| Reader’s task | Place in the paper | Paper 1 example |
+| --- | --- | --- |
+| Follow the next step | Explain enough in the sentence or paragraph to keep reading. Link the first helpful occurrence. | The introduction says a Hodge projection keeps the part of the ciphertext along the message directions. |
+| Translate symbols while working | Define the notation beside the equation. Put a linked reminder at a later change of task. | Name the vertex, edge, and face spaces beside the two coboundaries. The cochain and cohomology entries link back to this passage. |
+| Recall the exact meaning or source | Offer a short preview and a full entry with notation, context, related terms, and cited locators. | The HCP entry identifies which witness selects the answer and links back to the public-class argument. |
+| Survey unfamiliar vocabulary | Put an alphabetical index and topic groups on a separate glossary page. Give the index the same stable IDs used by prose links. | Start With the Decoding Problem links four terms in the order those ideas appear. |
+
+Write the preview definition in one or two sentences that make sense in place.
+When a symbol or an extension of the definition needs explanation, keep it in the full
+entry’s detail. Distinguish a conventional meaning from a paper-specific definition at
+the entry.
+Use plain links for optional vocabulary and ordinary source notes to support a
+claim. In a formal paper, introduce definitions and hypotheses before using them in
+theorems. In an explainer, a worked case can precede the general definition.
+Both need enough in-page text for a reader to follow the argument without opening a
+link.
+
 ## Preview Behavior
 
-Prototype an opt-in behavior in the reading edition using the KPress behavior registry.
-Keep the link’s real glossary destination.
+The opt-in Paper 1 web pilot uses a native nonmodal popover on the first marked link for
+cochain, cohomology, Hodge projection, Harmonic Cochain Problem, and public classifier.
+The hosted glossary remains available from every other marked term.
+This is a local test of the interaction and page-asset contract for a supported KPress
+behavior. Keep the link’s real glossary destination.
 On desktop, hover and keyboard focus reveal the short definition.
 Clicking the term or pressing Enter opens its glossary entry.
 On touch, the first tap opens a full-width bottom panel with the same gutters as
@@ -68,6 +90,33 @@ Reuse a tested KPress pin and native fragment navigation.
 Take shared presentation and preview behavior upstream in separate changes once both
 hosts exercise the contract.
 The homotopical encryption vocabulary stays with Paper 1.
+
+## Fit With the Ultimate Explainer Plan
+
+[Thinking PR #9](https://github.com/jlevy/thinking/pull/9) supplies the right
+boundaries. It gives the host ownership of term records and marks, and KPress ownership
+of reusable presentation and behavior.
+It calls for real links, optional assets selected by page, and a second consumer before
+moving presentation or preview code into KPress.
+
+The pilot adds concrete acceptance cases for decisions the general plan leaves open.
+
+- A glossary record has a short defining sentence, optional notation or caveat, a stable
+  term ID, references with locators, and an optional link to the proof or teaching
+  passage. Generate the web and Markdown glossary and check all targets.
+- Section labels and term IDs evolve independently.
+  A generated heading slug is unsuitable as the sole identity of a term.
+  Common presentation should keep the glossary link and its short definition coupled by
+  that ID.
+- A preview that includes a link and Close control needs a nonmodal interaction.
+  Hover and focus reveal the panel.
+  Escape closes it, and the reader can tab from the term into the panel and back.
+  On touch, a bottom panel offers the full-entry link.
+- Test the math roles separately.
+  A definition, worked example, and claim qualification have different reader jobs.
+  A callout skin and icon set alone cannot encode them.
+  See [the reading design](design-system.md#math-structural-devices) for the Paper 1
+  specimens.
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

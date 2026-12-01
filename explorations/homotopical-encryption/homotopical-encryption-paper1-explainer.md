@@ -3,7 +3,7 @@ title: How Homotopical Encryption Hides a Hodge Projection
 description: Why hide the geometry used to decrypt a message? A first-principles guide to Chloe van der Vlugt’s construction, its cryptographic precedents, and the guarantees it proves
 author: Astra 6.2 and Sol 6.2
 research_date: 2026-11-30
-last_updated: 2026-11-30
+last_updated: 2026-12-01
 ---
 # How Homotopical Encryption Hides a Hodge Projection
 
@@ -11,7 +11,7 @@ last_updated: 2026-11-30
 
 Human oversight by **[Joshua Levy][oversight]**\
 Written entirely by **Astra 6.2** and **Sol 6.2**\
-Explainer v0.1.2
+Explainer v0.1.3
 
 First published November 30, 2026
 
@@ -36,20 +36,20 @@ Paper 1 keeps a coarse description of the encryption model public and uses a pri
 witness to select the geometry of decryption.
 The sender writes a message along directions from that geometry and adds an opening in
 perpendicular directions.
-The recipient projects the ciphertext onto the message directions.
+The recipient applies a [Hodge projection](glossary.md#hodge-projection), keeping the
+part of the ciphertext along those directions.
 Projection removes the opening exactly, regardless of its size in the real-valued
 construction. An observer given the public description can face several geometries and
 several plausible answers for the same ciphertext.
 The **[Harmonic Cochain Problem](glossary.md#harmonic-cochain-problem)** asks for the
-projection in the generating model from the ciphertext and that public
-description.[^cite-intro]
+result of projecting the ciphertext in the generating model, given only the ciphertext
+and that public description.[^cite-intro]
 
-Put a dot at $(0,2)$ and draw the lines $y=x$ and $y=-x$. The nearest point to the dot
-on the first line is $(1,1)$. On the second it is $(-1,1)$. Both are integer points,
-both are at distance $\sqrt{2}$, and their horizontal coordinates have opposite signs.
-A recipient who knows which line the sender used can read one bit.
-A recipient who knows both lines and both answers still needs to know *which answer was
-intended*.
+> **Worked example. One ciphertext, two possible messages.** Put a dot at $(0,2)$ and
+> draw the lines $y=x$ and $y=-x$. The nearest point on the first line is $(1,1)$. On
+> the second it is $(-1,1)$. Both are at distance $\sqrt{2}$, and their horizontal
+> coordinates have opposite signs.
+> The line used by the sender identifies the message bit.
 
 ![Two diagonal lines through the origin with the two perpendicular projections of the same ciphertext point.](figures/hidden-lines.svg)
 
@@ -192,14 +192,16 @@ The paper works algebraically with finite signed incidences and compatible maps.
 A geometric realization by polygons or simplices would require additional
 hypotheses.[^cite-primitives]
 
-Collect all the vertex, edge, and face stalks in three spaces $C^0,C^1,C^2$. Summing the
-signed maps gives two **[coboundaries](glossary.md#coboundary)**,
+Collect all the vertex, edge, and face stalks in three spaces.
+Summing the signed maps gives two **[coboundaries](glossary.md#coboundary)**.
 
-$$
-
-C^0 \xrightarrow{\delta_0} C^1 \xrightarrow{\delta_1} C^2, \qquad \delta_1\delta_0=0.
-
-$$
+> **Notation. From vertices to edges to faces.** $C^0$, $C^1$, and $C^2$ hold vertex,
+> edge, and face values.
+> The map $\delta_0$ takes vertex values to edge differences.
+> The map $\delta_1$ takes edge values to face sums.
+> The chain is $C^0 \xrightarrow{\delta_0} C^1 \xrightarrow{\delta_1} C^2$. The identity
+> $\delta_1\delta_0=0$ says that face sums vanish for edge differences produced from
+> vertices.
 
 The zero composite generalizes the cancellation around a triangle.
 The edge assignments in $\ker\delta_1$ are **[closed](glossary.md#closed-cochain)**,
@@ -313,8 +315,8 @@ gives $v=-1$. In both cases the coexact opening is $u=1$.[^cite-bytes]
 A **[presentation](glossary.md#presentation)** specifies the maps, metric, and integer
 coordinates that make this calculation possible.
 The sender’s presentation is the hidden **[witness](glossary.md#hidden-hodge-witness)**.
-The public classifier $\pi$ assigns it a label $\alpha$ from the answers to a declared
-collection of tests.
+The [public classifier](glossary.md#public-classifier) $\pi$ assigns it a label $\alpha$
+from the answers to a declared collection of tests.
 Here a test asks whether cohomology in a given degree is nonzero.
 For this family $\delta_0$ is injective, $\delta_1$ is surjective, and $H^1$ has
 dimension $n$. At fixed dimensions every $B$ therefore passes exactly the same tests.
@@ -337,8 +339,11 @@ Different operators can give identical answers.
 For instance, $\Delta$ and $2\Delta$ have the same kernel and projector.
 The two lines in Figure 1 have different kernels and different projections of this very
 $b$. The same public input therefore requires incompatible answers under these two
-witnesses. A probability of recovering the intended output requires one more ingredient,
-a probability law for the generating choices.[^cite-public-2]
+witnesses.[^cite-public-2]
+
+> **What this shows.** The public input can leave the intended projection ambiguous.
+> A quantitative recovery bound also needs a distribution on the key and message.
+> The fresh-sign example supplies that distribution.
 
 ### Two Ways to Change Presentation
 

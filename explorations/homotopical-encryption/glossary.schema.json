@@ -99,6 +99,14 @@
               "type": "string",
               "pattern": "\\S"
             },
+            "detail": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "see_in_paper": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
             "citations": {
               "type": "object",
               "minProperties": 1,

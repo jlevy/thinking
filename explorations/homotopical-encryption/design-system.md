@@ -53,6 +53,29 @@ Set the Letter PDF’s side margins to 1.25 inches for a 6-inch reading column.
 Use 16.2 pt for major-part headings in print, matching the web heading’s 21.6 px
 equivalent while leaving the print body at 12 pt.
 
+## Math Structural Devices
+
+Use one restrained, square-edged blockquote treatment with a visible label and a single
+left rule. The label carries the distinction in print and plain Markdown.
+Paper 1 uses three roles.
+
+| Role | What it helps readers do | How to use it |
+| --- | --- | --- |
+| Worked example | Follow the general mechanism on a complete small input. | Put the numbers and a checkable answer together. Put a figure or a longer interactive example beside the block. |
+| Notation | Match symbols to their objects at the first equation that uses them. | Put short local meanings near the equation. Link reusable concepts to the glossary. |
+| What this shows | See the scope of the immediate deduction. | State the assumptions for the conclusion. Place the block close to the inference it qualifies. |
+
+A separate definition block helps when the reader will reuse the distinction in the next
+argument. Use an inline definition for a short term and an entry link for a deeper
+lookup. In a formal paper, make a theorem or lemma a numbered statement with explicit
+hypotheses and a proof or proof reference.
+An explainer can label a shorter passage *Proof idea* when it describes the key step and
+links to the complete argument.
+A counterexample deserves a distinct label when it refutes a plausible inference.
+Keep equation and theorem references addressable with ordinary links.
+Use [Ojoshe’s device gallery](https://ojoshe.com/devices/) for presentation examples and
+Squares for the paper’s typography and spacing.
+
 ## Infographic Geometry
 
 Use square corners for infographic frames, panels, and rectangular labels.
@@ -89,6 +112,10 @@ uv --project vendor/kpress --config-file vendor/kpress/uv.toml run --locked --ex
 
 Set `edition_output` to a fresh directory before running the command.
 Use the local Chrome channel or omit the flag when Playwright Chromium is installed.
+Pass `--definition-previews` for the five-term web pilot.
+Pass `--write-glossary` after editing `glossary.yaml` to refresh the tracked Markdown.
+Validate the record with `softschema validate glossary.yaml --require structural` from
+the Paper 1 directory.
 
 ## GitHub Pages
 

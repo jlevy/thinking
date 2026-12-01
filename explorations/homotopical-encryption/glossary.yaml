@@ -122,9 +122,10 @@ glossary:
       group: geometry
       scope: standard
       definition: >-
-        An assignment of one stalk vector to each cell of a given degree. The degree-one cochain
-        space is the direct sum of the edge stalks. Paper 1 compares different degree-one spaces
-        in common Euclidean coordinates $V$.
+        A cochain assigns one value to each cell of a fixed dimension. In Paper 1, the value is a vector from the space attached to that cell.
+      detail: >-
+        A degree-zero cochain assigns vertex values. A degree-one cochain assigns edge values. The degree-one space is the direct sum of the edge stalks. Paper 1 compares different degree-one spaces in common Euclidean coordinates $V$.
+      see_in_paper: a-cochain-as-a-list-of-measurements
       citations:
         primitives: '§1'
         sheaves: '§2.2.2'
@@ -158,9 +159,10 @@ glossary:
       group: geometry
       scope: standard
       definition: >-
-        The quotient $H^j=\ker\delta_j/\operatorname{im}\delta_{j-1}$. It records cochains
-        satisfying the next constraint while identifying those whose difference is an output of
-        the previous coboundary.
+        Cohomology groups together closed cochains that differ by an exact cochain. A single class can contain many different vectors.
+      detail: >-
+        In degree one, $H^1=\ker\delta_1/\operatorname{im}\delta_0$. Once inner products are fixed, there is one harmonic representative of each class.
+      see_in_paper: a-cochain-as-a-list-of-measurements
       citations:
         sheaves: '§2.2.2 and Theorem 3.1'
         hcp: 'Definition 2.8'
@@ -212,6 +214,22 @@ glossary:
         primitives: 'Definition 1.1'
         sheaves: 'Theorem 3.1'
       related: [hodge-laplacian, cohomology]
+    hodge-projection:
+      term: 'Hodge Projection'
+      group: geometry
+      scope: standard
+      definition: >-
+        The Hodge projection takes a cochain to the harmonic part of its orthogonal
+        decomposition. Paper 1 uses this operation to recover the message from the ciphertext.
+      detail: >-
+        For fixed inner products the projector $P$ onto $\ker\Delta$ keeps the harmonic component
+        and kills the exact and coexact components. The projection acts on the real cochain
+        space. Searching a discrete lattice for a nearest point is a different problem.
+      see_in_paper: a-cochain-as-a-list-of-measurements
+      citations:
+        primitives: 'Definition 1.1 and Proposition 1.2'
+        sheaves: '§3.2.1'
+      related: [orthogonal-projection, harmonic-cochain, hodge-decomposition, closest-vector-problem]
     exact-and-coexact:
       term: 'Exact and Coexact'
       group: geometry
@@ -301,10 +319,10 @@ glossary:
       group: semantics
       scope: paper-specific
       definition: >-
-        The map $\pi$ assigning a label $\alpha$ to each presentation from its selected tests.
-        Its fiber $\pi^{-1}(\alpha)$ is the set of presentations with that label. Invariance
-        gives equal labels for equivalent presentations. Completeness for the declared
-        equivalence gives the reverse implication.
+        A public classifier assigns the same label to every presentation that gives the same answers to the selected tests.
+      detail: >-
+        The fiber $\pi^{-1}(\alpha)$ contains every presentation with label $\alpha$. In Paper 1’s coupled family the label records which degrees have nonzero cohomology. These tests do not determine the harmonic projection.
+      see_in_paper: what-the-public-class-remembers
       citations:
         primitives: '§1'
         hcp: 'Definitions 2.5 and 2.8, Proposition 2.9'
@@ -336,9 +354,10 @@ glossary:
       group: semantics
       scope: paper-specific
       definition: >-
-        HCP asks for the operative target $P_{\ker\Delta_x}b$ given the public observation
-        $(\alpha,b)$ while the witness $x$ stays hidden. The target is unique once $x$ is fixed.
-        Several targets may be consistent with the same public inputs.
+        Given a ciphertext and its public class, recover the vector obtained by projecting that ciphertext in the hidden model that generated it. Several hidden models can agree with those inputs and require different answers.
+      detail: >-
+        The observation is $(\alpha,b)$ and the target for a fixed witness $x$ is $P_{\ker\Delta_x}b$. A success probability also needs a distribution on the generating choices.
+      see_in_paper: what-the-public-class-remembers
       citations:
         hcp: 'Definitions 2.1–2.4'
         cvp: 'Definition 4.6'
@@ -436,7 +455,7 @@ glossary:
       citations:
         construction: 'Proposition 3.1'
         cvp: 'Proposition 4.3'
-      related: [graph-basis, residual-and-gap]
+      related: [graph-basis, residual-and-closest-point-gap]
     normal-equations:
       term: 'Normal Equations'
       group: construction
@@ -480,7 +499,7 @@ glossary:
         representations. Exact recovery uses the operative matrix.
       citations:
         construction: '§3.4 and Proposition 3.6'
-      related: [checked-decoder, versioned-instance]
+      related: [checked-decoder, versioned-public-instance]
     checked-decoder:
       term: 'Checked Decoder'
       group: construction
@@ -527,7 +546,7 @@ glossary:
       citations:
         construction: '§3.6'
         commitment: '§3.9'
-      related: [hodge-opening, versioned-instance, operator-nonce]
+      related: [hodge-opening, versioned-public-instance, operator-nonce]
     fresh-sign-profile:
       term: 'Fresh-Sign Profile'
       group: construction
@@ -611,7 +630,7 @@ glossary:
       citations:
         construction: '§3.8'
         commitment: 'Proposition 3.11 and discussion'
-      related: [checked-decoder, versioned-instance]
+      related: [checked-decoder, versioned-public-instance]
     operator-nonce:
       term: 'Operator Nonce'
       group: privacy
@@ -636,8 +655,8 @@ glossary:
       citations:
         commitment: 'Proposition 3.11 and Theorem 3.12'
         oracle: 'Theorem 3.13'
-      related: [operator-nonce, versioned-instance, random-oracle, commitment-binding-and-hiding]
-    versioned-instance:
+      related: [operator-nonce, versioned-public-instance, random-oracle, commitment-binding-and-hiding]
+    versioned-public-instance:
       term: 'Versioned Public Instance'
       group: privacy
       scope: paper-specific
@@ -785,7 +804,7 @@ glossary:
       citations:
         construction: '§§3.4 and 3.6'
         commitment: '§3.9'
-      related: [canonical-encoding, operator-commitment, versioned-instance]
+      related: [canonical-encoding, operator-commitment, versioned-public-instance]
     closest-vector-problem:
       term: 'Closest Vector Problem'
       group: complexity
@@ -810,7 +829,7 @@ glossary:
       citations:
         cvp: '§§4.1 and 4.5, Theorem 4.13'
       related: [closest-vector-problem, byte-query-budget]
-    residual-and-gap:
+    residual-and-closest-point-gap:
       term: 'Residual and Closest-Point Gap'
       group: complexity
       scope: paper-specific
