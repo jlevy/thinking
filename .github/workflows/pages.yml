@@ -1,0 +1,59 @@
+name: Publish Explorations
+
+"on":
+  push:
+    branches: [main]
+    paths:
+      - explorations/homotopical-encryption/web/**
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - name: Stage the unlisted explainer
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import shutil
+
+          source = Path("explorations/homotopical-encryption/web")
+          destination = Path("_site/explorations")
+          basename = "homotopical-encryption-paper1-explainer"
+          assert (source / f"{basename}.html").is_file()
+          assert (source / f"{basename}.pdf").is_file()
+          assert not (source / "index.html").exists()
+          assert not any(path.is_symlink() for path in source.rglob("*"))
+
+          shutil.copytree(source, destination, ignore=shutil.ignore_patterns("*-standalone.html"))
+          for page in destination.rglob("*.html"):
+              html = page.read_text(encoding="utf-8")
+              assert "<head>" in html and 'name="robots"' not in html, page
+              page.write_text(html.replace(
+                  "<head>",
+                  '<head>\n  <meta name="robots" content="noindex,nofollow">',
+                  1,
+              ), encoding="utf-8")
+          PY
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        id: deployment

@@ -1,0 +1,80 @@
+# Paper 1 Publication Design
+
+The explainer, glossary, critical review, Lean crosswalk, and interactive example share
+the KPress reader shell and the typography, accent, and caption roles from the
+[Squares paper design system][squares-design]. The local rules live in
+[reading-edition.css](reading-edition.css).
+The same build renders web and print.
+
+## Reading and Navigation
+
+- Set sustained prose in the KPress reading face at 18 px on screen and 12 pt in print.
+  The web reading column is 35 em.
+  Allow the crosswalk and interactive example to use a wider grid while their
+  introductions stay at reading width.
+- Center the reading column in the viewport.
+  At desktop widths the contents rail sits in one of two equal side tracks.
+  At narrower widths the contents drawer overlays the article.
+  Both layouts preserve the center of the text when the contents change.
+- Use a centered sans-serif title and italic serif headings for major parts.
+  Set subsections in the sans face, with smaller headings for the levels within them.
+  Start the contents at the major-part level.
+  Let readers expand the nested topics through the contents controls.
+- Use the KPress sans face for figure labels, filter controls, captions, and navigation.
+- Use the KPress page, text, muted, and border colors.
+  Derive panel tints from the page color and the Squares teal accent so they follow the
+  reader theme. Pair each evidence color with its written status and each plot color with
+  a distinct line style.
+- Put the reading views in a centered, joined tab strip with the active tab tinted,
+  following the [Squares section tabs][squares-tabs]. Each tab links to a separate page
+  and marks the active page with `aria-current`.
+- Keep PDF and Markdown as format chips above the tabs.
+  The PDF chip opens the explainer PDF, and Markdown opens the current text edition when
+  one exists.
+- Place reader settings at the end of the format row.
+  Use the Squares contrast icon and anchor the KPress theme and reading-font menu to
+  that control.
+- Let the tab strip and the format links wrap at narrow widths.
+  Give each tab, chip, and evidence label room for text to wrap within its padding.
+  Use flexible grid tracks and let long Lean identifiers wrap.
+  Collapse the grids as needed at narrow widths.
+- Give opening manuscript links, navigation, and named resources direct links.
+  Put supporting citations in numbered KPress notes attached to the claims they support.
+  Put explicit Markdown links to the source URLs inside each note.
+  Underline external links in the PDF.
+
+## Infographic Geometry
+
+Use square corners for infographic frames, panels, and rectangular labels.
+`--edition-infographic-radius` is zero.
+Apply `edition-infographic` to HTML visuals and `infographic-panel` or
+`infographic-label` to the visual components within them.
+Omit `rx` and `ry` from standalone SVG rectangles, including backgrounds and annotation
+boxes. Keep geometric marks such as point circles, and use the KPress control radius on
+format chips and input controls.
+
+Place figure captions below their visuals, with the figure number in bold and the
+caption text in the shared sans role.
+Check the web edition in light and dark themes and at phone and desktop widths.
+Check the printed PDF for complete figures and captions.
+
+## Standalone HTML
+
+Pass `--standalone` to [the edition builder](build_reading_edition.py) to export the
+explainer as an HTML attachment.
+The copy embeds the figures, fonts, and rendered math.
+Its contents use a native disclosure control, and links to citations remain clickable.
+
+## GitHub Pages
+
+Regenerate the checked-in HTML and PDF together before updating the web edition.
+The Publish Explorations workflow on `main` deploys the web bundle under
+`/thinking/explorations/` and adds `noindex,nofollow` to each published HTML page.
+The PDF travels with the web bundle so the format link resolves from the article.
+
+[squares-design]: https://github.com/jlevy/squares/blob/main/packing/devtools/templates/paper-design.md
+[squares-tabs]: https://github.com/jlevy/squares/blob/main/packing/devtools/templates/site-nav.css
+
+<!-- This document follows common-doc-guidelines.md.
+See github.com/jlevy/practical-prose and review guidelines before editing.
+-->
