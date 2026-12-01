@@ -793,8 +793,9 @@ and which requested output is partial.
 | Return | [Revise an Explainer](references/revise-an-explainer.md) | Apply new guidance or a new source revision and reconcile earlier checks. |
 
 For a codebase or Lean project, use [Read a Repository](references/read-a-repository.md)
-with source preparation. Use [Track Clarifications](references/track-clarifications.md)
-when an unresolved question could change the explanation.
+with source preparation.
+Use [Track Clarifications](references/track-clarifications.md) when an unresolved
+question could change the explanation.
 
 A technical review of the original can run alongside drafting.
 Develop the glossary, crosswalk, and visuals in parallel once their inputs are stable.
@@ -851,8 +852,9 @@ If the primary input is a codebase or Lean project, use
    their locators. Keep normalization edits distinct from editorial interpretation.
 
 Deliver accessible source material, the inventory, and a report of extraction or
-inspection checks and gaps. Use normalized Markdown for documents and a Markdown
-source map for a repository. Link to the originals.
+inspection checks and gaps.
+Use normalized Markdown for documents and a Markdown source map for a repository.
+Link to the originals.
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
@@ -865,38 +867,49 @@ See github.com/jlevy/practical-prose and review guidelines before editing.
 # Read a Repository
 
 Use this profile when readers want to understand what a codebase does or what a Lean
-project establishes. Start with the behavior or result the reader wants to understand.
+project establishes.
+Start with the behavior or result the reader wants to understand.
 
 1. Identify the revision, component, and public entry point or central declaration.
-   Record relevant local edits and untracked inputs in the snapshot. Record the
-   applicable project instructions, toolchain, dependency lock or manifest, target,
-   and configuration. Preserve the source files as primary evidence.
-2. Write a source map for the selected path. Cite the revision, path, and qualified
-   symbol. Add a signature or source span when a name is ambiguous. Mark generated and
-   external code at the boundary. Link scope-defining documentation and tests.
-3. For software, follow one representative input through the entry point, state
-   changes, output, and relevant failure path. Attribute intended behavior to the
-   specification, implemented behavior to the code, and observed behavior to a recorded
-   run with that input. Label a hand-worked trace. Give the reader a diagram or table
-   when execution order, data flow, or dependencies are hard to follow in prose.
-4. For Lean, cite each central declaration by module and fully qualified name. Give
-   the exact statement and unpack its binders, hypotheses, typeclass assumptions, and
-   conclusion. Connect the proof’s material steps to definitions and lemmas. Distinguish
-   imports, observed proof dependencies, and correspondences proposed by the explainer.
-   Compare the formal statement with the prose claim in both directions. Record stronger
-   hypotheses, weaker conclusions, and claims with no identified counterpart.
-5. Inspect build instructions before using them. Run project code or build hooks only
-   in an authorized, isolated environment. Record the working directory, command,
-   inputs, target, effective toolchain and dependency revisions, outcome, and relevant
-   diagnostics. In Lean, record the requested toolchain and the effective Lean and Lake
-   versions. Use the same execution boundary for editor integrations and interactive
-   queries as for builds. Check the specific module or target and retain `#print axioms`
-   output for each central declaration checked. Report standard logical axioms,
-   additional assumptions, dependence on native evaluation, and direct or transitive
-   `sorryAx` by declaration. Interpret native-evaluation axioms using the checked
-   toolchain’s documentation and state the reliance on compiled evaluation. If a check cannot run, give the reason and continue with
-   source inspection. [Validating a Lean proof](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)
-   · [Lake reference](https://lean-lang.org/doc/reference/latest/Build-Tools-and-Distribution/Lake/)
+   Record relevant local edits and untracked inputs in the snapshot.
+   Record the applicable project instructions, toolchain, dependency lock or manifest,
+   target, and configuration.
+   Preserve the source files as primary evidence.
+2. Write a source map for the selected path.
+   Cite the revision, path, and qualified symbol.
+   Add a signature or source span when a name is ambiguous.
+   Mark generated and external code at the boundary.
+   Link scope-defining documentation and tests.
+3. For software, follow one representative input through the entry point, state changes,
+   output, and relevant failure path.
+   Attribute intended behavior to the specification, implemented behavior to the code,
+   and observed behavior to a recorded run with that input.
+   Label a hand-worked trace.
+   Give the reader a diagram or table when execution order, data flow, or dependencies
+   are hard to follow in prose.
+4. For Lean, cite each central declaration by module and fully qualified name.
+   Give the exact statement and unpack its binders, hypotheses, typeclass assumptions,
+   and conclusion. Connect the proof’s material steps to definitions and lemmas.
+   Distinguish imports, observed proof dependencies, and correspondences proposed by the
+   explainer. Compare the formal statement with the prose claim in both directions.
+   Record stronger hypotheses, weaker conclusions, and claims with no identified
+   counterpart.
+5. Inspect build instructions before using them.
+   Run project code or build hooks only in an authorized, isolated environment.
+   Record the working directory, command, inputs, target, effective toolchain and
+   dependency revisions, outcome, and relevant diagnostics.
+   In Lean, record the requested toolchain and the effective Lean and Lake versions.
+   Use the same execution boundary for editor integrations and interactive queries as
+   for builds. Check the specific module or target and retain `#print axioms` output for
+   each central declaration checked.
+   Report standard logical axioms, additional assumptions, dependence on native
+   evaluation, and direct or transitive `sorryAx` by declaration.
+   Interpret native-evaluation axioms using the checked toolchain’s documentation and
+   state the reliance on compiled evaluation.
+   If a check cannot run, give the reason and continue with source inspection.
+   [Validating a Lean proof](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)
+   ·
+   [Lake reference](https://lean-lang.org/doc/reference/latest/Build-Tools-and-Distribution/Lake/)
 
 Deliver the source map, the representative trace or proof map, and the available check
 records. Cite what each check establishes at the recorded revision.
@@ -911,29 +924,34 @@ See github.com/jlevy/practical-prose and review guidelines before editing.
 ~~~markdown
 # Track Clarifications
 
-Use this reference when a gap could change the explanation. Start with the affected
-claim, the decision it changes, and the evidence already checked.
+Use this reference when a gap could change the explanation.
+Start with the affected claim, the decision it changes, and the evidence already
+checked.
 
-1. Investigate questions the available sources can answer. In the working register,
-   mark a missing fact or preference as `clarification-needed`, an interpretive or
-   technical judgment for an author or reviewer as `review-needed`, further evidence as
-   `research-needed`, and an unavailable check as `check-blocked`.
-2. Ask the user the smallest question that would change the result. Ask promptly when
-   the answer controls the next meaningful step. Group independent questions when that
-   saves an interruption, and say what each answer changes. Record the sent question
-   and its snapshot so a resumed run can avoid asking it again. Continue unaffected work.
-   Write the narrower claim where it is supported. Hold the affected claim, recipe, or
-   release only when its acceptance condition requires an answer or check.
-3. Keep an author-facing list by state and passage. Preserve item IDs across revisions,
-   attach answers or new evidence, and recheck the dependent claims and views before
-   resolving an item. Record when to revisit a deferred item, and reopen an item when a
-   changed dependency invalidates its resolution.
-4. Keep the working register and responses private. For a gap readers need to understand
-   the published passage, write a separate reader note and include it in the release
-   approval.
-   Give the supported result and its outstanding limit. Place the note beside the
-   passage using plain Markdown, such as `> **Under construction.** …`, and carry the
-   same text into HTML and PDF. Remove or revise the note after rechecking the passage.
+1. Investigate questions the available sources can answer.
+   In the working register, mark a missing fact or preference as `clarification-needed`,
+   an interpretive or technical judgment for an author or reviewer as `review-needed`,
+   further evidence as `research-needed`, and an unavailable check as `check-blocked`.
+2. Ask the user the smallest question that would change the result.
+   Ask promptly when the answer controls the next meaningful step.
+   Group independent questions when that saves an interruption, and say what each answer
+   changes. Record the sent question and its snapshot so a resumed run can avoid asking
+   it again. Continue unaffected work.
+   Write the narrower claim where it is supported.
+   Hold the affected claim, recipe, or release only when its acceptance condition
+   requires an answer or check.
+3. Keep an author-facing list by state and passage.
+   Preserve item IDs across revisions, attach answers or new evidence, and recheck the
+   dependent claims and views before resolving an item.
+   Record when to revisit a deferred item, and reopen an item when a changed dependency
+   invalidates its resolution.
+4. Keep the working register and responses private.
+   For a gap readers need to understand the published passage, write a separate reader
+   note and include it in the release approval.
+   Give the supported result and its outstanding limit.
+   Place the note beside the passage using plain Markdown, such as
+   `> **Under construction.** …`, and carry the same text into HTML and PDF. Remove or
+   revise the note after rechecking the passage.
 
 Deliver the checked list when the user asks for it or the run identifies a material gap.
 Verify that public pages, print, Markdown, search data, and downloads contain only
@@ -1018,28 +1036,31 @@ Start with the source, explainer, or term list and the relevant source locators.
 
 1. Collect unfamiliar terms, symbols, aliases, and similarly named concepts that affect
    the argument. Identify where each should first be defined in the prose.
-2. Give each entry a stable ID, a short defining sentence in the relevant sense, and
-   one or more precise citations. Make the full term a grammatical part of the sentence
-   and bold it at its first appearance. Reserve boldface in the sentence for the term
-   and its displayed alternates. Bold the entire parenthetical, including `or` for a
-   synonym. A **closed cochain (or cocycle)** has zero coboundary. Write an initialism
-   without `or`, as in **Harmonic Cochain Problem (HCP)**. Keep the citation and any notation, example,
-   usage note, or related term with the full entry. Flag uncertain definitions for
-   review. [Common Documentation Guidelines §5](https://github.com/jlevy/practical-prose/blob/main/docs/common-doc-guidelines.md#5-formatting)
-   · [Holloway’s definition style](https://www.holloway.com/g/editorial-style#elements-of-a-definition)
+2. Give each entry a stable ID, a short defining sentence in the relevant sense, and one
+   or more precise citations.
+   Make the full term a grammatical part of the sentence and bold it at its first
+   appearance. Reserve boldface in the sentence for the term and its displayed
+   alternates. Bold the entire parenthetical, including `or` for a synonym.
+   A **closed cochain (or cocycle)** has zero coboundary.
+   Write an initialism without `or`, as in **Harmonic Cochain Problem (HCP)**. Keep the
+   citation and any notation, example, usage note, or related term with the full entry.
+   Flag uncertain definitions for review.
+   [Common Documentation Guidelines §5](https://github.com/jlevy/practical-prose/blob/main/docs/common-doc-guidelines.md#5-formatting)
+   ·
+   [Holloway’s definition style](https://www.holloway.com/g/editorial-style#elements-of-a-definition)
 3. Generate the readable glossary from the records.
    Link useful mentions to their entries and check that the links resolve.
    Use the same defining sentence and emphasis in the full entry, print, and any
-   preview. Keep definitions in the prose where readers need them to understand the
-   next step.
+   preview. Keep definitions in the prose where readers need them to understand the next
+   step.
 
 Deliver the cited glossary and validated term records.
-Check that central terms have entries and aliases resolve correctly. Use a Markdown
-check to reject missing or extra bold spans or misformatted displayed alternates.
-Read each defining sentence with its heading hidden. Check that it stands alone, that
-the cited source supports its scope and sense, and that the definition avoids explaining
-the term with itself. Record any deliberate editorial exception with the term ID and the
-reason.
+Check that central terms have entries and aliases resolve correctly.
+Use a Markdown check to reject missing or extra bold spans or misformatted displayed
+alternates. Read each defining sentence with its heading hidden.
+Check that it stands alone, that the cited source supports its scope and sense, and that
+the definition avoids explaining the term with itself.
+Record any deliberate editorial exception with the term ID and the reason.
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
@@ -1058,8 +1079,9 @@ passages, tests, data, or experiments.
 
 1. Give each claim a stable ID and its exact source locator.
    State the target’s assertion or behavior and its scope.
-   Link directly to the target at the checked revision. For repository-only input,
-   trace the explainer’s claim to its source and check without assuming a manuscript.
+   Link directly to the target at the checked revision.
+   For repository-only input, trace the explainer’s claim to its source and check
+   without assuming a manuscript.
 2. Record whether the target covers the claim, covers part of it, or has no identified
    counterpart. Explain material differences in scope, assumptions, inputs, or success
    conditions. Report whether you ran a check or inspected another party’s result.
@@ -1196,8 +1218,8 @@ KPress pin.
    Preserve useful captions, glossary links, and footnotes across views.
 2. Render the approved views and data downloads to a fresh output directory.
    Publish only approved reader notes from the
-   [clarification workflow](track-clarifications.md). Check the bundle and downloads
-   for private working records.
+   [clarification workflow](track-clarifications.md).
+   Check the bundle and downloads for private working records.
    Use a readable print measure, static versions of important interactives, and
    clickable citation links.
    Keep the paper slug, edition, source revision, authorship, and tooling credits
