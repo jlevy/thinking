@@ -40,8 +40,9 @@ The recipient projects the ciphertext onto the message directions.
 Projection removes the opening exactly, regardless of its size in the real-valued
 construction. An observer given the public description can face several geometries and
 several plausible answers for the same ciphertext.
-The **Harmonic Cochain Problem** asks for the projection in the generating model from
-the ciphertext and that public description.[^cite-intro]
+The **[Harmonic Cochain Problem](glossary.md#harmonic-cochain-problem)** asks for the
+projection in the generating model from the ciphertext and that public
+description.[^cite-intro]
 
 Put a dot at $(0,2)$ and draw the lines $y=x$ and $y=-x$. The nearest point to the dot
 on the first line is $(1,1)$. On the second it is $(-1,1)$. Both are integer points,
@@ -57,15 +58,15 @@ Dropping a perpendicular from the public dot recovers the message sign in the ho
 coordinate. The first coordinate of the paper’s three-coordinate ciphertext is zero and
 lies outside this drawing.* [Try the one-bit example](recovery-demo.html)
 
-The integer multiples of $(1,1)$ form a **lattice** on the rising line.
-The falling line has a lattice of its own.
+The integer multiples of $(1,1)$ form a **[lattice](glossary.md#lattice)** on the rising
+line. The falling line has a lattice of its own.
 In van der Vlugt’s $n$-bit construction, one ciphertext has $2^n$ possible generating
 lattices, one per key.
 Each has a different, uniquely nearest point.
 For the paper’s independent uniform key and message, identifying the intended point from
 the ciphertext and the shared public class succeeds with probability at most $2^{-n}$.
 Supplying the generating basis makes recovery exact.
-The example gets its secrecy from a one-time pad.
+The example gets its secrecy from a [one-time pad](glossary.md#one-time-pad).
 The algebra supplies a geometric projection for each candidate decoding and a way to
 carry a ciphertext between models while preserving its message and opening coordinates.
 
@@ -87,8 +88,9 @@ Seeing a ciphertext is one experiment.
 Seeing it alongside a commitment to the key or a proof about the message is another.
 The security claim has to account for the extra public data.
 
-Shannon quantified a strong form of secrecy in 1949. Under perfect secrecy, observing a
-ciphertext leaves the odds of each message unchanged.
+Shannon quantified a strong form of secrecy in 1949. Under
+[perfect secrecy](glossary.md#perfect-secrecy), observing a ciphertext leaves the odds
+of each message unchanged.
 With exact decryption, a perfectly secret finite system needs at least as many possible
 keys as messages. A one-time pad reaches that bound by combining the message with an
 independent, uniformly random key of the same length.
@@ -101,7 +103,8 @@ message.[^cite-shannon]
 
 Algebra supplies operations that honest parties can perform and problems on which
 security can depend.
-Goldreich, Goldwasser, and Halevi proposed a public-key system in which the public basis
+Goldreich, Goldwasser, and Halevi proposed a
+[public-key system](glossary.md#public-key-encryption) in which the public basis
 describes a lattice and a private basis describes the same lattice in a form that makes
 decoding easier. The intended security rests on the difficulty of decoding with the
 public description.
@@ -110,10 +113,10 @@ Even a solver that returns the exact closest point for each supplied basis leave
 observer with the question of which basis generated the ciphertext.[^cite-ggh]
 
 Ajtai and Dwork tied security of a public-key construction to a worst-case lattice
-problem. Regev’s Learning with Errors gives an observer modular equations with small
-sampled errors and asks them to learn a hidden vector.
-An efficient solver for the specified sample distribution would give a quantum algorithm
-for certain worst-case lattice problems.
+problem. Regev’s [Learning with Errors](glossary.md#learning-with-errors) gives an
+observer modular equations with small sampled errors and asks them to learn a hidden
+vector. An efficient solver for the specified sample distribution would give a quantum
+algorithm for certain worst-case lattice problems.
 Regev also built a classical public-key encryption scheme on LWE. The reduction matters
 because it starts with the samples the adversary actually sees.
 Paper 1 uses noise with a different role.
@@ -122,8 +125,8 @@ exact recovery holds for a fixed private presentation.
 The theorem about worst-case closest-vector hardness concerns inputs that include the
 lattice.[^cite-ajtai]
 
-Gentry’s homomorphic encryption shows another reason to design ciphertexts with
-algebraic structure.
+Gentry’s [homomorphic encryption](glossary.md#homomorphic-encryption) shows another
+reason to design ciphertexts with algebraic structure.
 An evaluator can compute a new ciphertext whose decryption gives the result of a chosen
 computation on the messages.
 Van der Vlugt’s transport preserves the message and changes the presentation of the
@@ -132,8 +135,9 @@ The public label only records the declared invariant tests.[^cite-gentry]
 
 ### What Homotopy Contributes
 
-Hansen and Ghrist extended spectral graph theory to **cellular sheaves**, models that
-assign vector spaces and compatible maps to the pieces of a finite complex.
+Hansen and Ghrist extended spectral graph theory to
+**[cellular sheaves](glossary.md#cellular-sheaf)**, models that assign vector spaces and
+compatible maps to the pieces of a finite complex.
 A choice of inner products gives such a model a notion of distance and lets it pick a
 canonical representative of each cohomology class.
 The representative is called harmonic.
@@ -141,8 +145,9 @@ Paper 1 uses this geometry as a decoding operation.
 An encrypted cochain is a list of values in the model’s coordinates, and the private
 harmonic projection extracts the payload.[^cite-spectral-sheaves]
 
-Helfer’s work explains how homotopy equivalence can preserve the truth of sentences in a
-specified language. Paper 1 uses that idea to select a much smaller set of public tests.
+Helfer’s work explains how [homotopy equivalence](glossary.md#homotopy-equivalence) can
+preserve the truth of sentences in a specified language.
+Paper 1 uses that idea to select a much smaller set of public tests.
 Its classifier records which cohomology groups are nonzero.
 The concrete family has isomorphic cochain complexes, which suffices to prove those
 answers agree. The coupled family uses fixed Euclidean inner products.
@@ -165,8 +170,8 @@ depends on the full view that protocol releases.
 
 ### A Cochain as a List of Measurements
 
-Begin with a directed edge from vertex $v$ to vertex $w$. A **0-cochain** assigns a
-number to each vertex.
+Begin with a directed edge from vertex $v$ to vertex $w$. A
+**[0-cochain](glossary.md#cochain)** assigns a number to each vertex.
 Taking the difference of the numbers at $w$ and $v$ assigns a number to the edge.
 A **1-cochain** assigns an edge value directly, whether or not it arose from vertex
 differences. On a triangle, the oriented sum of differences around its edges is zero
@@ -176,9 +181,9 @@ come from vertex differences.
 
 A **cellular sheaf** allows the values at different cells to have different meanings and
 even different dimensions.
-The vector space at a cell is its **stalk**. A restriction map tells us how to express a
-value from a lower-dimensional cell in the coordinates of an incident higher-dimensional
-cell.
+The vector space at a cell is its **[stalk](glossary.md#stalk)**. A
+[restriction map](glossary.md#restriction-map) tells us how to express a value from a
+lower-dimensional cell in the coordinates of an incident higher-dimensional cell.
 An oriented incidence number gives the sign or weight with which it enters the sum.
 For the constant scalar example, the maps are identities and the incidence numbers give
 the familiar differences.
@@ -188,7 +193,7 @@ A geometric realization by polygons or simplices would require additional
 hypotheses.[^cite-primitives]
 
 Collect all the vertex, edge, and face stalks in three spaces $C^0,C^1,C^2$. Summing the
-signed maps gives two **coboundaries**,
+signed maps gives two **[coboundaries](glossary.md#coboundary)**,
 
 $$
 
@@ -197,20 +202,21 @@ C^0 \xrightarrow{\delta_0} C^1 \xrightarrow{\delta_1} C^2, \qquad \delta_1\delta
 $$
 
 The zero composite generalizes the cancellation around a triangle.
-The edge assignments in $\ker\delta_1$ are **closed**, meaning all their face sums
-vanish.
-Those in $\operatorname{im}\delta_0$ are **exact**, meaning they came from vertex
-data. Every exact assignment is closed.
-First **cohomology** $H^1=\ker\delta_1/\operatorname{im}\delta_0$ identifies closed
-assignments differing by an exact one.
-Thus a cohomology class can have many edge vectors as
+The edge assignments in $\ker\delta_1$ are **[closed](glossary.md#closed-cochain)**,
+meaning all their face sums vanish.
+Those in $\operatorname{im}\delta_0$ are **exact**, meaning they came from vertex data.
+Every exact assignment is closed.
+First **[cohomology](glossary.md#cohomology)**
+$H^1=\ker\delta_1/\operatorname{im}\delta_0$ identifies closed assignments differing by
+an exact one. Thus a cohomology class can have many edge vectors as
 representatives.[^cite-primitives-2]
 
 The paper also fixes inner products.
 They let us choose one particular representative by orthogonality.
-Write $D^*$ for the adjoint, defined by $\langle Dv,w\rangle=\langle v,D^*w\rangle$ and
-given by the transpose in standard Euclidean coordinates.
-The degree-one **Hodge Laplacian** satisfies
+Write $D^*$ for the [adjoint](glossary.md#adjoint), defined by
+$\langle Dv,w\rangle=\langle v,D^*w\rangle$ and given by the transpose in standard
+Euclidean coordinates.
+The degree-one **[Hodge Laplacian](glossary.md#hodge-laplacian)** satisfies
 
 $$
 
@@ -221,7 +227,8 @@ $$
 
 Both squared norms are nonnegative.
 Hence $\Delta v=0$ exactly when $v$ is closed and orthogonal to every exact vector.
-Such a $v$ is **harmonic**. A **coexact** vector has the form $\delta_1^*u$. It is
+Such a $v$ is **[harmonic](glossary.md#harmonic-cochain)**. A
+**[coexact](glossary.md#exact-and-coexact)** vector has the form $\delta_1^*u$. It is
 orthogonal to every exact vector since
 $\langle\delta_0a,\delta_1^*u\rangle=\langle\delta_1\delta_0a,u\rangle=0$. The common
 orthogonal complement of these two image spaces is precisely $\ker\Delta$. In finite
@@ -230,9 +237,9 @@ Every $b\in C^1$ splits uniquely into harmonic, exact, and coexact components.
 Every closed class has one harmonic representative, since a closed vector is already
 perpendicular to the coexact space.[^cite-primitives-3]
 
-This decomposition explains the choice of noise.
-Encode a harmonic message $h$ by adding $\delta_0a+\delta_1^*u$, using **openings**
-$a,u$ to specify the added vector.
+This [decomposition](glossary.md#hodge-decomposition) explains the choice of noise.
+Encode a harmonic message $h$ by adding $\delta_0a+\delta_1^*u$, using
+**[openings](glossary.md#hodge-opening)** $a,u$ to specify the added vector.
 The orthogonal projector $P$ onto $\ker\Delta$ fixes $h$ and sends both added components
 to zero. Therefore $Pb=h$ for every allowed opening, however large its norm.
 The familiar perpendicular in Figure 1 is one instance of this
@@ -262,14 +269,16 @@ Equivalently, the Laplacian sends $(a,x,y)$ to $(a,-B^{\mathsf T}(y-Bx),y-Bx)$. 
 kernel is the same graph.[^cite-graph]
 
 Write $g_B(v)=(0,v,Bv)$. The entire harmonic space is $W_B=g_B(\mathbb R^n)$. Its
-integer points form the **harmonic lattice** $\Lambda_B=g_B(\mathbb Z^n)$. To see why
-none are missing, look at the information coordinates of an integer point.
+integer points form the **[harmonic lattice](glossary.md#intrinsic-harmonic-lattice)**
+$\Lambda_B=g_B(\mathbb Z^n)$. To see why none are missing, look at the information
+coordinates of an integer point.
 They *are* the coefficients $v$, so they must be integers.
 Conversely, an integer $v$ gives an integer $Bv$. The vectors $g_B(e_j)$ for the
 coordinate units $e_j$ form a lattice basis.
 If $G_B$ is the matrix with those columns, their inner products give $G_B^{\mathsf
-T}G_B=I+B^{\mathsf T}B$, the **Gram matrix**. This lattice has rank $n$ and spans $W_B$
-over the reals. Its embedding carries private information.
+T}G_B=I+B^{\mathsf T}B$, the **[Gram matrix](glossary.md#gram-matrix)**. This lattice
+has rank $n$ and spans $W_B$ over the reals.
+Its embedding carries private information.
 For example, the unique graph point above $e_j$ reveals the $j$th column of
 $B$.[^cite-graph-2]
 
@@ -285,7 +294,7 @@ $$
 
 A receiver who knows $B$ can recover the coefficients by eliminating $u$. If
 $b=(a,x,y)$, multiply $y$ by $B^{\mathsf T}$ and add $x$. The unwanted terms cancel,
-giving the **normal equations**
+giving the **[normal equations](glossary.md#normal-equations)**
 
 $$
 
@@ -301,10 +310,11 @@ gives $v=-1$. In both cases the coexact opening is $u=1$.[^cite-bytes]
 
 ### What the Public Class Remembers
 
-A **presentation** specifies the maps, metric, and integer coordinates that make this
-calculation possible.
-The sender’s presentation is the hidden **witness**. The public classifier $\pi$ assigns
-it a label $\alpha$ from the answers to a declared collection of tests.
+A **[presentation](glossary.md#presentation)** specifies the maps, metric, and integer
+coordinates that make this calculation possible.
+The sender’s presentation is the hidden **[witness](glossary.md#hidden-hodge-witness)**.
+The public classifier $\pi$ assigns it a label $\alpha$ from the answers to a declared
+collection of tests.
 Here a test asks whether cohomology in a given degree is nonzero.
 For this family $\delta_0$ is injective, $\delta_1$ is surjective, and $H^1$ has
 dimension $n$. At fixed dimensions every $B$ therefore passes exactly the same tests.
@@ -332,8 +342,8 @@ a probability law for the generating choices.[^cite-public-2]
 
 ### Two Ways to Change Presentation
 
-For matrices $B,C$ of the same shape, the **shear** $S_{B,C}(a,x,y)=(a,x,y+(C-B)x)$
-preserves the abstract complex.
+For matrices $B,C$ of the same shape, the **[shear](glossary.md#shear)**
+$S_{B,C}(a,x,y)=(a,x,y+(C-B)x)$ preserves the abstract complex.
 Indeed, applying the target face map gives $y+(C-B)x-Cx=y-Bx$. The shear fixes exact
 vectors, has inverse $S_{C,B}$, and takes $g_B(z)$ to $g_C(z)$. This proves the common
 class and preserves integer message coefficients on the graphs.
@@ -397,9 +407,9 @@ For the one-bit $B=[1]$, the integer cochain $(0,0,1)$ projects to coefficient $
 and the integer decoder rejects it.
 [Executable byte examples][demo]
 
-A later verifier may need to check the same integer equations inside a **prime field**,
-where equality holds modulo $p$. Products of private entries $B_{ij}$ with $u_i$ and
-$z_j$ require $2mn$ multiplication gates.
+A later verifier may need to check the same integer equations inside a
+**[prime field](glossary.md#prime-field)**, where equality holds modulo $p$. Products of
+private entries $B_{ij}$ with $u_i$ and $z_j$ require $2mn$ multiplication gates.
 Another $n+m+1$ affine equations assemble the observed coordinates.
 To rule out modular wraparound, fix $K$ as an absolute input bound.
 The product bound is $K^2$, and the information and parity bounds are $K+mK^2$ and
@@ -424,15 +434,15 @@ sender chooses $B,z,a,u$. Even sampling all the private coefficients uniformly f
 small box need not hide a message.
 In the paper’s scalar example with entries in $\{-1,0,1\}$, a predictor given the
 ciphertext recovers $z$ on 21 of the 27 equally likely triples $(B,z,u)$. The
-**fresh-sign** family chooses the matrix and the openings together to obtain a different
-law.[^cite-box]
+**[fresh-sign](glossary.md#fresh-sign-profile)** family chooses the matrix and the
+openings together to obtain a different law.[^cite-box]
 
 Fix a public integer matrix $A$ with orthogonal columns of equal squared length $d>0$,
 so $A^{\mathsf T}A=dI$. Also fix the exact coordinate $a$. Encode an $n$-bit message as
 a vector of signs $s$, using $-1$ for bit zero and $+1$ for bit one.
 Sender and receiver share a fresh vector $k$ of $n$ independent uniform secret signs.
-Their coordinatewise product is the **mask** $\tau=k\odot s$. Under this sign convention
-$\tau_j=+1$ means the two input bits agree.
+Their coordinatewise product is the **[mask](glossary.md#sign-mask)** $\tau=k\odot s$.
+Under this sign convention $\tau_j=+1$ means the two input bits agree.
 Reading that mask value as zero and $-1$ as one gives ordinary bitwise XOR.[^cite-sign]
 
 The private coupling flips the signs of the columns of $A$. The message and opening are
@@ -476,8 +486,8 @@ signs.[^cite-reuse]
 
 ### The Closest Point Depends on Which Lattice You Supply
 
-The **closest vector problem** (CVP) asks for a nearest point of a specified discrete
-lattice to a given target.
+The **[closest vector problem](glossary.md#closest-vector-problem)** (CVP) asks for a
+nearest point of a specified discrete lattice to a given target.
 An oracle for CVP takes a lattice basis *and* a target as inputs.
 For any real $b$, let $g_B(v)=P_Bb$. The residual $b-P_Bb$ is perpendicular to the
 graph, so for every integer $w$, Pythagoras gives
@@ -529,10 +539,10 @@ There are $2^n$ distinct lattices.
 Every column of $A$ is nonzero, so different sign keys give different coupling matrices,
 and a graph lattice determines its matrix.
 The *planes* also have a quantitative separation.
-The squared **chordal distance** between two $n$-planes is half the sum of squared
-differences between the entries of their orthogonal projectors.
-Writing $d_H(k,\ell)$ for the number of sign positions on which the keys differ, the
-value here is
+The squared **[chordal distance](glossary.md#chordal-distance)** between two $n$-planes
+is half the sum of squared differences between the entries of their orthogonal
+projectors. Writing $d_H(k,\ell)$ for the number of sign positions on which the keys
+differ, the value here is
 
 $$
 
@@ -585,16 +595,17 @@ source credential, the operative matrix with its own private nonce, and the full
 ciphertext. The observer also gets the ciphertext bytes.
 The source and operative matrices can differ.
 A versioned checker given the bounded private witness reconstructs the three names and
-checks them.
-Its operator **commitment** hashes an unambiguous, domain-tagged encoding of
-the matrix and a separate 32-byte nonce $r$. A bare matrix digest would allow a
-candidate matrix to be checked directly against its name.[^cite-commit]
+checks them. Its [operator **commitment**](glossary.md#operator-commitment) hashes an
+unambiguous, domain-tagged encoding of the matrix and a separate 32-byte nonce $r$. A
+bare matrix digest would allow a candidate matrix to be checked directly against its
+name.[^cite-commit]
 
 Two properties of this record have different proofs.
-For **binding**, fix reference operator and ciphertext names.
-If an accepted witness at those names gives a different message, the author shows that
-two distinct operator preimages or two distinct ciphertext byte strings have the same
-hash. With the same matrix and bytes, exact private recovery forces the same message.
+For **[binding](glossary.md#commitment-binding-and-hiding)**, fix reference operator and
+ciphertext names. If an accepted witness at those names gives a different message, the
+author shows that two distinct operator preimages or two distinct ciphertext byte
+strings have the same hash.
+With the same matrix and bytes, exact private recovery forces the same message.
 Authentication additionally requires a trusted origin for the reference names.
 For **hiding** with a fixed hash $H$, the paper compares a commitment to the real key
 with a commitment to a fixed reference matrix.
@@ -604,9 +615,10 @@ that improvement in probability.
 A numerical bound for a particular hash therefore requires a bound on that
 test.[^cite-commit-2]
 
-The numerical result uses a **classical random oracle**. Think of a table that assigns
-an independent uniform 32-byte value to each new byte string and returns the same value
-on repeat queries. Start the cache empty.
+The numerical result uses a **[classical random oracle](glossary.md#random-oracle)**.
+Think of a table that assigns an independent uniform 32-byte value to each new byte
+string and returns the same value on repeat queries.
+Start the cache empty.
 Fix the public profile, source opening, and exact coordinate independently of the
 challenge. Draw a fresh uniform $n$-bit key and message independently, and a separate
 private uniform 32-byte nonce.
@@ -665,9 +677,10 @@ The target $(0,0,y)$ may be any parity target, including one outside the integer
 encryption language.[^cite-cvp-reduction]
 
 The proof fits on a few lines.
-Given a **SUBSET SUM** instance with nonnegative integer weights $w_1,\ldots,w_n$ and
-target $q$, take $B$ with first row $w^{\mathsf T}$ followed by the $n$ identity rows,
-let $y=(q,1,\ldots,1)$, and set $T=n$. The squared cost becomes
+Given a **[SUBSET SUM](glossary.md#subset-sum)** instance with nonnegative integer
+weights $w_1,\ldots,w_n$ and target $q$, take $B$ with first row $w^{\mathsf T}$
+followed by the $n$ identity rows, let $y=(q,1,\ldots,1)$, and set $T=n$. The squared
+cost becomes
 
 $$
 
@@ -834,8 +847,8 @@ design space. Those are different kinds of evidence.
 A claim about the growth rate as sizes tend to infinity cannot determine the best method
 at a concrete parameter set.
 The comparison also depends on the type and scale of computer required.
-CIRG recommends continuing the post-quantum transition and favors additional designs
-based on different mathematics.
+CIRG recommends continuing the [post-quantum](glossary.md#post-quantum-cryptography)
+transition and favors additional designs based on different mathematics.
 The July CryptanalysisBench preprint provides a way to measure AI performance on
 specified tasks, including scaled-down variants.
 Results on those tasks alone give no estimate of a model’s chance of defeating a

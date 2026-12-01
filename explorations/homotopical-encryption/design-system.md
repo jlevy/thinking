@@ -45,6 +45,9 @@ The same build renders web and print.
   Put supporting citations in numbered KPress notes attached to the claims they support.
   Put explicit Markdown links to the source URLs inside each note.
   Underline external links in the PDF.
+- Link selected technical terms to their cited glossary entries.
+  Give these links a dotted underline on the web.
+  See [the annotation and preview plan](glossary-annotations.plan.md) for placement.
 
 Set the Letter PDF’s side margins to 1.25 inches for a 6-inch reading column.
 Use 16.2 pt for major-part headings in print, matching the web heading’s 21.6 px
@@ -71,6 +74,21 @@ Pass `--standalone` to [the edition builder](build_reading_edition.py) to export
 explainer as an HTML attachment.
 The copy embeds the figures, fonts, and rendered math.
 Its contents use a native disclosure control, and links to citations remain clickable.
+
+## Build the Reading Edition
+
+From the repository root, initialize the KPress submodule and build into a fresh output
+directory. The submodule commit pins the renderer and its browser assets.
+
+```sh
+git submodule update --init vendor/kpress
+uv --project vendor/kpress --config-file vendor/kpress/uv.toml run --locked --extra pdf \
+  python explorations/homotopical-encryption/build_reading_edition.py \
+  --chrome-channel chrome --standalone --output "$edition_output"
+```
+
+Set `edition_output` to a fresh directory before running the command.
+Use the local Chrome channel or omit the flag when Playwright Chromium is installed.
 
 ## GitHub Pages
 

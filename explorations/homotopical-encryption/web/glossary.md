@@ -8,7 +8,7 @@ construction needs them.
 Entries labeled *Paper usage* define conventions or results specific to the manuscript.
 [Paper 1, revision `eac922d4`](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf).
 
-**Source review and last update** November 30, 2026.
+**Source review and last update** December 1, 2026.
 
 - [Cellular Cochains and Hodge Geometry](#cellular-cochains-and-hodge-geometry)
 - [Public Class and Hidden Witness](#public-class-and-hidden-witness)
@@ -357,6 +357,18 @@ See [Harmonic Cochain](#harmonic-cochain), [Graph Basis](#graph-basis),
 [Paper 1, §1.1](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-primitives.tex),
 [Paper 1, Propositions 3.1–3.2](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex).
 
+### Lattice
+
+The discrete set of integer linear combinations of a linearly independent set of
+vectors. Changing the basis can preserve the same lattice.
+In Paper 1 different witnesses can select different lattices.
+
+See [Intrinsic Harmonic Lattice](#intrinsic-harmonic-lattice),
+[Closest Vector Problem](#closest-vector-problem).
+
+[Micciancio, §1](https://cseweb.ucsd.edu/~daniele/papers/CVPP.pdf),
+[Paper 1, §3.2](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex).
+
 ### Graph Basis
 
 The columns of $G_B=[0;I;B]$, generating the graph of $B$ over real coefficients and its
@@ -380,6 +392,17 @@ See [Graph Basis](#graph-basis),
 
 [Paper 1, Proposition 3.1](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex),
 [Paper 1, Proposition 4.3](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex).
+
+### Normal Equations
+
+Linear equations for an orthogonal projection.
+They require the difference between the target and projected point to be perpendicular
+to every basis vector.
+In Paper 1 they determine the coordinates of the harmonic projection.
+
+See [Orthogonal Projection](#orthogonal-projection), [Gram Matrix](#gram-matrix).
+
+[Paper 1, §3.4](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex).
 
 ### Shear
 
@@ -652,6 +675,27 @@ See [Ciphertext Fiber](#ciphertext-fiber), [Operative Recovery](#operative-recov
 *Paper usage.*
 [Paper 1, Proposition 4.12](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex),
 [Paper 1, Corollary 3.15](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-random-oracle.tex).
+
+### Public-Key Encryption
+
+Encryption in which anyone can encrypt with a published key, while the recipient
+decrypts with a corresponding secret key.
+The paper’s fresh-sign example assumes the sender and recipient already share a secret.
+
+See [Learning with Errors](#learning-with-errors), [One-Time Pad](#one-time-pad).
+
+[Regev, §1](https://cims.nyu.edu/~regev/papers/qcrypto.pdf),
+[Paper 1, fresh-sign profile](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex).
+
+### Post-Quantum Cryptography
+
+Cryptography designed to resist adversaries with quantum computers as well as classical
+ones. Security depends on the particular construction, parameters, and assumptions.
+
+See [Learning with Errors](#learning-with-errors),
+[Worst Case and Average Case](#worst-case-and-average-case).
+
+[NIST FIPS 203, abstract and §1](https://csrc.nist.gov/pubs/fips/203/final).
 
 ### Learning with Errors
 

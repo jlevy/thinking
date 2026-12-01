@@ -204,6 +204,13 @@
   hyphens: none;
 }
 
+@media screen {
+  .kpress .kpress-prose a[href^="glossary.html#"] {
+    text-decoration: underline dotted;
+    text-underline-offset: 0.15em;
+  }
+}
+
 .kpress-prose h2 {
   font-family: var(--kpress-font-prose);
   font-size: calc(var(--kpress-font-size-base) * 1.2);
