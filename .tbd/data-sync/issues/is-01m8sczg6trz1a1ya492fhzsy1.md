@@ -5,11 +5,11 @@ title: Implement the Ultimate Explainer skill
 kind: feature
 status: open
 priority: 2
-version: 1
+version: 2
 spec_path: docs/project/specs/active/plan-2026-12-01-ultimate-explainer-skill.md
 labels: []
 dependencies: []
 created_at: 2026-12-01T18:13:25.842Z
-updated_at: 2026-12-01T18:13:25.842Z
+updated_at: 2026-12-01T18:29:12.758Z
 ---
-Implement the three phases in the linked plan: evidence and editorial workflow, KPress publishing and companion views, and forward-testing on Paper 1 and a distinct technical source.
+Implement the reviewed linked plan. Package the exact SKILL.md, eleven recipes, and two shared references from the plan. Exercise full and partial use, new editorial guidance, revised-source invalidation, optional GitHub Pages staging, and the cross-host KPress acceptance checks. Run the Paper 1 and second-domain pilots before rollout. Upstream Practical Prose and KPress proposals follow their own acceptance and release paths.
