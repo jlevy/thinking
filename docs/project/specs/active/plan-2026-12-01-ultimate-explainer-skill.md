@@ -60,7 +60,7 @@ The first implementation targets common technical source formats and produces a
 reader-edition PDF. Journal-specific production, independent domain certification, and
 chat-client-specific attachment behavior are separate concerns.
 
-## Lessons From Paper 1 and Squares
+## Reference Editions and Examples
 
 The Homotopical Encryption Paper 1 edition is the first reference case.
 The session started with a pinned manuscript and Lean repository, then added a
@@ -85,6 +85,13 @@ Its design system shows how KPress, shared typography tokens, paper layouts, and
 navigation can have distinct owners.
 The Homotopical Encryption edition applies that pattern to a different subject and
 paired the reading views with Markdown and PDF format links.
+
+Use Ojoshe’s [structural-device guide][ojoshe-devices] and
+[rendered gallery][ojoshe-gallery] for examples of definition blocks, semantic callouts,
+and icons with visible labels.
+Keep Squares as the reference for the publication layout.
+Choose devices that help readers identify a definition, warning, or example.
+Ojoshe’s catalogs and source dialect adapters belong to its host.
 
 ## Design
 
@@ -327,8 +334,9 @@ the expected behavior in ordinary, customized, and embedded documents.
 
 | Candidate | Consolidation and acceptance |
 | --- | --- |
-| Footnote previews and returns | Extend the existing [footnote popover plan][kpress-footnotes] and its tests. Reproduce variable-width mobile previews or return-arrow interception before changing the pin. In a narrow viewport, short and long previews use the same width and small gutters. Each backreference returns directly to its originating marker, including repeated references in a nested scroller. Keyboard, touch, and script-free anchors remain usable. |
-| Definition previews | Prototype with the existing behavior registry and the Paper 1 annotation plan. If a second consumer needs the same behavior, propose a documented, opt-in preview with real anchor navigation, keyboard focus and dismissal, touch support, and theme inheritance. Keep glossary data, term matching, and page markup specific to each consumer. |
+| Footnote previews and returns | [KPress #89][kpress-mobile-pr] covers the shared mobile width and direct return behavior. Check short and long previews, repeated references, and script-free anchors on the pin a consumer adopts. [Ojoshe #13][ojoshe-upgrade-pr] exercises native KPress heading IDs and footnote anchors in that host. |
+| Definitions, callouts, and icons | Use the Ojoshe guide and gallery to evaluate semantic treatments and fallbacks. Keep device names, dialects, and vocabulary with the host. Propose a separately selectable presentation feature only when another consumer needs the same behavior. Keep labels readable without icons and preserve the callout body in print and script-free views. |
+| Definition previews | Prototype with the existing behavior registry and the Paper 1 annotation plan. If a second consumer needs the same behavior, propose a documented, opt-in preview with real anchor navigation, keyboard focus and dismissal, touch support, and theme inheritance. Use authored term IDs for glossary links. Keep glossary data, term matching, and page markup specific to each consumer. |
 | TOC, tabs, and downloads | Reuse the newer docking and viewport-lock fixes on a verified pin. Upstream a layout, navigation, or format-action hook only if existing slots and tokens cannot express the common need. Verify short and long documents, host-wrapped fragments, centering with and without a rail, and drawer-to-dock resize. Keep Squares tab styling, tab labels, and view routing in the publication profile. |
 | PDF and custom figures | Contribute to the existing [print research][kpress-print]. Test that generic print hooks preserve static meaning for figures and interactive components, clickable external and internal links, and a legible reading measure. Keep Letter dimensions, typography overrides, and figure geometry in the profile. Check browser print and generated PDF on both long-form and small fixtures. |
 | Assets, nested routes, and offline export | Reuse the manifest and public asset materializer. Add a minimal nested-route regression if root-relative output breaks at a project base path. Route complete offline export to the existing offline backlog. Test a self-contained candidate with networking disabled, including fonts, figures, and math. Preserve linked, hashed, and host-served modes. GitHub Pages staging and indexing options remain host recipes. |
@@ -340,6 +348,16 @@ Keep the contract, migration notes, and local regression fixture together for a
 public-interface change.
 Give consumers documented hooks and observable build, asset, navigation, and export
 outputs they can assert.
+
+Each optional KPress feature must add **zero page bytes and zero requests when unused**,
+including when a project enables it for other pages.
+Emit its assets only when the host enables the feature and the page uses it.
+Keep feature HTML, inline code or data, styles, scripts, icon assets, and preloads out
+of the unused page and its shared base assets.
+Compare the same plain fixture before the change, with the feature disabled, and with it
+enabled but unused. Check output bytes, the asset manifest, and a fresh browser request
+log. Use a page that exercises the feature as a positive control and check that it loads
+only the assets it uses.
 
 Each downstream client owns its upgrade checks and runs them on the proposed pin before
 adopting it. Ultimate Explainer checks Paper 1’s web and PDF editions.
@@ -475,10 +493,10 @@ Neither proposal requires a new scoring dimension.
 
 The initial editorial review found that a new-case task detected missing decision rules
 in both genres after the draft passed a headline skim.
-Carry this optional example forward.
-The existing claim audit caught both seeded attribution errors and retained both
-accurate controls. Keep verdict withholding in the skill pending evidence of an
-additional benefit. The companion review records the cases and limits.
+Carry this optional example forward through [Practical Prose #41][pp-reader-pr]. The
+existing claim audit caught both seeded attribution errors and retained both accurate
+controls. Keep verdict withholding in the skill pending evidence of an additional
+benefit. The companion review records the cases and limits.
 
 The skill owns the evidence-status vocabulary, record fields, and staged reviewer
 handoff. Practical Prose can use ordinary prose examples.
@@ -544,13 +562,23 @@ Publication and repository mutations follow the authorization for the run.
 | Recipe selection | Given adequate inputs, a glossary-only request produces the cited glossary and its records. A render-only request reuses the supplied prose. A full local run completes without creating an external release. |
 | Revision | New guidance at the same source revision updates only affected outputs and checks. In a new source revision, a moved citation, changed assumption, renamed term, and removed claim trigger the appropriate dependent rechecks. Publishable views have no stale support, and a failed rebuild leaves the prior bundle usable. |
 | Publishing | Web and PDF share the same edition and source. Tabs, deep links, downloads, preview dismissal, and return links work. Check phone and wide desktop, both themes, long terms, no-script fallback, and full PDF pages for overflow, legibility, and clickable links. |
+| Optional feature cost | With a feature enabled elsewhere in the project, an unused page adds zero bytes or requests for it. A page that uses the feature receives its required support. KPress owns the minimal fixtures, and consumers check their own upgrade pins. |
 | Repeatability | Rebuild from clean pinned inputs with a manifest. Missing sources or failed checks are reported. A failed rerun leaves the last complete bundle usable. |
 
 ## Rollout Plan
 
-Use Thinking as the pilot workspace because it already has the end-to-end reference
-edition. After the two pilots pass, make the skill available through the project’s skill
-discovery process and follow its mirror convention.
+1. Keep the implementation plan and editorial review together in
+   [Thinking #9][thinking-plan-pr]. Use Thinking’s reference edition and the existing
+   local Phase 1 package for staging.
+2. Send justified reusable changes to their owning projects in separate PRs.
+   Reuse KPress #89 for mobile footnote behavior and Practical Prose #41 for the reader
+   test. The Ojoshe upgrade runs as a separate downstream adoption.
+3. Consolidate the reviewed skill, contracts, and tests in the planned
+   `jlevy/ultimate-explainer-skill` repository.
+   Maintain the skill there.
+   Validate the package with the two pilots and record which upstream revisions it
+   adopts.
+
 Keep the default run local.
 When publication is authorized, stage the exact checked bundle, verify the live HTML and
 downloads, and record the deployed revision.
@@ -925,6 +953,8 @@ KPress pin.
 Deliver the local bundle and manifest.
 Use the existing KPress renderer and extension points before proposing a shared change.
 For a shared KPress change, verify supported modes with KPress-owned fixtures.
+Require zero added page bytes or requests for each optional feature on pages that do not
+use it. Compare rendered output, manifests, and browser requests.
 Keep project styling and upgrade checks with the consumer.
 Before changing its pin, use the consumer’s fixtures to exercise the features it relies
 on and record the old and new pins and the result.
@@ -1067,6 +1097,12 @@ Start with the
 [Squares design system](https://github.com/jlevy/squares/blob/main/packing/devtools/templates/paper-design.md)
 and the host’s tested KPress configuration.
 
+Use the
+[Ojoshe structural-device guide](https://github.com/jlevy/ojoshe/blob/main/docs/project/structural-devices.md)
+and [gallery](https://ojoshe.com/devices/) for examples of definition blocks, callouts,
+and icons. Use an icon to reinforce a visible label and keep the definition or callout
+body available in print and without scripts.
+
 - Use serif prose, sans display and controls, italic serif major headings, and one
   theme-aware accent. Keep the text column centered with or without the contents rail.
   Use wider rails when space permits and a drawer on narrow layouts.
@@ -1102,8 +1138,10 @@ See github.com/jlevy/practical-prose and review guidelines before editing.
   [glossary preview plan][paper1-previews].
 - [Squares Part I][squares-paper], [paper design system][squares-design],
   [site navigation styles][squares-tabs], and [three-paper plan][squares-series].
-- [KPress][kpress], [Softschema guide][softschema-guide], and
-  [Softschema specification][softschema-spec].
+- [Ojoshe structural-device guide][ojoshe-devices], [device gallery][ojoshe-gallery],
+  and [KPress upgrade PR][ojoshe-upgrade-pr].
+- [KPress][kpress], [footnote popover plan][kpress-footnotes],
+  [Softschema guide][softschema-guide], and [Softschema specification][softschema-spec].
 - [Paper 1 Pages workflow][paper1-pages] and
   [GitHub Pages workflow documentation][pages-workflow].
 - [Practical Prose principles][pp-principles], [guidelines][pp-guidelines],
@@ -1118,7 +1156,12 @@ See github.com/jlevy/practical-prose and review guidelines before editing.
 [squares-design]: https://github.com/jlevy/squares/blob/main/packing/devtools/templates/paper-design.md
 [squares-tabs]: https://github.com/jlevy/squares/blob/main/packing/devtools/templates/site-nav.css
 [squares-series]: https://github.com/jlevy/squares/blob/main/docs/project/specs/done/plan-2026-10-05-n11-explainer-series.md
+[ojoshe-devices]: https://github.com/jlevy/ojoshe/blob/main/docs/project/structural-devices.md
+[ojoshe-gallery]: https://ojoshe.com/devices/
+[ojoshe-upgrade-pr]: https://github.com/jlevy/ojoshe/pull/13
+[thinking-plan-pr]: https://github.com/jlevy/thinking/pull/9
 [kpress]: https://github.com/jlevy/kpress
+[kpress-mobile-pr]: https://github.com/jlevy/kpress/pull/89
 [kpress-examples]: https://github.com/jlevy/kpress/blob/main/examples/README.md
 [kpress-contract]: https://github.com/jlevy/kpress/blob/main/docs/kpress-design.md
 [kpress-footnotes]: https://github.com/jlevy/kpress/blob/main/docs/interactive-footnote-popovers.plan.md
@@ -1134,6 +1177,7 @@ See github.com/jlevy/practical-prose and review guidelines before editing.
 [pp-guidelines]: https://github.com/jlevy/practical-prose/blob/main/docs/practical-prose-guidelines.md
 [pp-rubric]: https://github.com/jlevy/practical-prose/blob/main/docs/practical-prose-rubric.md
 [pp-full-edit]: https://github.com/jlevy/practical-prose/blob/main/shortcuts/shortcut-full-edit.md
+[pp-reader-pr]: https://github.com/jlevy/practical-prose/pull/41
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
