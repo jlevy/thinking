@@ -1,0 +1,1339 @@
+<!doctype html>
+<html lang="en" data-kpress-theme="system" data-kpress-resolved-theme="light" data-kpress-palette="neutral" data-kpress-prose-font="serif" data-kpress-math-text="prose" data-kpress-mono-font="system">
+<head>
+  <meta name="robots" content="noindex,nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="generator" content="kpress">
+  <style>/* KPress standalone page-shell reset. render_page owns html/body so `.kpress-page-main`
+   is the single scroll context (no nested window scrollbar). Inlined render-blocking in
+   <head> by render_page only; the embeddable fragment never carries it, so an embedding
+   host's own global styles stay untouched. See kpress-design.md "Standalone scroll model"
+   / Conscious Departures #14/#15. Lives here, in a real CSS file -- not as a Python string. */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+</style>
+  <meta property="og:title" content="Critical Review of Homotopical Encryption Paper 1">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Critical Review of Homotopical Encryption Paper 1">
+  <meta property="og:description" content="Evidence, boundary cases, and research tests for the hidden Hodge operator construction">
+  <meta name="twitter:description" content="Evidence, boundary cases, and research tests for the hidden Hodge operator construction">
+  <title>Critical Review of Homotopical Encryption Paper 1</title>
+  <script>// KPress pre-paint bootstrap. Inlined render-blocking into <head> by render_page so
+// persisted reader preferences are applied before first paint (no flash of the wrong
+// theme or fonts). It is a classic IIFE (not an ES module) and reads the server-set
+// `data-kpress-theme` attribute, so the renderer never interpolates anything into this
+// source -- it lives here, in a real JS file.
+//
+// It runs before the module runtime exists, so it reads raw localStorage: hosts that
+// swap the kpress.storage adapter (e.g. cookies) re-sync at runtime init; embedded
+// hosts never load this bootstrap at all (fragment path).
+(() => {
+  const root = document.documentElement;
+  // Native MathML uses the browser's math face. Reserve its space until the
+  // enhanced result is ready, with recovery if scripts or font loads fail.
+  root.dataset.kpressMathPending = "true";
+  const mathState = /** @type {typeof globalThis & {kpressMathPendingTimer?: number}} */ (
+    globalThis
+  );
+  mathState.kpressMathPendingTimer = setTimeout(() => {
+    delete root.dataset.kpressMathPending;
+  }, 3000);
+  /** @param {string} key */
+  const stored = (key) => {
+    try {
+      return localStorage.getItem(key);
+    } catch {
+      // localStorage can throw in private/sandboxed contexts; keep defaults.
+      return null;
+    }
+  };
+
+  // Theme: resolve `system` via the OS preference; always stamped.
+  const mode = stored("kpress.theme") || root.dataset.kpressTheme || "system";
+  const resolved =
+    mode === "light" || mode === "dark"
+      ? mode
+      : globalThis.matchMedia?.("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+  root.dataset.kpressTheme = mode;
+  root.dataset.kpressResolvedTheme = resolved;
+
+  // Other persisted reader preferences: stamped only when a choice exists
+  // (CSS defaults apply otherwise).
+  const proseFont = stored("kpress.proseFont");
+  if (proseFont) {
+    root.dataset.kpressProseFont = proseFont;
+  }
+  const fontSet = stored("kpress.fontSet");
+  if (fontSet) {
+    root.dataset.kpressFontSet = fontSet;
+  }
+})();
+</script>
+  <script type="importmap">{"imports": {"./_kpress/js/history.js": "./_kpress/js/history.58f961c5427473a0.js", "./_kpress/js/icons.js": "./_kpress/js/icons.0240229bae537638.js", "./_kpress/js/menu.js": "./_kpress/js/menu.25be240a6ae709b9.js", "./_kpress/js/overlay.js": "./_kpress/js/overlay.319f55d3699ca5f1.js", "./_kpress/js/runtime.js": "./_kpress/js/runtime.17fe05340c4c6480.js", "./_kpress/js/settings-widget.js": "./_kpress/js/settings-widget.c90a7454d24aae69.js", "./_kpress/js/tables.js": "./_kpress/js/tables.09956e709b20df60.js", "./_kpress/js/theme-controls.js": "./_kpress/js/theme-controls.9e4a1c0b3df97b9b.js", "./_kpress/js/theme.js": "./_kpress/js/theme.eef4b6281e1a2cdd.js", "./_kpress/js/toc.js": "./_kpress/js/toc.ea87622568f5f53f.js", "./_kpress/js/viewport.js": "./_kpress/js/viewport.acab9e9c3e7e92ce.js"}}</script>
+<link rel="stylesheet" href="./_kpress/css/style-tokens.8efb2fa07a0a0370.css">
+<link rel="stylesheet" href="./_kpress/css/syntax.807cf5be35b5a8dd.css">
+<link rel="stylesheet" href="./_kpress/css/document.bc14c4d38a7a4d65.css">
+<link rel="stylesheet" href="./_kpress/css/components.455ce6a0f538267b.css">
+<link rel="stylesheet" href="./_kpress/css/print.8a8f7b928ad6be2f.css">
+<link rel="stylesheet" href="./_kpress/css/print-fonts.f4a0751b8416f372.css">
+<link rel="stylesheet" href="./_kpress/katex/katex.min.css">
+<link rel="stylesheet" href="./_kpress/katex/katex-text-face.css">
+<script type="module" src="./_kpress/js/theme.eef4b6281e1a2cdd.js"></script>
+<script type="module" src="./_kpress/js/settings-widget.c90a7454d24aae69.js"></script>
+<script type="module" src="./_kpress/js/toc.ea87622568f5f53f.js"></script>
+<script type="module" src="./_kpress/js/history.58f961c5427473a0.js"></script>
+<script type="module" src="./_kpress/js/tables.09956e709b20df60.js"></script>
+<script defer src="./_kpress/katex/katex.min.js"></script>
+<script defer src="./_kpress/katex/auto-render.min.js"></script>
+<script defer src="./_kpress/katex/katex-text-metrics.js"></script>
+<script defer src="./_kpress/katex/katex-math-runtime.js"></script>
+<script defer src="./_kpress/katex/katex-init.js"></script>
+<style>/* Publication roles and geometry are documented in design-system.md. */
+:root {
+  --kpress-print-footer: "Homotopical Encryption · Paper 1 Explainer";
+  --edition-infographic-radius: 0;
+}
+
+/* Publication roles adapted from Squares' paper-type and paper-publication styles. */
+:root,
+.kpress,
+.kpress-page-main {
+  --edition-sans-base: calc(var(--kpress-font-size-base, 18px) * 19 / 18);
+  --edition-control-size: calc(var(--edition-sans-base) * 0.95);
+  --edition-caption-size: calc(var(--edition-sans-base) * 0.92);
+}
+
+@media screen {
+  :root {
+    --kpress-host-font-size-base: 18px;
+    --edition-reading-measure: calc(var(--kpress-host-font-size-base) * 35);
+  }
+
+  :root,
+  .kpress,
+  .kpress-page-main {
+    --kpress-measure: var(--edition-reading-measure);
+  }
+
+  :root,
+  :is(.kpress, .kpress-page-main, .kpress-tooltip),
+  :is(.kpress, .kpress-page-main, .kpress-tooltip)[data-kpress-palette][data-kpress-resolved-theme] {
+    --kpress-doc-accent: oklch(51.09% 0.0861 186.4);
+    --kpress-doc-link: var(--kpress-doc-accent);
+    --color-primary-light: var(--kpress-doc-accent);
+  }
+
+  :root[data-kpress-resolved-theme="dark"],
+  :where([data-kpress-resolved-theme="dark"]) :is(.kpress, .kpress-page-main, .kpress-tooltip),
+  :is(.kpress, .kpress-page-main, .kpress-tooltip)[data-kpress-palette][data-kpress-resolved-theme="dark"] {
+    --kpress-doc-accent: oklch(76.68% 0.0861 186.4);
+  }
+}
+
+.edition-toolbar,
+.edition-formats {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+.edition-formats {
+  flex-wrap: wrap;
+  min-inline-size: 0;
+  margin: 0;
+  font-family: var(--kpress-font-sans, system-ui);
+}
+
+.edition-toolbar .kpress-settings {
+  flex: none;
+  inset: auto;
+  position: relative;
+}
+
+.edition-toolbar .kpress-settings-btn {
+  display: flex;
+}
+
+.edition-toolbar .kpress-settings-btn svg {
+  display: none;
+}
+
+.edition-toolbar .kpress-settings-btn::before {
+  content: "";
+  inline-size: 0.95rem;
+  block-size: 0.95rem;
+  background: currentColor;
+  mask: url("./contrast-icon.svg") center / contain no-repeat;
+  forced-color-adjust: none;
+}
+
+.edition-formats a {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 1.75rem;
+  padding: 0.11rem 0.5rem;
+  border: 1px solid var(--kpress-doc-border);
+  border-radius: var(--kpress-radius-sm);
+  color: var(--kpress-doc-muted);
+  font-size: calc(var(--edition-sans-base) * 0.85);
+  font-weight: 550;
+  letter-spacing: 0.021em;
+  line-height: normal;
+  text-decoration: none;
+  text-transform: uppercase;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.kpress-page-main > .kpress-site-header {
+  border-bottom: 0;
+}
+
+.kpress .kpress-prose {
+  min-inline-size: 0;
+}
+
+.edition-formats a:hover {
+  background: color-mix(in srgb, var(--kpress-doc-accent) 12%, var(--kpress-doc-bg));
+  border-color: var(--kpress-doc-accent);
+  color: var(--kpress-doc-accent);
+  text-decoration: none;
+}
+
+.edition-formats a:focus-visible,
+.edition-tabs a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+
+/* Squares section tabs are real page links in a joined, centered strip. */
+.edition-tabs {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  margin: 0.7rem auto 0;
+  border: 1px solid var(--kpress-doc-border);
+  background: var(--kpress-doc-border);
+  font: 550 calc(var(--edition-caption-size) * 0.9)/1.3 var(--kpress-font-sans, system-ui);
+}
+
+.edition-tabs a {
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding: 0.35rem clamp(0.52rem, 1.6vw, 1.1rem);
+  background: var(--kpress-doc-bg);
+  color: var(--kpress-doc-muted);
+  letter-spacing: 0.021em;
+  overflow-wrap: anywhere;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.edition-tabs a:is(:hover, :focus-visible) {
+  color: var(--kpress-doc-accent);
+}
+
+.edition-tabs a[aria-current="page"] {
+  background: color-mix(in srgb, var(--kpress-doc-accent) 16%, var(--kpress-doc-bg));
+  color: var(--kpress-doc-text);
+}
+
+.kpress h1,
+.kpress h2,
+.kpress h3,
+.kpress h4 {
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.kpress-prose > h1:first-child,
+.edition-companion .companion-intro h1 {
+  font-family: var(--kpress-font-sans, system-ui);
+  font-size: calc(var(--edition-sans-base) * 1.5);
+  font-weight: 550;
+  letter-spacing: 0.03em;
+  line-height: 1.05;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.kpress-prose > h1:first-child + p:has(a[href$="/papers/paper1/main.pdf"]) {
+  color: var(--kpress-doc-muted);
+  font-family: var(--kpress-font-sans);
+  font-size: calc(var(--edition-sans-base) * 0.95);
+  line-height: 1.4;
+  margin-block: 0.8rem 1.35rem;
+  text-align: center;
+}
+
+.kpress-prose > h1:first-child + p:has(a[href$="/papers/paper1/main.pdf"]) em {
+  font-style: normal;
+}
+
+.kpress-prose h2 {
+  font-family: var(--kpress-font-prose);
+  font-size: calc(var(--kpress-font-size-base) * 1.2);
+  font-style: italic;
+  font-weight: var(--_kpress-font-weight-prose);
+  text-align: center;
+}
+
+.kpress-prose > h3,
+.kpress-prose > h4 {
+  font-family: var(--kpress-font-sans);
+  font-variant-caps: normal;
+  font-weight: 680;
+  letter-spacing: normal;
+  line-height: 1.2;
+  text-transform: none;
+}
+
+.kpress-prose > h3 {
+  font-size: var(--edition-sans-base);
+}
+
+.kpress-prose > h4 {
+  font-size: var(--edition-caption-size);
+}
+
+.kpress-prose > h2 + h3,
+.kpress-prose > h3 + h4 {
+  margin-block-start: 0;
+}
+
+.kpress figure.kpress-figure {
+  margin-inline: 0;
+}
+
+.kpress .kpress-figure,
+.kpress .kpress-figure .edition-figure-link,
+.kpress .kpress-figure img,
+.edition-infographic,
+.edition-infographic :is(.infographic-panel, .infographic-label) {
+  border-radius: var(--edition-infographic-radius);
+}
+
+.edition-infographic rect {
+  rx: var(--edition-infographic-radius);
+  ry: var(--edition-infographic-radius);
+}
+
+.edition-figure-link {
+  display: block;
+}
+
+.kpress figure.kpress-figure img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.kpress figure.kpress-figure > figcaption {
+  border-block-start: 0;
+  color: var(--kpress-doc-muted);
+  font-family: var(--kpress-font-sans);
+  font-size: var(--edition-caption-size);
+  font-style: normal;
+  font-weight: var(--kpress-font-weight-sans-regular);
+  margin: 0;
+  padding-block: 0.85rem 1rem;
+  padding-inline: clamp(0.35rem, 2.6vw, 1.4rem);
+  line-height: 1.4;
+  text-align: start;
+}
+
+.kpress .kpress-code-scroll,
+.kpress .kpress-math-block {
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+.kpress table :is(td, th) {
+  overflow-wrap: anywhere;
+}
+
+@media screen {
+  .kpress-doc:has(.lean-crosswalk) {
+    --kpress-measure: 64rem;
+  }
+
+  .kpress-doc:has(.recovery-demo) {
+    --kpress-measure: 51rem;
+  }
+}
+
+.edition-companion-source {
+  margin: 1rem auto;
+  width: min(70rem, calc(100% - 2rem));
+}
+
+.edition-companion {
+  --companion-ground: var(--kpress-doc-bg, white);
+  --companion-ink: var(--kpress-doc-text, #25282d);
+  --companion-muted: var(--kpress-doc-muted, #555d67);
+  --companion-line: var(--kpress-doc-border, #d8dce0);
+  --companion-accent: var(--kpress-doc-accent, #166560);
+  --companion-tint: color-mix(in oklch, var(--companion-accent) 9%, var(--companion-ground));
+  --companion-neutral: color-mix(in oklch, var(--companion-muted) 8%, var(--companion-ground));
+  color: var(--companion-ink);
+  font: 410 var(--edition-control-size)/1.5 var(--kpress-font-sans, system-ui);
+  overflow-wrap: anywhere;
+}
+
+.edition-companion *,
+.edition-companion *::before {
+  box-sizing: border-box;
+}
+
+.edition-companion [hidden],
+.kpress .edition-companion .edition-source-nav {
+  display: none !important;
+}
+
+.edition-companion p {
+  margin-block: 0 0.75rem;
+}
+
+.edition-companion :focus-visible {
+  outline: 2px solid var(--companion-accent);
+  outline-offset: 3px;
+}
+
+.edition-companion .companion-intro {
+  margin: 0 auto 1.5rem;
+  max-inline-size: var(--edition-reading-measure, 35rem);
+  text-align: center;
+}
+
+.edition-companion .companion-intro h1 {
+  margin: 0 0 0.8rem;
+}
+
+.edition-companion .companion-intro p {
+  color: var(--companion-muted);
+  line-height: 1.4;
+}
+
+.edition-companion .companion-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.2rem 1.1rem;
+  font-size: var(--edition-caption-size);
+  margin-block: 0.7rem;
+}
+
+.edition-companion .companion-skip {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 2;
+  padding: 0.5rem;
+  background: var(--companion-ground);
+  white-space: nowrap;
+}
+
+.edition-companion .companion-skip:not(:focus) {
+  clip-path: inset(100%);
+}
+
+.edition-companion .companion-footer {
+  border-block-start: 1px solid var(--companion-line);
+  padding-block: 0.9rem 1.3rem;
+  color: var(--companion-muted);
+  font-size: var(--edition-caption-size);
+}
+
+/* The crosswalk uses wide grids for the section map and declarations. */
+.lean-crosswalk .section-map,
+.lean-crosswalk .recovery-paths,
+.lean-crosswalk .coverage,
+.lean-crosswalk .filter-grid {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.lean-crosswalk .section-map {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-block: 1.5rem 1rem;
+}
+
+.lean-crosswalk .section-map a,
+.lean-crosswalk .recovery-path {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--companion-line);
+  color: var(--companion-ink);
+}
+
+.lean-crosswalk .section-map a {
+  border-block-start: 2px solid var(--companion-accent);
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.lean-crosswalk .section-map a:hover,
+.lean-crosswalk .crosswalk-claim summary:hover,
+.lean-crosswalk button:hover {
+  background: var(--companion-tint);
+}
+
+.lean-crosswalk :is(.section-number, .arrow) {
+  color: var(--companion-accent);
+  font-weight: 680;
+}
+
+.lean-crosswalk .map-label,
+.lean-crosswalk .claim-title {
+  font-weight: 680;
+}
+
+.lean-crosswalk :is(small, .map-count) {
+  display: block;
+  margin-block-start: 0.22rem;
+  font-weight: 410;
+}
+
+.lean-crosswalk :is(small, .map-count, .recovery-path span:first-child, .group-lead p, #results, .locators, .declarations span, .related) {
+  color: var(--companion-muted);
+  font-size: 0.875em;
+}
+
+.lean-crosswalk .recovery-map {
+  margin-block: 1.3rem;
+}
+
+.edition-companion :is(.recovery-map, .history, .group-lead) h2 {
+  margin-block: 0 0.6rem;
+}
+
+.lean-crosswalk .recovery-paths {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.lean-crosswalk .recovery-path {
+  grid-template-columns: 1rem minmax(0, 1fr);
+  gap: 0.15rem 0.4rem;
+  background: var(--companion-tint);
+}
+
+.lean-crosswalk .recovery-path span:first-child {
+  grid-column: 1 / -1;
+}
+
+.lean-crosswalk .coverage {
+  margin-block: 1.25rem 1.5rem;
+}
+
+.lean-crosswalk .coverage > div {
+  display: grid;
+  grid-template-columns: minmax(10rem, 12rem) minmax(0, 1fr);
+  gap: 0.5rem;
+  align-items: baseline;
+}
+
+.lean-crosswalk .coverage dd {
+  margin: 0;
+  color: var(--companion-muted);
+}
+
+.lean-crosswalk .badge {
+  display: inline-block;
+  max-inline-size: 100%;
+  inline-size: fit-content;
+  padding: 0.22rem 0.45rem;
+  background: color-mix(in srgb, var(--badge-hue) 19%, var(--companion-ground));
+  color: var(--companion-ink);
+  font-size: 0.82em;
+  font-weight: 680;
+  line-height: 1.3;
+}
+
+.lean-crosswalk .math { --badge-hue: #26926b; }
+.lean-crosswalk .game { --badge-hue: #377cad; }
+.lean-crosswalk .premise { --badge-hue: #ba801f; }
+
+.lean-crosswalk .filters {
+  margin-block-end: 1rem;
+  padding: 0.85rem;
+  border: 1px solid var(--companion-line);
+  background: var(--companion-neutral);
+}
+
+.lean-crosswalk .filter-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr) auto;
+  align-items: end;
+}
+
+.lean-crosswalk .field {
+  display: grid;
+  gap: 0.25rem;
+  min-inline-size: 0;
+  font-size: 0.875em;
+  font-weight: 550;
+}
+
+.lean-crosswalk :is(input, select, button) {
+  min-block-size: 2.6rem;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--companion-line);
+  border-radius: var(--kpress-radius-sm, 0.2rem);
+  background: var(--companion-ground);
+  color: var(--companion-ink);
+  font: inherit;
+}
+
+.lean-crosswalk button {
+  cursor: pointer;
+  font-weight: 550;
+  font-size: 0.875em;
+  letter-spacing: 0.021em;
+  text-transform: uppercase;
+}
+
+.lean-crosswalk #results {
+  margin: 0.55rem 0 0;
+}
+
+.lean-crosswalk #empty {
+  padding: 1rem;
+  border: 1px dashed var(--companion-line);
+}
+
+.lean-crosswalk .group {
+  display: grid;
+  grid-template-columns: minmax(10rem, 1fr) minmax(0, 3fr);
+  gap: 1.35rem;
+  padding-block: 1.25rem;
+  border-block-start: 1px solid var(--companion-line);
+}
+
+.lean-crosswalk :is(.group, .crosswalk-claim) {
+  scroll-margin-block-start: 1rem;
+}
+
+.lean-crosswalk .group-lead {
+  display: flex;
+  align-items: start;
+  gap: 0.65rem;
+}
+
+.lean-crosswalk .group-lead .section-number {
+  flex: none;
+  white-space: nowrap;
+}
+
+.lean-crosswalk .group-lead h2,
+.lean-crosswalk .history h2 {
+  text-align: start;
+}
+
+.lean-crosswalk .crosswalk-claim {
+  margin-block-end: 0.5rem;
+  border: 1px solid var(--companion-line);
+}
+
+.lean-crosswalk .crosswalk-claim:last-child {
+  margin-block-end: 0;
+}
+
+.lean-crosswalk .crosswalk-claim summary {
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr) fit-content(38%);
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.72rem 0.8rem;
+  cursor: pointer;
+  list-style: none;
+  line-height: 1.3;
+}
+
+.lean-crosswalk .crosswalk-claim summary::-webkit-details-marker { display: none; }
+.edition-companion-source .crosswalk-claim summary::before {
+  content: "+";
+  color: var(--companion-accent);
+}
+
+.edition-companion-source .crosswalk-claim[open] summary::before { content: "−"; }
+
+.lean-crosswalk .claim-body {
+  padding: 0 1rem 0.8rem 2.35rem;
+}
+
+.lean-crosswalk .scope {
+  padding: 0.55rem 0.7rem;
+  border-inline-start: 2px solid var(--companion-accent);
+  background: var(--companion-tint);
+  margin-block: 0.6rem 0.85rem;
+}
+
+.lean-crosswalk .scope p,
+.lean-crosswalk .related {
+  margin: 0;
+}
+
+.lean-crosswalk :is(.scope, .claim-body) > h3 {
+  margin: 0 0 0.4rem;
+  font: 680 0.95em/1.3 var(--kpress-font-sans, system-ui);
+}
+
+.lean-crosswalk .declarations {
+  padding: 0;
+  margin: 0 0 0.75rem;
+  list-style: none;
+}
+
+.lean-crosswalk .declarations li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.12rem 0.65rem;
+  margin: 0;
+  padding-block: 0.3rem;
+  border-block-end: 1px solid var(--companion-line);
+}
+
+.lean-crosswalk .declarations :is(a, code) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.lean-crosswalk .history {
+  max-inline-size: 74ch;
+  padding-block: 1.5rem;
+  border-block-start: 1px solid var(--companion-line);
+}
+
+/* The solid and dashed lines keep the two mathematical roles distinct in either theme. */
+.recovery-demo {
+  --plot-axis: var(--companion-muted);
+  --plot-minus: #963e24;
+}
+
+[data-kpress-resolved-theme="dark"] .recovery-demo {
+  --plot-minus: #f19a7d;
+}
+
+.recovery-demo .workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+
+.recovery-demo .workspace > :is(figure, aside) {
+  min-inline-size: 0;
+  margin: 0;
+  padding: clamp(0.65rem, 2vw, 1.15rem);
+  border: 1px solid var(--companion-line);
+}
+
+.recovery-demo svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1;
+}
+
+.recovery-demo svg text {
+  fill: var(--companion-ink);
+  font-size: 20px;
+}
+
+.recovery-demo svg .name {
+  font-weight: 680;
+  paint-order: stroke;
+  stroke: var(--companion-ground);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.recovery-demo svg .plus text { fill: var(--companion-accent); }
+.recovery-demo svg .minus text { fill: var(--plot-minus); }
+.recovery-demo[data-key="plus"] svg .minus,
+.recovery-demo[data-key="minus"] svg .plus { opacity: 0.32; }
+
+.recovery-demo figcaption {
+  margin: 0;
+  padding: 0.75rem 0 0;
+  border-block-start: 1px solid var(--companion-line);
+  color: var(--companion-muted);
+  font: 410 var(--edition-caption-size)/1.4 var(--kpress-font-sans, system-ui);
+  text-align: start;
+}
+
+.recovery-demo fieldset {
+  min-inline-size: 0;
+  padding: 0;
+  margin: 0 0 1rem;
+  border: 0;
+}
+
+.recovery-demo legend {
+  margin-block-end: 0.35rem;
+  padding: 0;
+  font-weight: 680;
+}
+
+.recovery-demo .choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.recovery-demo label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  max-inline-size: 100%;
+  padding: 0.28rem 0.52rem;
+  border: 1px solid var(--companion-line);
+  border-radius: var(--kpress-radius-sm, 0.2rem);
+  cursor: pointer;
+}
+
+.recovery-demo label:has(input:checked) {
+  border-color: var(--companion-accent);
+  background: var(--companion-tint);
+}
+
+.recovery-demo input {
+  flex: none;
+  margin: 0;
+  accent-color: var(--companion-accent);
+}
+
+.recovery-demo .result {
+  padding: 0.7rem;
+  background: var(--companion-neutral);
+}
+
+.recovery-demo .result p { margin: 0; }
+.recovery-demo .result p + p { margin-block-start: 0.45rem; }
+
+.recovery-demo .note {
+  max-inline-size: 72ch;
+  margin-block-start: 1.15rem;
+  color: var(--companion-muted);
+}
+
+@media (max-width: 52rem) {
+  .lean-crosswalk :is(.section-map, .filter-grid) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lean-crosswalk .group { grid-template-columns: minmax(0, 1fr); gap: 0.45rem; }
+}
+
+@media (max-width: 46rem) {
+  .recovery-demo .workspace { grid-template-columns: minmax(0, 1fr); }
+  .recovery-demo .workspace > aside { grid-row: 1; }
+}
+
+@media (max-width: 32rem) {
+  .lean-crosswalk :is(.coverage > div, .recovery-paths) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
+
+  .lean-crosswalk .crosswalk-claim summary { grid-template-columns: 1rem minmax(0, 1fr); }
+  .lean-crosswalk .crosswalk-claim summary .badge { grid-column: 2; }
+  .lean-crosswalk .claim-body { padding-inline-start: 0.8rem; }
+  .lean-crosswalk .section-map a { padding: 0.5rem; }
+  .lean-crosswalk .field:nth-child(3) { grid-column: 1 / -1; }
+}
+
+@media print {
+  .edition-companion :is(.companion-skip, .filters, #controls, .edition-source-nav) { display: none !important; }
+  .edition-companion :is(.crosswalk-claim, .workspace) { break-inside: avoid; }
+}
+
+@container kpress-doc (max-width: 74.99rem) {
+  .kpress-toc-toggle {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  [data-edition-file] .kpress-toc-toggle {
+    display: none;
+  }
+
+  [data-edition-file] .kpress-toc {
+    position: static;
+    width: auto;
+    max-height: none;
+    margin-inline: 1rem;
+    margin-block-end: 1rem;
+    padding-block-end: 0.5rem;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+    visibility: visible;
+  }
+}
+
+@container kpress-doc (max-width: 47.99rem) {
+  .kpress-long-text {
+    max-inline-size: min(100%, calc(var(--kpress-measure) + 2 * var(--kpress-prose-gutter)));
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .kpress-page-main > .kpress-site-header {
+    padding-block: 0.35rem;
+  }
+}
+
+@media screen {
+  @container kpress-doc (min-width: 75rem) {
+    .kpress-doc-layout.kpress-content-with-toc:has(> .kpress-toc) {
+      grid-template-columns:
+        minmax(0, 1fr)
+        min(100%, calc(var(--kpress-measure) + 2 * var(--kpress-column-inset)))
+        minmax(0, 1fr);
+      column-gap: 0;
+    }
+
+    .kpress-doc-layout.kpress-content-with-toc > .kpress-toc {
+      justify-self: end;
+      inline-size: min(15rem, calc(100% - 0.75rem));
+      min-inline-size: 0;
+      margin-inline-end: 0.75rem;
+    }
+  }
+
+  .kpress-page-main > .kpress-site-header:has(> .edition-tabs) {
+    margin-inline: auto;
+    max-inline-size: none;
+    padding-inline: 2.7rem;
+  }
+
+  .kpress-doc {
+    padding-block-start: 0.65rem;
+  }
+
+  .kpress-prose > h1:first-child {
+    margin-block-start: 0;
+  }
+
+  .kpress-prose h2 {
+    line-height: 1.15;
+    margin-block: calc(var(--kpress-font-size-base) * 2.7) 1.7rem;
+  }
+}
+
+@media print {
+  :root {
+    --kpress-print-page-margin: 0.76in 0.83in 0.75in;
+  }
+
+  :root,
+  .kpress {
+    --kpress-print-font-size: 12pt;
+  }
+
+  /* Let the standalone KPress shell fragment across printed pages. */
+  html,
+  body {
+    height: auto;
+    overflow: visible;
+  }
+
+  .kpress-doc {
+    padding-block-end: 0;
+  }
+
+  .kpress-long-text > :last-child {
+    margin-block-end: 0;
+  }
+
+  .kpress-prose > h1:first-child {
+    margin-block: 0 0.4rem;
+  }
+
+  .kpress-prose h2 {
+    margin-block: calc(var(--kpress-font-size-base) * 2.8) 1.3rem;
+  }
+
+  .kpress figure.kpress-figure > figcaption,
+  .kpress-prose > h1:first-child + p:has(a[href$="/papers/paper1/main.pdf"]) {
+    color: var(--kpress-doc-text);
+    line-height: 1.32;
+  }
+
+  .kpress .kpress-prose a:is([href^="https://"], [href^="http://"]) {
+    color: var(--kpress-doc-text);
+    text-decoration: underline;
+    text-decoration-thickness: 0.065em;
+    text-underline-offset: 0.15em;
+  }
+
+  .kpress figure.kpress-figure {
+    break-inside: avoid;
+    margin-block: 0.7rem 0.9rem;
+  }
+
+  .kpress figure.kpress-figure img {
+    max-block-size: 3.15in;
+    object-fit: contain;
+  }
+
+  .kpress-table-wrap {
+    break-inside: avoid;
+    margin-block: 0.8rem;
+  }
+
+  .kpress .kpress-math-block {
+    overflow: visible;
+  }
+}
+</style><script>
+if (location.protocol === 'file:') {
+  document.documentElement.dataset.editionFile = 'true';
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const viewport = document.querySelector('[data-kpress-viewport]');
+  const toolbar = viewport?.querySelector('.edition-toolbar');
+  const settings = document.querySelector('[data-kpress-widget="settings"]');
+  if (toolbar && settings) toolbar.append(settings);
+
+  const toggle = viewport?.querySelector('[data-kpress-toc-toggle]');
+  const toc = viewport?.querySelector('[data-kpress-toc]');
+  if (location.protocol === 'file:' || !toggle || !toc) return;
+
+  // Use KPress's own toggle so its backdrop, ARIA state, and scroll lock agree.
+  const drawerOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || event.defaultPrevented || !drawerOpen()) return;
+    event.preventDefault();
+    toggle.click();
+    toggle.focus({preventScroll: true});
+  });
+  document.addEventListener('focusin', event => {
+    if (drawerOpen() && !toggle.contains(event.target) && !toc.contains(event.target)) {
+      toggle.click();
+    }
+  });
+  new ResizeObserver(() => {
+    if (drawerOpen() && !toggle.getClientRects().length) toggle.click();
+  }).observe(viewport);
+});
+</script></head>
+<body class="kpress-frame" data-kpress-frame>
+  <main class="kpress-page-main kpress-viewport" data-kpress-viewport>
+<header class="kpress-site-header"><div class="edition-toolbar"><nav class="edition-formats" aria-label="Publication formats"><a href="homotopical-encryption-paper1-explainer.pdf" aria-label="Explainer PDF">PDF</a><a href="critical-review.md">Markdown</a></nav></div><nav class="edition-tabs" aria-label="Reading views"><a href="homotopical-encryption-paper1-explainer.html">Explainer</a><a href="critical-review.html" aria-current="page">Review</a><a href="lean-crosswalk.html">Lean crosswalk</a><a href="glossary.html">Glossary</a><a href="recovery-demo.html">Example</a></nav></header>    <div class="kpress-widget kpress-settings kpress-no-print" id="kpress-settings" data-kpress-widget="settings"></div>
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
+  <!-- KPress icon set. Lucide Icons v1.17.0 (ISC, https://lucide.dev): stroke icons on a
+       24x24 grid. This sprite is the single source of truth for KPress chrome glyphs. The
+       server inlines it once per document; server-render and client JS then reference a
+       symbol via <svg><use href="#kpress-icon-<name>"></svg> (fragment-only -- external
+       file refs render blank in headless Chromium and some CSP/sandbox setups). Color comes
+       from CSS `color` (stroke="currentColor"); size comes from the referencing <svg>. To
+       add or swap a glyph, edit this file -- no SVG lives in Python or JS. See
+       kpress-icons.md. -->
+  <symbol id="kpress-icon-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/>
+    <circle cx="12" cy="12" r="3"/>
+  </symbol>
+  <symbol id="kpress-icon-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect width="20" height="14" x="2" y="3" rx="2"/>
+    <line x1="8" x2="16" y1="21" y2="21"/>
+    <line x1="12" x2="12" y1="17" y2="21"/>
+  </symbol>
+  <symbol id="kpress-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="4"/>
+    <path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/>
+    <path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/>
+    <path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+  </symbol>
+  <symbol id="kpress-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/>
+  </symbol>
+  <symbol id="kpress-icon-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+  </symbol>
+  <symbol id="kpress-icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+  </symbol>
+  <symbol id="kpress-icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 6 9 17l-5-5"/>
+  </symbol>
+  <symbol id="kpress-icon-maximize" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/>
+    <path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/>
+  </symbol>
+  <symbol id="kpress-icon-external-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M15 3h6v6"/><path d="M10 14 21 3"/>
+    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6"/>
+  </symbol>
+  <symbol id="kpress-icon-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/>
+    <path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/>
+  </symbol>
+  <symbol id="kpress-icon-triangle-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/>
+    <path d="M12 9v4"/><path d="M12 17h.01"/>
+  </symbol>
+  <symbol id="kpress-icon-serif" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 20 12 5l5 15"/>
+    <path d="M8.7 15h6.6"/>
+    <path d="M5 20h4"/><path d="M15 20h4"/><path d="M10.5 5h3"/>
+  </symbol>
+  <symbol id="kpress-icon-sans" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 20 12 4l6 16"/>
+    <path d="M8.2 14h7.6"/>
+  </symbol>
+  <symbol id="kpress-icon-chevrons-up-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/>
+  </symbol>
+  <symbol id="kpress-icon-chevrons-down-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/>
+  </symbol>
+</svg>
+<article class="kpress kpress-doc kpress-print-surface" data-kpress-profile="document" data-kpress-fonts="custom" data-kpress-card="off" data-kpress-table-wide-min-columns="6" data-kpress-table-wide-min-row-chars="100" aria-label="Critical Review of Homotopical Encryption Paper 1"><div class="kpress-doc-layout kpress-content-with-toc"><button class="kpress-toc-toggle" type="button" data-kpress-toc-toggle aria-expanded="false" aria-label="Table of contents" title="Table of contents"><svg class="kpress-toc-toggle-icon" width="20" height="20" aria-hidden="true"><use href="#kpress-icon-list"></use></svg></button><div class="kpress-toc-backdrop" data-kpress-toc-backdrop aria-hidden="true"></div><nav class="kpress-toc kpress-no-print" aria-label="Table of contents" data-kpress-toc><a href="#" class="kpress-toc-title toc-link toc-title" data-kpress-toc-top>Contents</a><ol class="toc-list"><li class="kpress-toc-level-1 toc-h1"><a class="toc-link" href="#observations-and-verification">Observations and Verification</a></li><li class="kpress-toc-level-1 toc-h1"><a class="toc-link" href="#judgment-on-the-claims">Judgment on the Claims</a></li><li class="kpress-toc-level-1 toc-h1"><a class="toc-link" href="#interpretation-of-the-geometry-and-prior-work">Interpretation of the Geometry and Prior Work</a></li><li class="kpress-toc-level-1 toc-h1"><a class="toc-link" href="#implications-and-tests-for-future-work">Implications and Tests for Future Work</a></li></ol></nav><div class="kpress-prose kpress-long-text"><h1 id="critical-review-of-homotopical-encryption-paper-1">Critical Review of Homotopical Encryption Paper 1</h1>
+<p><em>Reviewed November 30, 2026, against Chloe van der Vlugt’s manuscript at revision
+<code>eac922d4</code>.</em> <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf" target="_blank" rel="noopener noreferrer">Paper 1</a> ·
+<a href="homotopical-encryption-paper1-explainer.html">First-principles explainer</a> ·
+<a href="lean-crosswalk.html">Lean crosswalk</a></p>
+<h2 id="observations-and-verification">Observations and Verification</h2>
+<p>The public CI run at the reviewed revision built the Lean development, checked the
+coupled closest-vector reductions, and ran the native byte-recovery examples.
+Its manuscript job built Paper 1. A separate Palomar preflight passed the comparator and
+challenge-provenance checks for the 16-statement <strong>Mechanism</strong> selection.
+The mechanical report identifies the exact commit and its selected challenge and
+solution modules. This review inspected source and those public records, and checked the
+finite examples below independently.
+The Lean execution evidence comes from the upstream runs.
+<a href="https://github.com/what-social-construct/homotopical-encrypt/actions/runs/46356695423/job/141642364171" target="_blank" rel="noopener noreferrer">CI build and execution</a> · <a href="https://github.com/what-social-construct/homotopical-encrypt/actions/runs/46356695423/job/141642363940" target="_blank" rel="noopener noreferrer">Manuscript build</a> ·
+<a href="https://github.com/what-social-construct/homotopical-encrypt/actions/runs/46356722861/job/141642510967" target="_blank" rel="noopener noreferrer">Palomar verification job and report</a></p>
+<p>The checked proposition families answer distinct questions.
+The compiler and comparator can verify that a solution proves a formal statement.
+A reader still has to ask whether that statement represents the intended observation,
+sampling law, and success event.
+The mechanical report records acceptance by Lean, NanoDa, and Con-Ron, using <code>propext</code>,
+<code>Quot.sound</code>, and <code>Classical.choice</code> as permitted axioms.
+It also flags the size of the challenge file as a review burden and records agent
+review. For example, the selected public-class statement exhibits a strict cochain
+isomorphism and equal nonzero-degree tests.
+The typed Helfer statement is separately present in the canonical development.
+The comparator’s finite adaptive query tree and the canonical VCVio program are also
+separate formulations.
+<a href="https://github.com/what-social-construct/homotopical-encrypt/actions/runs/46356722861/artifacts/15348871861" target="_blank" rel="noopener noreferrer">Mechanical report artifact</a> ·
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Palomar/PaperOne/Mechanism/Challenge.lean#L129-L140" target="_blank" rel="noopener noreferrer">Selected public-class statement</a> · <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledSemantics.lean#L262-L294" target="_blank" rel="noopener noreferrer">Canonical class proof</a>
+· <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Palomar/PaperOne/Mechanism/formalization.yaml#L68-L78" target="_blank" rel="noopener noreferrer">Formalization scope</a></p>
+<div class="kpress-table-wrap"><table class="kpress-table">
+<thead>
+<tr>
+<th data-col="Claim" data-col-index="1">Claim</th>
+<th data-col="Direct evidence" data-col-index="2">Direct evidence</th>
+<th data-col="Boundary" data-col-index="3">Boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-col="Claim" data-col-index="1">Projection recovers the encoded integer message</td>
+<td data-col="Direct evidence" data-col-index="2">The orthogonal decomposition and exact rational decoder agree on canonical samples.</td>
+<td data-col="Boundary" data-col-index="3">The recipient has the operative matrix, metric, and encoding.</td>
+</tr>
+<tr>
+<td data-col="Claim" data-col-index="1">One bare ciphertext leaves all messages equally likely</td>
+<td data-col="Direct evidence" data-col-index="2">The fresh-sign formula is a reversible encoding of a uniform one-time mask.</td>
+<td data-col="Boundary" data-col-index="3">This requires a fresh independent uniform key. An exact guessing rate of <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(2^{-n}\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mrow><mo>&#x02212;</mo><mi>n</mi></mrow></msup></mrow></math></span></span> also uses a uniform <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(n\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span></span>-bit message.</td>
+</tr>
+<tr>
+<td data-col="Claim" data-col-index="1">Releasing the operator commitment preserves the stated one-use bound</td>
+<td data-col="Direct evidence" data-col-index="2">The shared-random-oracle proof accounts for adaptive post-release queries and the two honest digest calls.</td>
+<td data-col="Boundary" data-col-index="3">It is a classical random-oracle experiment with an empty cache. The concrete-hash argument has a separate hiding premise.</td>
+</tr>
+<tr>
+<td data-col="Claim" data-col-index="1">The unrestricted supplied-lattice decision problem is NP-complete</td>
+<td data-col="Direct evidence" data-col-index="2">The manuscript reduces binary SUBSET SUM to a squared-distance threshold. Lean checks instance equivalence and bounded certificate facts.</td>
+<td data-col="Boundary" data-col-index="3">The class-level Lean statement takes SUBSET SUM hardness and polynomial-time machines for the encoded reduction and verifier as premises. It concerns arbitrary supplied integer couplings.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sources for the table.
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex#L253-L345" target="_blank" rel="noopener noreferrer">Exact byte recovery</a> · <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex#L438-L554" target="_blank" rel="noopener noreferrer">Fresh-sign recovery</a> ·
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-commitment.tex" target="_blank" rel="noopener noreferrer">Fixed-hash and oracle models</a> · <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-random-oracle.tex#L4-L75" target="_blank" rel="noopener noreferrer">Oracle theorem</a> ·
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledCVPComplexity.lean#L124-L142" target="_blank" rel="noopener noreferrer">Complexity theorem in Lean</a></p>
+<p>Four exact-arithmetic checks reproduced the key small examples and clarified one claim.</p>
+<ul>
+<li>All 27 triples in the scalar integer-box sampler produce 13 distinct information and
+parity pairs. In six fibers more than one coefficient is possible.
+Summing the largest coefficient multiplicity in each fiber gives 21 correct guesses
+out of 27. This independently reproduces the printed predictor’s score and shows that
+it is optimal for the bare cochain in that scalar experiment.
+Independent exact-opening coordinates do not change the posterior.
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex#L435-L457" target="_blank" rel="noopener noreferrer">Paper 1, scalar sampling diagnostic</a></li>
+<li>All 16 key–message pairs for the two-bit example with <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(A\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi></mrow></math></span></span> having rows <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\((1,1)\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span></span> and
+<span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\((1,-1)\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span></span> give four ciphertexts.
+Each has four distinct harmonic targets.
+With the paper’s exact opening <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(a=3\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0003D;</mo><mn>3</mn></mrow></math></span></span>, the minimum squared CVP cost is 21 for every
+compatible basis, with a next cost of 24. The test exhausts each candidate coefficient
+in <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\([-3,3]^2\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mo>&#x02212;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>3</mn><msup><mo stretchy="false">]</mo><mn>2</mn></msup></mrow></math></span></span>. The paper’s Gram identity establishes the gap over the full lattice.
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex#L438-L554" target="_blank" rel="noopener noreferrer">Paper 1, Propositions 4.10–4.11</a></li>
+<li>For each scalar <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(B,a,z,u\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi><mo>&#x0002C;</mo><mi>a</mi><mo>&#x0002C;</mo><mi>z</mi><mo>&#x0002C;</mo><mi>u</mi></mrow></math></span></span> between <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(-2\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>2</mn></mrow></math></span></span> and <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(2\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn></mrow></math></span></span>, exact rational elimination recovered
+the original coordinates.
+Reassembly at each scalar <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(C\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math></span></span> between <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(-2\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>2</mn></mrow></math></span></span> and <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(2\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn></mrow></math></span></span> and another projection preserved
+<span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(z\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>z</mi></mrow></math></span></span> in all 3,125 transports.
+These are finite checks of the coordinate identities.
+The general proofs use the positive-definite matrix <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(I+B^{\mathsf T}B\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi><mo>&#x0002B;</mo><msup><mi>B</mi><mrow><mi mathvariant="sans-serif">T</mi></mrow></msup><mi>B</mi></mrow></math></span></span>.
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex#L183-L312" target="_blank" rel="noopener noreferrer">Paper 1, Propositions 3.4–3.6</a></li>
+<li>The parity-target reduction agreed with SUBSET SUM on 416 instances with three weights
+from 0 through 3 and targets from 0 through one beyond their sum.
+The distance formula gives a stronger explanation than the sample count.
+Any integer coefficient outside <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(\{0,1\}\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007B;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x0007D;</mo></mrow></math></span></span> already pushes its term above the allowed
+baseline. <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex#L207-L241" target="_blank" rel="noopener noreferrer">Paper 1, Corollary 4.5</a></li>
+</ul>
+<h2 id="judgment-on-the-claims">Judgment on the Claims</h2>
+<p><strong>The operative annotation is part of the problem.</strong> On a generated fresh-sign
+ciphertext, every admissible sign key has a legitimate compatible message and harmonic
+point.
+A task that accepts <em>any</em> compatible answer can therefore succeed on every sample.
+The paper instead scores whether the decoder names the point selected by the key
+actually sampled. That is a more demanding target even for a decoder with unlimited
+computation and all candidate nearest points.
+This is why the statement about recovery cannot be repurposed as an ordinary worst-case
+hardness claim.
+Compare the witness parameter of <code>IsOperativeSolution</code> with the universal
+quantification of <code>SolverExactOnOperativeTarget</code>.
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP.lean#L519-L572" target="_blank" rel="noopener noreferrer">Lean operative-solution contract</a> · <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex#L438-L554" target="_blank" rel="noopener noreferrer">Paper 1, recovery comparison</a></p>
+<p><strong>The semantic data have an independent compatibility requirement.</strong> The interface
+assumes that the public classifier can be read as a function of the Hodge operator.
+This is a separate condition from homotopy invariance of closed tests.
+For an example, take one real coordinate in each of degrees zero, one, and two.
+The adjacent maps <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\((\delta_0,\delta_1)=(I,0)\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><msub><mi>&#x003B4;</mi><mn>0</mn></msub><mo>&#x0002C;</mo><msub><mi>&#x003B4;</mi><mn>1</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>I</mi><mo>&#x0002C;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span></span> and <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\((0,I)\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mi>I</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></span> both give the same degree-one
+Laplacian <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(I\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi></mrow></math></span></span>. Their nonzero cohomology lies in degree two and degree zero,
+respectively. A single degree-one operator therefore cannot determine which of those
+tests is true. In the paper’s fixed-size coupled family, all admitted matrices give the
+same theory, and the formal construction proves the required compatibility for that
+family. <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-harmonic-cochain-problem.tex#L89-L154" target="_blank" rel="noopener noreferrer">Typed realization</a> · <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledSemantics.lean#L262-L294" target="_blank" rel="noopener noreferrer">Coupled classifier in Lean</a></p>
+<p>The admitted domain is important in reading the canonical Lean classifier.
+It maps arbitrary ambient matrices outside the constructed family to the empty set.
+When there are zero information columns, the sole admitted operator already has that
+label and a trivial kernel.
+The unadmitted zero matrix receives the same label and has a full kernel.
+Raw matrix fibers can therefore look ambiguous where the realized representative fiber
+has just one member.
+The paper’s recovery instance quantifies over realized witnesses.
+An interface exposing raw fibers could use an admitted operator subtype or a separate
+value for unrecognized matrices.
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledSemantics.lean#L262-L294" target="_blank" rel="noopener noreferrer">Ambient classifier</a> · <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP.lean#L519-L572" target="_blank" rel="noopener noreferrer">Realized witness</a></p>
+<p><strong>The two extra queries are part of the analysis budget.</strong> The proofs count the honest
+credential and ciphertext digests along with the decoder’s <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(Q\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi></mrow></math></span></span> byte-oracle calls.
+The formats put these two digests in domains distinct from the operator commitment.
+With zero decoder queries, the three oracle values at the canonically distinct addresses
+are independent random values conditional on the sampled inputs.
+In that case the committed transcript has exactly the bare mask’s message independence.
+This is a deduction from the experiment and its domain separation.
+The published theorem uses the more general <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\((Q+2)2^{-256}\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>Q</mi><mo>&#x0002B;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><msup><mn>2</mn><mrow><mo>&#x02212;</mo><mn>256</mn></mrow></msup></mrow></math></span></span> upper allowance.
+A tighter positive-query result would have to track the addresses the adaptive decoder
+actually asks for. <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-commitment.tex" target="_blank" rel="noopener noreferrer">Paper 1, canonical commitment</a> ·
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-random-oracle.tex#L4-L75" target="_blank" rel="noopener noreferrer">Shared-oracle proof</a> · <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Palomar/PaperOne/Mechanism/Challenge.lean#L489-L503" target="_blank" rel="noopener noreferrer">Comparator challenge’s byte domains</a></p>
+<p>The necessary query budget for certain recovery gives no guarantee of recovery at a
+particular budget.
+In the idealized hash experiment, two distinct compatible openings can
+receive the same finite digest.
+On such an event, even a complete table of oracle values can leave the actual opening
+ambiguous. <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Palomar/PaperOne/Mechanism/NativeOracle.lean#L22-L48" target="_blank" rel="noopener noreferrer">Certainty theorem</a></p>
+<h2 id="interpretation-of-the-geometry-and-prior-work">Interpretation of the Geometry and Prior Work</h2>
+<p>Homotopy gives a way to choose the structure the public parties agree on.
+Hodge theory gives a second choice, the representative selected by the operative metric.
+A simple example puts those choices apart even without changing the cochain maps.
+Let the exact vectors be the horizontal axis and let every point be closed.
+Cohomology records the vertical coordinate <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(y\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math></span></span>. Under the ordinary dot product its
+harmonic representative is <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\((0,y)\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>. Under the positive-definite inner product with Gram
+matrix having diagonal entries 1 and off-diagonal entries <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(1/2\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span></span>, orthogonality to the
+horizontal axis requires <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(x+y/2=0\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0002B;</mo><mi>y</mi><mo>&#x0002F;</mo><mn>2</mn><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span></span>. The same cohomology class now has representative
+<span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\((-y/2,y)\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mi>y</mi><mo>&#x0002F;</mo><mn>2</mn><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>. The source’s coupled construction fixes the Euclidean metric and varies the
+adjacent maps. Both examples show why agreement on the quotient and agreement on an
+embedded projection are different mathematical requirements.
+<a href="https://arxiv.org/pdf/1808.01513#page=10" target="_blank" rel="noopener noreferrer">Hansen and Ghrist, Theorem 3.1</a> ·
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex#L23-L122" target="_blank" rel="noopener noreferrer">Paper 1, fixed metric and graph lattice</a></p>
+<p>The integral structure places an additional constraint on changing the metric.
+Give the same example a Gram matrix with diagonals 1 and 3 and off-diagonals <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(\sqrt{2}\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></math></span></span>.
+The determinant is 1, so this still defines a positive-definite inner product.
+Its harmonic line is <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(x+\sqrt{2}y=0\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0002B;</mo><msqrt><mrow><mn>2</mn></mrow></msqrt><mi>y</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span></span>. The only integer point on it is the origin, even
+though first cohomology remains one-dimensional.
+A richer family would therefore have to prove that its proposed metrics preserve enough
+integer points to encode messages.
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex#L23-L122" target="_blank" rel="noopener noreferrer">Paper 1, intrinsic lattice and adjoint integrality</a></p>
+<p>The nearest cryptographic precedents move the public/private boundary in other ways.
+McEliece gave the sender an encoding matrix derived from a structured error-correcting
+code and kept the efficient decoding structure private.
+Goldreich, Goldwasser, and Halevi proposed public and secret bases for the same lattice,
+with easier decoding in the private basis.
+Nguyen’s cryptanalysis of the original GGH encryption proposal showed why the security
+of the resulting ciphertext distribution must be examined separately from the worst-case
+cost of general CVP. Van der Vlugt’s construction places the ambiguity in <em>which
+embedded lattice was used</em>. Its concrete one-use secrecy can be accounted for by the
+pad, so the relevant comparison with these predecessors is how the public interface
+treats private geometry.
+<a href="https://ntrs.nasa.gov/api/citations/19780016269/downloads/19780016269.pdf#page=123" target="_blank" rel="noopener noreferrer">McEliece’s original proposal</a> · <a href="https://people.csail.mit.edu/shaih/pubs/ggh97a.html" target="_blank" rel="noopener noreferrer">Goldreich, Goldwasser, and Halevi</a> ·
+<a href="https://www.di.ens.fr/~pnguyen/pub_Ng99.htm" target="_blank" rel="noopener noreferrer">Nguyen’s subsequent analysis</a> · <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex#L438-L554" target="_blank" rel="noopener noreferrer">Paper 1, §4</a></p>
+<h2 id="implications-and-tests-for-future-work">Implications and Tests for Future Work</h2>
+<p>The next mathematical question is whether the equivalence can carry a public invariant
+that a protocol genuinely needs.
+In the fixed-size family, the cohomology tests return the same label for every admitted
+matrix. A stronger example would state a public test with a concrete role, exhibit
+distinct admissible classes, and measure how the test changes recovery within each
+class. The existing one-time-pad construction gives a baseline where the answer is
+already known. <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-harmonic-cochain-problem.tex#L89-L154" target="_blank" rel="noopener noreferrer">Paper 1, typed classifier</a> · <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex#L438-L554" target="_blank" rel="noopener noreferrer">Finite disclosure</a></p>
+<p>A practical comparison would assign the same authenticated storage or transfer task to
+the Hodge proposal and to an encrypted record with a conventional authenticated format
+and proof relation. The comparison would count fresh key bits, public bytes,
+key-distribution traffic, verification work, and any extra information from repeated
+transcripts. Which operation does the geometric transport make easier, and what is the
+evidence? The mathematical transport identity is an input to that test.
+It supplies no public switch key on its own.
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex#L183-L312" target="_blank" rel="noopener noreferrer">Paper 1, transport</a> · <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/construction.pdf" target="_blank" rel="noopener noreferrer">Paper 2</a></p>
+<p>A public-key or post-quantum claim would be a different research result.
+It would need an honest key-establishment interface, an efficiently samplable instance
+distribution, and a security argument under a named assumption or quantified adversary
+model. The recent AI-assisted lattice papers make the distinction between asymptotic
+hardness and concrete parameters particularly visible.
+CIRG found an asymptotic improvement for certain structured-lattice problems and a much
+higher cost than known methods at the standardized ML-KEM and ML-DSA parameters.
+An alternative design should explain which assumptions it actually replaces and why its
+performance and security estimates apply at its chosen settings.
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/README.md#next-mathematical-work" target="_blank" rel="noopener noreferrer">Paper 1, open problems</a> · <a href="https://cirg.org/statements/1/" target="_blank" rel="noopener noreferrer">CIRG assessment</a></p>
+<!-- This document follows common-doc-guidelines.md.
+See github.com/jlevy/practical-prose and review guidelines before editing.
+--></div></div></article>
+  </main>
+  <div class="kpress-video-backdrop" aria-hidden="true"></div>
+  <section id="kpress-video-popover" class="kpress-video-popover kpress-no-print" hidden aria-hidden="true">
+    <header class="kpress-video-header">
+      <strong id="kpress-video-title">Video</strong>
+      <button type="button" data-kpress-video-close aria-label="Close video"><svg aria-hidden="true"><use href="#kpress-icon-x"></use></svg></button>
+    </header>
+    <iframe id="kpress-video-frame" title="Embedded video" allowfullscreen></iframe>
+  </section>
+  <script type="application/json" id="kpress-page-model">{"headings": [{"href": "#observations-and-verification", "level": 1, "title": "Observations and Verification"}, {"href": "#judgment-on-the-claims", "level": 1, "title": "Judgment on the Claims"}, {"href": "#interpretation-of-the-geometry-and-prior-work", "level": 1, "title": "Interpretation of the Geometry and Prior Work"}, {"href": "#implications-and-tests-for-future-work", "level": 1, "title": "Implications and Tests for Future Work"}], "profile": "document", "route": "critical-review.html", "title": "Critical Review of Homotopical Encryption Paper 1", "version": 1, "widgets": {"settings": {"choosers": ["theme", "reading-font"]}}}</script>
+  <script type="application/json" id="kpress-diagnostics">[]</script>
+</body>
+</html>

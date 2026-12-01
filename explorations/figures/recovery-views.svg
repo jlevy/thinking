@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 90 1000 407" role="img" aria-labelledby="title desc">
+  <title id="title">What the decoder sees determines its recovery probability</title>
+  <desc id="desc">With the ciphertext alone, or with the full list of candidate closest points, there are 2 to the n equally likely targets and optimal success 2 to the minus n. The generating basis identifies the target, giving success one.</desc>
+  <defs>
+    <style>
+      text { font-family:'Source Sans 3','Helvetica Neue',sans-serif; fill:#152e36 }
+      .small { font-size:20px; fill:#455b63 }
+      .label { font-size:21px; font-weight:650 }
+      .cell { font-size:23px; font-weight:650 }
+      .rate { font-size:34px; font-weight:700; text-anchor:middle }
+    </style>
+  </defs>
+  <rect x="1" y="91" width="998" height="405" fill="#faf9f5" stroke="#d1d7d4" stroke-width="2"/>
+  <text x="57" y="130" class="label">Decoder receives</text>
+  <text x="465" y="130" class="label">What the view identifies</text>
+  <text x="856" y="130" class="label" text-anchor="middle">Best success</text>
+  <g>
+    <rect x="35" y="149" width="930" height="98" fill="#edf1f2"/>
+    <rect x="35" y="259" width="930" height="98" fill="#edf1f2"/>
+    <rect x="35" y="369" width="930" height="98" fill="#e3f0e9"/>
+  </g>
+  <g stroke="#cad5d5" stroke-width="1.5">
+    <path d="M442 163V233 M746 163V233 M442 273V343 M746 273V343 M442 383V453 M746 383V453"/>
+  </g>
+  <text x="57" y="190" class="cell">Ciphertext and public class</text>
+  <text x="57" y="219" class="small">Public sign mask</text>
+  <text x="465" y="190" class="cell">2<tspan baseline-shift="super" font-size="15">n</tspan> compatible targets</text>
+  <text x="465" y="219" class="small">Each equally likely</text>
+  <text x="856" y="207" class="rate">2<tspan baseline-shift="super" font-size="21">−n</tspan></text>
+
+  <text x="57" y="300" class="cell">Also all candidate closest points</text>
+  <text x="57" y="329" class="small">One answer per candidate basis</text>
+  <text x="465" y="300" class="cell">Same 2<tspan baseline-shift="super" font-size="15">n</tspan> targets</text>
+  <text x="465" y="329" class="small">Same probabilities</text>
+  <text x="856" y="317" class="rate">2<tspan baseline-shift="super" font-size="21">−n</tspan></text>
+
+  <text x="57" y="410" class="cell">Ciphertext and generating basis</text>
+  <text x="57" y="439" class="small">Generating lattice identified</text>
+  <text x="465" y="410" class="cell">One unique closest point</text>
+  <text x="465" y="439" class="small">Message in the signs</text>
+  <text x="856" y="427" class="rate">1</text>
+</svg>
