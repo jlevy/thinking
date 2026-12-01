@@ -7,8 +7,6 @@ if (typeof HTMLElement.prototype.showPopover === "function") {
   panel.id = "edition-definition-preview";
   panel.popover = "manual";
   panel.setAttribute("role", "group");
-  panel.setAttribute("aria-label", "Glossary definition");
-  const title = panel.appendChild(document.createElement("strong"));
   const definition = panel.appendChild(document.createElement("span"));
   const fullEntry = panel.appendChild(document.createElement("a"));
   fullEntry.textContent = "Read the full entry";
@@ -41,8 +39,13 @@ if (typeof HTMLElement.prototype.showPopover === "function") {
     if (trigger === term) return;
     hide();
     trigger = term;
-    title.textContent = term.dataset.editionTerm;
-    definition.textContent = term.dataset.editionDefinition;
+    panel.setAttribute("aria-label", `Definition of ${term.dataset.editionTerm}`);
+    definition.replaceChildren(...term.dataset.editionDefinition.split("**").map((part, index) => {
+      if (index % 2 === 0) return document.createTextNode(part);
+      const definedTerm = document.createElement("strong");
+      definedTerm.textContent = part;
+      return definedTerm;
+    }));
     fullEntry.href = term.href;
     term.after(panel);
     panel.style.removeProperty("left");

@@ -114,8 +114,9 @@ Set `edition_output` to a fresh directory before running the command.
 Use the local Chrome channel or omit the flag when Playwright Chromium is installed.
 Pass `--definition-previews` for the five-term web pilot.
 Pass `--write-glossary` after editing `glossary.yaml` to refresh the tracked Markdown.
-Validate the record with `softschema validate glossary.yaml --require structural` from
-the Paper 1 directory.
+Run the builder with `--check-glossary` to validate the Soft Schema record, check
+defining emphasis, and confirm the generated Markdown is current without rendering.
+The command uses `softschema` and `flowmark` on the command path.
 
 ## GitHub Pages
 

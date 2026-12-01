@@ -38,6 +38,46 @@ If a long or notation-heavy definition needs a shorter opening sentence, edit th
 sentence in the glossary record so readers see the same wording in both places.
 Keep citations and related terms with the full entry.
 
+## Definition Style and Review
+
+Use a complete defining sentence that makes sense when copied out of the paper without
+its heading, preceding paragraph, or glossary entry.
+Name the scope in the sentence when a meaning is specific to Paper 1. Keep the
+definition as brief as accuracy allows.
+Put examples, extra notation, local results, caveats, and sources after the defining
+text unless the reader needs them to understand the definition.
+Joint definitions and genuinely interdependent concepts can need more than one sentence.
+Record the reason in the editorial review when a definition depends on its placement.
+[Common Doc formatting][common-doc] · [Holloway definition style][holloway-style]
+
+- Bold the complete term within the sentence.
+  Use bold there only for terms being defined and their alternates.
+  Keep articles and other surrounding words in regular type.
+  Use the same defining text and emphasis in the preview and full entry.
+- For an alternate, put the entire parenthetical in bold, including both parentheses and
+  any “or.” Write one alias as **closed cochain (or cocycle)**, an abbreviation as
+  **Harmonic Cochain Problem (HCP)**, and two alternate names as **term (first alternate
+  or second alternate)**. Leave ordinary explanatory parentheses in regular type.
+  In a joint entry, bold each defined term where its own meaning is introduced.
+- Example. A **cochain** assigns one value to each cell of a fixed dimension.
+  This sentence works on its own and the reader can recognize the term immediately.
+- The Paper 1 builder checks the exact bold spans against authored terms and declared
+  alternates, rejects extra bold in a definition or its detail, and verifies stable
+  target IDs during the web build.
+  Run `--check-glossary` to check Soft Schema, defining emphasis, and the generated
+  Markdown without rendering.
+- The reviewer reads each definition with the heading hidden.
+  Check that the opening identifies the thing and its scope, makes no circular appeal to
+  the term, and makes sense without clicking an example or source.
+  Verify aliases against usage and confirm the citation supports the precise meaning.
+  Typography checks can establish whether the term is marked correctly.
+  Review establishes whether the definition works.
+
+Paper 1’s structured `definition` field marks an entry.
+Ojoshe’s `🄳` marks a definition block in ordinary Markdown, where no record field marks
+the boundary. Both forms can supply the same check.
+A glossary generated from records needs only the structured marker.
+
 ## Where Definitions Belong
 
 | Reader’s task | Place in the paper | Paper 1 example |
@@ -117,6 +157,9 @@ The pilot adds concrete acceptance cases for decisions the general plan leaves o
   A callout skin and icon set alone cannot encode them.
   See [the reading design](design-system.md#math-structural-devices) for the Paper 1
   specimens.
+
+[common-doc]: https://github.com/jlevy/practical-prose/blob/main/docs/common-doc-guidelines.md#5-formatting
+[holloway-style]: https://www.holloway.com/g/editorial-style#definitions
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

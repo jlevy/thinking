@@ -17,7 +17,7 @@ from html import escape
 from importlib.metadata import version
 from importlib.resources import files
 from pathlib import Path
-from subprocess import check_output, run
+from subprocess import CalledProcessError, check_output, run
 from urllib.parse import unquote, urlsplit
 
 import kpress
@@ -31,7 +31,7 @@ from kpress.format import (
 from kpress.format import render_page
 from playwright.sync_api import Route, sync_playwright
 
-from build_glossary import glossary_markdown, read_glossary
+from build_glossary import format_glossary_markdown, glossary_markdown, read_glossary
 
 SOURCE = Path(__file__).resolve().parent
 KPRESS = SOURCE.parents[1] / "vendor" / "kpress"
@@ -182,8 +182,7 @@ def build_web(output: Path, *, previews: bool = False, write_glossary: bool = Fa
     glossary_source = glossary_markdown(glossary, EXPLAINER)
     if write_glossary:
         glossary_path = SOURCE / "glossary.md"
-        glossary_path.write_text(glossary_source, encoding="utf-8")
-        run(["flowmark", "--auto", "--no-cache", str(glossary_path)], check=True)
+        glossary_path.write_text(format_glossary_markdown(glossary_source), encoding="utf-8")
     definitions = {key: glossary["terms"][key] for key in PREVIEW_TERMS} if previews else {}
     if any("$" in term["definition"] for term in definitions.values()):
         raise ValueError("Definition previews need plain text. Put notation in the full entry.")
@@ -390,7 +389,33 @@ def main() -> None:
         action="store_true",
         help="refresh the checked-in glossary Markdown",
     )
+    parser.add_argument(
+        "--check-glossary",
+        action="store_true",
+        help="check the Soft Schema, defining emphasis, and generated Markdown without rendering",
+    )
     args = parser.parse_args()
+    if args.check_glossary:
+        source = SOURCE / "glossary.yaml"
+        try:
+            run(
+                ["softschema", "validate", str(source), "--require", "structural"],
+                text=True,
+                capture_output=True,
+                check=True,
+            )
+            expected = format_glossary_markdown(glossary_markdown(read_glossary(source), EXPLAINER))
+        except ValueError as error:
+            parser.error(str(error))
+        except CalledProcessError as error:
+            detail = (error.stderr or error.stdout or "").strip()
+            parser.error(detail or f"{error.cmd[0]} failed")
+        except FileNotFoundError as error:
+            parser.error(f"Install {error.filename} to check the glossary")
+        if (SOURCE / "glossary.md").read_text(encoding="utf-8") != expected:
+            parser.error("Glossary Markdown is stale. Rebuild with --write-glossary.")
+        print("Glossary schema, defining emphasis, and Markdown match.")
+        return
     if not Path(kpress.__file__).resolve().is_relative_to(KPRESS / "src"):
         parser.error("Run the build with the editable KPress submodule. See design-system.md.")
     output = args.output.resolve()

@@ -3,7 +3,11 @@
 from collections import defaultdict
 from html import escape
 from pathlib import Path
+import re
+from subprocess import run
+from tempfile import TemporaryDirectory
 
+from markdown_it import MarkdownIt
 from ruamel.yaml import YAML
 
 
@@ -12,8 +16,62 @@ def read_glossary(source: Path) -> dict:
     return YAML(typ="safe").load(source.read_text(encoding="utf-8"))["glossary"]
 
 
+def check_definition_style(terms: dict) -> None:
+    """Check defining emphasis independently of the glossary layout."""
+    markdown = MarkdownIt()
+    for key, entry in terms.items():
+        expected = list(entry.get("defined_terms", [entry["term"]]))
+        alternates = [*entry.get("aliases", ())]
+        if abbreviation := entry.get("abbreviation"):
+            alternates.insert(0, abbreviation)
+        if alternates:
+            label = " or ".join(alternates)
+            if len(alternates) == 1 and not abbreviation:
+                label = "or " + label
+            expected[0] += f" ({label})"
+        definition = entry["definition"]
+        tokens = markdown.parseInline(definition)[0].children or []
+        strong_terms = []
+        for index, token in enumerate(tokens):
+            if token.type == "strong_open":
+                value, end = tokens[index + 1 : index + 3]
+                if token.markup != "**" or value.type != "text" or end.type != "strong_close":
+                    raise ValueError(f"{key}: use plain text inside each bold term")
+                strong_terms.append(value.content)
+        if [term.casefold() for term in strong_terms] != [
+            term.casefold() for term in expected
+        ] or definition.count("**") != 2 * len(expected):
+            wanted = ", ".join(f"**{term}**" for term in expected)
+            raise ValueError(
+                f"{key}: bold only the defined terms and their declared alternates: {wanted}"
+            )
+        for field in ("definition", "detail"):
+            content = entry.get(field, "")
+            raw_bold = re.search(r"<(?:b|strong)\b", content, re.IGNORECASE)
+            detail_bold = field == "detail" and any(
+                token.type == "strong_open"
+                for token in markdown.parseInline(content)[0].children or []
+            )
+            if raw_bold or detail_bold:
+                raise ValueError(f"{key}: reserve bold for terms in the definition sentence")
+
+
+def format_glossary_markdown(source: str) -> str:
+    with TemporaryDirectory(prefix="paper1-glossary-") as temp:
+        path = Path(temp) / "glossary.md"
+        path.write_text(source, encoding="utf-8")
+        run(
+            ["flowmark", "--auto", "--no-cache", str(path)],
+            text=True,
+            capture_output=True,
+            check=True,
+        )
+        return path.read_text(encoding="utf-8")
+
+
 def glossary_markdown(glossary: dict, explainer: str) -> str:
     terms, groups, sources = (glossary[field] for field in ("terms", "groups", "sources"))
+    check_definition_style(terms)
     revision = glossary["paper_revision"]
     paper = (
         "https://github.com/what-social-construct/homotopical-encrypt"

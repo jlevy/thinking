@@ -17,12 +17,12 @@
   box-shadow: 0 5px 18px #0003;
 }
 
-.edition-definition-preview > :is(strong, span) {
+.edition-definition-preview > span {
   display: block;
   margin-block-end: 0.5rem;
 }
 
-.edition-definition-preview > :is(strong, a, button) {
+.edition-definition-preview > :is(a, button) {
   font-family: var(--kpress-font-sans, system-ui);
 }
 

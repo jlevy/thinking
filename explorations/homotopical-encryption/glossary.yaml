@@ -75,9 +75,11 @@ glossary:
       group: geometry
       scope: standard
       definition: >-
-        The integer coefficient with which a lower-dimensional cell enters the boundary of a
-        higher-dimensional one. Paper 1 requires the signed sum along vertex–edge–face
-        incidences to vanish and works with algebraic incidence data.
+        A **signed incidence** is the integer coefficient with which a lower-dimensional cell
+        enters the boundary of a higher-dimensional one.
+      detail: >-
+        Paper 1 requires the signed sum along vertex–edge–face incidences to vanish and works
+        with algebraic incidence data.
       citations:
         primitives: '§1'
         sheaves: '§2.1'
@@ -87,9 +89,11 @@ glossary:
       group: geometry
       scope: standard
       definition: >-
-        A vector space on each cell and a compatible linear map along each face-to-coface
-        inclusion. Paper 1 uses the algebraic version on signed incidence data. A general
-        regular CW realization would require additional data.
+        A **cellular sheaf** assigns a vector space to each cell and a compatible linear map to
+        each face-to-coface inclusion.
+      detail: >-
+        Paper 1 uses the algebraic version on signed incidence data. A general regular CW
+        realization would require additional data.
       citations:
         primitives: '§1'
         sheaves: '§2.2'
@@ -99,8 +103,9 @@ glossary:
       group: geometry
       scope: standard
       definition: >-
-        The vector space assigned to one cell. The coupled family uses scalar edge and face
-        stalks with standard integral coordinates.
+        A **stalk** is the vector space assigned to one cell.
+      detail: >-
+        The coupled family uses scalar edge and face stalks with standard integral coordinates.
       citations:
         construction: '§3.2'
         sheaves: '§2.2'
@@ -110,9 +115,10 @@ glossary:
       group: geometry
       scope: standard
       definition: >-
-        A map $R_{c\to c'}$ carrying local data from a lower-dimensional cell to a
-        higher-dimensional incident cell in the paper’s convention. The two maps along $v\prec
-        e\prec f$ compose to $R_{v\to f}$.
+        A **restriction map** $R_{c\to c'}$ carries local data from a cell to a
+        higher-dimensional incident cell in Paper 1’s convention.
+      detail: >-
+        The two maps along $v\prec e\prec f$ compose to $R_{v\to f}$.
       citations:
         primitives: '§1'
         sheaves: '§2.2'
@@ -122,9 +128,12 @@ glossary:
       group: geometry
       scope: standard
       definition: >-
-        A cochain assigns one value to each cell of a fixed dimension. In Paper 1, the value is a vector from the space attached to that cell.
+        A **cochain** assigns one value to each cell of a fixed dimension. In Paper 1, the value
+        is a vector from the space attached to that cell.
       detail: >-
-        A degree-zero cochain assigns vertex values. A degree-one cochain assigns edge values. The degree-one space is the direct sum of the edge stalks. Paper 1 compares different degree-one spaces in common Euclidean coordinates $V$.
+        A degree-zero cochain assigns vertex values. A degree-one cochain assigns edge values.
+        The degree-one space is the direct sum of the edge stalks. Paper 1 compares different
+        degree-one spaces in common Euclidean coordinates $V$.
       see_in_paper: a-cochain-as-a-list-of-measurements
       citations:
         primitives: '§1'
@@ -135,9 +144,10 @@ glossary:
       group: geometry
       scope: standard
       definition: >-
-        The linear map $\delta_j$ from degree-$j$ to degree-$(j+1)$ cochains, formed by adding
-        the restriction maps with their incidence coefficients. Adjacent maps satisfy
-        $\delta_{j+1}\delta_j=0$.
+        A **coboundary** is the linear map $\delta_j$ from degree-$j$ to degree-$(j+1)$
+        cochains, formed by adding the restriction maps with their incidence coefficients.
+      detail: >-
+        Adjacent maps satisfy $\delta_{j+1}\delta_j=0$.
       citations:
         primitives: '§1'
         sheaves: '§2.2.2'
@@ -146,10 +156,12 @@ glossary:
       term: 'Kernel and Image'
       group: geometry
       scope: standard
+      defined_terms: [kernel, image]
       definition: >-
-        The kernel $\ker T$ consists of inputs that map to zero. The image $\operatorname{im}T$
-        consists of possible outputs. The relation $\ker T^*=(\operatorname{im}T)^\perp$
-        connects these constructions.
+        The **kernel** $\ker T$ consists of inputs that map to zero. The **image**
+        $\operatorname{im}T$ consists of possible outputs.
+      detail: >-
+        The relation $\ker T^*=(\operatorname{im}T)^\perp$ connects these constructions.
       citations:
         primitives: 'Proposition 1.2'
         sheaves: '§3.2.1'
@@ -159,9 +171,11 @@ glossary:
       group: geometry
       scope: standard
       definition: >-
-        Cohomology groups together closed cochains that differ by an exact cochain. A single class can contain many different vectors.
+        **Cohomology** groups together closed cochains that differ by an exact cochain.
       detail: >-
-        In degree one, $H^1=\ker\delta_1/\operatorname{im}\delta_0$. Once inner products are fixed, there is one harmonic representative of each class.
+        A single class can contain many different vectors. In degree one,
+        $H^1=\ker\delta_1/\operatorname{im}\delta_0$. Once inner products are fixed, there is
+        one harmonic representative of each class.
       see_in_paper: a-cochain-as-a-list-of-measurements
       citations:
         sheaves: '§2.2.2 and Theorem 3.1'
@@ -172,9 +186,11 @@ glossary:
       group: geometry
       scope: standard
       definition: >-
-        The map $T^*$ characterized by $\langle Tv,w\rangle=\langle v,T^*w\rangle$. Its matrix
-        is the transpose $T^{\mathsf T}$ in real orthonormal coordinates. It depends on the
-        chosen inner products.
+        The **adjoint** of $T$ is the map $T^*$ characterized by $\langle Tv,w\rangle=\langle
+        v,T^*w\rangle$.
+      detail: >-
+        Its matrix is the transpose $T^{\mathsf T}$ in real orthonormal coordinates. It depends
+        on the chosen inner products.
       citations:
         sheaves: '§3.1'
         primitives: '§1'
@@ -184,7 +200,9 @@ glossary:
       group: geometry
       scope: standard
       definition: >-
-        The map $P_W$ sends a vector $b$ to the unique nearest point of the real subspace $W$.
+        The **orthogonal projection** onto a real subspace $W$ sends a vector $b$ to the unique
+        nearest point of $W$.
+      detail: >-
         The residual $b-P_Wb$ is perpendicular to $W$.
       citations:
         primitives: 'Definition 1.1 and Proposition 1.2'
@@ -195,9 +213,11 @@ glossary:
       group: geometry
       scope: standard
       definition: >-
-        The degree-one operator $\Delta=\delta_0\delta_0^*+\delta_1^*\delta_1$. The inner
-        product $\langle b,\Delta b\rangle$ sums the squared norms of $\delta_0^*b$ and
-        $\delta_1b$.
+        The degree-one **Hodge Laplacian** combines the incoming and outgoing coboundaries with
+        their adjoints. Its kernel consists of the harmonic cochains.
+      detail: >-
+        The operator is $\Delta=\delta_0\delta_0^*+\delta_1^*\delta_1$. The inner product
+        $\langle b,\Delta b\rangle$ sums the squared norms of $\delta_0^*b$ and $\delta_1b$.
       citations:
         primitives: '§1 and Proposition 1.2'
         sheaves: '§3.2.1'
@@ -207,9 +227,10 @@ glossary:
       group: geometry
       scope: standard
       definition: >-
-        A cochain in the kernel of the Hodge Laplacian. In degree one it satisfies
-        $\delta_0^*h=0$ and $\delta_1h=0$. Each cohomology class has a unique harmonic
-        representative for the chosen inner products.
+        A **harmonic cochain** lies in the kernel of the Hodge Laplacian.
+      detail: >-
+        In degree one it satisfies $\delta_0^*h=0$ and $\delta_1h=0$. Each cohomology class has
+        a unique harmonic representative for the chosen inner products.
       citations:
         primitives: 'Definition 1.1'
         sheaves: 'Theorem 3.1'
@@ -219,12 +240,13 @@ glossary:
       group: geometry
       scope: standard
       definition: >-
-        The Hodge projection takes a cochain to the harmonic part of its orthogonal
-        decomposition. Paper 1 uses this operation to recover the message from the ciphertext.
+        The **Hodge projection** takes a cochain to the harmonic part of its orthogonal
+        decomposition.
       detail: >-
-        For fixed inner products the projector $P$ onto $\ker\Delta$ keeps the harmonic component
-        and kills the exact and coexact components. The projection acts on the real cochain
-        space. Searching a discrete lattice for a nearest point is a different problem.
+        Paper 1 uses this operation to recover the message from the ciphertext. For fixed inner
+        products the projector $P$ onto $\ker\Delta$ keeps the harmonic component and kills the
+        exact and coexact components. The projection acts on the real cochain space. Searching a
+        discrete lattice for a nearest point is a different problem.
       see_in_paper: a-cochain-as-a-list-of-measurements
       citations:
         primitives: 'Definition 1.1 and Proposition 1.2'
@@ -234,9 +256,14 @@ glossary:
       term: 'Exact and Coexact'
       group: geometry
       scope: standard
+      defined_terms: [exact, coexact]
       definition: >-
-        An exact degree-one cochain is an image $\delta_0a$. A coexact degree-one cochain is an
-        image $\delta_1^*u$. The two image subspaces are perpendicular.
+        An **exact** degree-one cochain is the coboundary of a degree-zero cochain. A
+        **coexact** degree-one cochain is the image of a degree-two cochain under the adjoint of
+        the coboundary from degree one to degree two.
+      detail: >-
+        Exact cochains have the form $\delta_0a$ and coexact cochains have the form
+        $\delta_1^*u$. The two image subspaces are perpendicular.
       citations:
         primitives: 'Proposition 1.2 and §1.1'
         sheaves: '§3.2.1'
@@ -246,9 +273,11 @@ glossary:
       group: geometry
       scope: standard
       definition: >-
-        The unique expression of a cochain as a sum of pairwise perpendicular harmonic, exact,
-        and coexact components. The exact and coexact subspaces together make up the orthogonal
-        complement of the harmonic space.
+        The **Hodge decomposition** writes a cochain uniquely as a sum of pairwise perpendicular
+        harmonic, exact, and coexact components.
+      detail: >-
+        The exact and coexact subspaces together make up the orthogonal complement of the
+        harmonic space.
       citations:
         primitives: 'Proposition 1.2 and §1.1'
         sheaves: '§3.2.1'
@@ -258,10 +287,12 @@ glossary:
       group: geometry
       scope: standard
       definition: >-
-        A metric between equal-dimensional subspaces, here the Frobenius norm of their projector
-        difference divided by $\sqrt2$. The Frobenius norm squares and sums the entries, then
-        takes the square root. In the fresh-sign family the squared distance is $4d/(1+d)^2$
-        times the number of sign positions where the keys differ.
+        **Chordal distance** between equal-dimensional Euclidean subspaces is the Frobenius norm
+        of the difference of their orthogonal projectors divided by $\sqrt2$.
+      detail: >-
+        The Frobenius norm squares and sums the entries, then takes the square root. In the
+        fresh-sign family the squared distance is $4d/(1+d)^2$ times the number of sign
+        positions where the keys differ.
       citations:
         construction: 'Proposition 3.9'
       related: [orthogonal-projection, fresh-sign-profile]
@@ -269,10 +300,13 @@ glossary:
       term: 'Closed Cochain'
       group: geometry
       scope: standard
+      aliases: ["cocycle"]
       definition: >-
-        A degree-$j$ cochain in $\ker\delta_j$, also called a cocycle. It satisfies all
-        next-degree constraints. Since $\delta_j\delta_{j-1}=0$, each exact cochain is closed.
-        Harmonicity also imposes the adjoint constraint.
+        A degree-$j$ **closed cochain (or cocycle)** has zero coboundary, so it lies in
+        $\ker\delta_j$.
+      detail: >-
+        It satisfies all next-degree constraints. Since $\delta_j\delta_{j-1}=0$, each exact
+        cochain is closed. Harmonicity also imposes the adjoint constraint.
       citations:
         primitives: '§1 and Proposition 1.2'
         sheaves: '§2.2.2 and §3.2.1'
@@ -282,9 +316,11 @@ glossary:
       group: semantics
       scope: standard
       definition: >-
-        Invertible maps in each degree that commute with adjacent coboundaries. They induce
-        isomorphisms on cohomology. A quasi-isomorphism induces isomorphisms on cohomology and
-        may have noninvertible degree maps.
+        A **cochain isomorphism** consists of invertible maps in each degree that commute with
+        adjacent coboundaries.
+      detail: >-
+        Those maps induce isomorphisms on cohomology. A quasi-isomorphism induces isomorphisms
+        on cohomology and may have noninvertible degree maps.
       citations:
         hcp: 'Proposition 2.9'
         construction: 'Theorem 3.3'
@@ -294,9 +330,11 @@ glossary:
       group: semantics
       scope: standard
       definition: >-
-        Equivalence of models in the declared homotopical setting. Paper 1 follows Helfer in
-        using invariance of selected tests, and gives an explicit cochain isomorphism between
-        concrete coupled presentations.
+        A **homotopy equivalence** between spaces is a continuous map with a continuous inverse
+        up to homotopy. Each composition is homotopic to the identity on its space.
+      detail: >-
+        Paper 1 follows Helfer in using invariance of selected tests, and gives an explicit
+        cochain isomorphism between concrete coupled presentations.
       citations:
         helfer: 'Definition 7.1 and Theorem 12.3'
         hcp: 'Proposition 2.9'
@@ -307,9 +345,10 @@ glossary:
       group: semantics
       scope: paper-specific
       definition: >-
-        A property tested on a model without free input variables. In Paper 1’s cochain
-        realization each test asks whether one $H^j$ is nonzero. The public theory is the set of
-        selected tests the model satisfies.
+        A **closed test** checks a property of a model without free input variables.
+      detail: >-
+        In Paper 1’s cochain realization each test asks whether one $H^j$ is nonzero. The public
+        theory is the set of selected tests the model satisfies.
       citations:
         hcp: 'Definition 2.8 and Proposition 2.9'
         helfer: 'Theorem 12.3'
@@ -319,9 +358,12 @@ glossary:
       group: semantics
       scope: paper-specific
       definition: >-
-        A public classifier assigns the same label to every presentation that gives the same answers to the selected tests.
+        A **public classifier** assigns the same label to every presentation that gives the same
+        answers to the selected tests.
       detail: >-
-        The fiber $\pi^{-1}(\alpha)$ contains every presentation with label $\alpha$. In Paper 1’s coupled family the label records which degrees have nonzero cohomology. These tests do not determine the harmonic projection.
+        The fiber $\pi^{-1}(\alpha)$ contains every presentation with label $\alpha$. In Paper
+        1’s coupled family the label records which degrees have nonzero cohomology. These tests
+        do not determine the harmonic projection.
       see_in_paper: what-the-public-class-remembers
       citations:
         primitives: '§1'
@@ -331,10 +373,11 @@ glossary:
       term: 'Lossiness and Kernel Ambiguity'
       group: semantics
       scope: paper-specific
+      defined_terms: [lossiness, kernel ambiguity]
       definition: >-
-        The operator classifier is lossy when different operators share a label. Kernel
-        ambiguity requires different harmonic kernels at the same label, so some common cochain
-        is harmonic for one compatible operator and fails harmonicity for another.
+        **Lossiness** means different operators share a classifier label. **Kernel ambiguity**
+        requires different harmonic kernels at the same label, so some common cochain is
+        harmonic for one compatible operator and fails harmonicity for another.
       citations:
         hcp: 'Definitions 2.5–2.7 and Proposition 2.10'
       related: [public-classifier, hodge-laplacian]
@@ -343,9 +386,11 @@ glossary:
       group: semantics
       scope: paper-specific
       definition: >-
-        The presentation $x$ used for an observation with label $\alpha$, with $\pi(x)=\alpha$.
-        It fixes an operator $\Delta_x$ and thus a harmonic projection of the observed cochain
-        $b$.
+        The **hidden Hodge witness** is the private presentation that produced the observation
+        and determines its harmonic projection.
+      detail: >-
+        For presentation $x$ and label $\alpha$, the classifier satisfies $\pi(x)=\alpha$. It
+        fixes an operator $\Delta_x$ and thus a harmonic projection of the observed cochain $b$.
       citations:
         hcp: 'Definitions 2.1–2.4'
       related: [public-classifier, harmonic-cochain-problem, presentation]
@@ -353,10 +398,16 @@ glossary:
       term: 'Harmonic Cochain Problem'
       group: semantics
       scope: paper-specific
+      abbreviation: "HCP"
       definition: >-
-        Given a ciphertext and its public class, recover the vector obtained by projecting that ciphertext in the hidden model that generated it. Several hidden models can agree with those inputs and require different answers.
+        The **Harmonic Cochain Problem (HCP)** asks for the vector obtained by projecting a
+        ciphertext in the hidden model that generated it, given only the ciphertext and its
+        public class.
       detail: >-
-        The observation is $(\alpha,b)$ and the target for a fixed witness $x$ is $P_{\ker\Delta_x}b$. A success probability also needs a distribution on the generating choices.
+        Several hidden models can agree with those inputs and require different answers. The
+        observation is $(\alpha,b)$ and the target for a fixed witness $x$ is
+        $P_{\ker\Delta_x}b$. A success probability also needs a distribution on the generating
+        choices.
       see_in_paper: what-the-public-class-remembers
       citations:
         hcp: 'Definitions 2.1–2.4'
@@ -367,10 +418,11 @@ glossary:
       group: semantics
       scope: standard
       definition: >-
-        A map preserving Euclidean distances. An invertible cochain isometry preserves the
-        adjoints and carries each harmonic projection to the projection of the transported
-        vector. A cochain isomorphism can preserve cohomology while changing Euclidean
-        distances.
+        An **isometry** is a map that preserves Euclidean distances.
+      detail: >-
+        An invertible cochain isometry preserves the adjoints and carries each harmonic
+        projection to the projection of the transported vector. A cochain isomorphism can
+        preserve cohomology while changing Euclidean distances.
       citations:
         hcp: '§2.1, transport identities'
         construction: 'Theorem 3.3 and Proposition 3.5'
@@ -380,10 +432,12 @@ glossary:
       group: construction
       scope: paper-specific
       definition: >-
-        The integer matrix $B\in\mathbb Z^{m\times n}$ coupling $n$ information coordinates to
-        $m$ parity coordinates. Here $\delta_{1,B}(a,x,y)=y-Bx$ and $\delta_{0,B}(a)=(a,0,0)$.
-        With scalar stalks, standard integral coordinates, and the Euclidean metric fixed, $B$
-        determines the operator and lattice.
+        In Paper 1, the **coupling matrix** is the integer matrix $B\in\mathbb Z^{m\times n}$
+        linking $n$ information coordinates to $m$ parity coordinates.
+      detail: >-
+        Here $\delta_{1,B}(a,x,y)=y-Bx$ and $\delta_{0,B}(a)=(a,0,0)$. With scalar stalks,
+        standard integral coordinates, and the Euclidean metric fixed, $B$ determines the
+        operator and lattice.
       citations:
         construction: '§§3.1–3.2'
       related: [cochain-blocks, graph-basis]
@@ -392,9 +446,11 @@ glossary:
       group: construction
       scope: paper-specific
       definition: >-
-        The exact, information, and parity coordinates in $\mathbb R\oplus\mathbb
-        R^n\oplus\mathbb R^m$. A cochain $(a,x,y)$ is harmonic when $a=0$ and $y=Bx$. Here
-        “parity” names the determined coordinate block in integer or real arithmetic.
+        The **cochain blocks** are the exact, information, and parity coordinates in $\mathbb
+        R\oplus\mathbb R^n\oplus\mathbb R^m$.
+      detail: >-
+        A cochain $(a,x,y)$ is harmonic when $a=0$ and $y=Bx$. Here “parity” names the
+        determined coordinate block in integer or real arithmetic.
       citations:
         construction: '§3.2 and Proposition 3.1'
       related: [coupling-matrix, intrinsic-harmonic-lattice]
@@ -403,9 +459,11 @@ glossary:
       group: construction
       scope: paper-specific
       definition: >-
-        A pair $(a,u)$ specifying the exact and coexact terms $\delta_0a+\delta_1^*u$ added to
-        the harmonic vector. If $z$ is the message coefficient vector, the resulting cochain is
-        $(a,z-B^{\mathsf T}u,Bz+u)$.
+        A **Hodge opening** is a pair $(a,u)$ specifying the exact and coexact terms
+        $\delta_0a+\delta_1^*u$ added to the harmonic vector.
+      detail: >-
+        If $z$ is the message coefficient vector, the resulting cochain is $(a,z-B^{\mathsf
+        T}u,Bz+u)$.
       citations:
         primitives: '§1.1'
         construction: '§§3.1 and 3.4'
@@ -415,8 +473,11 @@ glossary:
       group: construction
       scope: paper-specific
       definition: >-
-        The intersection of the harmonic subspace with the integral cochains. In the coupled
-        family $\Lambda_B=\{(0,z,Bz):z\in\mathbb Z^n\}$ spans the full real harmonic space.
+        The **intrinsic harmonic lattice** is the intersection of the harmonic subspace with the
+        integral cochains.
+      detail: >-
+        In the coupled family $\Lambda_B=\{(0,z,Bz):z\in\mathbb Z^n\}$ spans the full real
+        harmonic space.
       citations:
         primitives: '§1.1'
         construction: 'Propositions 3.1–3.2'
@@ -426,9 +487,11 @@ glossary:
       group: construction
       scope: standard
       definition: >-
-        The discrete set of integer linear combinations of a linearly independent
-        set of vectors. Changing the basis can preserve the same lattice.
-        In Paper 1 different witnesses can select different lattices.
+        A **lattice** is the discrete set of integer linear combinations of a linearly
+        independent set of vectors.
+      detail: >-
+        Changing the basis can preserve the same lattice. In Paper 1 different witnesses can
+        select different lattices.
       citations:
         micciancio: '§1'
         construction: '§3.2'
@@ -438,9 +501,8 @@ glossary:
       group: construction
       scope: paper-specific
       definition: >-
-        The columns of $G_B=[0;I;B]$, generating the graph of $B$ over real coefficients and its
-        full intrinsic lattice over integer coefficients. The chart $g_B(z)=(0,z,Bz)$ is
-        inverted by taking the information coordinates.
+        The **graph basis** consists of the columns of $G_B=[0;I;B]$. They generate the graph of
+        $B$ over real coefficients and its full intrinsic lattice over integer coefficients.
       citations:
         construction: 'Propositions 3.1–3.2'
       related: [intrinsic-harmonic-lattice, gram-matrix]
@@ -449,9 +511,10 @@ glossary:
       group: construction
       scope: standard
       definition: >-
-        The matrix of pairwise inner products of the columns of a basis. Here $G_B^{\mathsf
-        T}G_B=I+B^{\mathsf T}B$ converts a coefficient error into a squared Euclidean
-        displacement on the graph.
+        The **Gram matrix** records pairwise inner products of the columns of a basis.
+      detail: >-
+        Here $G_B^{\mathsf T}G_B=I+B^{\mathsf T}B$ converts a coefficient error into a squared
+        Euclidean displacement on the graph.
       citations:
         construction: 'Proposition 3.1'
         cvp: 'Proposition 4.3'
@@ -461,9 +524,11 @@ glossary:
       group: construction
       scope: standard
       definition: >-
-        Linear equations for an orthogonal projection. They require the difference
-        between the target and projected point to be perpendicular to every basis
-        vector. In Paper 1 they determine the coordinates of the harmonic projection.
+        The **normal equations** are linear equations for an orthogonal projection.
+      detail: >-
+        They require the difference between the target and projected point to be perpendicular
+        to every basis vector. In Paper 1 they determine the coordinates of the harmonic
+        projection.
       citations:
         construction: '§3.4'
       related: [orthogonal-projection, gram-matrix]
@@ -472,9 +537,9 @@ glossary:
       group: construction
       scope: paper-specific
       definition: >-
-        The map $(a,x,y)\mapsto(a,x,y+(C-B)x)$ that gives a cochain isomorphism between the $B$
-        and $C$ presentations. It carries harmonic graph vectors to the new graph while
-        generally changing lengths.
+        A **shear** adds a linear function of one coordinate block to another while leaving the
+        first block fixed. In Paper 1 the map $(a,x,y)\mapsto(a,x,y+(C-B)x)$ gives a cochain
+        isomorphism between the $B$ and $C$ presentations.
       citations:
         construction: 'Theorem 3.3'
       related: [cochain-isomorphism, ciphertext-transport]
@@ -483,9 +548,11 @@ glossary:
       group: construction
       scope: paper-specific
       definition: >-
-        The map that preserves the message coefficient and Hodge opening coordinates when it
-        moves a ciphertext from the $B$ presentation to the $C$ presentation. Constructing it
-        requires access to the defining maps for both presentations.
+        **Ciphertext transport** uses a map that preserves the message coefficient and Hodge
+        opening coordinates when it moves a ciphertext from the $B$ presentation to the $C$
+        presentation.
+      detail: >-
+        Constructing it requires access to the defining maps for both presentations.
       citations:
         construction: 'Propositions 3.4–3.5'
       related: [shear, hodge-opening, homomorphic-encryption]
@@ -494,9 +561,11 @@ glossary:
       group: construction
       scope: standard
       definition: >-
-        A byte representation with a unique allowed string for each mathematical value. The
-        matrix and ciphertext codecs use distinct system-specified markers and reject redundant
-        representations. Exact recovery uses the operative matrix.
+        A **canonical encoding** is a byte representation with a unique allowed string for each
+        mathematical value.
+      detail: >-
+        The matrix and ciphertext codecs use distinct system-specified markers and reject
+        redundant representations. Exact recovery uses the operative matrix.
       citations:
         construction: '§3.4 and Proposition 3.6'
       related: [checked-decoder, versioned-public-instance]
@@ -505,10 +574,12 @@ glossary:
       group: construction
       scope: paper-specific
       definition: >-
-        A decoder that accepts only bytes belonging to the declared profile. The fresh-sign
-        decoder reconstructs the canonical ciphertext for the parsed mask and compares it with
-        the input. Acceptance guarantees well-formedness, with sender authentication a separate
-        property.
+        A **checked decoder** is a decoder that accepts only bytes belonging to the declared
+        profile.
+      detail: >-
+        The fresh-sign decoder reconstructs the canonical ciphertext for the parsed mask and
+        compares it with the input. Acceptance guarantees well-formedness, with sender
+        authentication a separate property.
       citations:
         construction: 'Proposition 3.8 and §3.8'
       related: [canonical-encoding, authentication]
@@ -517,9 +588,11 @@ glossary:
       group: construction
       scope: standard
       definition: >-
-        An equation setting the product of two affine expressions in field variables equal to a
-        third affine expression. Paper 1 uses these for products such as $B_{ij}u_i$, and uses
-        $e(e-1)=0$ for Boolean digits.
+        A **rank-one constraint** is an equation setting the product of two affine expressions
+        in field variables equal to a third affine expression.
+      detail: >-
+        Paper 1 uses these for products such as $B_{ij}u_i$, and uses $e(e-1)=0$ for Boolean
+        digits.
       citations:
         construction: '§3.5 and Proposition 3.7'
       related: [bounded-integer-lift]
@@ -528,10 +601,12 @@ glossary:
       group: construction
       scope: standard
       definition: >-
-        An integer in a declared range representing a wire value modulo the prime $p$. If $p>2K$
-        there is at most one representative in $[-K,K]$. Paper 1’s range gates ensure existence,
-        and its stronger bounds on $p$ ensure the lifted wires obey the integer ciphertext
-        equations.
+        A **bounded integer lift** is an integer in a declared range representing a wire value
+        modulo the prime $p$.
+      detail: >-
+        If $p>2K$ there is at most one representative in $[-K,K]$. Paper 1’s range gates ensure
+        existence, and its stronger bounds on $p$ ensure the lifted wires obey the integer
+        ciphertext equations.
       citations:
         construction: 'Proposition 3.7'
       related: [rank-one-constraint, canonical-encoding, prime-field]
@@ -540,9 +615,12 @@ glossary:
       group: construction
       scope: paper-specific
       definition: >-
-        The private tuple $(S,B,z,a,u,\rho,r)$ containing source and operative matrices, message
-        coefficients, Hodge opening, credential salt, and operator nonce. The dimensions,
-        bounds, and byte lengths in the program descriptor make the witness space finite.
+        The **bounded witness** is the private tuple $(S,B,z,a,u,\rho,r)$ containing source and
+        operative matrices, message coefficients, Hodge opening, credential salt, and operator
+        nonce.
+      detail: >-
+        The dimensions, bounds, and byte lengths in the program descriptor make the witness
+        space finite.
       citations:
         construction: '§3.6'
         commitment: '§3.9'
@@ -552,10 +630,12 @@ glossary:
       group: construction
       scope: paper-specific
       definition: >-
-        The specialization with a public integer matrix $A$ satisfying $A^{\mathsf T}A=dI$ for
-        $d>0$, a public exact coordinate, and a uniform secret sign key $k\in\{-1,1\}^n$ sampled
-        independently for each payload. Its operative matrix is $C_k=A\operatorname{diag}(k)$.
-        The scale $d$ is the squared length of each column of $A$.
+        Paper 1’s **fresh-sign profile** uses a public integer matrix $A$ satisfying $A^{\mathsf
+        T}A=dI$ with $d>0$, a public exact coordinate, and a uniform secret sign key sampled
+        independently for each payload.
+      detail: >-
+        Its operative matrix is $C_k=A\operatorname{diag}(k)$. The scale $d$ is the squared
+        length of each column of $A$.
       citations:
         construction: '§3.7'
       related: [coupling-matrix, sign-mask, one-time-pad]
@@ -564,8 +644,10 @@ glossary:
       group: construction
       scope: paper-specific
       definition: >-
-        The product $\tau=k\odot s$ of key signs and message signs, multiplying corresponding
-        entries. With parameters fixed the ciphertext is a reversible encoding of $\tau$ as
+        The **sign mask** is the product $\tau=k\odot s$ of key signs and message signs,
+        multiplying corresponding entries.
+      detail: >-
+        With parameters fixed the ciphertext is a reversible encoding of $\tau$ as
         $(a,0,(d+1)A\tau)$.
       citations:
         construction: '§3.7 and Equation (3)'
@@ -575,7 +657,9 @@ glossary:
       group: construction
       scope: paper-specific
       definition: >-
-        The concrete data used to describe a cochain model and perform its Hodge calculation.
+        A **presentation** consists of the concrete data used to describe a cochain model and
+        perform its Hodge calculation.
+      detail: >-
         The coupled presentation comprises cellular maps, inner products, and compatible
         integral stalk lattices, determined by $B$ within the fixed profile.
       citations:
@@ -587,10 +671,12 @@ glossary:
       group: construction
       scope: standard
       definition: >-
-        The integers modulo a prime $p$, denoted $\mathbb F_p$, with addition and multiplication
-        modulo $p$. Every nonzero residue has a multiplicative inverse. Paper 1 imposes wire
-        ranges and size conditions so valid ciphertext equations over $\mathbb F_p$ translate to
-        integer equations.
+        A **prime field** consists of the integers modulo a prime $p$, denoted $\mathbb F_p$,
+        with addition and multiplication modulo $p$.
+      detail: >-
+        Every nonzero residue has a multiplicative inverse. Paper 1 imposes wire ranges and size
+        conditions so valid ciphertext equations over $\mathbb F_p$ translate to integer
+        equations.
       citations:
         construction: '§3.5 and Proposition 3.7'
       related: [rank-one-constraint, bounded-integer-lift]
@@ -599,10 +685,11 @@ glossary:
       group: privacy
       scope: standard
       definition: >-
-        A shared-key scheme that masks each plaintext bit with one independent uniform secret
-        bit used once. Under a fresh key, each mask is equally likely for every fixed plaintext.
-        Changing from bits to signs expresses the same masking operation as coordinatewise
-        multiplication.
+        A **one-time pad** is a shared-key scheme that masks each plaintext bit with one
+        independent uniform secret bit used once.
+      detail: >-
+        Under a fresh key, each mask is equally likely for every fixed plaintext. Changing from
+        bits to signs expresses the same masking operation as coordinatewise multiplication.
       citations:
         shannon: '§10'
         construction: '§§3.7–3.8'
@@ -612,8 +699,10 @@ glossary:
       group: privacy
       scope: paper-specific
       definition: >-
-        The set of key–message pairs producing one ciphertext with public parameters fixed. In
-        the fresh-sign family the ciphertext fixes one mask, so each of the $2^n$ keys
+        A **ciphertext fiber** is the set of key–message pairs producing one ciphertext with
+        public parameters fixed.
+      detail: >-
+        In the fresh-sign family the ciphertext fixes one mask, so each of the $2^n$ keys
         determines a different candidate message. Uniform independent key and message draws give
         all these candidates equal probability conditioned on the ciphertext.
       citations:
@@ -624,9 +713,11 @@ glossary:
       group: privacy
       scope: standard
       definition: >-
-        Assurance that ciphertext comes from an authorized sender, with a corresponding
-        integrity guarantee against unauthorized changes. Checking valid syntax or a publicly
-        recomputable hash provides only the respective format or digest property.
+        **Authentication** is assurance that ciphertext comes from an authorized sender, with a
+        corresponding integrity guarantee against unauthorized changes.
+      detail: >-
+        Checking valid syntax or a publicly recomputable hash provides only the respective
+        format or digest property.
       citations:
         construction: '§3.8'
         commitment: 'Proposition 3.11 and discussion'
@@ -636,9 +727,11 @@ glossary:
       group: privacy
       scope: paper-specific
       definition: >-
-        A secret 32-byte value sampled independently and uniformly in the one-use game. It is
-        part of the operator commitment preimage and is distinct from the source credential salt
-        $\rho$.
+        The **operator nonce** is a secret 32-byte value sampled independently and uniformly in
+        the one-use game.
+      detail: >-
+        It is part of the operator commitment preimage and is distinct from the source
+        credential salt $\rho$.
       citations:
         commitment: '§3.9'
         oracle: '§3.10'
@@ -648,10 +741,12 @@ glossary:
       group: privacy
       scope: paper-specific
       definition: >-
-        The hash of a tagged, unambiguously framed pair of canonical operator bytes and the
-        operator nonce. Two distinct canonical preimages with the same digest constitute a
-        collision. Hiding the operator is a separate property studied in the chosen-operator
-        test and the one-use oracle game.
+        The **operator commitment** is the hash of a tagged, unambiguously framed pair of
+        canonical operator bytes and the operator nonce.
+      detail: >-
+        Two distinct canonical preimages with the same digest constitute a collision. Hiding the
+        operator is a separate property studied in the chosen-operator test and the one-use
+        oracle game.
       citations:
         commitment: 'Proposition 3.11 and Theorem 3.12'
         oracle: 'Theorem 3.13'
@@ -661,9 +756,10 @@ glossary:
       group: privacy
       scope: paper-specific
       definition: >-
-        The tagged tuple containing the source credential digest, the operator commitment, and
-        the ciphertext digest. The experiment releases this tuple together with the full
-        ciphertext bytes.
+        The **versioned public instance** is the tagged tuple containing the source credential
+        digest, the operator commitment, and the ciphertext digest.
+      detail: >-
+        The experiment releases this tuple together with the full ciphertext bytes.
       citations:
         commitment: '§3.9, Equation (4)'
         oracle: '§3.10'
@@ -673,10 +769,11 @@ glossary:
       group: privacy
       scope: standard
       definition: >-
-        An ideal shared function returning an independent uniform response to each new input and
-        repeating that response for the same input later. Paper 1’s game has 32-byte answers, an
-        empty initial cache, and adaptive queries after release. The random-oracle model is
-        abbreviated ROM.
+        A **random oracle** is an ideal shared function that returns an independent uniform
+        response to each new input and repeats that response for the same input later.
+      detail: >-
+        Paper 1’s game has 32-byte answers, an empty initial cache, and adaptive queries after
+        release. The random-oracle model is abbreviated ROM.
       citations:
         rom: 'Abstract'
         oracle: '§3.10 and Theorem 3.13'
@@ -686,8 +783,10 @@ glossary:
       group: privacy
       scope: paper-specific
       definition: >-
-        The maximum $Q$ postrelease byte-oracle calls a decoder can make on any path. Two
-        additional constructor digest calls give the error term $(Q+2)2^{-256}$. The budget
+        The **byte-query budget** is the limit $Q$ on the number of post-release byte-oracle
+        calls a decoder can make on any path.
+      detail: >-
+        Two additional constructor digest calls give the error term $(Q+2)2^{-256}$. The budget
         counts byte-oracle calls only, with CVP calls uncharged.
       citations:
         oracle: 'Theorem 3.13'
@@ -698,9 +797,12 @@ glossary:
       group: privacy
       scope: paper-specific
       definition: >-
-        The game fixes two messages before sampling a fair bit and encrypting the selected
-        message with a fresh key and nonce. The public guess’s success differs from $1/2$ by at
-        most $(Q+2)2^{-256}$ in the stated oracle model.
+        The **fixed-pair indistinguishability** game tests whether an observer can tell which of
+        two fixed messages was encrypted after an experiment selects one by a fair bit and uses
+        a fresh key and nonce.
+      detail: >-
+        The public guess’s success differs from $1/2$ by at most $(Q+2)2^{-256}$ in the stated
+        oracle model.
       citations:
         oracle: 'Theorem 3.14'
       related: [random-oracle, byte-query-budget, operative-recovery]
@@ -709,9 +811,12 @@ glossary:
       group: privacy
       scope: paper-specific
       definition: >-
-        A revealed function value of the uniformly drawn hidden state. Optimal complete-target
-        guessing picks the most frequent target in each disclosure fiber. For the fresh-sign
-        ciphertext, revealing $r$ distinct key signs gives exact success $2^{r-n}$.
+        A **finite disclosure** reveals the value of a function of a hidden state drawn
+        uniformly from a finite set.
+      detail: >-
+        Optimal complete-target guessing picks the most frequent target in each disclosure
+        fiber. For the fresh-sign ciphertext, revealing $r$ distinct key signs gives exact
+        success $2^{r-n}$.
       citations:
         cvp: 'Proposition 4.12'
         oracle: 'Corollary 3.15'
@@ -721,9 +826,10 @@ glossary:
       group: privacy
       scope: standard
       definition: >-
-        Encryption in which anyone can encrypt with a published key, while the
-        recipient decrypts with a corresponding secret key. The paper’s fresh-sign
-        example assumes the sender and recipient already share a secret.
+        In **public-key encryption**, anyone can encrypt with a published key, while the
+        recipient decrypts with a corresponding secret key.
+      detail: >-
+        The paper’s fresh-sign example assumes the sender and recipient already share a secret.
       citations:
         regev: '§1'
         construction: 'Fresh-sign profile'
@@ -733,9 +839,10 @@ glossary:
       group: privacy
       scope: standard
       definition: >-
-        Cryptography designed to resist adversaries with quantum computers as well
-        as classical ones. Security depends on the particular construction,
-        parameters, and assumptions.
+        **Post-quantum cryptography** aims to resist adversaries with quantum computers as well
+        as classical ones.
+      detail: >-
+        Security depends on the particular construction, parameters, and assumptions.
       citations:
         nist-pqc: 'Abstract and §1'
       related: [learning-with-errors, worst-case-and-average-case]
@@ -743,8 +850,11 @@ glossary:
       term: 'Learning with Errors'
       group: privacy
       scope: standard
+      abbreviation: "LWE"
       definition: >-
-        LWE asks for a secret given modular linear equations with independently sampled errors.
+        **Learning with Errors (LWE)** asks for a secret given modular linear equations with
+        independently sampled errors.
+      detail: >-
         Regev relates specified LWE distributions to worst-case lattice problems and uses LWE
         for public-key encryption. The residual in Paper 1 belongs to a specific orthogonal
         complement.
@@ -757,10 +867,11 @@ glossary:
       group: privacy
       scope: standard
       definition: >-
-        Encryption that supports evaluating functions on ciphertexts so decryption gives the
-        function of the underlying plaintexts. Fully homomorphic encryption supports general
-        circuits. Paper 1’s coefficient-preserving transport changes a ciphertext’s
-        presentation.
+        **Homomorphic encryption** permits evaluating functions on ciphertexts so that the
+        decrypted result equals the function applied to the plaintexts.
+      detail: >-
+        Fully homomorphic encryption supports general circuits. Paper 1’s coefficient-preserving
+        transport changes a ciphertext’s presentation.
       citations:
         gentry: 'Abstract'
         construction: 'Propositions 3.4–3.5'
@@ -770,10 +881,11 @@ glossary:
       group: privacy
       scope: standard
       definition: >-
-        The ciphertext gives no probabilistic information about the plaintext: observing it
-        leaves the prior message distribution unchanged. The ciphertext-only fresh-sign view has
-        this property with independent uniform secret signs. The additional committed view is
-        analyzed in a separate bounded-query experiment.
+        **Perfect secrecy** means observing the ciphertext leaves the prior distribution of the
+        plaintext unchanged.
+      detail: >-
+        The ciphertext-only fresh-sign view has this property with independent uniform secret
+        signs. The additional committed view is analyzed in a separate bounded-query experiment.
       citations:
         shannon: '§10'
         construction: '§§3.7–3.8'
@@ -783,11 +895,14 @@ glossary:
       term: 'Commitment Binding and Hiding'
       group: privacy
       scope: standard
+      defined_terms: [commitment binding, hiding]
       definition: >-
-        Binding concerns whether an accepted commitment can open to two different values. Hiding
-        concerns whether the commitment reveals its value before opening. The paper obtains a
-        collision implication for conflicting openings and analyzes operator hiding under a
-        separate game.
+        **Commitment binding** concerns whether an accepted commitment can be opened to two
+        different values. **Hiding** concerns what the commitment reveals about its value before
+        opening.
+      detail: >-
+        The paper obtains a collision implication for conflicting openings and analyzes operator
+        hiding under a separate game.
       citations:
         commitment: 'Proposition 3.11 and Theorem 3.12'
         oracle: 'Theorem 3.13'
@@ -797,10 +912,12 @@ glossary:
       group: privacy
       scope: standard
       definition: >-
-        Using different tags to distinguish otherwise similar byte inputs used for different
-        purposes. Paper 1 separates operator openings, source credentials, and matrix and
-        ciphertext encodings. Framing also marks field boundaries so the intended inputs can be
-        uniquely parsed.
+        **Domain separation** uses different tags to distinguish otherwise similar byte inputs
+        used for different purposes.
+      detail: >-
+        Paper 1 separates operator openings, source credentials, and matrix and ciphertext
+        encodings. Framing also marks field boundaries so the intended inputs can be uniquely
+        parsed.
       citations:
         construction: '§§3.4 and 3.6'
         commitment: '§3.9'
@@ -809,11 +926,14 @@ glossary:
       term: 'Closest Vector Problem'
       group: complexity
       scope: standard
+      abbreviation: "CVP"
       definition: >-
-        CVP asks for a closest lattice point given a lattice basis and a target in Euclidean
-        space. Orthogonal projection solves the continuous subspace problem and gives the
-        discrete answer if the projection belongs to the lattice, as it does for operative
-        ciphertexts here.
+        The **closest vector problem (CVP)** asks for a closest lattice point given a lattice
+        basis and a target in Euclidean space.
+      detail: >-
+        Orthogonal projection solves the continuous subspace problem and gives the discrete
+        answer if the projection belongs to the lattice, as it does for operative ciphertexts
+        here.
       citations:
         micciancio: '§1'
         cvp: '§4.1 and Proposition 4.2'
@@ -823,9 +943,11 @@ glossary:
       group: complexity
       scope: standard
       definition: >-
-        An ideal callable solver that takes a basis and target and returns one lattice
-        minimizer, using a fixed choice if several exist. Both Paper 1 decoders can call the
-        same solver fixed independently of the challenge and the byte random oracle.
+        A **closest-vector oracle** is an ideal solver that takes a basis and target and returns
+        one lattice minimizer, using a fixed choice if several exist.
+      detail: >-
+        Both Paper 1 decoders can call the same solver fixed independently of the challenge and
+        the byte random oracle.
       citations:
         cvp: '§§4.1 and 4.5, Theorem 4.13'
       related: [closest-vector-problem, byte-query-budget]
@@ -833,10 +955,14 @@ glossary:
       term: 'Residual and Closest-Point Gap'
       group: complexity
       scope: paper-specific
+      defined_terms: [residual, closest-point gap]
       definition: >-
-        The residual is a ciphertext minus its harmonic projection. Every compatible fresh-sign
-        lattice has the same minimum squared distance $a^2+d(d+1)n$. For $n>0$ the next distinct
-        squared distance within each lattice is exactly $d+1$ higher.
+        The **residual** is the ciphertext vector minus its harmonic projection. The
+        **closest-point gap** is the difference between the smallest and the next distinct
+        squared distances from a target to points in the same lattice.
+      detail: >-
+        For $n>0$ the gap in each fresh-sign lattice in Paper 1 is $d+1$. Every compatible
+        fresh-sign lattice has the same minimum squared distance $a^2+d(d+1)n$.
       citations:
         cvp: 'Propositions 4.3 and 4.11'
       related: [hodge-opening, gram-matrix, closest-vector-problem]
@@ -845,10 +971,12 @@ glossary:
       group: complexity
       scope: paper-specific
       definition: >-
-        Returning the harmonic cochain selected by the sampled witness, or equivalently here the
-        entire original fresh-sign message for positive scale. With only the ciphertext and
-        public class the optimum is $2^{-n}$ for uniform independent draws. With the generating
-        basis the decoder succeeds with probability one.
+        In Paper 1, **operative recovery** returns the harmonic cochain selected by the sampled
+        witness.
+      detail: >-
+        At positive scale this is equivalent to returning the entire original fresh-sign
+        message. With only the ciphertext and public class the optimum is $2^{-n}$ for uniform
+        independent draws. With the generating basis the decoder succeeds with probability one.
       citations:
         hcp: 'Definitions 2.3–2.4'
         cvp: 'Propositions 4.10–4.12 and Theorem 4.13'
@@ -858,10 +986,11 @@ glossary:
       group: complexity
       scope: standard
       definition: >-
-        A transformation or oracle algorithm that solves one problem using a solver for another
-        with overhead polynomial in input bit length. Paper 1 reduces full-column-rank rational
-        CVP search to nearest-point search in one constructed coupled harmonic lattice whose
-        basis is supplied.
+        A **polynomial-time reduction** is a transformation or oracle algorithm that solves one
+        problem using a solver for another with overhead polynomial in input bit length.
+      detail: >-
+        Paper 1 reduces full-column-rank rational CVP search to nearest-point search in one
+        constructed coupled harmonic lattice whose basis is supplied.
       citations:
         karp: '§2'
         cvp: 'Proposition 4.4'
@@ -871,11 +1000,13 @@ glossary:
       group: complexity
       scope: standard
       definition: >-
-        A decision problem is NP-complete if yes answers have polynomial-time verifiable
-        certificates and every problem in NP reduces to it in polynomial time. The paper proves
-        this for a threshold problem with integer parity targets and the integer coupling
-        supplied as variable input. For a supplied fresh-sign basis, CVP reduces to independent
-        rounding.
+        **NP-completeness** is the property of a decision problem whose yes answers have
+        polynomial-time verifiable certificates and to which every problem in NP reduces in
+        polynomial time.
+      detail: >-
+        The paper proves this for a threshold problem with integer parity targets and the
+        integer coupling supplied as variable input. For a supplied fresh-sign basis, CVP
+        reduces to independent rounding.
       citations:
         karp: '§2'
         cvp: '§4.4 and Corollary 4.5'
@@ -885,9 +1016,10 @@ glossary:
       group: complexity
       scope: standard
       definition: >-
-        Given binary-encoded integer weights and an integer target, decide whether some subset
-        of weights sums to the target. Paper 1 reduces this problem to its parity-target
-        threshold decision problem.
+        **Subset Sum** asks whether some subset of the given binary-encoded integer weights sums
+        to the given integer target.
+      detail: >-
+        Paper 1 reduces this problem to its parity-target threshold decision problem.
       citations:
         karp: 'problem 18, KNAPSACK'
         micciancio: '§3'
@@ -898,8 +1030,10 @@ glossary:
       group: complexity
       scope: paper-specific
       definition: >-
-        A table mapping selected manuscript claims to their Lean declarations and premises. The
-        complexity row distinguishes checked binary reduction and verifier facts from the
+        The **statement–Lean correspondence** is a table mapping selected manuscript claims to
+        their Lean declarations and premises.
+      detail: >-
+        The complexity row distinguishes checked binary reduction and verifier facts from the
         machine-realization premises of a class-level theorem.
       citations:
         appendix: 'Appendix A.1, entry P1-N09 (decision)'
@@ -910,7 +1044,9 @@ glossary:
       group: complexity
       scope: standard
       definition: >-
-        An inspection of the axioms a formal theorem relies on, including through dependencies.
+        An **axiom audit** is an inspection of the axioms a formal theorem relies on, including
+        through dependencies.
+      detail: >-
         Paper 1 records an audit of the historical Palomar selection at its own pin. Whether a
         Lean theorem captures the intended informal claim is a separate question.
       citations:
@@ -922,11 +1058,13 @@ glossary:
       term: 'Worst Case and Average Case'
       group: complexity
       scope: standard
+      defined_terms: [worst-case, average-case]
       definition: >-
-        A worst-case result concerns the hardest inputs at a given size. An average-case result
-        concerns inputs drawn from a specified distribution. Paper 1 gives worst-case hardness
-        for the supplied-matrix parity decision problem and a separate recovery comparison for
-        its sampled fresh-sign inputs.
+        A **worst-case** result concerns the hardest inputs at a given size. An **average-case**
+        result concerns inputs drawn from a specified distribution.
+      detail: >-
+        Paper 1 gives worst-case hardness for the supplied-matrix parity decision problem and a
+        separate recovery comparison for its sampled fresh-sign inputs.
       citations:
         cvp: 'Corollary 4.5 and Theorem 4.13'
         regev: '§1'

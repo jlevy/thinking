@@ -36,14 +36,14 @@ Paper 1 keeps a coarse description of the encryption model public and uses a pri
 witness to select the geometry of decryption.
 The sender writes a message along directions from that geometry and adds an opening in
 perpendicular directions.
-The recipient applies a [Hodge projection](glossary.md#hodge-projection), keeping the
+The recipient uses a **[Hodge projection](glossary.md#hodge-projection)** to keep the
 part of the ciphertext along those directions.
 Projection removes the opening exactly, regardless of its size in the real-valued
 construction. An observer given the public description can face several geometries and
 several plausible answers for the same ciphertext.
-The **[Harmonic Cochain Problem](glossary.md#harmonic-cochain-problem)** asks for the
-result of projecting the ciphertext in the generating model, given only the ciphertext
-and that public description.[^cite-intro]
+The **[Harmonic Cochain Problem (HCP)](glossary.md#harmonic-cochain-problem)** asks for
+the result of projecting the ciphertext in the generating model, given only the
+ciphertext and that public description.[^cite-intro]
 
 > **Worked example. One ciphertext, two possible messages.** Put a dot at $(0,2)$ and
 > draw the lines $y=x$ and $y=-x$. The nearest point on the first line is $(1,1)$. On
@@ -113,8 +113,9 @@ Even a solver that returns the exact closest point for each supplied basis leave
 observer with the question of which basis generated the ciphertext.[^cite-ggh]
 
 Ajtai and Dwork tied security of a public-key construction to a worst-case lattice
-problem. Regev’s [Learning with Errors](glossary.md#learning-with-errors) gives an
-observer modular equations with small sampled errors and asks them to learn a hidden
+problem.
+Regev’s **[Learning with Errors (LWE)](glossary.md#learning-with-errors)** gives
+an observer modular equations with small sampled errors and asks them to learn a hidden
 vector. An efficient solver for the specified sample distribution would give a quantum
 algorithm for certain worst-case lattice problems.
 Regev also built a classical public-key encryption scheme on LWE. The reduction matters
@@ -215,7 +216,7 @@ representatives.[^cite-primitives-2]
 
 The paper also fixes inner products.
 They let us choose one particular representative by orthogonality.
-Write $D^*$ for the [adjoint](glossary.md#adjoint), defined by
+Write $D^*$ for the **[adjoint](glossary.md#adjoint)**, defined by
 $\langle Dv,w\rangle=\langle v,D^*w\rangle$ and given by the transpose in standard
 Euclidean coordinates.
 The degree-one **[Hodge Laplacian](glossary.md#hodge-laplacian)** satisfies
@@ -315,8 +316,8 @@ gives $v=-1$. In both cases the coexact opening is $u=1$.[^cite-bytes]
 A **[presentation](glossary.md#presentation)** specifies the maps, metric, and integer
 coordinates that make this calculation possible.
 The sender’s presentation is the hidden **[witness](glossary.md#hidden-hodge-witness)**.
-The [public classifier](glossary.md#public-classifier) $\pi$ assigns it a label $\alpha$
-from the answers to a declared collection of tests.
+The **[public classifier](glossary.md#public-classifier)** $\pi$ assigns it a label
+$\alpha$ from the answers to a declared collection of tests.
 Here a test asks whether cohomology in a given degree is nonzero.
 For this family $\delta_0$ is injective, $\delta_1$ is surjective, and $H^1$ has
 dimension $n$. At fixed dimensions every $B$ therefore passes exactly the same tests.
@@ -333,9 +334,8 @@ assign different harmonic projections to a *fixed* public vector.
 Adding a public test that asks whether that particular vector is harmonic would require
 a different invariance argument and could distinguish the two.[^cite-helfer]
 
-The **Harmonic Cochain Problem** (HCP) gives the observer $(\alpha,b)$ and asks for
-$P_Bb$ for the witness actually used.
-Different operators can give identical answers.
+In HCP the observer sees $(\alpha,b)$ and must recover $P_Bb$ for the witness actually
+used. Different operators can give identical answers.
 For instance, $\Delta$ and $2\Delta$ have the same kernel and projector.
 The two lines in Figure 1 have different kernels and different projections of this very
 $b$. The same public input therefore requires incompatible answers under these two
@@ -491,7 +491,7 @@ signs.[^cite-reuse]
 
 ### The Closest Point Depends on Which Lattice You Supply
 
-The **[closest vector problem](glossary.md#closest-vector-problem)** (CVP) asks for a
+The **[closest vector problem (CVP)](glossary.md#closest-vector-problem)** asks for a
 nearest point of a specified discrete lattice to a given target.
 An oracle for CVP takes a lattice basis *and* a target as inputs.
 For any real $b$, let $g_B(v)=P_Bb$. The residual $b-P_Bb$ is perpendicular to the
