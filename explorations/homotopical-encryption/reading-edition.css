@@ -176,20 +176,29 @@
   text-transform: uppercase;
 }
 
-.kpress-prose > h1:first-child + p:has(a[href$="/papers/paper1/main.pdf"]) {
-  color: var(--kpress-doc-muted);
+.kpress-prose > .edition-front {
+  color: var(--kpress-doc-text);
   font-family: var(--kpress-font-sans);
-  font-size: calc(var(--edition-sans-base) * 0.95);
-  line-height: 1.4;
-  margin-block: 0.8rem 1.35rem;
+  font-size: var(--edition-sans-base);
+  font-weight: 410;
+  line-height: 1.45;
+  margin-block: 2.25rem 2.2rem;
+}
+
+.kpress-prose > .edition-front p {
+  margin-block: 0;
   text-align: center;
 }
 
-.kpress-prose > h1:first-child + p:has(a[href$="/papers/paper1/main.pdf"]) em {
-  font-style: normal;
+.kpress-prose > .edition-front p + p {
+  margin-block-start: clamp(0.75rem, 2vw, 1.6rem);
 }
 
-.kpress-prose > h1:first-child + p:has(a[href$="/papers/paper1/main.pdf"]) a {
+.kpress-prose > .edition-front strong {
+  font-weight: 680;
+}
+
+.kpress-prose > .edition-front a {
   display: inline-block;
   max-inline-size: 100%;
   hyphens: none;
@@ -203,9 +212,9 @@
   text-align: center;
 }
 
-.kpress-prose > h3,
 .kpress-prose > h4 {
   font-family: var(--kpress-font-sans);
+  font-size: var(--edition-caption-size);
   font-variant-caps: normal;
   font-weight: 680;
   letter-spacing: normal;
@@ -213,15 +222,6 @@
   text-transform: none;
 }
 
-.kpress-prose > h3 {
-  font-size: var(--edition-sans-base);
-}
-
-.kpress-prose > h4 {
-  font-size: var(--edition-caption-size);
-}
-
-.kpress-prose > h2 + h3,
 .kpress-prose > h3 + h4 {
   margin-block-start: 0;
 }
@@ -825,7 +825,7 @@
 
     .kpress-doc-layout.kpress-content-with-toc > .kpress-toc {
       justify-self: end;
-      inline-size: min(15rem, calc(100% - 0.75rem));
+      inline-size: min(22rem, calc(100% - 0.75rem));
       min-inline-size: 0;
       margin-inline-end: 0.75rem;
     }
@@ -845,6 +845,10 @@
     margin-block-start: 0;
   }
 
+  .kpress-prose > h3 {
+    line-height: 1.15;
+  }
+
   .kpress-prose h2 {
     line-height: 1.15;
     margin-block: calc(var(--kpress-font-size-base) * 2.7) 1.7rem;
@@ -853,7 +857,7 @@
 
 @media print {
   :root {
-    --kpress-print-page-margin: 0.76in 0.83in 0.75in;
+    --kpress-print-page-margin: 0.76in 1.25in 0.75in;
   }
 
   :root,
@@ -881,13 +885,22 @@
   }
 
   .kpress-prose h2 {
+    font-size: 16.2pt;
+    line-height: 1.15;
     margin-block: calc(var(--kpress-font-size-base) * 2.8) 1.3rem;
   }
 
-  .kpress figure.kpress-figure > figcaption,
-  .kpress-prose > h1:first-child + p:has(a[href$="/papers/paper1/main.pdf"]) {
+  .kpress figure.kpress-figure > figcaption {
     color: var(--kpress-doc-text);
     line-height: 1.32;
+  }
+
+  .kpress-prose > .edition-front {
+    margin-block-start: 2rem;
+  }
+
+  .kpress-prose > .edition-front p + p {
+    margin-block-start: 0.85rem;
   }
 
   .kpress .kpress-prose a:is([href^="https://"], [href^="http://"]) {

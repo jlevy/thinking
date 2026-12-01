@@ -74,7 +74,7 @@ async (licenses) => {
     link.setAttribute("href", source.getAttribute("href"));
     link.textContent = source.textContent;
   }
-  document.querySelector(".kpress-prose > h1 + p").after(contents);
+  document.querySelector(".kpress-prose > .edition-front").after(contents);
 
   for (const node of document.querySelectorAll(
     "script, .kpress-site-header, [data-kpress-widget], [data-kpress-toc], " +

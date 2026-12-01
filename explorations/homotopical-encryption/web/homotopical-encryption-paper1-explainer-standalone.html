@@ -5788,20 +5788,29 @@ body {
   text-transform: uppercase;
 }
 
-.kpress-prose > h1:first-child + p:has(a[href$="/papers/paper1/main.pdf"]) {
-  color: var(--kpress-doc-muted);
+.kpress-prose > .edition-front {
+  color: var(--kpress-doc-text);
   font-family: var(--kpress-font-sans);
-  font-size: calc(var(--edition-sans-base) * 0.95);
-  line-height: 1.4;
-  margin-block: 0.8rem 1.35rem;
+  font-size: var(--edition-sans-base);
+  font-weight: 410;
+  line-height: 1.45;
+  margin-block: 2.25rem 2.2rem;
+}
+
+.kpress-prose > .edition-front p {
+  margin-block: 0;
   text-align: center;
 }
 
-.kpress-prose > h1:first-child + p:has(a[href$="/papers/paper1/main.pdf"]) em {
-  font-style: normal;
+.kpress-prose > .edition-front p + p {
+  margin-block-start: clamp(0.75rem, 2vw, 1.6rem);
 }
 
-.kpress-prose > h1:first-child + p:has(a[href$="/papers/paper1/main.pdf"]) a {
+.kpress-prose > .edition-front strong {
+  font-weight: 680;
+}
+
+.kpress-prose > .edition-front a {
   display: inline-block;
   max-inline-size: 100%;
   hyphens: none;
@@ -5815,9 +5824,9 @@ body {
   text-align: center;
 }
 
-.kpress-prose > h3,
 .kpress-prose > h4 {
   font-family: var(--kpress-font-sans);
+  font-size: var(--edition-caption-size);
   font-variant-caps: normal;
   font-weight: 680;
   letter-spacing: normal;
@@ -5825,15 +5834,6 @@ body {
   text-transform: none;
 }
 
-.kpress-prose > h3 {
-  font-size: var(--edition-sans-base);
-}
-
-.kpress-prose > h4 {
-  font-size: var(--edition-caption-size);
-}
-
-.kpress-prose > h2 + h3,
 .kpress-prose > h3 + h4 {
   margin-block-start: 0;
 }
@@ -6437,7 +6437,7 @@ body {
 
     .kpress-doc-layout.kpress-content-with-toc > .kpress-toc {
       justify-self: end;
-      inline-size: min(15rem, calc(100% - 0.75rem));
+      inline-size: min(22rem, calc(100% - 0.75rem));
       min-inline-size: 0;
       margin-inline-end: 0.75rem;
     }
@@ -6457,6 +6457,10 @@ body {
     margin-block-start: 0;
   }
 
+  .kpress-prose > h3 {
+    line-height: 1.15;
+  }
+
   .kpress-prose h2 {
     line-height: 1.15;
     margin-block: calc(var(--kpress-font-size-base) * 2.7) 1.7rem;
@@ -6465,7 +6469,7 @@ body {
 
 @media print {
   :root {
-    --kpress-print-page-margin: 0.76in 0.83in 0.75in;
+    --kpress-print-page-margin: 0.76in 1.25in 0.75in;
   }
 
   :root,
@@ -6493,13 +6497,22 @@ body {
   }
 
   .kpress-prose h2 {
+    font-size: 16.2pt;
+    line-height: 1.15;
     margin-block: calc(var(--kpress-font-size-base) * 2.8) 1.3rem;
   }
 
-  .kpress figure.kpress-figure > figcaption,
-  .kpress-prose > h1:first-child + p:has(a[href$="/papers/paper1/main.pdf"]) {
+  .kpress figure.kpress-figure > figcaption {
     color: var(--kpress-doc-text);
     line-height: 1.32;
+  }
+
+  .kpress-prose > .edition-front {
+    margin-block-start: 2rem;
+  }
+
+  .kpress-prose > .edition-front p + p {
+    margin-block-start: 0.85rem;
   }
 
   .kpress .kpress-prose a:is([href^="https://"], [href^="http://"]) {
@@ -6606,10 +6619,14 @@ body.kpress-frame { transform: none; }
   </symbol>
 </svg>
 <article class="kpress kpress-doc kpress-print-surface" data-kpress-profile="document" data-kpress-fonts="custom" data-kpress-card="off" data-kpress-table-wide-min-columns="6" data-kpress-table-wide-min-row-chars="100" aria-label="How Homotopical Encryption Hides a Hodge Projection"><div class="kpress-doc-layout kpress-content-with-toc"><div class="kpress-prose kpress-long-text"><h1 id="how-homotopical-encryption-hides-a-hodge-projection">How Homotopical Encryption Hides a Hodge Projection</h1>
-<p><em>An explainer for Paper 1 of Chloe van der Vlugt’s Homotopical Encryption.
-Explainer v0.1.1. Researched and updated November 30, 2026, Pacific time, against
-revision <strong>eac922d4</strong>.</em><br>
-<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf" target="_blank" rel="noopener noreferrer">Original paper (PDF)</a> · <a href="https://github.com/what-social-construct/homotopical-encrypt" target="_blank" rel="noopener noreferrer">Author’s GitHub repository</a> </p><details class="portable-contents"><summary>Contents</summary><nav aria-label="Table of contents"><ul><li><a href="#motivation-and-main-result">Motivation and Main Result</a></li><li><a href="#background-and-prior-work">Background and Prior Work</a><ul><li><a href="#what-an-encryption-scheme-has-to-show">What an Encryption Scheme Has to Show</a></li><li><a href="#how-cryptography-uses-algebra">How Cryptography Uses Algebra</a></li><li><a href="#what-homotopy-contributes">What Homotopy Contributes</a></li></ul></li><li><a href="#the-construction">The Construction</a><ul><li><a href="#a-cochain-as-a-list-of-measurements">A Cochain as a List of Measurements</a></li><li><a href="#how-a-matrix-selects-the-hidden-lattice">How a Matrix Selects the Hidden Lattice</a></li><li><a href="#what-the-public-class-remembers">What the Public Class Remembers</a></li><li><a href="#two-ways-to-change-presentation">Two Ways to Change Presentation</a></li><li><a href="#from-real-projections-to-exact-bytes">From Real Projections to Exact Bytes</a></li></ul></li><li><a href="#recovery-secrecy-and-hardness">Recovery, Secrecy, and Hardness</a><ul><li><a href="#the-fresh-sign-family-is-a-one-time-pad">The Fresh-Sign Family Is a One-Time Pad</a></li><li><a href="#the-closest-point-depends-on-which-lattice-you-supply">The Closest Point Depends on Which Lattice You Supply</a></li><li><a href="#what-changes-when-a-commitment-is-public">What Changes When a Commitment Is Public</a></li><li><a href="#where-worst-case-hardness-enters">Where Worst-Case Hardness Enters</a></li></ul></li><li><a href="#research-context-and-open-questions">Research Context and Open Questions</a><ul><li><a href="#research-lineage-and-the-role-of-homotopy">Research Lineage and the Role of Homotopy</a><ul><li><a href="#established-results-and-direct-precedents">Established Results and Direct Precedents</a></li><li><a href="#judgment-on-the-contribution">Judgment on the Contribution</a></li><li><a href="#interpretation-of-the-geometry">Interpretation of the Geometry</a></li><li><a href="#research-implications-and-open-hypotheses">Research Implications and Open Hypotheses</a></li></ul></li><li><a href="#ai-assisted-cryptanalysis-and-post-quantum-relevance">AI-Assisted Cryptanalysis and Post-Quantum Relevance</a><ul><li><a href="#observations-from-standards-and-published-research">Observations From Standards and Published Research</a></li><li><a href="#judgment-about-the-strength-of-this-evidence">Judgment About the Strength of This Evidence</a></li><li><a href="#interpretation-for-homotopical-encryption">Interpretation for Homotopical Encryption</a></li><li><a href="#implications-to-test">Implications to Test</a></li></ul></li></ul></li><li><a href="#checking-the-claims-against-lean">Checking the Claims Against Lean</a></li><li><a href="#source-notes">Source Notes</a></li></ul></nav></details>
+<div class="edition-front">
+<p>Human oversight by <strong><a href="https://squaremath.org/profiles/joshua-levy.html" target="_blank" rel="noopener noreferrer">Joshua Levy</a></strong><br>
+Written entirely by <strong>Astra 6.2</strong> and <strong>Sol 6.2</strong><br>
+Explainer v0.1.2</p>
+<p>First published November 30, 2026</p>
+<p>Paper 1 by Chloe van der Vlugt · Source revision <strong>eac922d4</strong><br>
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf" target="_blank" rel="noopener noreferrer">Original paper (PDF)</a> · <a href="https://github.com/what-social-construct/homotopical-encrypt" target="_blank" rel="noopener noreferrer">Author’s GitHub repository</a> </p>
+</div><details class="portable-contents"><summary>Contents</summary><nav aria-label="Table of contents"><ul><li><a href="#motivation-and-main-result">Motivation and Main Result</a></li><li><a href="#background-and-prior-work">Background and Prior Work</a><ul><li><a href="#what-an-encryption-scheme-has-to-show">What an Encryption Scheme Has to Show</a></li><li><a href="#how-cryptography-uses-algebra">How Cryptography Uses Algebra</a></li><li><a href="#what-homotopy-contributes">What Homotopy Contributes</a></li></ul></li><li><a href="#the-construction">The Construction</a><ul><li><a href="#a-cochain-as-a-list-of-measurements">A Cochain as a List of Measurements</a></li><li><a href="#how-a-matrix-selects-the-hidden-lattice">How a Matrix Selects the Hidden Lattice</a></li><li><a href="#what-the-public-class-remembers">What the Public Class Remembers</a></li><li><a href="#two-ways-to-change-presentation">Two Ways to Change Presentation</a></li><li><a href="#from-real-projections-to-exact-bytes">From Real Projections to Exact Bytes</a></li></ul></li><li><a href="#recovery-secrecy-and-hardness">Recovery, Secrecy, and Hardness</a><ul><li><a href="#the-fresh-sign-family-is-a-one-time-pad">The Fresh-Sign Family Is a One-Time Pad</a></li><li><a href="#the-closest-point-depends-on-which-lattice-you-supply">The Closest Point Depends on Which Lattice You Supply</a></li><li><a href="#what-changes-when-a-commitment-is-public">What Changes When a Commitment Is Public</a></li><li><a href="#where-worst-case-hardness-enters">Where Worst-Case Hardness Enters</a></li></ul></li><li><a href="#research-context-and-open-questions">Research Context and Open Questions</a><ul><li><a href="#research-lineage-and-the-role-of-homotopy">Research Lineage and the Role of Homotopy</a><ul><li><a href="#established-results-and-direct-precedents">Established Results and Direct Precedents</a></li><li><a href="#judgment-on-the-contribution">Judgment on the Contribution</a></li><li><a href="#interpretation-of-the-geometry">Interpretation of the Geometry</a></li><li><a href="#research-implications-and-open-hypotheses">Research Implications and Open Hypotheses</a></li></ul></li><li><a href="#ai-assisted-cryptanalysis-and-post-quantum-relevance">AI-Assisted Cryptanalysis and Post-Quantum Relevance</a><ul><li><a href="#observations-from-standards-and-published-research">Observations From Standards and Published Research</a></li><li><a href="#judgment-about-the-strength-of-this-evidence">Judgment About the Strength of This Evidence</a></li><li><a href="#interpretation-for-homotopical-encryption">Interpretation for Homotopical Encryption</a></li><li><a href="#implications-to-test">Implications to Test</a></li></ul></li></ul></li><li><a href="#checking-the-claims-against-lean">Checking the Claims Against Lean</a></li><li><a href="#source-notes">Source Notes</a></li></ul></nav></details>
 <h2 id="motivation-and-main-result">Motivation and Main Result</h2>
 <p>An encrypted storage service may need to retrieve the exact bytes a proof refers to.
 Two systems may use different coordinates for the same data and need a way to carry a

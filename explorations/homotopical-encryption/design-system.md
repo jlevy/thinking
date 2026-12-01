@@ -14,10 +14,13 @@ The same build renders web and print.
   introductions stay at reading width.
 - Center the reading column in the viewport.
   At desktop widths the contents rail sits in one of two equal side tracks.
+  The rail grows with its track up to 22 rem.
   At narrower widths the contents drawer overlays the article.
   Both layouts preserve the center of the text when the contents change.
 - Use a centered sans-serif title and italic serif headings for major parts.
-  Set subsections in the sans face, with smaller headings for the levels within them.
+  Use the Squares caps treatment for subsection headings and a smaller sans role for the
+  levels within them. Stack human oversight, model credits, edition and publication date,
+  and manuscript links under the title.
   Start the contents at the major-part level.
   Let readers expand the nested topics through the contents controls.
 - Use the KPress sans face for figure labels, filter controls, captions, and navigation.
@@ -42,6 +45,10 @@ The same build renders web and print.
   Put supporting citations in numbered KPress notes attached to the claims they support.
   Put explicit Markdown links to the source URLs inside each note.
   Underline external links in the PDF.
+
+Set the Letter PDF’s side margins to 1.25 inches for a 6-inch reading column.
+Use 16.2 pt for major-part headings in print, matching the web heading’s 21.6 px
+equivalent while leaving the print body at 12 pt.
 
 ## Infographic Geometry
 
