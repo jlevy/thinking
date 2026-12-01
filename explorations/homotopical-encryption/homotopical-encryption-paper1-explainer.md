@@ -1,6 +1,6 @@
 ---
 title: How Homotopical Encryption Hides a Hodge Projection
-description: A first-principles guide to the geometry, one-time secrecy, verification, and complexity claims in Chloe van der Vlugt’s first paper on homotopical encryption
+description: Why hide the geometry used to decrypt a message? A first-principles guide to Chloe van der Vlugt’s construction, its cryptographic precedents, and the guarantees it proves
 author: OpenAI Codex
 research_date: 2026-11-30
 last_updated: 2026-11-30
@@ -8,10 +8,32 @@ last_updated: 2026-11-30
 # How Homotopical Encryption Hides a Hodge Projection
 
 *An explainer for Paper 1 of Chloe van der Vlugt’s Homotopical Encryption.
-Explainer v0.1.0. Researched and updated November 30, 2026, Pacific time, against
+Explainer v0.1.1. Researched and updated November 30, 2026, Pacific time, against
 revision **eac922d4**.*\
 [Original paper (PDF)][paper] · [Author’s GitHub repository][author-repo] ·
 [Glossary](glossary.md)
+
+## Motivation and Main Result
+
+An encrypted storage service may need to retrieve the exact bytes a proof refers to.
+Two systems may use different coordinates for the same data and need a way to carry a
+record between them while preserving the underlying message.
+Each operation raises a question about what structure the system can expose and what a
+recipient must still know to read the message.
+Van der Vlugt’s first paper studies that separation in a finite algebraic model.
+Her second uses encrypted cell records in a protocol for proof-carrying transactions and
+storage.[^cite-conclusion]
+
+Paper 1 keeps a coarse description of the encryption model public and uses a private
+witness to select the geometry of decryption.
+The sender writes a message along directions from that geometry and adds an opening in
+perpendicular directions.
+The recipient projects the ciphertext onto the message directions.
+Projection removes the opening exactly, regardless of its size in the real-valued
+construction. An observer given the public description can face several geometries and
+several plausible answers for the same ciphertext.
+The **Harmonic Cochain Problem** asks for the projection in the generating model from
+the ciphertext and that public description.[^cite-intro]
 
 Put a dot at $(0,2)$ and draw the lines $y=x$ and $y=-x$. The nearest point to the dot
 on the first line is $(1,1)$. On the second it is $(-1,1)$. Both are integer points,
@@ -35,19 +57,101 @@ Each has a different, uniquely nearest point.
 For the paper’s independent uniform key and message, identifying the intended point from
 the ciphertext and the shared public class succeeds with probability at most $2^{-n}$.
 Supplying the generating basis makes recovery exact.
-The message secrecy in this example comes from a one-time pad.
-The mathematical contribution is the construction that realizes each possible decoding
-as an actual harmonic projection, preserves a message across changes of presentation,
-and makes those claims precise down to the encoded bytes.[^cite-intro]
+The example gets its secrecy from a one-time pad.
+The algebra supplies a geometric projection for each candidate decoding and a way to
+carry a ciphertext between models while preserving its message and opening coordinates.
 
-Why carry a pad in this form?
-The author wants presentations that can agree on public mathematical facts while
-assigning different meanings to the same observed vector.
-A sender can also move a record to a new presentation while preserving its message.
-In the companion work on proof-carrying transactions, a verifier needs to know precisely
-which record a claim refers to.
-These aims explain the attention to cohomology, transport, and byte
-encodings.[^cite-conclusion]
+The [construction](#the-construction) explains why projection works and how the
+recipient recovers the exact integer payload from bytes.
+[Recovery, Secrecy, and Hardness](#recovery-secrecy-and-hardness) compares what a
+decoder can do with different inputs, including the basis or a public commitment.
+[Research Context and Open Questions](#research-context-and-open-questions) examines
+which applications still need evidence, and
+[the Lean crosswalk](#checking-the-claims-against-lean) points to the formal statements.
+
+## Background and Prior Work
+
+### What an Encryption Scheme Has to Show
+
+A recipient with the prescribed key must recover the original message.
+A secrecy claim specifies what an observer can learn from the public transcript.
+Seeing a ciphertext is one experiment.
+Seeing it alongside a commitment to the key or a proof about the message is another.
+The security claim has to account for the extra public data.
+
+Shannon quantified a strong form of secrecy in 1949. Under perfect secrecy, observing a
+ciphertext leaves the odds of each message unchanged.
+With exact decryption, a perfectly secret finite system needs at least as many possible
+keys as messages. A one-time pad reaches that bound by combining the message with an
+independent, uniformly random key of the same length.
+The key must be shared and used once.
+Paper 1’s fresh-sign example uses that same permutation of messages, with signs in place
+of bits. The ciphertext fixes the mask, and each possible key gives a different possible
+message.[^cite-shannon]
+
+### How Cryptography Uses Algebra
+
+Algebra supplies operations that honest parties can perform and problems on which
+security can depend.
+Goldreich, Goldwasser, and Halevi proposed a public-key system in which the public basis
+describes a lattice and a private basis describes the same lattice in a form that makes
+decoding easier. The intended security rests on the difficulty of decoding with the
+public description.
+Paper 1’s compatible private witnesses can select different lattices.
+Even a solver that returns the exact closest point for each supplied basis leaves the
+observer with the question of which basis generated the ciphertext.[^cite-ggh]
+
+Ajtai and Dwork tied security of a public-key construction to a worst-case lattice
+problem. Regev’s Learning with Errors gives an observer modular equations with small
+sampled errors and asks them to learn a hidden vector.
+An efficient solver for the specified sample distribution would give a quantum algorithm
+for certain worst-case lattice problems.
+Regev also built a classical public-key encryption scheme on LWE. The reduction matters
+because it starts with the samples the adversary actually sees.
+Paper 1 uses noise with a different role.
+The private geometry puts every admissible opening perpendicular to the message, so
+exact recovery holds for a fixed private presentation.
+The theorem about worst-case closest-vector hardness concerns inputs that include the
+lattice.[^cite-ajtai]
+
+Gentry’s homomorphic encryption shows another reason to design ciphertexts with
+algebraic structure.
+An evaluator can compute a new ciphertext whose decryption gives the result of a chosen
+computation on the messages.
+Van der Vlugt’s transport preserves the message and changes the presentation of the
+ciphertext. Its formula uses the source and target presentation maps.
+The public label only records the declared invariant tests.[^cite-gentry]
+
+### What Homotopy Contributes
+
+Hansen and Ghrist extended spectral graph theory to **cellular sheaves**, models that
+assign vector spaces and compatible maps to the pieces of a finite complex.
+A choice of inner products gives such a model a notion of distance and lets it pick a
+canonical representative of each cohomology class.
+The representative is called harmonic.
+Paper 1 uses this geometry as a decoding operation.
+An encrypted cochain is a list of values in the model’s coordinates, and the private
+harmonic projection extracts the payload.[^cite-spectral-sheaves]
+
+Helfer’s work explains how homotopy equivalence can preserve the truth of sentences in a
+specified language. Paper 1 uses that idea to select a much smaller set of public tests.
+Its classifier records which cohomology groups are nonzero.
+The concrete family has isomorphic cochain complexes, which suffices to prove those
+answers agree. The coupled family uses fixed Euclidean inner products.
+Changing the maps that define the cochain complex changes its harmonic subspace even
+with that metric fixed.
+The same received vector can therefore have different projections in different
+presentations.[^cite-helfer-2]
+
+The application question is how much usable structure can be shared before it identifies
+the private decoder.
+In this example the public tests, the map that transports a ciphertext, and the
+projection that recovers it are separate mathematical objects.
+The paper connects them to exact recovery from the bytes of a record.
+A protocol could use that separation to define what a verifier learns when a record is
+transformed or accompanied by a proof.
+Whether a richer family can give practical key management or computational security
+depends on the full view that protocol releases.
 
 ## The Construction
 
@@ -592,82 +696,15 @@ problem.[^cite-cvp-reduction-3]
 
 #### Established Results and Direct Precedents
 
-**Shannon makes ignorance measurable.** In his 1949 secrecy paper, Shannon asked whether
-intercepting a ciphertext changes the observer’s odds for any candidate message.
-His criterion for perfect secrecy is that the ciphertext have the same probability law
-for each message. In the finite setting with exact decryption, the key space must be at
-least as large as the message space.
-A uniform one-time key reaches the bound by permuting the ciphertexts for each message.
-Van der Vlugt’s fresh-sign profile uses precisely that permutation and gives it a
-geometric realization.
-The sign key selects a harmonic lattice, and the public mask fixes one equally likely
-candidate projection per key.[^cite-shannon]
-
-**Hansen and Ghrist use a metric to choose representatives.** A cellular sheaf turns
-local constraints into linear maps.
-In their spectral theory, the Hodge Laplacian connects the geometry of these maps to
-cohomology.
-A cohomology class identifies closed edge assignments that differ by an exact
-one.
-After choosing inner products, exactly one assignment in each class is harmonic, and
-the cochain space splits into harmonic, exact, and coexact parts.
-Paper 1 uses this decomposition to construct a message channel.
-The sender puts the message in the harmonic part and the opening in its orthogonal
-complement, so projection recovers the message even when the opening is large.
-The concrete incidence model allows algebraic signed incidence data.
-A realization by regular cells would ask more of the model.
-[Hansen and Ghrist, Theorem 3.1](https://arxiv.org/pdf/1808.01513#page=10) ·
-[Paper 1, §1][primitives]
-
-**Helfer specifies what equivalence preserves.** A logical signature declares which
-sorts, operations, and relations a model exposes.
-Helfer’s Theorem 12.3 says that a homotopy equivalence between interpretations of such
-an algebraic signature in the given semantics induces equivalences of the interpreted
-formulas. In particular, a sentence without free variables has the same truth in either
-interpretation. Paper 1 borrows this approach to formulate a public classifier.
-Its concrete tests ask which cohomology groups vanish.
-A strict cochain isomorphism already preserves those answers, so the manuscript proves
-invariance for that fragment directly.
-The private projector uses more than those tests record.[^cite-helfer-2]
-
 **Closest-vector research separates geometry from computational hardness.** A known
 lattice gives a well-defined nearest-point problem.
 Karp’s binary knapsack equality problem, now called subset sum, asks whether some
 selection of weights adds to a target.
 Micciancio encodes the binary choices and the sum constraint in a squared-distance
 threshold. Paper 1 adapts that reduction to its full family of graph lattices.
-A separate tradition asks how a legitimate user can solve a problem others find hard.
-Goldreich, Goldwasser, and Halevi proposed a public-key construction in which public and
-private bases generate the same lattice, with the private geometry making decoding
-easier. Paper 1 changes which lattice is operative.
 Supplying that lattice in the fresh-sign family gives easy coordinate rounding even for
 arbitrary targets. [Karp, problem 18][karp] · [Micciancio, §3][micciancio] ·
-[Goldreich, Goldwasser, and Halevi, §2](https://people.csail.mit.edu/shaih/pubs/ggh97a.html)
-· [Paper 1, §4.4][cvp-reduction]
-
-**Ajtai–Dwork and Regev connect actual cryptographic samples to hard problems.** The
-former gave a public-key construction tied by a reduction to a worst-case
-unique-shortest-vector problem.
-Regev introduced Learning with Errors, where a hidden vector must satisfy many modular
-equations with small sampled errors.
-For suitable parameters, an efficient solver for the sampled learning problem would give
-a quantum algorithm for certain worst-case lattice problems.
-Regev also constructed a classical public-key encryption scheme based on LWE. The
-direction of the reduction matters.
-It turns an algorithm that succeeds on the specified sample distribution into a solver
-for the underlying hard problem.
-The manuscript’s reduction for unrestricted supplied-lattice CVP gives a hardness result
-within its broader geometric family.
-Its fresh-sign ciphertexts use a different distribution whose privacy follows from pad
-entropy.[^cite-ajtai]
-
-**Homomorphic encryption gives the evaluator a different operation.** Gentry’s fully
-homomorphic encryption construction lets an evaluator transform ciphertexts so that
-decrypting the result gives a chosen computation on the underlying messages.
-Here the operation changes the presentation and preserves the message coefficients.
-Its direct formula uses both presentation maps.
-A protocol that exposed a limited transport key would need its own account of what that
-key reveals.[^cite-gentry]
+[Paper 1, §4.4][cvp-reduction]
 
 **Random oracles make a hash assumption explicit.** Bellare and Rogaway proposed
 analyzing protocols by replacing a real hash with a publicly queryable random function.
@@ -698,15 +735,13 @@ experiment the public decoder faces.[^cite-transport-3]
 
 #### Interpretation of the Geometry
 
-Homotopy suggests a design question.
-What can two parties agree is the same while keeping the way they represent it private?
 An abstract cohomology class can survive a change of presentation even as its
 representative moves in a fixed coordinate system.
-When the input cochain stays fixed, that movement changes which projection a recipient
-should return. The proof of the public class uses the weaker structure needed for
-agreement, whereas decoding uses enough extra structure to locate the correct
-representative. This distinction already appears in the two lines of Figure
-1.[^cite-public-3]
+Transport moves the received cochain along with the model and preserves the message
+coordinates. If the received cochain stays fixed while the private model changes, the
+projected target can change.
+Figure 1 holds the cochain fixed and varies the model, so both closest points are
+possible decodings under the same public tests.[^cite-public-3]
 
 There is an even simpler symmetry in the fresh-sign example.
 Reflect an information axis whenever the two keys disagree in that coordinate, leaving
@@ -735,6 +770,8 @@ A richer family might make equivalence useful beyond certifying that a label sta
 constant. One test would specify a public invariant that a real verifier needs, show
 which changes of presentation preserve it, and measure what those disclosures reveal
 about the harmonic target.
+A proposed transport token would need an explicit account of what it reveals about the
+source and target presentations.
 The fresh-sign experiment is a control for that test because its candidate geometry is
 explicit and its secrecy has a known baseline.
 A separate cryptographic hypothesis would require an efficiently sampled public
@@ -956,6 +993,12 @@ This review inspected the source and the upstream records.
 [^cite-shannon]: [Shannon, §10, Theorem 6](https://www.cs.virginia.edu/~evans/greatworks/shannon1949.pdf)
     and
     [Paper 1, Proposition 4.10](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex#L438-L557).
+
+[^cite-ggh]: [Goldreich, Goldwasser, and Halevi, *Public-Key Cryptosystems from Lattice Reduction Problems*](https://eprint.iacr.org/1996/016).
+
+[^cite-spectral-sheaves]: [Hansen and Ghrist, *Toward a Spectral Theory of Cellular Sheaves*, Theorem 3.1](https://arxiv.org/pdf/1808.01513#page=10)
+    and
+    [Paper 1, §1](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-primitives.tex).
 
 [^cite-helfer-2]: [Helfer, Theorem 12.3](https://arxiv.org/abs/1908.08944),
     [Paper 1, Proposition 2.9](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-harmonic-cochain-problem.tex),
