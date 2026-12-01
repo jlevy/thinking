@@ -903,6 +903,11 @@ This review inspected the source and the upstream records.
 | $2^n$ possible generators give the stated guessing rates | Compare the input to the supplied-basis decoder with the ciphertext-only input, then inspect what changes on release of the commitment. [CVP comparison][separation-lean] · [Finite disclosures][disclosure-lean] · [Random-oracle experiment][oracle-lean] |
 | Unrestricted supplied-lattice decision is NP-complete | Lean covers the direct reduction and bounded certificates. Its class-level theorem takes SUBSET SUM hardness and polynomial-time single-tape implementations of the encoded reduction and verifier as premises. The manuscript gives the classical bit-complexity argument. [Reduction][subset-lean] · [Class-level theorem][complexity-lean] |
 
+## Document Tooling
+
+This explainer follows the [Practical Prose][practical-prose] writing and editing
+guidelines. [KPress][kpress] typesets the Markdown source for the web and PDF editions.
+
 ## Source Notes
 
 [^cite-intro]: [Van der Vlugt’s introduction](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/01-introduction.tex)
@@ -1070,6 +1075,8 @@ This review inspected the source and the upstream records.
 [paper]: https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf
 [author-repo]: https://github.com/what-social-construct/homotopical-encrypt
 [oversight]: https://squaremath.org/profiles/joshua-levy.html
+[practical-prose]: https://github.com/jlevy/practical-prose
+[kpress]: https://github.com/jlevy/kpress
 [primitives]: https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-primitives.tex
 [byte-lean]: https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Storage/CoupledRecovery.lean
 [demo]: https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Storage/CoupledRecovery/Demo.lean
