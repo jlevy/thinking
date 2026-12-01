@@ -1,0 +1,1140 @@
+---
+title: Ultimate Explainer Skill
+description: Plan for a reviewable workflow that turns technical source material into a first-principles explainer, critical review, and linked web, print, and data editions.
+date: 2026-12-01
+status: draft
+---
+# Ultimate Explainer Skill
+
+**Date:** 2026-12-01
+
+**Status:** Draft
+
+**Implementation bead:** `th-7iyd`
+
+## Purpose and Deliverables
+
+Build `ultimate-explainer` for readers who need to understand, evaluate, or improve a
+difficult technical work.
+Given a paper, repository, document, or bundle of sources, the skill produces a
+first-principles explainer, a cited glossary, an independent critical review, and linked
+views that let readers trace claims back to their evidence.
+The explainer shows what problem the original work tackles, why its approach is
+plausible, what it establishes, and where the argument or evidence stops.
+
+A full run produces a tabbed KPress site, readable Markdown, a linked PDF, and
+machine-readable records.
+The author of the original gets specific findings and suggested fixes.
+A reader gets an intelligible path through the work, with enough detail to check its
+central results. Existing single-purpose skills still serve a quick summary, an isolated
+copy edit, or a format conversion.
+
+The [recipe catalog](#recipe-catalog) describes what users can select.
+The [implementation plan](#implementation-plan) defines the build and pilot sequence.
+The [skill copy](#implementation-ready-skill-copy) gives the text to package.
+
+## Goals
+
+- **Accessibility.** Assume an intelligent reader new to the immediate subject.
+  Explain the motivating problem and a small worked example before relying on unfamiliar
+  terms or notation. Offer a short route to the result and a complete route through its
+  essential mechanics.
+- **Depth.** Recover the work’s definitions, prerequisites, mechanisms, assumptions, and
+  important cases. Show how they connect in prose, figures, and cited records.
+- **Context.** Identify the prior work needed to understand the approach.
+  Explain each key source’s motivating problem, rationale, and result, then show what
+  the current work inherits, changes, or leaves open.
+- **Review.** Check explicit claims and implicit premises.
+  Surface consequential errors, omissions, ambiguous terms, credible objections, and
+  tests that could settle open questions.
+  Attribute the original’s claims and make the explainer’s judgments visible.
+
+## Boundaries
+
+Preserve the original material as a distinct source.
+The skill edits its own explainer and derivative artifacts.
+Changes to the original author’s files and external publication require authorization
+for those actions. Automated validation establishes only the properties it actually
+checks. Report access limits and unsupported modalities openly.
+The first implementation targets common technical source formats and produces a
+reader-edition PDF. Journal-specific production, independent domain certification, and
+chat-client-specific attachment behavior are separate concerns.
+
+## Lessons From Paper 1 and Squares
+
+The Homotopical Encryption Paper 1 edition is the first reference case.
+The session started with a pinned manuscript and Lean repository, then added a
+first-principles paper, deeper lineage research, a critical correctness review, a cited
+Softschema glossary, a searchable Lean crosswalk, and an interactive example.
+A second round moved motivation and prior work forward, organized the contents into
+major parts, clarified the evidence behind claims, and refined the design across web and
+print.
+
+The session suggests three reusable decisions.
+
+| What mattered in the reference case | Design consequence |
+| --- | --- |
+| A Lean theorem, a successful CI run, and the informal claim answered different questions. A prior-work citation alone did not establish novelty or security. | Track the exact statement, assumptions, scope, and evidence. Give the review and crosswalk their own reader tasks. |
+| A worked geometric example carried the intuition. The glossary and crosswalk let readers recover the exact vocabulary and verification trail. | Develop the teaching sequence and the structured records together. Derive the alternate views from stable claim and term IDs. |
+| Desktop centering, mobile chips, citation styling, and wider PDF margins needed rendered checks. Later work identified glossary previews and footnote return navigation. | Use one publication profile across the views and test the actual navigation and PDF. Treat preview and return-link behavior as candidate KPress regressions, with ordinary links as the fallback. |
+
+Squares Part I supplies the editorial pattern.
+Put the result and roadmap up front, teach the mechanism with an understandable case,
+and explain the role of each certificate at the stated level of verification.
+Its design system shows how KPress, shared typography tokens, paper layouts, and site
+navigation can have distinct owners.
+The Homotopical Encryption edition applies that pattern to a different subject and
+paired the reading views with Markdown and PDF format links.
+
+## Design
+
+### Work Products and Delivery
+
+| Output | What readers can do with it |
+| --- | --- |
+| Normalized source bundle | Inspect an accessible transcription or conversion, jump to the original, and identify any inaccessible or uncertain passages. |
+| Explainer | Read a standalone paper with a question, result, worked examples, prior work, derivation or mechanism, and calibrated limitations. |
+| Critical review | See what was checked, which issues matter, what the author could clarify or fix, and what remains unresolved. |
+| Glossary | Find a cited definition in context, distinguish nearby concepts, and follow related terms. |
+| Crosswalk and figures | Navigate between claims and source sections, formal declarations, code, data, or experiments. Use a diagram, comparison, or interactive when the relationship is easier to see than to read. |
+| Edition bundle | Read the tabbed site, download the explainer PDF and Markdown, or inspect machine-readable records and schemas. |
+
+Keep the source originals, normalized Markdown, authored Markdown, and structured
+records distinct from generated files.
+Export each prose view’s Markdown and an index of the data files.
+Use the paper slug for public filenames and stable anchors for cross-links.
+Keep source revision, edition version, and build revision as separate fields.
+Update the edition version for substantive revisions under the host project’s policy.
+A layout, tooling credit, or site metadata change alone keeps the edition version.
+Credit the original author, actual writing and review models, and confirmed human
+oversight as applicable.
+Link the original work and its repository, plus Practical Prose and KPress in a short
+tooling note. Use plain publication dates.
+
+### Recipe Catalog
+
+When a user requests a full explainer, recommend the sequence below, with local editions
+as the endpoint. When a user names a recipe or a subset, honor that selection.
+State which existing inputs meet its prerequisites, what the recipe will produce, and
+which limits follow from missing evidence.
+Read the source and perform the checks essential to the requested work.
+Offer a separate recipe if filling a gap would materially expand scope.
+Accept a user-supplied artifact at any handoff once its version, scope, and fitness for
+the selected task have been checked.
+
+| Order | Recipe | Start with | Deliver |
+| --- | --- | --- | --- |
+| 1 | Prepare Sources | Originals, URLs, or an existing source inventory | Accessible Markdown, source locators, and an extraction and access report |
+| 2 | Research Context and Evidence | A source set and research scope | A cited account of prior work, a source register, and evidence and claim records |
+| 3 | Write the Explainer | The source and enough evidence for its central claims | A first-principles paper draft and its remaining evidence questions |
+| 4a | Build a Glossary | Source text, a draft, or a term list | Cited term records and a readable glossary |
+| 4b | Build a Crosswalk | Claims and the available source, proof, code, data, or experiment targets | A mapping and a reader view that shows scope, gaps, and partial coverage |
+| 4c | Explain Visually | A worked example or a relationship to illustrate | A checked figure or interactive, with a static alternative when needed |
+| 5a | Review Technical Claims | The original or derivative under review and its available evidence | Material findings, independent checks where possible, and proposed fixes |
+| 5b | Edit and Evaluate | The prose, reader brief, and any findings to incorporate | A revised draft or review, with Practical Prose findings and a retest record as requested |
+| 6 | Build Local Editions | Selected Markdown views, assets, and any data records | A verified KPress web bundle, Markdown, PDF, and the selected data downloads |
+| Optional | Publish to GitHub Pages | A checked bundle, a destination, and authorization to publish it | A live URL and verification of the deployed files |
+| Return | Revise an Explainer | A prior edition plus revised sources, the current skill, or new editorial direction | A revision report and updated views with traceable rechecks |
+
+Schedule the three companion recipes in parallel when their inputs are ready.
+A review of the original can run alongside drafting.
+A user can request a glossary directly from a paper, a technical review with no rewrite,
+or local editions from existing Markdown.
+Build navigation from the outputs available.
+Record selected recipes, inputs reused, and checks completed in the run manifest so
+another recipe can resume the work.
+Open-ended requests can use the full local sequence.
+Treat live publication as a separate opt-in even when the user requests every editorial
+recipe.
+
+When revisiting an edition, start with Revise an Explainer.
+Its change inventory selects which earlier recipes need to run again.
+Track each output and check by the source, record, guidance, and build inputs it used.
+Invalidate changed dependencies and their consumers transitively.
+On a new source revision, put every existing check under reconciliation.
+Reuse a prior result only when its inputs are equivalent at the necessary scope, its
+locators still resolve, and the reason for reuse is recorded.
+When a trustworthy prior manifest is unavailable, recheck the affected source and all
+dependent outputs. If the affected set cannot be bounded, reread the full revised source
+and recheck every published claim and view.
+Preserve the last complete edition until the replacement passes.
+
+Keep the catalog, selection rules, and default order in `SKILL.md`. Give each recipe its
+own short reference with a trigger, inputs, steps, output, and check.
+Share the editorial, evidence, and publishing guidance by reference.
+The recipes use the seven-stage workflow below as their common handoff model.
+
+### Run Sequence
+
+The seven stages define handoffs.
+Research and review can send earlier work back for revision.
+Glossary, crosswalk, figure development, and production can overlap once their inputs
+stabilize.
+
+1. **Extract and clean up.** Inventory every supplied item and resolve referenced
+   resources that the run needs and can access.
+   Preserve originals or stable pointers with version, date, and checksum where
+   available. Prefer native Markdown/TeX/HTML, then layout-aware PDF or OCR extraction
+   when needed. Keep section, page, theorem, table, figure, code, and footnote locators.
+   Check section and figure coverage, link resolution, reading order, and fragile
+   excerpts such as equations and tables against the source.
+   Mark partial extraction and discrepancies at their location.
+   The handoff is readable source Markdown and an inventory of retained and missing
+   material.
+2. **Research and validate.** Seed the source register from the original’s references,
+   including those ultimately unused.
+   Search backward, forward, and across adjacent approaches using recorded queries and a
+   cutoff. Open primary sources and record a precise locator, findings in plain language,
+   and how each source bears on the work.
+   A strong model such as Astra or Fable judges relevance, compares alternative
+   lineages, and checks for important omissions.
+   The research pass verifies that citations support the intended claims and records
+   disagreements, exclusions, and access gaps.
+   Stop expansion when the motivating lineage, material alternatives, and serious
+   counterevidence are covered for the declared scope.
+3. **Write the paper.** Use the strongest available writing model for the full draft.
+   Start with motivation, the problem, and the main result or mechanism with its
+   boundary. Give the reader a small example, then prerequisites and prior work, the
+   construction or argument, checks and limitations, and implications or open questions.
+   Adapt that order to the subject.
+   Keep major parts few, nest deeper topics, define terms before relying on them, and
+   use appendices or companion views for material a first reading can skip.
+   Preserve essential derivations.
+   State what an analogy explains and where its correspondence ends.
+4. **Develop the glossary and crosswalk.** Inventory terms, symbols, aliases, and
+   concepts that carry the argument.
+   Give each term a stable ID, a definition in the source’s sense, and a citation.
+   Add a simpler reading, example, or related term where useful.
+   Link the first useful mention and repeat links only where readers need help.
+   Connect claims to precise source locators and any available implementation,
+   formalization, or experiment.
+   Display assumptions, missing counterparts, partial correspondence, and provenance of
+   the check. A static table can serve a small crosswalk.
+   Add search, filters, or a dependency diagram when the mapping warrants it.
+5. **Develop the visuals.** Choose graphics that explain a mechanism, comparison, or
+   dependency an actual reader needs.
+   Use an annotated worked example, flow diagram, comparison plot, or meaningful
+   interaction. Validate labels, values, arrows, and implied relationships against the
+   text and records. Supply captions, text alternatives, redundant status cues, and a
+   static print representation of each interactive idea.
+   Keep decorative graphics out of the default workflow.
+6. **Build the editions.** Use a pinned KPress build from the same source for web and
+   print. Render the shared publication shell, format links, citations, and views.
+   Check the generated site and PDF, including external URI annotations.
+   Keep a standalone HTML attachment as an export option when offline reading matters.
+   For an authorized web release, use the host’s supported deploy path.
+   An unlisted Pages route, when requested, is publicly reachable by URL even if absent
+   from the index and marked `noindex`.
+7. **Review and improve.** Run separate correctness and Practical Prose passes on the
+   integrated draft. Reproduce high-value examples where feasible, challenge the
+   strongest claims with materially different cases, compare with the cited source
+   statements, and triage reviewer findings.
+   Classify each item as fixed in the explainer, corrected by new evidence, proposed to
+   the original author, or open with a reason.
+   Rerun affected checks after edits, then review the built editions.
+   Retain enough evidence for a later editor to reproduce the checks.
+
+When delegation is authorized and available, assign research relevance, explainer
+writing, glossary and crosswalk, independent technical review, and publishing QA as
+distinct responsibilities.
+Parallelize independent work and merge through the evidence records.
+Give reviewers the source and claim to check before showing them the authoring agent’s
+verdict. When working without agents, use separate reviewer contexts where possible and
+record the actual review method.
+The integration owner resolves disagreements and retains credible dissent.
+
+### Evidence and Softschema Contracts
+
+Use the [Softschema guide and spec][softschema-guide] for record boundaries.
+Use YAML for values the renderer or a later agent consumes.
+A frontmatter Markdown record can carry narrative context beside its payload.
+Standalone YAML works for collections.
+Use project-scoped, versioned contract IDs and local compiled schemas.
+Start permissive while a field’s meaning is settling.
+Enforce stable handoff fields and validate them with
+`softschema validate --require structural`. Run semantic or cross-record checks
+separately where needed and record which checks completed and their verdicts.
+Keep source-derived data untrusted.
+Compiled-schema validation needs no executable source model.
+
+| Record | Proposed stable fields |
+| --- | --- |
+| Source and research candidate | ID, canonical URL or local pointer, revision or access date, kind, extraction status, reading status, and locators. Record relevance, reason, and relationships for considered sources. |
+| Evidence and claim | Claim ID, exact scope, evidence links with locators and their role, assumptions, and verification status or limits. Evidence may be a source passage, a replayable check, or a stated assumption. |
+| Glossary term | ID, canonical label, context-specific definition, sources with locators, and optional aliases, notation, related terms, and example. |
+| Review finding and crosswalk link | Finding or link ID, claim ID, target and scope, evidence, and coverage or disposition. Findings also carry severity, consequence, and a concrete fix or check. |
+| Edition manifest | Source identities, edition and build identity, skill and guidance versions, selected recipes, artifact paths, dependency IDs and fingerprints, check results, and access or publication settings. |
+
+Check unique IDs, resolvable links, and registry membership across files.
+Reject generated glossary and crosswalk pages that drift from their source records.
+A schema can check whether a citation is present.
+A reviewer still checks that it supports the assertion.
+Use the same opening definition in the glossary and any preview, and put preview
+behavior behind an accessible opt-in pattern.
+
+Maintain two independent axes.
+The **evidence status** records what supports a claim, such as source-reported, derived,
+reproduced under stated inputs, formally checked in a stated scope, or unresolved.
+The **inference rung** records the move the writer is making, following Practical Prose
+R1: observation, judgment, interpretation, implication.
+Each material upward step has its own warrant or named assumption.
+Keep sourced facts and contextual observations distinct from assessment, and put
+conjecture or speculative relevance in visibly qualified prose.
+Use internal rung tags where they aid audit.
+A formal result can support an observation about what was proved while leaving the
+application-level interpretation open.
+
+### Squares Publication Profile
+
+Use the [Squares design system][squares-design] and [site tab styles][squares-tabs] as
+the reference, with KPress owning generic rendering and the profile owning its
+paper-specific layout and tokens.
+
+- Give Explainer, Review, Glossary, and any Crosswalk or interactive view their own URLs
+  and shared shell. Use ordinary navigation links with `aria-current` for the visual
+  tabs. Put Markdown and PDF in a separate format row and anchor reader settings to the
+  Squares contrast icon.
+- Keep the reading column centered with or without a contents rail.
+  Let the rail grow where there is room and overlay the text on phones.
+  Put major parts in the initial contents view and nest supporting topics.
+  Verify long labels, tabs, and chips wrap inside their bounds.
+- Use the shared serif prose, sans display and controls, italic serif major headings,
+  and one theme-aware accent.
+  Use square corners for infographic panels and labels.
+  Set a narrower print measure with generous side margins.
+  Use the Paper 1 Letter baseline of 1.25-inch side margins and 16.2-point major
+  headings as a verified starting profile, then check actual pages at the target paper
+  size.
+- Link named resources directly.
+  Attach supporting citations to their claims as numbered notes with real URLs and
+  usable return links.
+  Verify underlined external links and annotations in the PDF. Test equal mobile
+  footnote preview widths and small gutters, direct return to the originating reference,
+  and accessible term previews where supported.
+  Keep plain glossary links usable with scripts disabled.
+- For interactive features, verify keyboard and touch paths, light and dark themes, and
+  equivalent static meaning in print.
+  Offer offline HTML with the assets embedded when requested.
+  A hosted URL remains the normal sharing path for chat previews.
+
+#### KPress Changes Across Publishing Modes
+
+Check candidates against KPress’s [runnable examples][kpress-examples] and its
+[public contract][kpress-contract]. Reuse the existing shell slots, TOC, links, asset
+manifest, export entry points, and extension registry on the tested pin.
+For each candidate, reproduce the gap, identify any existing upstream work, and state
+the expected behavior in ordinary, customized, and embedded documents.
+
+| Candidate | Consolidation and acceptance |
+| --- | --- |
+| Footnote previews and returns | Extend the existing [footnote popover plan][kpress-footnotes] and its tests. Reproduce variable-width mobile previews or return-arrow interception before changing the pin. In a narrow viewport, short and long previews use the same width and small gutters. Each backreference returns directly to its originating marker, including repeated references in a nested scroller. Keyboard, touch, and script-free anchors remain usable. |
+| Definition previews | Prototype with the existing behavior registry and the Paper 1 annotation plan. If a second consumer needs the same behavior, propose a documented, opt-in preview with real anchor navigation, keyboard focus and dismissal, touch support, and theme inheritance. Keep glossary data, term matching, and page markup specific to each consumer. |
+| TOC, tabs, and downloads | Reuse the newer docking and viewport-lock fixes on a verified pin. Upstream a layout, navigation, or format-action hook only if existing slots and tokens cannot express the common need. Verify short and long documents, host-wrapped fragments, centering with and without a rail, and drawer-to-dock resize. Keep Squares tab styling, tab labels, and view routing in the publication profile. |
+| PDF and custom figures | Contribute to the existing [print research][kpress-print]. Test that generic print hooks preserve static meaning for figures and interactive components, clickable external and internal links, and a legible reading measure. Keep Letter dimensions, typography overrides, and figure geometry in the profile. Check browser print and generated PDF on both long-form and small fixtures. |
+| Assets, nested routes, and offline export | Reuse the manifest and public asset materializer. Add a minimal nested-route regression if root-relative output breaks at a project base path. Route complete offline export to the existing offline backlog. Test a self-contained candidate with networking disabled, including fonts, figures, and math. Preserve linked, hashed, and host-served modes. GitHub Pages staging and indexing options remain host recipes. |
+
+KPress tests its public contracts with self-contained fixtures and its own static-site,
+wrapped-fragment, and typed single-document examples.
+A KPress test must run without access to consumer repositories.
+Keep the contract, migration notes, and local regression fixture together for a
+public-interface change.
+Give consumers documented hooks and observable build, asset, navigation, and export
+outputs they can assert.
+
+Each downstream client owns its upgrade checks and runs them on the proposed pin before
+adopting it. Ultimate Explainer checks Paper 1’s web and PDF editions.
+Squares checks its long-form papers.
+An Ojoshe upgrade checks custom chrome and nested paths in its own checkout.
+[Metabrowser][metab-kpress] checks host theme, scrolling, asset loading, and untrusted
+Markdown in its embedded reader.
+Each client covers the interactive and fallback paths it uses.
+An integration failure can supply a minimal independent KPress reproduction when it
+demonstrates a shared contract defect.
+
+#### Optional GitHub Pages Recipe
+
+Use [Paper 1’s Pages workflow][paper1-pages] as a reference and follow the host’s
+existing publishing setup.
+The recipe begins with the verified output of Build Local Editions.
+It can produce a staging preview, or carry out an authorized deployment.
+
+1. Identify the destination repository, Pages publishing source, public base path, and
+   visibility. Preserve existing routes and use an edition subpath for a new sibling when
+   needed. Keep an unlisted edition out of indexes and sitemaps and emit `noindex` on its
+   HTML. An unlisted public URL is still public.
+2. Stage only the approved public artifact set in a fresh directory.
+   Include HTML, PDF, Markdown, assets, and approved data downloads.
+   Leave source captures, working notes, credentials, and local paths outside the staged
+   artifact. Serve the staging directory under the intended project prefix and check
+   tabs, assets, deep links, and downloads before publishing.
+3. Reuse the existing Pages workflow, or propose a small one when the user has
+   authorized setup. For an artifact-based workflow, assemble and verify the entire host
+   site with the new edition, including representative existing routes, and publish that
+   checked artifact. For branch-based publishing, limit changes to the approved paths.
+   Follow the documented configuration, upload, and deployment actions with pinned
+   versions for custom workflows.
+   Scope deploy permissions and triggers to the release path and branch.
+   [GitHub Pages workflow documentation][pages-workflow].
+4. Check that the deployment completed.
+   Open the live article at its final URL, test tabs and download links from that path,
+   and compare the live PDF and key outputs with the checked artifact.
+   Record the deployed revision and the last known good artifact for rollback.
+   Return the live article and links to the formats built.
+
+### Practical Prose Acceptance
+
+Apply the seven [Practical Prose principles][pp-principles] through the
+[guidelines][pp-guidelines], [rubric][pp-rubric], and
+[full-edit workflow][pp-full-edit]. Audit all applicable dimensions across Purpose,
+Expression, Form, Reasoning, Grounding, and Judgment.
+Start with the reader’s task, check evidence and reasoning distinctly from wording, then
+apply meaning-preserving changes.
+Record substantive revisions and keep unsupported changes to the original as review
+findings. Apply Common Doc Guidelines, the AI-prose corrections, and Flowmark during the
+copy and format pass.
+
+Use the following crosswalk when reviewing a pilot.
+Rule numbers refer to the [dimension guidelines][pp-guidelines]. The
+[practical guide playbook][pp-guides] already covers audience research, terminology,
+expert consultation, layering, and curation.
+
+| Principle | Existing guidance | Evidence from the edition |
+| --- | --- | --- |
+| Purposeful | P1.1, P1.5–7 and P2.1–2 | The opening names the reader’s problem and gives a route to the result. |
+| Truthful | G2.1–4, R2.3–4 and J3.2 | Check whether the source supports the exact statement, including assumptions and the strongest alternative explanation. |
+| Essential | P3.2, P4.1, R4.4 and G3.4–5 | Each cited predecessor explains a dependency or difference. A reader can follow every indispensable intermediate step. |
+| Lucid | E2.3–4, R2.6 and F1.4 | Trace the example in reading order, checking when each term is introduced and what each figure explains. |
+| Verifiable | G1.2–4, G1.6 and R1.3 | Open a locator, replay a reported check where feasible, and identify exactly which inference the evidence warrants. |
+| Maintainable | F1.6–7, F2.2 and F3.1 | Follow the same named term and claim across editions after rebuilding from a pinned source. |
+| Humane | P1.6–7, E1.6 and the rubric’s reader-respect modifier | A newcomer can reach the example, look up an unfamiliar term, and resume the argument without losing their place. |
+
+Use the [quick checklist][pp-checklist] for the four separate high-stakes passes: lint,
+claim, reasoning, and purpose.
+A technical reviewer records their conclusion, source locator or replay conditions, and
+uncertainty before seeing the writer’s verdict.
+Keep the first judgment and explain how any material disagreement was resolved.
+Identify self-review, fresh-context review, and external expert review accurately.
+The full editor applies meaning-preserving E1–E3 and F1–F3 fixes.
+The editor flags changes to claims, sources, scope, and reasoning for a decision.
+The explainer’s author can accept a finding, cite the evidence, revise the derivative,
+and request a recheck.
+Proposed changes to the original go to its author.
+
+Before drafting, choose a reader task and a success condition for each pilot.
+For example, ask a newcomer to predict what changes when a worked example loses an
+assumption, then find the passage that justifies their answer.
+Withhold the answer and record the attempt, where the reader got stuck, and any help
+given. After revision, use a comparable unfamiliar case.
+Label a model simulation explicitly and record unobserved human outcomes as such.
+
+Score the same artifact type against the same brief before and after revision.
+Give a passage and rule for each assessment.
+Use each dimension’s NA anchor for inapplicability and ERR for an assessment failure.
+Carry either sentinel from G1 to G2, P1 to G3, and R2 to R4. Report both counts
+separately and exclude them from means.
+The pilot’s provisional 4/5 floor applies to scorable R1, G1, G2, and J1. An ERR on a
+central check leaves the gate open until reassessment.
+Keep the original task and claim sample visible so cutting difficult claims cannot
+manufacture improvement.
+Report reader-task failures and material correctness defects even when scores rise.
+Record justified deviations with the rule, reader outcome served, and risk introduced.
+An unresolved central defect blocks release.
+An accurately qualified open research question may remain.
+
+### Skill and Upstream Ownership
+
+Start with a concise discoverable `SKILL.md`, plus a customizable outline and references
+for evidence and editorial review, the Softschema contracts, and publishing.
+Add scripts only for repeatable transformations or checks with defined inputs and
+outputs. Reuse the existing extraction, Softschema, Practical Prose, and KPress
+interfaces. The first implementation needs no new cross-repo API to complete the
+reference case. Pin tested inputs and the KPress release or owned submodule commit for
+reproducibility. Favor a current compatible first-party revision when adopting a fix.
+
+| Owner | Keep or send there |
+| --- | --- |
+| Ultimate Explainer | Stage handoffs, evidence vocabulary, domain-agnostic templates, cross-view wiring, and integration checks. |
+| KPress | Shared renderer and reader contracts, documented integration interfaces, migration guidance, and self-contained regression fixtures. |
+| Softschema | General validation, migration, diagnostics, or composition improvements. Explainer-specific contracts stay with the skill. |
+| Practical Prose | General editorial guidance, assessment improvements, and examples that transfer across documents. |
+| Squares | Its own paper/site design source, fixtures, and adoption of shared features that improve its real pages. |
+
+#### Proposed Practical Prose Additions
+
+Pilot two small additions to existing workflows.
+Before proposing either upstream, show the failure and the effect of the added
+instruction in two genres, such as an explainer and a decision memo.
+Retain the prompt, source passage, initial answer, revision, and retest.
+If the existing instruction produces the same result, keep the example in this skill.
+Neither proposal requires a new scoring dimension.
+
+| Proposed upstream destination | Before | After |
+| --- | --- | --- |
+| A worked reader-task test in [Writing Practical Guides][pp-guides], linked from the checklist’s Purpose audit | P1.2 already tests skim recovery, the metrics suggest a timed skim, and the guide maps entry scenarios. A reader can repeat the headline while misapplying its boundary. | Give the reader an unfamiliar case without hints. Record their answer and the passage they used. A revised explanation passes when a fresh attempt applies the boundary correctly and traces it to the text. |
+| A claim-audit example in the [full-edit shortcut][pp-full-edit], linked from the checklist | G1.3–4 and G2.1–4 already require traceable, faithful claims. The existing fresh-context audit can still inherit a writer’s verdict that a reported result was independently reproduced. | Present the claim and evidence without the prior verdict. Have the reviewer record who performed which check and under what conditions, then reconcile the two judgments. A seeded attribution error is caught while an accurately attributed control is retained. |
+
+The initial editorial review found that a new-case task detected missing decision rules
+in both genres after the draft passed a headline skim.
+Carry this optional example forward.
+The existing claim audit caught both seeded attribution errors and retained both
+accurate controls. Keep verdict withholding in the skill pending evidence of an
+additional benefit. The companion review records the cases and limits.
+
+The skill owns the evidence-status vocabulary, record fields, and staged reviewer
+handoff. Practical Prose can use ordinary prose examples.
+KPress owns accessible navigation and print behavior.
+Softschema owns generic structural validation.
+Both the meaning of a claim and the interpretation of a reader’s answer require
+judgment.
+
+Reproduce a generic gap against the pinned dependency and check upstream first.
+Keep a minimal integration workaround when needed.
+Track the owning repo and reproduction, make the upstream change on its own branch with
+a regression case, then update the skill and reference projects to the fixed revision.
+Remove the workaround after the affected consumer passes its own integration checks on
+the fixed pin. Use the same pattern for proposals to generalize guidance or schema
+behavior. Ownership identifies where a fix belongs.
+Publication and repository mutations follow the authorization for the run.
+
+## Implementation Plan
+
+### Phase 1. Evidence and Editorial Workflow
+
+- [ ] Copy the reviewed blocks to their named paths and compare contents before
+  packaging. Exercise the full sequence, two partial requests, and nearby requests that
+  only need a smaller skill.
+  Apply Common Doc and Practical Prose to the skill and recipe descriptions as well as
+  to the generated documents.
+- [ ] Define evidence and glossary contracts, validation, and a resumable run manifest.
+  Exercise extraction and evidence checks on a pinned Paper 1 slice.
+- [ ] Exercise the revision recipe first with changed editorial guidance and then with a
+  changed source. Verify that stale checks are invalidated and that any reused result has
+  recorded evidence of equivalence.
+- [ ] Write the first draft and independent review using the proposed outline.
+  Track which handoffs need automation before adding scripts.
+
+### Phase 2. Publishing and Companion Views
+
+- [ ] Adapt the Paper 1 reader and Squares profile to a reusable KPress build.
+  Generate web, Markdown, PDF, and data from the same inputs.
+- [ ] Generate the glossary, review navigation, and evidence crosswalk.
+  Add at least one substantive visual with a tested static equivalent.
+- [ ] Verify the rendered profile and route reusable gaps to their owning repos.
+- [ ] Exercise the optional GitHub Pages recipe against a local staging artifact at a
+  project base path. Deploy a pilot only when authorized.
+
+### Phase 3. Pilot and Rollout
+
+- [ ] Rebuild a complete Paper 1 package as the regression case.
+  Run the full workflow on a second technical work outside that subject, ideally
+  PDF-first and without formal proof artifacts, to test extraction and crosswalk
+  adaptation.
+- [ ] Run independent forward tests where authorized and compare the Practical Prose
+  assessments and reader outcomes against the acceptance criteria.
+- [ ] Validate the skill package, remove example-specific assumptions, and ship a
+  discoverable project skill with an example invocation and links to the owners.
+
+## Testing Strategy
+
+| Gate | Observable acceptance |
+| --- | --- |
+| Source fidelity | Inventory accounts for all supplied items. Check representative and all central equations, tables, figures, citations, and locators against the pinned source. A seeded OCR or equation defect is surfaced with its locator. |
+| Evidence and contracts | Payload checks ran and passed. A bad URL target ID, duplicate ID, missing definition citation, or unsupported claim-to-evidence jump is detected by the appropriate structural, cross-record, or reviewer check. |
+| Reader and author tasks | A reader can state the problem, explain the worked example, distinguish the result from its assumptions, find a prior work, and trace a claim to its evidence. The author can locate and act on a substantive finding. |
+| Recipe selection | Given adequate inputs, a glossary-only request produces the cited glossary and its records. A render-only request reuses the supplied prose. A full local run completes without creating an external release. |
+| Revision | New guidance at the same source revision updates only affected outputs and checks. In a new source revision, a moved citation, changed assumption, renamed term, and removed claim trigger the appropriate dependent rechecks. Publishable views have no stale support, and a failed rebuild leaves the prior bundle usable. |
+| Publishing | Web and PDF share the same edition and source. Tabs, deep links, downloads, preview dismissal, and return links work. Check phone and wide desktop, both themes, long terms, no-script fallback, and full PDF pages for overflow, legibility, and clickable links. |
+| Repeatability | Rebuild from clean pinned inputs with a manifest. Missing sources or failed checks are reported. A failed rerun leaves the last complete bundle usable. |
+
+## Rollout Plan
+
+Use Thinking as the pilot workspace because it already has the end-to-end reference
+edition. After the two pilots pass, make the skill available through the project’s skill
+discovery process and follow its mirror convention.
+Keep the default run local.
+When publication is authorized, stage the exact checked bundle, verify the live HTML and
+downloads, and record the deployed revision.
+Shared tool improvements follow their own release paths.
+
+## Open Questions
+
+- Which second input tests the largest portability risk with the least bespoke setup?
+  The default is a PDF-first methods or engineering paper with code or data and no Lean
+  proof.
+- Which ingestion limits should v1 promise for scanned tables and equations?
+  Start with clearly reported gaps and manual spot checks until the pilot evidence
+  supports a stronger claim.
+- Which publishing hooks are already available on a tested KPress pin, and which
+  preview, return-navigation, or PDF behavior needs an upstream change?
+  Inventory current support before porting local code.
+
+## Implementation-Ready Skill Copy
+
+The blocks below specify the full skill and recipe prose.
+Copy each block to the named file.
+Use the exact descriptions for discovery and routing.
+When an implementation discovery calls for a change in the copy, revise and review it
+here before carrying it to the skill.
+Scripts, schemas, build assets, and test fixtures are implementation work.
+
+### `SKILL.md`
+
+~~~markdown
+---
+name: ultimate-explainer
+description: Explain, review, or revise a difficult technical work from source. Use the full workflow or choose a recipe for source preparation, prior-work research, a cited glossary, a claim crosswalk, a figure, or web and PDF editions.
+---
+# Ultimate Explainer
+
+Help the reader understand the problem, follow the work’s main argument, and check what
+the evidence supports.
+Identify the intended reader, the source revision, and the requested outputs.
+Use the reader’s stated background and start with the prerequisites the argument needs.
+
+## Select Recipes
+
+Follow the user’s selection.
+For a full new explainer, recommend steps 1–6. Open only the recipe references needed
+for the run. Reuse existing outputs after checking their versions and relevance.
+When an essential input is missing, tell the user what the available evidence supports
+and which requested output is partial.
+
+| Order | Recipe | Use it to |
+| --- | --- | --- |
+| 1 | [Prepare Sources](references/prepare-sources.md) | Convert source material to readable, traceable Markdown. |
+| 2 | [Research Context and Evidence](references/research-context-and-evidence.md) | Explain prior work and match central claims to evidence. |
+| 3 | [Write the Explainer](references/write-the-explainer.md) | Build a first-principles paper around the problem, mechanism, and result. |
+| 4a | [Build a Glossary](references/build-a-glossary.md) | Define domain terms in context and link to their sources. |
+| 4b | [Build a Crosswalk](references/build-a-crosswalk.md) | Map claims to source passages, code, proofs, or experiments. |
+| 4c | [Explain Visually](references/explain-visually.md) | Show a mechanism, comparison, or dependency with a checked graphic. |
+| 5a | [Review Technical Claims](references/review-technical-claims.md) | Check the original or draft and give the author actionable findings. |
+| 5b | [Edit and Evaluate](references/edit-and-evaluate.md) | Improve prose and check how well it serves the intended reader. |
+| 6 | [Build Local Editions](references/build-local-editions.md) | Package the selected views as HTML, PDF, Markdown, and data downloads. |
+| Optional | [Publish to GitHub Pages](references/publish-to-github-pages.md) | Stage or publish a checked bundle at an authorized destination. |
+| Return | [Revise an Explainer](references/revise-an-explainer.md) | Apply new guidance or a new source revision and reconcile earlier checks. |
+
+A technical review of the original can run alongside drafting.
+Develop the glossary, crosswalk, and visuals in parallel once their inputs are stable.
+Rerun affected checks after revisions.
+Keep editions local by default.
+A live release requires the user’s authorization for the destination and files.
+
+## Carry Evidence Across Recipes
+
+Use the [evidence and run records](references/evidence-and-run-records.md) to keep
+citations, definitions, findings, crosswalks, and editions in sync.
+Attribute claims to the original or to the explainer.
+Give each significant inference its own warrant.
+Report what was checked, by whom, and at what source revision.
+
+When delegation is available and authorized, assign authoring and independent review to
+different agents. Use a strong available model for relevance and substantive writing.
+Give a reviewer the claim and evidence before disclosing the writer’s verdict.
+Name the actual review method in the result.
+
+## Deliver the Requested Work
+
+Link the requested outputs, say what you verified, and identify material open findings
+or unavailable sources.
+Report the relevant source revision and edition.
+Use the repository’s normal release process for any authorized publication.
+
+<!-- This document follows common-doc-guidelines.md.
+See github.com/jlevy/practical-prose and review guidelines before editing.
+-->
+~~~
+
+### `references/prepare-sources.md`
+
+~~~markdown
+# Prepare Sources
+
+Use this recipe when source material needs conversion, cleanup, or an accessible working
+copy. Start with the originals, repository revisions, URLs, or a supplied inventory.
+
+1. Inventory supplied items and the linked resources needed for this task.
+   Record originals or stable pointers with document identity, revision or access date,
+   and checksum when available.
+   Keep access failures in the inventory.
+2. Use native Markdown, HTML, TeX, or source files when available.
+   Use layout-aware extraction for PDF and OCR for scanned pages.
+   Preserve headings, reading order, numbering, equations, tables, figures, captions,
+   links, and note targets.
+   Keep page, section, or source anchors so readers can recover the original.
+3. Compare the central passages and representative fragile material with the original.
+   Flag unreadable text, missing resources, moved captions, and uncertain symbols at
+   their locators. Keep normalization edits distinct from editorial interpretation.
+
+Deliver normalized Markdown, the inventory, and an extraction report with checks and
+gaps. Link to the originals.
+
+<!-- This document follows common-doc-guidelines.md.
+See github.com/jlevy/practical-prose and review guidelines before editing.
+-->
+~~~
+
+### `references/research-context-and-evidence.md`
+
+~~~markdown
+# Research Context and Evidence
+
+Use this recipe to place the work in context or assemble evidence for its claims.
+Start with the source, a research question, and a scope or cutoff that fits the task.
+
+1. Record the source’s cited works.
+   Follow important citations backward and forward and search for adjacent approaches,
+   standard references, and credible counterevidence.
+   Record the queries or selection rationale.
+   Mark which candidates you read and which you could not access.
+2. For each material predecessor, explain the problem, the reason for its approach, and
+   its result in plain language.
+   State what the current work inherits, changes, or leaves unresolved.
+   Cite the primary passage and record why the source matters.
+3. Match each central claim to the strongest available evidence and note its limits.
+   Ask a strong reviewer, when available, to identify missing relevant lines of work and
+   challenge weak comparisons.
+   Keep unresolved coverage or priority questions visible.
+
+Deliver a cited account of the relevant work and the source and claim records.
+A source’s relevance, a claim’s evidence status, and novelty judgments have separate
+entries.
+
+<!-- This document follows common-doc-guidelines.md.
+See github.com/jlevy/practical-prose and review guidelines before editing.
+-->
+~~~
+
+### `references/write-the-explainer.md`
+
+~~~markdown
+# Write the Explainer
+
+Use this recipe when a reader needs to understand a technical work in depth.
+Start with the source and evidence for its central claims.
+Adapt this outline to the intended reader and the work’s argument.
+
+1. **Motivation and result.** State the problem, why it matters, the main result or
+   mechanism, and the assumptions that bound it.
+   Give a short roadmap when it helps.
+2. **Foundations and prior work.** Define the necessary terms and notation before
+   relying on them. Explain the relevant precedents and their relationship to this
+   approach.
+3. **Mechanism or argument.** Lead with a worked example, then develop the general case.
+   Preserve the indispensable steps, identify simplifications in the example, and cite
+   where the original establishes each central result.
+4. **Checks, limits, and implications.** Explain what has been proved, measured,
+   reproduced, or reported.
+   State credible objections, unresolved premises, and which proposed implications still
+   need evidence.
+
+Keep the main reading path self-contained.
+Put optional derivations and lookups in appendices or linked views.
+Use direct links for named resources and claim-level citations for supporting evidence.
+Deliver the Markdown draft and list the claims that still need review.
+
+<!-- This document follows common-doc-guidelines.md.
+See github.com/jlevy/practical-prose and review guidelines before editing.
+-->
+~~~
+
+### `references/build-a-glossary.md`
+
+~~~markdown
+# Build a Glossary
+
+Use this recipe to define the terms a reader needs to follow a technical work.
+Start with the source, explainer, or term list and the relevant source locators.
+
+1. Collect unfamiliar terms, symbols, aliases, and similarly named concepts that affect
+   the argument. Identify where each should first be defined in the prose.
+2. Give each entry a stable ID, a short definition in the relevant sense, and one or
+   more precise citations.
+   Add notation, an example, alternative usage, or related terms when they clarify a
+   likely confusion. Flag uncertain definitions for review.
+3. Generate the readable glossary from the records.
+   Link useful mentions to their entries and check that the links resolve.
+   Use the same opening definition when rendering a preview.
+   Keep definitions in the prose where readers need them to understand the next step.
+
+Deliver the cited glossary and validated term records.
+Check that central terms have entries, aliases resolve correctly, and preview text
+matches its definition.
+
+<!-- This document follows common-doc-guidelines.md.
+See github.com/jlevy/practical-prose and review guidelines before editing.
+-->
+~~~
+
+### `references/build-a-crosswalk.md`
+
+~~~markdown
+# Build a Crosswalk
+
+Use this recipe when readers need to trace the correspondence between an argument and
+another representation.
+Start with a claim list and the available targets, such as theorem declarations, source
+passages, tests, data, or experiments.
+
+1. Give each claim a stable ID and its exact source locator.
+   State the target’s assertion or behavior and its scope.
+   Link directly to the target at the checked revision.
+2. Record whether the target covers the claim, covers part of it, or has no identified
+   counterpart. Explain material differences in scope, assumptions, inputs, or success
+   conditions. Report whether you ran a check or inspected another party’s result.
+3. Produce a table that can be read in either direction.
+   Add filters or a dependency figure when they help readers find a relationship.
+   Keep the static text or table usable in print and without scripts.
+
+Deliver crosswalk records and a readable view.
+Test that every displayed link resolves and that a reader can identify a coverage gap
+from its row.
+
+<!-- This document follows common-doc-guidelines.md.
+See github.com/jlevy/practical-prose and review guidelines before editing.
+-->
+~~~
+
+### `references/explain-visually.md`
+
+~~~markdown
+# Explain Visually
+
+Use this recipe when seeing a mechanism, comparison, or dependency helps the reader.
+Start with a worked example or the specific relationship to explain.
+
+1. Name the question the visual should answer.
+   Choose a diagram, plot, comparison, or interactive with a concrete action the reader
+   can take.
+2. Check values, labels, direction, scale, and implied relationships against the prose
+   and evidence. Identify the conditions the example represents.
+   Write a caption that tells readers what to inspect and a text alternative that
+   preserves meaning.
+3. Use the project’s design system.
+   For the Squares publication profile, use square infographic panels and keep labels
+   within their bounds.
+   Pair status colors with text or another cue.
+   Give an interactive a static equivalent for print and script-free use.
+   Check both views and exercise keyboard and touch controls.
+
+Deliver the editable visual source, rendered figure, caption, and any static equivalent.
+Link the figure to the claim or example it explains.
+
+<!-- This document follows common-doc-guidelines.md.
+See github.com/jlevy/practical-prose and review guidelines before editing.
+-->
+~~~
+
+### `references/review-technical-claims.md`
+
+~~~markdown
+# Review Technical Claims
+
+Use this recipe to check the original or explainer for substantive issues.
+Start with an identified revision and its relevant evidence.
+State the scope of the review.
+
+1. Identify the central claims and the assumptions, quantitative examples, and
+   comparisons they rely on.
+   Assess the claims from the source and evidence before reading the writer’s verdict.
+   Record your first judgment and its limits.
+2. Check whether each cited passage supports the assertion at its stated strength.
+   Reproduce central calculations or checks when feasible.
+   Inspect exact statements and premises when the work relies on a formal proof or test.
+   Try the strongest plausible counterexample or alternative interpretation.
+3. Record findings with a locator, evidence, consequence, and suggested correction or
+   test. Rank findings by consequence.
+   Reconcile disagreements with the author or integration owner and retain credible
+   unresolved objections.
+
+Deliver a critical review.
+Distinguish checks you ran, upstream checks you inspected, and claims that remain
+unverified. Changes to the original go to its author as findings unless editing that
+source is in scope.
+
+<!-- This document follows common-doc-guidelines.md.
+See github.com/jlevy/practical-prose and review guidelines before editing.
+-->
+~~~
+
+### `references/edit-and-evaluate.md`
+
+~~~markdown
+# Edit and Evaluate
+
+Use this recipe for a substantive, reader-centered review or editorial revision.
+Start with the requested artifact, its reader brief, and the available evidence.
+For a review-only request, return findings and preserve the source.
+For a full edit, use the
+[full-edit shortcut](https://github.com/jlevy/practical-prose/blob/main/shortcuts/shortcut-full-edit.md)
+and deliver its companion review.
+
+1. Apply the
+   [Common Doc Guidelines](https://github.com/jlevy/practical-prose/blob/main/docs/common-doc-guidelines.md),
+   [Practical Prose guidelines](https://github.com/jlevy/practical-prose/blob/main/docs/practical-prose-guidelines.md),
+   and the
+   [quick checklist](https://github.com/jlevy/practical-prose/blob/main/shortcuts/practical-prose-quick-checklist.md).
+   For high-stakes work, separate the lint, claim, reasoning, and purpose passes.
+2. Apply clear, meaning-preserving changes within the requested scope.
+   Flag proposed changes to factual meaning, scope, evidence, or claim strength for a
+   decision. Record any substantive change the user authorizes and recheck its evidence.
+3. Test a task the document should help readers do.
+   For an explainer, ask a reader to apply the argument to an unfamiliar case and find
+   the supporting passage.
+   Record the result, any help given, and whether it was observed or simulated.
+4. When scoring is requested or part of a pilot, use the
+   [rubric](https://github.com/jlevy/practical-prose/blob/main/docs/practical-prose-rubric.md).
+   Keep baseline and retest comparable.
+   Explain scores, apply NA and ERR according to their anchors, and preserve findings
+   even when a score rises.
+
+Deliver the requested revision or review with meaningful changes, remaining issues, and
+the result of the reader check when run.
+Verify the diff for changed meaning and format the Markdown with the project formatter.
+
+<!-- This document follows common-doc-guidelines.md.
+See github.com/jlevy/practical-prose and review guidelines before editing.
+-->
+~~~
+
+### `references/build-local-editions.md`
+
+~~~markdown
+# Build Local Editions
+
+Use this recipe to turn existing manuscript and companion materials into reading
+editions. Start with the selected Markdown, assets, approved data records, and a tested
+KPress pin.
+
+1. Use one Markdown source per prose view.
+   Apply the [Squares publication profile](publication-profile.md) when requested or
+   when the project has no competing design system.
+   Use real links for separate reading views, indicate the current view, and put
+   Markdown and PDF downloads in their own format row.
+   Keep the prose centered as the contents rail changes.
+   Preserve useful captions, glossary links, and footnotes across views.
+2. Render the approved views and data downloads to a fresh output directory.
+   Use a readable print measure, static versions of important interactives, and
+   clickable citation links.
+   Keep the paper slug, edition, source revision, authorship, and tooling credits
+   consistent. Build an offline HTML copy only when useful or requested.
+3. Inspect mobile and wide web layouts, themes, keyboard and touch paths, and the
+   no-script fallback. Open the PDF, check text and figure layout, and inspect external
+   annotations. Verify anchors, downloads, and links at the intended base path.
+   Record what passed and any unsupported feature.
+
+Deliver the local bundle and manifest.
+Use the existing KPress renderer and extension points before proposing a shared change.
+For a shared KPress change, verify supported modes with KPress-owned fixtures.
+Keep project styling and upgrade checks with the consumer.
+Before changing its pin, use the consumer’s fixtures to exercise the features it relies
+on and record the old and new pins and the result.
+
+<!-- This document follows common-doc-guidelines.md.
+See github.com/jlevy/practical-prose and review guidelines before editing.
+-->
+~~~
+
+### `references/publish-to-github-pages.md`
+
+~~~markdown
+# Publish to GitHub Pages
+
+Use this optional recipe to prepare a Pages preview or publish a verified edition.
+Start with the checked bundle, destination repository and path, and the intended
+visibility. Confirm permission before changing site settings, pushing publication files,
+or deploying.
+
+1. Inspect the current Pages publishing source and preserve existing routes.
+   Stage the files cleared for publication in a fresh directory, including the reading
+   views, downloads, and assets.
+   Keep working materials and private data outside the staged artifact.
+   For an unlisted public edition, omit it from indexes and sitemaps and set `noindex`
+   on the HTML. Treat any public URL as public.
+2. Serve the staging output under the final base path.
+   Check internal routes, tabs, citations, and download targets.
+   Provide this preview when the user has asked for staging only.
+3. For an authorized deployment, reuse the existing workflow or use the
+   [GitHub Pages custom workflow](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
+   with a scoped deployment job.
+   An artifact-based workflow publishes the entire host site.
+   Assemble it with the new edition, verify representative existing routes, and publish
+   those checked bytes.
+   For branch-based publishing, limit changes to the approved paths.
+   Preserve the last known good site for rollback.
+4. Check the deployment result and verify the live article, PDF, and other selected
+   downloads against the tested files.
+   Record the deployed revision and return the live article and links to the formats
+   built.
+
+<!-- This document follows common-doc-guidelines.md.
+See github.com/jlevy/practical-prose and review guidelines before editing.
+-->
+~~~
+
+### `references/revise-an-explainer.md`
+
+~~~markdown
+# Revise an Explainer
+
+Use this recipe to apply a newer skill, additional editorial direction, a revised
+source, or a combination of those changes.
+Start with the last complete edition and its sources and manifest where available.
+
+1. Preserve the baseline.
+   Record the previous and current source revisions, skill or guidance revision, applied
+   user directions, selected outputs, and renderer pin.
+   Compare headings, locators, assumptions, statements, figures, and checking inputs.
+   Identify added, changed, moved, and removed material.
+2. Inventory every published claim, citation, term, mapping, visual, and check.
+   On a new source revision, mark prior results for reconciliation before carrying
+   anything forward. Invalidate changed or uncertain dependencies and their dependents.
+   A moved locator must resolve again even when its meaning is unchanged.
+   When the prior records or mapping are incomplete, reread the affected source and
+   recheck dependent views.
+   If the affected set cannot be bounded, reread the full revised source and recheck
+   every published claim and view.
+   Treat new guidance and build changes as dependencies too.
+   Follow dependencies until no further outputs or checks need updating.
+3. Rerun the recipes that own the affected content.
+   Check the revised source against each changed claim, define new terms, update or
+   withdraw superseded findings, and regenerate affected crosswalks, examples, and
+   rendered views. Record why any prior check can carry forward and what input comparison
+   supports that decision.
+4. Verify the replacement bundle before promotion.
+   Run link and citation checks against the current revision.
+   Check that all selected outputs name the same edition and current source revision,
+   and that removed material leaves no stale anchors or unsupported claims.
+   Preserve working downloads on a failed rebuild.
+   Apply the host’s edition policy.
+   If it leaves the version unchanged for site or metadata changes, record the new build
+   separately.
+
+Deliver the revised outputs and a summary of changes, checks rerun or reused, and
+unresolved issues. Publish the replacement only when authorized.
+
+<!-- This document follows common-doc-guidelines.md.
+See github.com/jlevy/practical-prose and review guidelines before editing.
+-->
+~~~
+
+### `references/evidence-and-run-records.md`
+
+~~~markdown
+# Evidence and Run Records
+
+Keep structured values in YAML and reader-facing reasoning in Markdown.
+Use stable IDs for source, claim, and glossary records and give each material
+correspondence a source locator.
+Store observations about a cited passage or check at the revision where they were made.
+
+| Record | Values to keep |
+| --- | --- |
+| Source | ID, canonical URL or local pointer, revision or access date, locators, access and reading status, and relevance when considered |
+| Claim | ID, scope, assumptions, evidence and locators, evidence status, and any unsupported inference or remaining check |
+| Glossary term | ID, label, definition in context, and cited source locators, with aliases, notation, or related terms as useful |
+| Crosswalk or finding | Claim ID, target or finding ID, locator, scope or severity, evidence, and disposition |
+| Run and edition | Selected recipes, inputs and versions, artifact paths, dependency links, checks with status, edition and build identities, and publication details when applicable |
+
+Keep evidence status and inference separate.
+Evidence status describes how a claim was established, such as reported, derived,
+reproduced under stated inputs, or formally checked within a stated scope.
+The
+[Practical Prose guidelines](https://github.com/jlevy/practical-prose/blob/main/docs/practical-prose-guidelines.md#r1-discipline)
+order the writer’s reasoning from observation through judgment and interpretation to
+implication. Support each material move or state its assumption.
+
+Use the
+[Softschema specification](https://github.com/jlevy/softschema/blob/main/docs/softschema-spec.md)
+to bind the handoff fields.
+Validate stable payloads with `softschema validate --require structural`. Check ID
+uniqueness and cross-record references separately.
+Record which checks ran and their results.
+Inspect whether a citation or reproduction actually supports the claim at its stated
+strength.
+
+<!-- This document follows common-doc-guidelines.md.
+See github.com/jlevy/practical-prose and review guidelines before editing.
+-->
+~~~
+
+### `references/publication-profile.md`
+
+~~~markdown
+# Squares Publication Profile
+
+Use this profile for a shared, paper-like appearance across the selected views.
+Start with the
+[Squares design system](https://github.com/jlevy/squares/blob/main/packing/devtools/templates/paper-design.md)
+and the host’s tested KPress configuration.
+
+- Use serif prose, sans display and controls, italic serif major headings, and one
+  theme-aware accent. Keep the text column centered with or without the contents rail.
+  Use wider rails when space permits and a drawer on narrow layouts.
+- Use ordinary links styled as tabs for separate pages.
+  Identify the active view and keep PDF and Markdown format actions separate.
+  Place the theme and reading controls in their existing host location, using the
+  Squares contrast icon for a new Squares-style shell.
+  Check long labels and wrap in the actual layout.
+- Give infographic frames and rectangular labels square corners.
+  Include captions, a text alternative, and a static equivalent for important
+  interactions.
+- Put claim-level references in notes with live source URLs.
+  Check direct note returns, keyboard and touch previews when enabled, and a working
+  anchor fallback. In print, show and verify clickable external links.
+  For Letter, start with 1.25-inch side margins and 16.2-point major headings, then
+  check the actual pages.
+- Link the original resource and any repository, credit actual contributors and
+  oversight, and use a plain publication date.
+  Add linked credits for Practical Prose and KPress where they were used.
+
+Use the host’s current publication conventions when adapting the profile.
+Confirm the same roles and clear navigation across the web, print, and companion views.
+
+<!-- This document follows common-doc-guidelines.md.
+See github.com/jlevy/practical-prose and review guidelines before editing.
+-->
+~~~
+
+## References
+
+- [Homotopical Encryption Paper 1 reading edition][paper1], with its linked companion
+  views, [publication design][paper1-design], and the
+  [glossary preview plan][paper1-previews].
+- [Squares Part I][squares-paper], [paper design system][squares-design],
+  [site navigation styles][squares-tabs], and [three-paper plan][squares-series].
+- [KPress][kpress], [Softschema guide][softschema-guide], and
+  [Softschema specification][softschema-spec].
+- [Paper 1 Pages workflow][paper1-pages] and
+  [GitHub Pages workflow documentation][pages-workflow].
+- [Practical Prose principles][pp-principles], [guidelines][pp-guidelines],
+  [rubric][pp-rubric], and [full-edit shortcut][pp-full-edit].
+- tbd `new-plan-spec`, `new-research-brief`, and `suggest-upstream-improvements`
+  shortcuts, and the `plan-spec` template.
+
+[paper1]: https://jlevy.github.io/thinking/explorations/homotopical-encryption-paper1-explainer.html
+[paper1-design]: ../../../../explorations/homotopical-encryption/design-system.md
+[paper1-previews]: ../../../../explorations/homotopical-encryption/glossary-annotations.plan.md
+[squares-paper]: https://squaremath.org/papers/n11-lower-bounds-explainer.html
+[squares-design]: https://github.com/jlevy/squares/blob/main/packing/devtools/templates/paper-design.md
+[squares-tabs]: https://github.com/jlevy/squares/blob/main/packing/devtools/templates/site-nav.css
+[squares-series]: https://github.com/jlevy/squares/blob/main/docs/project/specs/done/plan-2026-10-05-n11-explainer-series.md
+[kpress]: https://github.com/jlevy/kpress
+[kpress-examples]: https://github.com/jlevy/kpress/blob/main/examples/README.md
+[kpress-contract]: https://github.com/jlevy/kpress/blob/main/docs/kpress-design.md
+[kpress-footnotes]: https://github.com/jlevy/kpress/blob/main/docs/interactive-footnote-popovers.plan.md
+[kpress-print]: https://github.com/jlevy/kpress/blob/main/docs/project/research/research-2026-09-05-print-ready-pdf-output.md
+[metab-kpress]: https://github.com/jlevy/metabrowser/blob/main/docs/plugins.md
+[paper1-pages]: https://github.com/jlevy/thinking/blob/1b426ac63acdad69895ed2ed9b14387b9861c96e/.github/workflows/pages.yml
+[pages-workflow]: https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
+[softschema-guide]: https://github.com/jlevy/softschema/blob/main/docs/softschema-guide.md
+[softschema-spec]: https://github.com/jlevy/softschema/blob/main/docs/softschema-spec.md
+[pp-guides]: https://github.com/jlevy/practical-prose/blob/main/docs/writing-practical-guides.md
+[pp-checklist]: https://github.com/jlevy/practical-prose/blob/main/shortcuts/practical-prose-quick-checklist.md
+[pp-principles]: https://github.com/jlevy/practical-prose/blob/main/docs/practical-prose-principles.md
+[pp-guidelines]: https://github.com/jlevy/practical-prose/blob/main/docs/practical-prose-guidelines.md
+[pp-rubric]: https://github.com/jlevy/practical-prose/blob/main/docs/practical-prose-rubric.md
+[pp-full-edit]: https://github.com/jlevy/practical-prose/blob/main/shortcuts/shortcut-full-edit.md
+
+<!-- This document follows common-doc-guidelines.md.
+See github.com/jlevy/practical-prose and review guidelines before editing.
+-->
