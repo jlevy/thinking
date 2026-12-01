@@ -5,13 +5,16 @@ The next step is to show a short definition in place so readers can keep their p
 
 ## What to Reuse
 
-- The [jlevy/jlevy profile](https://github.com/jlevy/jlevy/tree/229fc72) points to
-  Holloway. The
+- The
   [Holloway Reader](https://www.holloway.com/g/equity-compensation/sections/the-holloway-reader)
   offers definitions on hover or tap alongside full glossary entries.
   The
   [Holloway editorial style guide](https://www.holloway.com/g/editorial-style#definitions)
   describes a short defining block that feeds previews, search, and the glossary.
+- [Ojoshe’s structural-device guide](https://github.com/jlevy/ojoshe/blob/main/docs/project/structural-devices.md)
+  and [rendered gallery](https://ojoshe.com/devices/) give examples of definitions,
+  callout treatments, and icon choices.
+  Use the [Paper 1 design system](design-system.md) for the reading edition.
 - [KPress’s extension example](https://github.com/jlevy/kpress/blob/main/examples/static-site/content/extensions.md)
   registers a glossary behavior over authored markup.
   Its demonstration uses a browser title attribute.
@@ -19,9 +22,11 @@ The next step is to show a short definition in place so readers can keep their p
 
 ## Annotation and Data
 
-Keep the definition, citations, related terms, and stable term identity in
-[glossary.yaml](glossary.yaml).
-Preserve the existing glossary anchors and check that every annotated term resolves to
+Use [glossary.yaml](glossary.yaml), validated against the
+[Soft Schema contract](glossary.schema.json), as the source for term IDs, definitions,
+citations, and related terms.
+Generate the glossary and the per-page preview payload from that record.
+Use the term ID as the glossary anchor and check that every annotated term resolves to
 its intended entry. Annotate the first useful mention and repeat only when a reader is
 likely to need a reminder.
 Keep the definition in the prose where it is necessary to follow the argument.
@@ -49,11 +54,20 @@ The preview must remain legible at mobile widths and with large text.
 Use the edition’s typography, colors, spacing, and contrast modes.
 The PDF and script-free HTML keep clickable links to the full definitions.
 
+Load the preview code and data only on pages that enable previews and contain an
+eligible link. Include only definitions referenced on the page.
+Compare an enabled page without an eligible link to its disabled build.
+Verify identical page HTML and no additional asset requests or transferred bytes.
 Test a short term, a term with mathematical notation, an acronym, a link close to a
 footnote, and a repeat mention in a later section.
 Cover touch, mouse, keyboard, and navigation with scripts disabled.
-Bring the preview behavior upstream once the markup and interaction work for another
-KPress project. Keep the homotopical encryption vocabulary here.
+
+Paper 1 supplies the glossary pilot.
+Ojoshe supplies a second host example for styled definitions, callouts, and icons.
+Reuse a tested KPress pin and native fragment navigation.
+Take shared presentation and preview behavior upstream in separate changes once both
+hosts exercise the contract.
+The homotopical encryption vocabulary stays with Paper 1.
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
