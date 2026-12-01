@@ -138,17 +138,19 @@ the selected task have been checked.
 | 3 | Write the Explainer | The source and enough evidence for its central claims | A first-principles paper draft and its remaining evidence questions |
 | 4a | Build a Glossary | Source text, a draft, or a term list | Cited term records and a readable glossary |
 | 4b | Build a Crosswalk | Claims and the available source, proof, code, data, or experiment targets | A mapping and a reader view that shows scope, gaps, and partial coverage |
-| 4c | Explain Visually | A worked example or a relationship to illustrate | A checked figure or interactive, with a static alternative when needed |
+| 4c | Explain Visually | Reader tasks, examples, and any visual preferences | A justified selection of figures and formats, checked outputs, and static alternatives where needed |
 | 5a | Review Technical Claims | The original or derivative under review and its available evidence | Material findings, independent checks where possible, and proposed fixes |
-| 5b | Edit and Evaluate | The prose, reader brief, and any findings to incorporate | A revised draft or review, with Practical Prose findings and a retest record as requested |
+| 5b | Review Structure | A draft, evidence records, and the reader brief | An outline and inference audit with located findings and prioritized structural changes |
+| 5c | Edit and Evaluate | The prose, reader brief, and any findings to incorporate | A revised draft or review, with Practical Prose findings and a retest record as requested |
 | 6 | Build Local Editions | Selected Markdown views, assets, and any data records | A verified KPress web bundle, Markdown, PDF, and the selected data downloads |
 | Optional | Publish to GitHub Pages | A checked bundle, a destination, and authorization to publish it | A live URL and verification of the deployed files |
 | Return | Revise an Explainer | A prior edition plus revised sources, the current skill, or new editorial direction | A revision report and updated views with traceable rechecks |
 
 Schedule the three companion recipes in parallel when their inputs are ready.
 A review of the original can run alongside drafting.
-A user can request a glossary directly from a paper, a technical review with no rewrite,
-or local editions from existing Markdown.
+Run Review Structure on the first coherent explainer draft before copy editing and
+edition production. A user can request a glossary directly from a paper, a technical
+review with no rewrite, or local editions from existing Markdown.
 Build navigation from the outputs available.
 Record selected recipes, inputs reused, and checks completed in the run manifest so
 another recipe can resume the work.
@@ -250,28 +252,30 @@ stabilize.
    Display assumptions, missing counterparts, partial correspondence, and provenance of
    the check. A static table can serve a small crosswalk.
    Add search, filters, or a dependency diagram when the mapping warrants it.
-5. **Develop the visuals.** Choose graphics that explain a mechanism, comparison, or
-   dependency an actual reader needs.
-   Use an annotated worked example, flow diagram, comparison plot, or meaningful
-   interaction. Validate labels, values, arrows, and implied relationships against the
-   text and records. Supply captions, text alternatives, redundant status cues, and a
-   static print representation of each interactive idea.
-   Keep decorative graphics out of the default workflow.
-6. **Build the editions.** Use a pinned KPress build from the same source for web and
-   print. Render the shared publication shell, format links, citations, and views.
-   Check the generated site and PDF, including external URI annotations.
+5. **Develop the visuals.** Ask about editorial involvement at intake when the request
+   leaves it open. Compare formats for each major teaching problem and propose the
+   smallest set that covers the reader tasks.
+   Select a static figure, interactive, animation, or another form from the evidence and
+   publication constraints.
+   Use the host design system and give moving and interactive figures a static
+   equivalent. Validate what the figure and caption imply, including edge types,
+   uncertainty, and where an example stops.
+6. **Review structure and evidence.** Before building editions, audit the full draft’s
+   outline, reader tasks, and material inference chains.
+   Group related sections under named parts.
+   Verify that reader-facing context, reported results, review judgments, and
+   speculative implications have distinct places and support.
+   Follow the four rungs of Practical Prose R1 in sequence.
+   Resolve structural findings and rerun relevant technical checks before copy editing.
+7. **Build and verify the editions.** Use a pinned KPress build from the same source for
+   web and print. Render the shared publication shell, format links, citations, and
+   views. Check the generated site and PDF, including external URI annotations.
    Keep a standalone HTML attachment as an export option when offline reading matters.
    For an authorized web release, use the host’s supported deploy path.
    An unlisted Pages route, when requested, is publicly reachable by URL even if absent
-   from the index and marked `noindex`.
-7. **Review and improve.** Run separate correctness and Practical Prose passes on the
-   integrated draft. Reproduce high-value examples where feasible, challenge the
-   strongest claims with materially different cases, compare with the cited source
-   statements, and triage reviewer findings.
-   Classify each item as fixed in the explainer, corrected by new evidence, proposed to
-   the original author, or open with a reason.
-   Rerun affected checks after edits, then review the built editions.
-   Retain enough evidence for a later editor to reproduce the checks.
+   from the index and marked `noindex`. After edits, verify the same structure in the
+   contents rail, Markdown outline, and PDF. Retain the review findings, dispositions,
+   and evidence for checks that a later editor may need to rerun.
 
 When delegation is authorized and available, assign research relevance, explainer
 writing, glossary and crosswalk, independent technical review, and publishing QA as
@@ -544,6 +548,64 @@ It can produce a staging preview, or carry out an authorized deployment.
    Record the deployed revision and the last known good artifact for rollback.
    Return the live article and links to the formats built.
 
+### Structural Review Before Production
+
+Apply [Practical Prose F1][pp-organization] to the hierarchy and [R1][pp-discipline] to
+the order of reasoning.
+Start from the reader’s tasks and the existing outline.
+Give each major part a distinct purpose.
+A technical paper might use separate parts for the problem and its factual context, the
+construction or argument, and its verification and limits.
+Put an interpretation or forecast in a section that names it.
+Group prerequisite topics, examples, and subclaims under the parts they serve.
+A codebase or Lean project can use different parts to serve the same reader tasks.
+Test the progression with the headings alone and compare it with the web contents rail
+and the PDF bookmarks when editions are built.
+
+Audit each central inference in order: observation, judgment, interpretation, and
+implication.
+Keep separate sentences and retain a warrant or explicit assumption for each
+move. Distinguish what a source reports from what a check reproduces.
+Where the evidence stops, bound the claim and name any open question separately.
+Keep working rung tags in the review and records.
+In the published version, keep the distinctions visible through headings, wording, and
+evidence links. F1 checks the arrangement, R1 checks the sequence of reasoning, and R2
+correctness checks still examine whether the inferences hold.
+
+### Visual Selection and Review
+
+Ask about the user’s role at intake unless their preferences already answer the
+question. Offer automatic selection, selection guided by their preferences, or a
+shortlist for sign-off.
+In every case the agent proposes the formats and count.
+Compare at least two plausible approaches for each central concept that benefits from a
+visual. Pick the smallest set of figures that gives each reader task adequate coverage.
+A run can use zero figures when prose and tables meet the brief.
+One figure can serve multiple compatible questions.
+Where the user requests sign-off, confirm the shortlist before producing those figures
+and continue independent work.
+
+Compare what the reader has to do.
+A static diagram carries a stable relationship or small sequence.
+An interactive earns its cost when the reader needs to change inputs, probe cases, or
+inspect a hierarchy.
+A short animation can make a transformation or sequence readable when state changes are
+essential, with a storyboard or keyed frames for print.
+For network diagrams, try a readable 2D drawing first.
+Use a third dimension when space or depth carries meaning or a test shows it improves a
+specific navigation task.
+For directory data, choose a treemap for approximate part-to-whole comparison and
+provide exact values in a companion list or table.
+
+Use examples from open-source work where they help explain the choice.
+Squares shows how small Canvas and SVG figures can combine with ordinary controls and
+readouts. Metabrowser shows weighted hierarchy, drill-down, and explicit treatment of
+small cells and excluded data.
+The [visual tool reference](#referencesvisual-toolsmd) covers these and independent
+libraries. Adopt the host’s typography, semantic colors, and label rules.
+Keep source and dependency versions reproducible and feature assets local to pages that
+use them.
+
 ### Practical Prose Acceptance
 
 Apply the seven [Practical Prose principles][pp-principles] through the
@@ -676,14 +738,17 @@ Publication and repository mutations follow the authorization for the run.
   changed source. Verify that stale checks are invalidated and that any reused result has
   recorded evidence of equivalence.
 - [ ] Write the first draft and independent review using the proposed outline.
-  Track which handoffs need automation before adding scripts.
+  Run the structural review before copy editing, and retain the outline and inference
+  audit. Track which handoffs need automation before adding scripts.
 
 ### Phase 2. Publishing and Companion Views
 
 - [ ] Adapt the Paper 1 reader and Squares profile to a reusable KPress build.
   Generate web, Markdown, PDF, and data from the same inputs.
 - [ ] Generate the glossary, review navigation, and evidence crosswalk.
-  Add at least one substantive visual with a tested static equivalent.
+  Compare visual formats for the pilot’s teaching tasks.
+  Record the chosen number, formats, and static equivalents.
+  Respect the requested level of user involvement.
 - [ ] Verify the rendered profile and route reusable gaps to their owning repos.
 - [ ] Exercise the optional GitHub Pages recipe against a local staging artifact at a
   project base path. Deploy a pilot only when authorized.
@@ -712,6 +777,8 @@ Publication and repository mutations follow the authorization for the run.
 | Reader and author tasks | A reader can state the problem, explain the worked example, distinguish the result from its assumptions, find a prior work, and trace a claim to its evidence. The author can locate and act on a substantive finding. |
 | Recipe selection | A paper-only run needs no repository or clarification records. Given adequate inputs, a glossary-only request produces the cited glossary and its records. A render-only request reuses the supplied prose. A full local run completes without creating an external release. |
 | Revision | New guidance at the same source revision updates only affected outputs and checks. In a new source revision, a moved citation, changed assumption, renamed term, and removed claim trigger the appropriate dependent rechecks. Publishable views have no stale support, and a failed rebuild leaves the prior bundle usable. |
+| Structure and reasoning | A reviewer reading the outline alone distinguishes factual context, construction, checks, and speculative implications. A seeded flat outline and an observation-to-implication leap each produce a located finding. Central claims have ordered rungs and specific support or stated assumptions. |
+| Visual judgment and intake | In a delegated run the agent compares formats and chooses the count without requesting sign-off. In a guided run it carries preferences into the shortlist. With sign-off requested it waits only on affected production. A figure, interactive, or animation preserves the same key finding in its plain or print representation. |
 | Publishing | Web and PDF share the same edition and source. Tabs, deep links, downloads, preview dismissal, and return links work. Check phone and wide desktop, both themes, long terms, no-script fallback, and full PDF pages for overflow, legibility, and clickable links. |
 | Optional feature cost | With a feature enabled elsewhere in the project, an unused page adds zero bytes or requests for it. A page that uses the feature receives its required support. KPress owns the minimal fixtures, and consumers check their own upgrade pins. |
 | Repeatability | Rebuild from clean pinned inputs with a manifest. Missing sources or failed checks are reported. A failed rerun leaves the last complete bundle usable. |
@@ -785,9 +852,10 @@ and which requested output is partial.
 | 3 | [Write the Explainer](references/write-the-explainer.md) | Build a first-principles paper around the problem, mechanism, and result. |
 | 4a | [Build a Glossary](references/build-a-glossary.md) | Define domain terms in context and link to their sources. |
 | 4b | [Build a Crosswalk](references/build-a-crosswalk.md) | Map claims to source passages, code, proofs, or experiments. |
-| 4c | [Explain Visually](references/explain-visually.md) | Show a mechanism, comparison, or dependency with a checked graphic. |
+| 4c | [Explain Visually](references/explain-visually.md) | Compare graphic formats and choose how many the teaching tasks need. |
 | 5a | [Review Technical Claims](references/review-technical-claims.md) | Check the original or draft and give the author actionable findings. |
-| 5b | [Edit and Evaluate](references/edit-and-evaluate.md) | Improve prose and check how well it serves the intended reader. |
+| 5b | [Review Structure](references/review-structure.md) | Check the outline, reader tasks, and ladder of inference before production. |
+| 5c | [Edit and Evaluate](references/edit-and-evaluate.md) | Improve prose and check how well it serves the intended reader. |
 | 6 | [Build Local Editions](references/build-local-editions.md) | Package the selected views as HTML, PDF, Markdown, and data downloads. |
 | Optional | [Publish to GitHub Pages](references/publish-to-github-pages.md) | Stage or publish a checked bundle at an authorized destination. |
 | Return | [Revise an Explainer](references/revise-an-explainer.md) | Apply new guidance or a new source revision and reconcile earlier checks. |
@@ -799,6 +867,8 @@ question could change the explanation.
 
 A technical review of the original can run alongside drafting.
 Develop the glossary, crosswalk, and visuals in parallel once their inputs are stable.
+Ask about involvement in visual choices at intake when preferences are missing.
+Review the structure of a coherent draft before copy editing and building the editions.
 Rerun affected checks after revisions.
 Keep editions local by default.
 A live release requires the user’s authorization for the destination and files.
@@ -1103,25 +1173,131 @@ See github.com/jlevy/practical-prose and review guidelines before editing.
 ~~~markdown
 # Explain Visually
 
-Use this recipe when seeing a mechanism, comparison, or dependency helps the reader.
-Start with a worked example or the specific relationship to explain.
+Use this recipe when a visual can help readers compare, trace, or test a specific idea.
+Start with the reader’s task, the evidence, and the intended editions.
 
-1. Name the question the visual should answer.
-   Choose a diagram, plot, comparison, or interactive with a concrete action the reader
-   can take.
-2. Check values, labels, direction, scale, and implied relationships against the prose
-   and evidence. Identify the conditions the example represents.
-   Write a caption that tells readers what to inspect and a text alternative that
-   preserves meaning.
-3. Use the project’s design system.
-   For the Squares publication profile, use square infographic panels and keep labels
-   within their bounds.
-   Pair status colors with text or another cue.
-   Give an interactive a static equivalent for print and script-free use.
-   Check both views and exercise keyboard and touch controls.
+1. At intake ask, “How much input would you like on the visuals?”
+   Offer “Choose for me,” “Use my preferences and choose,” or “Bring me a shortlist for
+   sign-off.” Use any answer the brief already supplies.
+   Ask only for preferences that could change the result, such as print-first reading,
+   interactive examples, motion, existing assets, or a production limit.
+   If preferences remain unspecified, continue with delegated selection and state the
+   assumptions.
+2. Name what the reader should be able to see or do.
+   Compare at least two plausible formats for each central visual idea.
+   Use a simple table, annotated sketch, or sequence of stills as a baseline where it
+   fits. Compare what the alternatives teach, what evidence or controls they require, and
+   how they hold up in print.
+   See [Visual Tools](visual-tools.md) for starting points and useful dependencies.
+3. Propose the formats and total number of figures from the teaching tasks.
+   Combine related ideas when the result stays readable.
+   Drop ideas that prose or an existing figure already handles.
+   Record each selected visual’s question, format, reason, evidence, and static
+   equivalent. If the user asked for sign-off, show the shortlist before producing those
+   items. Continue independent work while awaiting a decision.
+4. Follow the host design system.
+   Keep labels legible and within their containers.
+   Use status words or another cue alongside color.
+   Place captions beside the figure and state the conditions and limits of the example.
+   Give interactions keyboard and touch paths and give animation a text or still-frame
+   equivalent. Verify that the web, print, and reduced-motion experiences preserve the
+   same central claim.
 
-Deliver the editable visual source, rendered figure, caption, and any static equivalent.
-Link the figure to the claim or example it explains.
+Deliver the selected visuals and their captions, text alternatives, editable source,
+verified evidence, and any necessary fallback.
+Use a tested toolchain with dependencies pinned to the project and load interactive code
+only where it is used.
+
+<!-- This document follows common-doc-guidelines.md.
+See github.com/jlevy/practical-prose and review guidelines before editing.
+-->
+~~~
+
+### `references/visual-tools.md`
+
+~~~markdown
+# Visual Tools
+
+Choose a tool after deciding what the reader needs to do.
+Use the host’s visual tokens for typography, contrast, spacing, and semantic colors.
+Match the figure to the content width in web and print.
+Use labels the reader can read without tooltips or color alone.
+Figures for the Squares profile use square frames.
+Preserve behavior and meaning when adapting other examples to the project’s design
+system.
+
+| Reader task | Start with | Add a richer form when it helps |
+| --- | --- | --- |
+| Trace a transformation or compare a few states | Annotated stills or small multiples. Use reproducible vector or raster assets from one source. | Use an SVG diagram with browser controls or Canvas for a dense or continuously updated view. Squares’s movable square and mass readout show a question with a concrete control. |
+| Check quantities, comparisons, or uncertainty | Matplotlib in the project’s locked Python environment. Export SVG or PDF where the edition supports it, plus a table or data download when exact values matter. | Add a browser plot when the reader must change inputs or explore more detail than a static view can carry. Bundle the selected module only on the relevant pages. |
+| Follow relationships in a graph | Mermaid for a small flow or sequence. Use Graphviz `dot` for a directed layered graph, or `sfdp` for a large unlayered graph. Label edge types and give nodes stable IDs. | Use Cytoscape.js for a 2D network that needs selection, search, filtering, or focus on a neighborhood. Prefer a fixed or reproducible layout and pair it with a static graph or adjacency table. |
+| Inspect spatial structure or densely connected neighborhoods | Compare a readable 2D view and focused subgraphs. | Test whether depth makes a particular relation easier to inspect. If it does, consider `3d-force-graph` with Three.js/WebGL. Add an anchored initial camera, a reset and focus action, node filtering, and a 2D projection or table. Explain what distance or depth means, if it encodes anything. |
+| Compare totals inside a file or folder hierarchy | Use a sized tree or a sorted bar chart for exact comparison. Use `d3-hierarchy` for a squarified treemap when both nesting and part-to-whole size matter. | Borrow Metabrowser’s distinct bytes and file-count views, drill-down, consistent type colors, and bounded grouping of small cells into a remainder. Explain exclusions and reconcile subtotals to the companion table. |
+| Follow a change over time | Use a timed storyboard or a small set of keyed frames. | Use an animation if timing, invariants, or coordinated motion are the teaching content. Choose an interactive when the reader needs to control the inputs. |
+
+Use the project’s existing toolchain when it already supports the chosen approach.
+For a small browser figure, start with native SVG or Canvas, ordinary HTML controls, and
+a small per-figure JavaScript module.
+Use type checking and an actual browser test when the interaction warrants them.
+Keep data, layout configuration, render source, and exported assets reproducible.
+Use a stable layout where repeated runs or changes between editions would otherwise
+confuse comparisons.
+Test screens, print, and offline or script-free fallbacks the reader will receive.
+Compare the page’s bytes and requests with and without the optional feature.
+
+[Squares interactive explainer](https://squaremath.org/papers/n11-lower-bounds-explainer.html)
+·
+[Matplotlib export backends](https://matplotlib.org/stable/users/explain/figure/backends.html)
+· [Mermaid flowcharts](https://mermaid.js.org/syntax/flowchart.html) ·
+[Graphviz layouts](https://graphviz.org/docs/layouts/) ·
+[Cytoscape.js](https://js.cytoscape.org/) ·
+[3D Force Graph](https://github.com/vasturiano/3d-force-graph) ·
+[D3 treemap](https://d3js.org/d3-hierarchy/treemap) ·
+[Metabrowser treemap layout](https://github.com/jlevy/metabrowser/blob/main/src/metabrowser/builtin_plugins/folder/treemap-layout.js)
+
+## Plan a Mathematical Animation
+
+Use a short scene plan before rendering.
+For each scene, write the claim or question, the reference state, what visibly changes,
+what stays fixed, and the frame or contrast the viewer should remember.
+Give a viewer time to read equations.
+Use consistent object identities and colors across states.
+Keep an original visual design, narration, and examples.
+3Blue1Brown’s linear transformations lesson is a useful example of anchoring motion to a
+static reference grid.
+[Linear transformations and matrices](https://www.3blue1brown.com/lessons/linear-transformations/)
+
+Start new scripted scenes with Manim Community Edition in an isolated, locked Python
+environment. Use release-specific installation instructions.
+Its normal export uses PyAV. Install the needed TeX packages for equation rendering and
+platform prerequisites for Cairo and Pango when the selected setup requires them.
+Use FFmpeg separately for post-production tasks when needed.
+Keep ManimGL available for a project that already uses its OpenGL renderer or authoring
+workflow. Check the imports, scene API, and render requirements before adapting code
+across engines.
+[Manim Community installation](https://docs.manim.community/en/stable/installation.html)
+· [ManimGL](https://github.com/3b1b/manim)
+
+Adithya Kolavi’s MIT-licensed Manim Composer separates scene planning from rendering.
+Its companion ManimCE and ManimGL skills cover the two engines’ distinct APIs.
+Adapt the storyboard and preview practices above.
+Before importing files into a project, review the source, use a pinned revision, retain
+the required license notice, and validate examples against the selected release.
+[Manim Composer](https://github.com/adithya-s-k/manim_skill/blob/cef045011722d285692e3381d12d4d637da56e18/skills/manim-composer/SKILL.md)
+·
+[ManimCE guide](https://github.com/adithya-s-k/manim_skill/blob/cef045011722d285692e3381d12d4d637da56e18/skills/manimce-best-practices/SKILL.md)
+·
+[ManimGL guide](https://github.com/adithya-s-k/manim_skill/blob/cef045011722d285692e3381d12d4d637da56e18/skills/manimgl-best-practices/SKILL.md)
+·
+[MIT license](https://github.com/adithya-s-k/manim_skill/blob/cef045011722d285692e3381d12d4d637da56e18/LICENSE)
+
+Render a low-cost preview and inspect representative frames before the delivery render.
+Check that motion matches the stated transformation and that labels stay visible.
+Deliver scene source, a playable clip with a poster, captions when it has narration, and
+a transcript or description.
+Load video on demand.
+Include a frame strip or static diagram that carries the same argument in Markdown and
+PDF.
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
@@ -1154,6 +1330,55 @@ Deliver a critical review.
 Distinguish checks you ran, upstream checks you inspected, and claims that remain
 unverified. Changes to the original go to its author as findings unless editing that
 source is in scope.
+
+<!-- This document follows common-doc-guidelines.md.
+See github.com/jlevy/practical-prose and review guidelines before editing.
+-->
+~~~
+
+### `references/review-structure.md`
+
+~~~markdown
+# Review Structure
+
+Use this recipe on the first coherent draft and after any change to its outline or
+central reasoning. Start with the intended reader, the draft headings, and the evidence
+and claim records. A structural review can also be requested on its own.
+
+1. Extract the outline.
+   Name the reader’s question for each major part.
+   Group related prerequisites, examples, and subclaims under the part they serve.
+   Reorder sections so the concepts a reader needs arrive in time.
+   Give headings specific names and use heading levels that reflect the relationships.
+   Read just the headings and verify that the intended lesson is recoverable from them.
+   [Practical Prose F1](https://github.com/jlevy/practical-prose/blob/main/docs/practical-prose-guidelines.md#f1-organization)
+2. Give factual context, the source’s claims, the construction or derivation, and its
+   checks and limits clear homes.
+   Use labeled subheads for interpretations, proposed applications, and speculation.
+   Keep unresolved limitations attached to the findings they constrain.
+   A short summary can state a scoped result and link people to the argument that
+   supports it.
+3. Trace each central inference in order from observation to judgment, then
+   interpretation and implication.
+   In the review, tag the rungs `[observed]`, `[judged]`, `[interpreted]`, and
+   `[implied]`. Use separate sentences for separate rungs.
+   Point to the evidence or warrant for each step and mark assumptions explicitly.
+   A source reporting a claim is evidence that the source made it.
+   Tests or derivations determine what the explainer can establish about the claim.
+   Where a step lacks support, narrow the conclusion or record it as an open question or
+   hypothesis. In polished prose preserve rung order and transitions in natural language.
+   [Practical Prose R1](https://github.com/jlevy/practical-prose/blob/main/docs/practical-prose-guidelines.md#r1-discipline)
+4. Return an annotated outline and located findings ordered by consequence.
+   If saving a separate report, use `review-structure-<slug>.md`. Recommend section
+   moves or revised claim boundaries and identify which evidence or visual checks they
+   affect. Apply changes within the requested scope.
+   Recheck the heading hierarchy, material claims, citations, and figure captions after
+   changes.
+
+Record unresolved findings in the review and use
+[Track Clarifications](track-clarifications.md) when an answer could change the
+explanation. Verify discoverability in the web contents, Markdown headings, and PDF when
+building editions.
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
@@ -1210,9 +1435,9 @@ editions. Start with the selected Markdown, assets, approved data records, and a
 KPress pin.
 
 1. Use one Markdown source per prose view.
-   Apply the [Squares publication profile](publication-profile.md) when requested or
-   when the project has no competing design system.
-   Use real links for separate reading views, indicate the current view, and put
+   Use the project’s design system or adopt a profile suited to its readers.
+   The [Squares publication profile](publication-profile.md) is one option for technical
+   papers. Use real links for separate reading views, indicate the current view, and put
    Markdown and PDF downloads in their own format row.
    Keep the prose centered as the contents rail changes.
    Preserve useful captions, glossary links, and footnotes across views.
@@ -1307,8 +1532,10 @@ Start with the last complete edition and its sources and manifest where availabl
    Treat new guidance and build changes as dependencies too.
    Follow dependencies until no further outputs or checks need updating.
 3. Rerun the recipes that own the affected content.
-   Check the revised source against each changed claim, define new terms, update or
-   withdraw superseded findings, and regenerate affected crosswalks, examples, and
+   Repeat structural review when the outline, evidence spine, or inference claims
+   change. Revisit the visual shortlist when the teaching task or publication format
+   changes. Check the revised source against each changed claim, define new terms, update
+   or withdraw superseded findings, and regenerate affected crosswalks, examples, and
    rendered views. Record why any prior check can carry forward and what input comparison
    supports that decision.
 4. Verify the replacement bundle before promotion.
@@ -1431,6 +1658,8 @@ See github.com/jlevy/practical-prose and review guidelines before editing.
 - tbd `new-plan-spec`, `new-research-brief`, and `suggest-upstream-improvements`
   shortcuts, and the `plan-spec` template.
 
+[pp-organization]: https://github.com/jlevy/practical-prose/blob/main/docs/practical-prose-guidelines.md#f1-organization
+[pp-discipline]: https://github.com/jlevy/practical-prose/blob/main/docs/practical-prose-guidelines.md#r1-discipline
 [paper1]: https://jlevy.github.io/thinking/explorations/homotopical-encryption-paper1-explainer.html
 [paper1-design]: ../../../../explorations/homotopical-encryption/design-system.md
 [paper1-previews]: ../../../../explorations/homotopical-encryption/glossary-annotations.plan.md

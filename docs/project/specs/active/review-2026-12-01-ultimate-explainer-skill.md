@@ -42,9 +42,28 @@ it once its evidence changes.
 The skill owns this workflow and uses ordinary Markdown for the block.
 Consider a shared renderer feature after two consumers demonstrate a common need.
 
+## Structural Review and Visual Selection
+
+The structural pass applies Practical Prose F1 to the outline and R1 to each central
+inference. A source report, a reproduced result, and an application forecast need
+separate support. The outline groups related tasks and gives the reader a way to find
+context, derivation, checks, and implications.
+This review fits between the draft and copy editing.
+Technical review still checks the underlying claims.
+[Practical Prose guidelines](https://github.com/jlevy/practical-prose/blob/main/docs/practical-prose-guidelines.md)
+
+The visual recipe asks how the user wants to participate, then chooses a count and
+compares formats per teaching task.
+Verify that delegated selection proceeds, guided selection reflects the stated
+preferences, and requested sign-off holds only the relevant production.
+A static figure is often sufficient.
+Extra interaction or motion needs a reader task and a usable fallback.
+Public examples show approaches.
+The publication profile comes from the project’s needs.
+
 ## Review of the Copy Intended to Ship
 
-Read the entry point and all fifteen reference blocks as an implementer receiving only
+Read the entry point and all seventeen reference blocks as an implementer receiving only
 the copied files. The specimen routes a glossary-only request directly to source
 definitions, accepts existing prose for rendering, and reserves live release for an
 authorized destination.
