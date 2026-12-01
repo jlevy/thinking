@@ -1,0 +1,338 @@
+{
+  "paper_revision": "eac922d4b54a6375f53bac0bb1522dec5c4dbd09",
+  "scalar_box": {
+    "states": 27,
+    "distinct_observations": 13,
+    "ambiguous_observations": 6,
+    "optimal_correct_guesses": 21,
+    "fibers": [
+      {
+        "information_and_parity": [
+          -2,
+          0
+        ],
+        "message_counts": {
+          "-1": 2
+        }
+      },
+      {
+        "information_and_parity": [
+          -1,
+          -1
+        ],
+        "message_counts": {
+          "-1": 2,
+          "0": 1
+        }
+      },
+      {
+        "information_and_parity": [
+          -1,
+          0
+        ],
+        "message_counts": {
+          "-1": 1
+        }
+      },
+      {
+        "information_and_parity": [
+          -1,
+          1
+        ],
+        "message_counts": {
+          "-1": 2,
+          "0": 1
+        }
+      },
+      {
+        "information_and_parity": [
+          0,
+          -2
+        ],
+        "message_counts": {
+          "-1": 1,
+          "1": 1
+        }
+      },
+      {
+        "information_and_parity": [
+          0,
+          -1
+        ],
+        "message_counts": {
+          "0": 1
+        }
+      },
+      {
+        "information_and_parity": [
+          0,
+          0
+        ],
+        "message_counts": {
+          "0": 3
+        }
+      },
+      {
+        "information_and_parity": [
+          0,
+          1
+        ],
+        "message_counts": {
+          "0": 1
+        }
+      },
+      {
+        "information_and_parity": [
+          0,
+          2
+        ],
+        "message_counts": {
+          "-1": 1,
+          "1": 1
+        }
+      },
+      {
+        "information_and_parity": [
+          1,
+          -1
+        ],
+        "message_counts": {
+          "0": 1,
+          "1": 2
+        }
+      },
+      {
+        "information_and_parity": [
+          1,
+          0
+        ],
+        "message_counts": {
+          "1": 1
+        }
+      },
+      {
+        "information_and_parity": [
+          1,
+          1
+        ],
+        "message_counts": {
+          "0": 1,
+          "1": 2
+        }
+      },
+      {
+        "information_and_parity": [
+          2,
+          0
+        ],
+        "message_counts": {
+          "1": 2
+        }
+      }
+    ]
+  },
+  "fresh_sign_disclosures": {
+    "sampling": "Uniform independent key and message signs. Condition on a mask.",
+    "sizes": [
+      {
+        "bits": 1,
+        "key_message_pairs": 4,
+        "distinct_masks": 2,
+        "targets_per_mask": 2,
+        "prefix_disclosure_optimum_by_number_of_signs": [
+          "1/2",
+          "1"
+        ],
+        "positive_sign_count_optimum": "1",
+        "singleton_key_test_optimum": "1"
+      },
+      {
+        "bits": 2,
+        "key_message_pairs": 16,
+        "distinct_masks": 4,
+        "targets_per_mask": 4,
+        "prefix_disclosure_optimum_by_number_of_signs": [
+          "1/4",
+          "1/2",
+          "1"
+        ],
+        "positive_sign_count_optimum": "3/4",
+        "singleton_key_test_optimum": "1/2"
+      },
+      {
+        "bits": 3,
+        "key_message_pairs": 64,
+        "distinct_masks": 8,
+        "targets_per_mask": 8,
+        "prefix_disclosure_optimum_by_number_of_signs": [
+          "1/8",
+          "1/4",
+          "1/2",
+          "1"
+        ],
+        "positive_sign_count_optimum": "1/2",
+        "singleton_key_test_optimum": "1/4"
+      },
+      {
+        "bits": 4,
+        "key_message_pairs": 256,
+        "distinct_masks": 16,
+        "targets_per_mask": 16,
+        "prefix_disclosure_optimum_by_number_of_signs": [
+          "1/16",
+          "1/8",
+          "1/4",
+          "1/2",
+          "1"
+        ],
+        "positive_sign_count_optimum": "5/16",
+        "singleton_key_test_optimum": "1/8"
+      }
+    ],
+    "two_bit_conditional_bucket_sizes": {
+      "one_sign": [
+        2,
+        2
+      ],
+      "singleton_key_test": [
+        1,
+        3
+      ],
+      "population": 4
+    }
+  },
+  "two_bit_lattice_costs": {
+    "point": [
+      3,
+      0,
+      0,
+      -6,
+      0
+    ],
+    "coefficient_box": [
+      -3,
+      3
+    ],
+    "candidates": [
+      {
+        "key": [
+          -1,
+          -1
+        ],
+        "integer_coefficients": [
+          2,
+          2
+        ],
+        "costs": [
+          21,
+          24
+        ]
+      },
+      {
+        "key": [
+          -1,
+          1
+        ],
+        "integer_coefficients": [
+          2,
+          -2
+        ],
+        "costs": [
+          21,
+          24
+        ]
+      },
+      {
+        "key": [
+          1,
+          -1
+        ],
+        "integer_coefficients": [
+          -2,
+          2
+        ],
+        "costs": [
+          21,
+          24
+        ]
+      },
+      {
+        "key": [
+          1,
+          1
+        ],
+        "integer_coefficients": [
+          -2,
+          -2
+        ],
+        "costs": [
+          21,
+          24
+        ]
+      }
+    ]
+  },
+  "key_relative_membership": {
+    "integer_cochain": [
+      0,
+      0,
+      1
+    ],
+    "results": [
+      {
+        "coupling": 0,
+        "projected_coefficient": "0",
+        "accepted": true
+      },
+      {
+        "coupling": 1,
+        "projected_coefficient": "1/2",
+        "accepted": false
+      }
+    ]
+  },
+  "scalar_transports": {
+    "input_and_target_coupling_range": [
+      -2,
+      2
+    ],
+    "transports": 3125
+  },
+  "range_gate": {
+    "bound": 2,
+    "digits_per_side": 3,
+    "profiles": [
+      {
+        "prime": 7,
+        "accepted_pairs_without_bounded_lift": [
+          {
+            "residue": 3,
+            "plus": 5,
+            "minus": 6
+          },
+          {
+            "residue": 4,
+            "plus": 6,
+            "minus": 5
+          }
+        ]
+      },
+      {
+        "prime": 17,
+        "accepted_pairs_without_bounded_lift": []
+      }
+    ]
+  },
+  "parity_threshold": {
+    "number_of_weights": 3,
+    "weight_range": [
+      0,
+      3
+    ],
+    "coefficient_box": [
+      -2,
+      2
+    ],
+    "instances": 416
+  }
+}

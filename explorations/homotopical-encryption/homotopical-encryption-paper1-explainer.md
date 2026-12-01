@@ -11,7 +11,7 @@ last_updated: 2026-12-01
 
 Human oversight by **[Joshua Levy][oversight]**\
 Written entirely by **Astra 6.2** and **Sol 6.2**\
-Explainer v0.1.3
+Explainer v0.1.4
 
 First published November 30, 2026
 
@@ -204,7 +204,9 @@ Summing the signed maps gives two **[coboundaries](glossary.md#coboundary)**.
 > $\delta_1\delta_0=0$ says that face sums vanish for edge differences produced from
 > vertices.
 
-The zero composite generalizes the cancellation around a triangle.
+These spaces and maps form a **[cochain complex](glossary.md#cochain-complex)**. Its
+defining rule is that two successive maps compose to zero.
+The rule generalizes the cancellation around a triangle.
 The edge assignments in $\ker\delta_1$ are **[closed](glossary.md#closed-cochain)**,
 meaning all their face sums vanish.
 Those in $\operatorname{im}\delta_0$ are **exact**, meaning they came from vertex data.
@@ -305,11 +307,14 @@ $$
 
 $$
 
-The matrix is invertible because its quadratic form is $\|v\|^2+\|Bv\|^2$, positive for
-every nonzero $v$. On a generated sample the solution is $v=z$ and $u=y-Bz$. On any real
-input it gives the nearest point in the continuous plane $W_B$. For Figure 1, restore
-the exact coordinate to get $b=(0,0,2)$. Taking $B=[1]$ gives $v=1$. Taking $B=[-1]$
-gives $v=-1$. In both cases the coexact opening is $u=1$.[^cite-bytes]
+The normal-equation matrix is
+**[positive definite](glossary.md#positive-definite-matrix)**. Its quadratic form
+$\|v\|^2+\|Bv\|^2$ is strictly positive for every nonzero $v$, so the matrix has zero
+kernel and is invertible.
+On a generated sample the solution is $v=z$ and $u=y-Bz$. On any real input it gives the
+nearest point in the continuous plane $W_B$. For Figure 1, restore the exact coordinate
+to get $b=(0,0,2)$. Taking $B=[1]$ gives $v=1$. Taking $B=[-1]$ gives $v=-1$. In both
+cases the coexact opening is $u=1$.[^cite-bytes]
 
 ### What the Public Class Remembers
 
@@ -328,18 +333,27 @@ logical statements are invariant under homotopy equivalence.
 In this application the meaning of *homotopical* is quite specific.
 The objects being compared are cochain complexes, and an isomorphism commuting with
 their differentials already induces isomorphisms on their cohomology.
-The paper constructs such an isomorphism.
+A **[quasi-isomorphism](glossary.md#quasi-isomorphism)** needs to induce an isomorphism
+on cohomology in every degree.
+Its maps on the individual cochain spaces need no inverses.
+The concrete paper constructs the stronger cochain isomorphism, so its agreement on the
+declared tests follows directly.
 It can thereby use the declared homological tests even though the two presentations
 assign different harmonic projections to a *fixed* public vector.
 Adding a public test that asks whether that particular vector is harmonic would require
 a different invariance argument and could distinguish the two.[^cite-helfer]
 
-In HCP the observer sees $(\alpha,b)$ and must recover $P_Bb$ for the witness actually
-used. Different operators can give identical answers.
+The **[public observation](glossary.md#public-observation)** pairs the label $\alpha$
+with a cochain $b$ in shared coordinates.
+In the concrete coupled family the observer must recover $P_Bb$ for the witness actually
+used. A decoder is **[uniformly exact](glossary.md#uniformly-exact-recovery)** if it
+returns the required answer for every admitted witness and public input.
+Different operators can give identical answers.
 For instance, $\Delta$ and $2\Delta$ have the same kernel and projector.
 The two lines in Figure 1 have different kernels and different projections of this very
 $b$. The same public input therefore requires incompatible answers under these two
-witnesses.[^cite-public-2]
+witnesses. A different public input can be unambiguous even for those same witnesses.
+Both projections of the zero vector are zero.[^cite-public-2]
 
 > **What this shows.** The public input can leave the intended projection ambiguous.
 > A quantitative recovery bound also needs a distribution on the key and message.
@@ -408,15 +422,21 @@ For a worked example with interacting coordinates take $B=(1\ \ 1)$, $z=(2,-1)$,
 and $u=4$. The resulting cochain is $(3,-2,-5,5)$. Its two normal equations are
 $2v_1+v_2=3$ and $v_1+2v_2=0$, so $v=(2,-1)$. They also show why a valid integer
 *format* alone cannot guarantee membership.
-For the one-bit $B=[1]$, the integer cochain $(0,0,1)$ projects to coefficient $1/2$,
-and the integer decoder rejects it.
-[Executable byte examples][demo]
+For $B=[1]$, the integer cochain $(0,0,1)$ projects to coefficient $1/2$, so the integer
+decoder rejects its canonical bytes.
+With $B=[0]$, those same bytes decode to $z=0$ with coexact opening $u=1$. Membership
+depends on the matrix.
+For a fixed matrix, an accepted ciphertext determines the entire tuple $(z,a,u)$. This
+gives the recipient a way to check whether a ciphertext belongs to the integer language
+for that matrix. Authenticating the sender requires an additional guarantee.
+[Executable byte examples][demo][^cite-byte-lean]
 
 A later verifier may need to check the same integer equations inside a
 **[prime field](glossary.md#prime-field)**, where equality holds modulo $p$. Products of
 private entries $B_{ij}$ with $u_i$ and $z_j$ require $2mn$ multiplication gates.
 Another $n+m+1$ affine equations assemble the observed coordinates.
-To rule out modular wraparound, fix $K$ as an absolute input bound.
+To rule out **[modular wraparound](glossary.md#modular-wraparound)**, where nonzero
+integer differences disappear modulo $p$, fix $K$ as an absolute input bound.
 The product bound is $K^2$, and the information and parity bounds are $K+mK^2$ and
 $K+nK^2$. For each wire of bound $R$, Boolean digits certify the two nonnegative
 integers $R+v$ and $R-v$ with sum $2R$. If the digits have width
@@ -430,6 +450,13 @@ Different witnesses can still yield the same public ciphertext.
 These gates cover the ciphertext arithmetic in the companion proof
 protocol.[^cite-field]
 
+> **Worked example. Why the digit bound matters.** For a wire of bound $2$, the range
+> gadget uses three digits for each sum.
+> At $p=7$, the field equations accept $x=3$, $S^+=5$, and $S^-=6$ because $3+2=5$ and
+> $5+6\equiv4\pmod 7$. The residue $3$ has no integer representative in $[-2,2]$. The
+> stronger digit bound in the theorem makes congruent sums equal as integers.
+> A separate bound does the same job for the lifted arithmetic gates.
+
 ## Recovery, Secrecy, and Hardness
 
 ### The Fresh-Sign Family Is a One-Time Pad
@@ -441,6 +468,15 @@ In the paper’s scalar example with entries in $\{-1,0,1\}$, a predictor given 
 ciphertext recovers $z$ on 21 of the 27 equally likely triples $(B,z,u)$. The
 **[fresh-sign](glossary.md#fresh-sign-profile)** family chooses the matrix and the
 openings together to obtain a different law.[^cite-box]
+
+The scalar case also shows why the number of possible answers can mislead.
+For the observed information and parity pair $(1,1)$, two compatible triples give
+message coefficient $1$ and one gives $0$. The
+**[posterior distribution](glossary.md#posterior-distribution)** gives these answers
+probabilities $2/3$ and $1/3$ after seeing that pair.
+Counting two possibilities would miss the asymmetry.
+Choosing the most frequent message separately at each observation gives the exact
+optimum $21/27$ in this example.[^cite-box-optimum]
 
 Fix a public integer matrix $A$ with orthogonal columns of equal squared length $d>0$,
 so $A^{\mathsf T}A=dI$. Also fix the exact coordinate $a$. Encode an $n$-bit message as
@@ -473,6 +509,11 @@ $$
 At fixed public parameters, knowing the ciphertext bytes is equivalent to knowing
 $\tau$. The receiver obtains $s=k\odot\tau$. The checked sign decoder also re-encodes
 the candidate mask and requires an exact match to the bytes.
+The public ciphertext already reveals the openings $a$ and $u=y/(d+1)$ in this profile.
+They are the same for every compatible key.
+The hidden information is which message goes with that mask, even though the recipient
+removes the opening by projection.[^cite-public-opening]
+
 For Figure 1 take $A=[1]$, $d=1$, $a=0$, and $\tau=+1$. Either $k=s=+1$ or $k=s=-1$
 gives $y=2$. A transport that keeps $u$ fixed can preserve a message while leaving this
 special profile. Encrypting under a *fresh target key* $k'$ in the profile calls for the
@@ -578,18 +619,52 @@ signs of the unique answer.
 The $2^n$ factor is a ratio of **recovery probabilities**. Both parties can do
 arbitrarily much computation in this comparison.[^cite-native-cvp-2]
 
-Disclosure admits an exact count.
-Let $L(k)$ be a deterministic piece of additional key information with $M$ distinct
-possible values.
-At a fixed mask, every nonempty bucket of keys having the same disclosed
-value contains distinct possible messages.
-One guess can be right for at most one key in that bucket.
-Guessing any representative achieves one success per bucket, or $M/2^n$ overall.
-Disclosing $r$ distinct key signs gives exactly $2^{r-n}$ whole-message success and
-immediately determines those $r$ message signs.
-The common minimum squared distance discloses nothing extra.
-The *full residual* discloses the entire message through its information block
-$-ds$.[^cite-disclosure]
+### What a Disclosure Reveals
+
+The **[finite disclosure](glossary.md#finite-disclosure)** result lets us measure what
+an additional observation does.
+Partition the compatible states by the disclosed value, choose the most probable target
+in each bucket, and add the joint probability of those choices.
+For equally likely states this is a count of the most frequent target in each bucket,
+divided by the total number of states.
+Geoffrey Smith uses the same one-guess criterion in quantitative information flow.
+The connection is a way to read the paper’s result, alongside the geometry that
+determines which disclosures are available.[^cite-disclosure][^cite-smith]
+
+Fix a fresh-sign mask.
+Each key in a bucket corresponds to a different message.
+If a deterministic disclosure $L(k)$ takes $M$ distinct values, the best guess can be
+right for one key in each bucket, giving success $M/2^n$. Revealing $r$ distinct key
+signs gives exactly $2^{r-n}$ and determines those $r$ message signs.
+
+For two bits, compare revealing the first key sign with revealing whether the key is
+$(+1,+1)$. Both disclosures give average success $1/2$. The first divides the four keys
+into two equally likely pairs, so either answer leaves a best guess of $1/2$. The second
+divides them into a singleton and a group of three.
+The rare answer gives certainty, and the common answer leaves a best guess of $1/3$. The
+same average can describe quite different outcomes for a reader who already knows which
+disclosure occurred.
+
+The last column reveals the number of positive key signs.
+
+| Bits | Mask only | Sign tally |
+| ---: | ---: | ---: |
+| 1 | $1/2$ | $1$ |
+| 2 | $1/4$ | $3/4$ |
+| 3 | $1/8$ | $1/2$ |
+| 4 | $1/16$ | $5/16$ |
+
+These are exact local counts under the declared uniform independent key and message law.
+The formula gives the general result.
+The count of positive signs takes $n+1$ distinct values, so its whole-message success
+rate is $(n+1)/2^n$ in this experiment.
+The local verification record lists the inputs and links to the data.
+[Verification record](critical-review.md#exact-arithmetic-replay)
+
+For the actual geometry, the common minimum squared distance discloses nothing extra.
+The full residual discloses the entire message through its information block $-ds$. What
+the transcript exposes matters as much as how many values it could
+return.[^cite-disclosure]
 
 ### What Changes When a Commitment Is Public
 
@@ -616,7 +691,9 @@ For **hiding** with a fixed hash $H$, the paper compares a commitment to the rea
 with a commitment to a fixed reference matrix.
 In the reference experiment the whole-message guessing rate is $2^{-n}$. An improvement
 in the real experiment gives a test distinguishing the two commitments with at least
-that improvement in probability.
+that improvement in acceptance probability.
+This is a **[distinguishing advantage](glossary.md#distinguishing-advantage)** between
+the two named experiments.
 A numerical bound for a particular hash therefore requires a bound on that
 test.[^cite-commit-2]
 
@@ -644,10 +721,12 @@ randomness. It has the same distribution for every message.
 To compare this with the real experiment, the proof accounts for a query reaching the
 hidden commitment preimage.
 Canonical framing means any one address can match at most one nonce seed.
-The hidden-seed comparison charges at most $2^{-256}$ per public query, including the
-constructor’s **two** public calls for the credential and ciphertext digests.
-The private derivation is the operation whose sharing of the table the proof analyzes.
-The baseline $2^{-n}$ concerns the message length.
+The bad event is hitting that hidden input address.
+A chance equality between two returned digests at different addresses does not count as
+that hit. The hidden-seed comparison charges at most $2^{-256}$ per public query,
+including the constructor’s **two** public calls for the credential and ciphertext
+digests. The private derivation is the operation whose sharing of the table the proof
+analyzes. The baseline $2^{-n}$ concerns the message length.
 The correction term concerns the nonce length.[^cite-oracle]
 
 The same bound holds for returning all integer coefficients $ds$, allowing the decoder
@@ -708,6 +787,10 @@ In the coupled family, supply $B=MG$ and target $(0,0,Mt)$. The new cost is
 $M^2\|t-Gz\|^2+\|z\|^2$. Choose $M$ large enough that the coefficient penalty at an
 original minimizer is below $M^2$. It can then break an original tie, but cannot turn a
 nonminimum into a minimum.
+For example, in the one-dimensional lattice with basis $[1]$, the target $1/2$ ties
+coefficients $0$ and $1$. Clear denominators to basis $[2]$ and target $1$. In this
+small example $M=2$ gives $B=[4]$, parity target $2$, and squared costs $4$ and $5$. The
+lifted solver finds coefficient $0$, one of the two original minimizers.
 The manuscript bounds minimizers using full rank and Cramer’s rule.
 The required power of two has an exponent polynomial in the input bit length, so writing
 $M$ and the query takes polynomial bit time.
@@ -907,7 +990,13 @@ At that exact revision, upstream CI compiled the Lean development, checked the C
 reductions, and ran the byte-recovery examples.
 The separate Palomar preflight passed its comparator and challenge-provenance checks on
 the 16 selected mechanism statements.
-This review inspected the source and the upstream records.
+This review inspected the source and those upstream records.
+The local verification record reports the rerun of the finite checks.
+The Lean crosswalk traces 20 groups of claims.
+For the complexity theorem, an
+**[encoded machine realization](glossary.md#encoded-machine-realization)** means an
+implementation of the reduction or verifier on a specified machine acting on binary
+inputs. The theorem in Lean takes polynomial-time realizations as premises.
 [Appendix A][appendix] maps the paper’s numbered statements to Lean declarations.
 [Interactive Lean crosswalk](lean-crosswalk.html) ·
 [Critical review](critical-review.md) · [Exact-revision Lean CI][proof-ci] ·
@@ -988,6 +1077,19 @@ guidelines. [KPress][kpress] typesets the Markdown source for the web and PDF ed
 [^cite-residual]: [Propositions 4.2–4.3](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex#L62-L140).
 
 [^cite-axis-family]: [Proposition 4.8 and Corollary 4.9](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex#L338-L437).
+
+[^cite-box-optimum]: [Paper 1, scalar sampler and predictor](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex#L435-L454).
+    The optimum follows by counting each target at each observation and choosing a most
+    frequent target. See the
+    [local verification record](critical-review.md#exact-arithmetic-replay).
+
+[^cite-public-opening]: [Paper 1, public ciphertext and key reuse](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex#L580-L608).
+
+[^cite-smith]: [Geoffrey Smith, *On the Foundations of Quantitative Information Flow*, §4, Definition 3](https://cs.au.dk/~askarov/lbs-course/2017/reading/fossacs09.pdf#page=10),
+    defines conditional vulnerability as the expected best one-guess success over
+    observations. See
+    [§5, the single-value test](https://cs.au.dk/~askarov/lbs-course/2017/reading/fossacs09.pdf#page=12)
+    for a related skewed partition.
 
 [^cite-native-cvp]: [Proposition 4.11](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex#L438-L557)
     and

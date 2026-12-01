@@ -69,6 +69,15 @@ glossary:
     nist-pqc:
       label: 'NIST'
       url: 'https://csrc.nist.gov/pubs/fips/203/final'
+    qif:
+      label: 'Smith'
+      url: 'https://cs.au.dk/~askarov/lbs-course/2017/reading/fossacs09.pdf#page=10'
+    complexes:
+      label: 'Stacks Project'
+      url: 'https://stacks.math.columbia.edu/tag/010V'
+    quasi:
+      label: 'Stacks Project'
+      url: 'https://stacks.math.columbia.edu/tag/0115'
   terms:
     signed-incidence:
       term: 'Signed Incidence'
@@ -139,6 +148,21 @@ glossary:
         primitives: '§1'
         sheaves: '§2.2.2'
       related: [stalk, coboundary]
+    cochain-complex:
+      term: "Cochain Complex"
+      group: geometry
+      scope: standard
+      definition: >-
+        A **cochain complex** is a sequence of spaces and maps that raise degree, with every two
+        successive maps composing to zero.
+      detail: >-
+        The first map in Paper 1 carries vertex values to edge values. The next carries edge
+        values to face values. A vertex assignment sent through both maps gives zero.
+      see_in_paper: a-cochain-as-a-list-of-measurements
+      citations:
+        primitives: "§1, lines 30–46"
+        complexes: "Tag 010V, complexes"
+      related: [cochain, coboundary, cohomology]
     coboundary:
       term: 'Coboundary'
       group: geometry
@@ -311,6 +335,21 @@ glossary:
         primitives: '§1 and Proposition 1.2'
         sheaves: '§2.2.2 and §3.2.1'
       related: [cohomology, exact-and-coexact, harmonic-cochain]
+    quasi-isomorphism:
+      term: "Quasi-Isomorphism"
+      group: semantics
+      scope: standard
+      definition: >-
+        A **quasi-isomorphism** is a map of cochain complexes that induces an isomorphism on
+        cohomology in every degree.
+      detail: >-
+        It can identify cohomology even if some degree maps are not invertible. The coupled
+        family in Paper 1 has a strict cochain isomorphism with invertible degree maps.
+      see_in_paper: what-the-public-class-remembers
+      citations:
+        hcp: "§2, lines 138–153"
+        quasi: "Tag 0115"
+      related: [cochain-complex, cochain-isomorphism, cohomology]
     cochain-isomorphism:
       term: 'Cochain Isomorphism'
       group: semantics
@@ -381,6 +420,20 @@ glossary:
       citations:
         hcp: 'Definitions 2.5–2.7 and Proposition 2.10'
       related: [public-classifier, hodge-laplacian]
+    public-observation:
+      term: "Public Observation"
+      group: semantics
+      scope: paper-specific
+      definition: >-
+        A **public observation** in the Harmonic Cochain Problem pairs a cochain in shared
+        coordinates with the public label assigned to its generating presentation.
+      detail: >-
+        The abstract observation need not be a valid byte ciphertext. Byte-level conditions
+        belong to the concrete encryption profile.
+      see_in_paper: what-the-public-class-remembers
+      citations:
+        hcp: "Definitions 2.1–2.2, lines 3–29"
+      related: [harmonic-cochain-problem, public-classifier, hidden-hodge-witness]
     hidden-hodge-witness:
       term: 'Hidden Hodge Witness'
       group: semantics
@@ -394,15 +447,29 @@ glossary:
       citations:
         hcp: 'Definitions 2.1–2.4'
       related: [public-classifier, harmonic-cochain-problem, presentation]
+    uniformly-exact-recovery:
+      term: "Uniformly Exact Recovery"
+      group: semantics
+      scope: paper-specific
+      definition: >-
+        In the Harmonic Cochain Problem, **uniformly exact recovery** requires a decoder to
+        return the selected projection for every admitted presentation and observed cochain.
+      detail: >-
+        Incompatible answers for one public observation defeat this requirement. A probability
+        of recovery also requires a sampling law.
+      see_in_paper: what-the-public-class-remembers
+      citations:
+        hcp: "Definitions 2.3–2.4 and §2, lines 219–244"
+      related: [harmonic-cochain-problem, public-observation, operative-recovery]
     harmonic-cochain-problem:
       term: 'Harmonic Cochain Problem'
       group: semantics
       scope: paper-specific
       abbreviation: "HCP"
       definition: >-
-        The **Harmonic Cochain Problem (HCP)** asks for the vector obtained by projecting a
-        ciphertext in the hidden model that generated it, given only the ciphertext and its
-        public class.
+        The **Harmonic Cochain Problem (HCP)** asks for the harmonic projection of an observed
+        cochain in the hidden presentation that generated the observation, given only the
+        cochain and its public label.
       detail: >-
         Several hidden models can agree with those inputs and require different answers. The
         observation is $(\alpha,b)$ and the target for a fixed witness $x$ is
@@ -519,6 +586,20 @@ glossary:
         construction: 'Proposition 3.1'
         cvp: 'Proposition 4.3'
       related: [graph-basis, residual-and-closest-point-gap]
+    positive-definite-matrix:
+      term: "Positive-Definite Matrix"
+      group: geometry
+      scope: standard
+      definition: >-
+        A **positive-definite matrix** is a real symmetric matrix whose quadratic form is
+        strictly positive at every nonzero vector.
+      detail: >-
+        The normal-equation matrix $I+B^{\mathsf T}B$ has quadratic form $\|v\|^2+\|Bv\|^2$.
+        Only the zero vector can belong to its kernel, so it is invertible.
+      see_in_paper: how-a-matrix-selects-the-hidden-lattice
+      citations:
+        construction: "§3.3, lines 279–291"
+      related: [normal-equations, gram-matrix, orthogonal-projection]
     normal-equations:
       term: 'Normal Equations'
       group: construction
@@ -666,6 +747,21 @@ glossary:
         primitives: '§1'
         construction: '§§3.1–3.2'
       related: [cellular-sheaf, coupling-matrix, hidden-hodge-witness]
+    modular-wraparound:
+      term: "Modular Wraparound"
+      group: construction
+      scope: standard
+      definition: >-
+        In arithmetic modulo a positive integer, **modular wraparound** occurs when distinct
+        integers have the same residue because their difference is a nonzero multiple of the
+        modulus.
+      detail: >-
+        Paper 1 separately bounds the digit sums in each range check and the arithmetic
+        residuals after lifting the wires.
+      see_in_paper: from-real-projections-to-exact-bytes
+      citations:
+        construction: "§3, finite-field refinement, lines 368–402"
+      related: [prime-field, bounded-integer-lift, rank-one-constraint]
     prime-field:
       term: 'Prime Field'
       group: construction
@@ -792,6 +888,22 @@ glossary:
         oracle: 'Theorem 3.13'
         cvp: 'Theorem 4.13'
       related: [random-oracle, closest-vector-oracle]
+    distinguishing-advantage:
+      term: "Distinguishing Advantage"
+      group: privacy
+      scope: standard
+      definition: >-
+        A **distinguishing advantage** measures how much a specified test's outcome
+        probabilities differ between two experiments.
+      detail: >-
+        Paper 1 compares acceptance probabilities for a fixed-hash chosen-operator test. In its
+        separate fixed-pair oracle game it bounds the absolute bias in guessing a fair challenge
+        bit. The two quantities use different conventions.
+      see_in_paper: what-changes-when-a-commitment-is-public
+      citations:
+        commitment: "§3.9, lines 91–107"
+        oracle: "§3.10, lines 79–99"
+      related: [fixed-pair-indistinguishability, operator-commitment, random-oracle]
     fixed-pair-indistinguishability:
       term: 'Fixed-Pair Indistinguishability'
       group: privacy
@@ -806,6 +918,22 @@ glossary:
       citations:
         oracle: 'Theorem 3.14'
       related: [random-oracle, byte-query-budget, operative-recovery]
+    posterior-distribution:
+      term: "Posterior Distribution"
+      group: privacy
+      scope: standard
+      definition: >-
+        A **posterior distribution** assigns probabilities to hidden outcomes after conditioning
+        on what was observed.
+      detail: >-
+        Compatible outcomes can have unequal posterior probabilities. With equal prior weights
+        on each generating state, a target's posterior weight is proportional to how often that
+        target occurs among the compatible states.
+      see_in_paper: what-a-disclosure-reveals
+      citations:
+        cvp: "§4, finite disclosure, lines 501–530"
+        qif: "§4, Definition 3"
+      related: [ciphertext-fiber, finite-disclosure, perfect-secrecy]
     finite-disclosure:
       term: 'Finite Disclosure'
       group: privacy
@@ -995,6 +1123,21 @@ glossary:
         karp: '§2'
         cvp: 'Proposition 4.4'
       related: [closest-vector-problem, np-completeness]
+    encoded-machine-realization:
+      term: "Encoded Machine Realization"
+      group: complexity
+      scope: paper-specific
+      definition: >-
+        An **encoded machine realization** implements a reduction or verifier on a specified
+        machine model acting on encoded inputs.
+      detail: >-
+        Paper 1's class-level Lean theorem takes polynomial-time single-tape realizations of the
+        concrete reduction and verifier as premises. Other lemmas check their mathematical
+        input–output relations.
+      see_in_paper: checking-the-claims-against-lean
+      citations:
+        appendix: "Appendix A.1, P1-N09 (decision), lines 140–153"
+      related: [np-completeness, polynomial-time-reduction, statement-lean-correspondence]
     np-completeness:
       term: 'NP-Completeness'
       group: complexity

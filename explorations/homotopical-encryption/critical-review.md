@@ -2,12 +2,12 @@
 title: Critical Review of Homotopical Encryption Paper 1
 description: Evidence, boundary cases, and research tests for the hidden Hodge operator construction
 research_date: 2026-11-30
-last_updated: 2026-11-30
+last_updated: 2026-12-01
 ---
 # Critical Review of Homotopical Encryption Paper 1
 
-*Reviewed November 30, 2026, against Chloe van der Vlugt’s manuscript at revision
-`eac922d4`.* [Paper 1][paper] ·
+*Source review November 30, 2026. Verification and editorial revision December 1, 2026.
+Manuscript revision `eac922d4`.* [Paper 1][paper] ·
 [First-principles explainer](homotopical-encryption-paper1-explainer.md) ·
 [Lean crosswalk](lean-crosswalk.html)
 
@@ -52,7 +52,20 @@ Sources for the table.
 [Fixed-hash and oracle models][commit] · [Oracle theorem][oracle] ·
 [Complexity theorem in Lean][complexity]
 
-Four exact-arithmetic checks reproduced the key small examples and clarified one claim.
+### Exact-Arithmetic Replay
+
+The local replay uses integer and rational arithmetic.
+Run `python3 replay-paper1-checks.py` to print the data.
+Its inputs are the finite ranges described below.
+It checks the formulas and examples for those inputs.
+The pinned theorem statements cover their own general cases.
+Byte parsing, the Lean builds, and the random-oracle results have separate upstream
+evidence.
+
+[Replay source](figures/data/replay-paper1-checks.py) ·
+[Exact data](figures/data/paper1-checks.json) ·
+[Structured claim audit](figures/data/claim-audit.yaml) ·
+[Audit schema](figures/data/claim-audit.schema.json)
 
 - All 27 triples in the scalar integer-box sampler produce 13 distinct information and
   parity pairs. In six fibers more than one coefficient is possible.
@@ -60,14 +73,35 @@ Four exact-arithmetic checks reproduced the key small examples and clarified one
   out of 27. This independently reproduces the printed predictor’s score and shows that
   it is optimal for the bare cochain in that scalar experiment.
   Independent exact-opening coordinates do not change the posterior.
-  [Paper 1, scalar sampling diagnostic][box]
+  At $(1,1)$ the compatible targets have multiplicities two and one, so the posterior of
+  the more likely target is $2/3$. [Paper 1, scalar sampling diagnostic][box]
+- For one through four fresh-sign bits, enumeration checked all 340 key–message pairs.
+  For every public mask it grouped the compatible targets by a prefix of the key, the
+  number of positive key signs, and a test for one specified key.
+  The optimum is the sum of the maximum target multiplicity in each observation bucket,
+  divided by the total pair count.
+  At two bits a one-sign disclosure and a single-key test both give $1/2$ average
+  success despite bucket sizes $(2,2)$ and $(1,3)$.
+  [Finite disclosure][disclosure-replay] · [Smith, conditional vulnerability][qif]
 - All 16 key–message pairs for the two-bit example with $A$ having rows $(1,1)$ and
   $(1,-1)$ give four ciphertexts.
   Each has four distinct harmonic targets.
-  With the paper’s exact opening $a=3$, the minimum squared CVP cost is 21 for every
-  compatible basis, with a next cost of 24. The test exhausts each candidate coefficient
-  in $[-3,3]^2$. The paper’s Gram identity establishes the gap over the full lattice.
+  The replay also checks the manuscript’s concrete ciphertext with exact opening $a=3$.
+  The minimum squared CVP cost is 21 for every compatible basis, with a next cost of 24.
+  The test exhausts each candidate coefficient in $[-3,3]^2$. The paper’s Gram identity
+  establishes the gap over the full lattice.
   [Paper 1, Propositions 4.10–4.11][native]
+- The integer cochain $(0,0,1)$ projects to coefficient $0$ for $B=[0]$ and $1/2$ for
+  $B=[1]$. The canonical bytes therefore belong to the first private language but fail
+  the membership check in the second.
+  The replay checks the coefficient condition with rational arithmetic.
+  The pinned Lean executable exercises the codecs.
+  [Paper 1, byte recovery][bytes]
+- The range gate with bound $2$ and three digits per side accepts two pairs without a
+  bounded integer lift at $p=7$, including $(S^+,S^-)=(5,6)$. At $p=17$, which satisfies
+  the theorem’s digit bound for this wire, enumeration finds no such pair.
+  This checks only the one-wire range equations.
+  [Paper 1, finite-field refinement][field-replay]
 - For each scalar $B,a,z,u$ between $-2$ and $2$, exact rational elimination recovered
   the original coordinates.
   Reassembly at each scalar $C$ between $-2$ and $2$ and another projection preserved
@@ -80,6 +114,18 @@ Four exact-arithmetic checks reproduced the key small examples and clarified one
   The distance formula gives a stronger explanation than the sample count.
   Any integer coefficient outside $\{0,1\}$ already pushes its term above the allowed
   baseline. [Paper 1, Corollary 4.5][decision]
+
+### Crosswalk Coverage
+
+The [Lean crosswalk](lean-crosswalk.html) indexes 20 claim groups from the four numbered
+sections.
+Each group points to the manuscript and named Lean declarations, identifies its
+scope, and links back to the relevant teaching passage.
+The structured record retains those pointers for review.
+A source link locates a statement, and an upstream run records acceptance at the pinned
+revision. The local arithmetic replay covers only the named finite checks.
+The class-level machine premises, the fixed-hash hiding premise, and hypothetical uses
+in a deployed protocol are visible gaps between those kinds of evidence.
 
 ## Judgment on the Claims
 
@@ -221,6 +267,9 @@ performance and security estimates apply at its chosen settings.
 [complexity]: https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledCVPComplexity.lean#L124-L142
 [box]: https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex#L435-L457
 [transport]: https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex#L183-L312
+[disclosure-replay]: https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex#L501-L535
+[field-replay]: https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex#L346-L402
+[qif]: https://cs.au.dk/~askarov/lbs-course/2017/reading/fossacs09.pdf#page=10
 [decision]: https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex#L207-L241
 [operative]: https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP.lean#L519-L572
 [semantics]: https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-harmonic-cochain-problem.tex#L89-L154

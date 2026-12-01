@@ -1,0 +1,710 @@
+softschema:
+  contract: thinking.homotopical_encryption:ClaimAudit/v1
+  schema: claim-audit.schema.json
+  envelope: audit
+  status: enforced
+audit:
+  paper_revision: eac922d4b54a6375f53bac0bb1522dec5c4dbd09
+  previous_edition: v0.1.3
+  edition: v0.1.4
+  checked_on: '2026-12-01'
+  ultimate_explainer_plan: https://github.com/jlevy/thinking/pull/9
+  plan_head: cb76d6efb7739fca91af89b3c14f8485ac20427a
+  staged_recipe_revision: a127f5726d46125722ce76dcf71cd295c8974a4f
+  renderer_pin: 5db8a0002f3d358b7d2d9637c7fa5ad7ff53becc
+  sources:
+    paper:
+      url:
+        https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf
+      locator: 37-page PDF and corresponding TeX in papers/paper1/sections
+      access: Pinned full text and TeX inspected
+    appendix:
+      url:
+        https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/appendices.tex#L5-L222
+      locator: Appendix A.1
+      access: Pinned TeX inspected
+    shannon:
+      url: https://pages.cs.wisc.edu/~rist/642-fall-2014/shannon-secrecy.pdf
+      locator: Perfect Secrecy
+      access: Primary paper inspected
+    smith:
+      url: https://cs.au.dk/~askarov/lbs-course/2017/reading/fossacs09.pdf
+      locator: §4, Definition 3 and §5, one-value test
+      access: Primary paper inspected
+  checks:
+    upstream_lean:
+      method: inspected-upstream-run
+      reference: https://github.com/what-social-construct/homotopical-encrypt/actions/runs/46356695423
+      scope: Successful at the exact source revision. Includes Lean, CVP reductions, and byte examples.
+    upstream_palomar:
+      method: inspected-upstream-run
+      reference: https://github.com/what-social-construct/homotopical-encrypt/actions/runs/46356722861
+      scope: Successful comparator preflight at the exact source revision for 16 selected statements. Selection
+        differs from the 20 editorial claim groups.
+    locators:
+      method: local-source-check
+      reference: ../../lean-crosswalk.html
+      scope: Checked 105 Lean declaration pointers against the pinned files and 31 links against PDF pagination.
+        This checks source identity and location.
+    arithmetic:
+      method: local-exact-replay
+      reference: paper1-checks.json
+      scope: Exact bounded enumeration of disclosed sign profiles, scalar box and transports, key-relative
+        membership, the one-wire range check, two-bit lattice costs, and parity decisions. Does not exercise
+        codecs or the oracle game.
+    independent_review:
+      method: independent-source-review
+      reference: ../../critical-review.html
+      scope: Separate technical and glossary review checked Sections 3–4 and suggested refinements. No new Lean
+        execution by this edition.
+  claims:
+    decomposition:
+      title: Hodge decomposition and private projection
+      manuscript_section: 1
+      view_kind: math
+      explainer_section: a-cochain-as-a-list-of-measurements
+      statement: A degree-one cochain splits uniquely into harmonic, exact, and coexact parts. The operative
+        harmonic projection recovers the original integer message coefficients in the coupled family.
+      scope: The decomposition is finite-dimensional and uses real inner products and consecutive differentials
+        whose composition vanishes. Recovery assumes access to the operative presentation.
+      paper_locators:
+      - label: Prop. 1.2 · p. 4
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=4
+      - label: §1, correctness · p. 5
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=5
+      lean_locators:
+      - label: uniqueHodgeDecomposition
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Palomar/PaperOne/Mechanism/Solution.lean#L36
+      - label: privateProjectionRecoversMessage
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Palomar/PaperOne/Mechanism/Solution.lean#L202
+      local_checks:
+      - scalar_transports
+    public-class:
+      title: Public class and operative geometry
+      manuscript_section: 2
+      view_kind: math
+      explainer_section: what-the-public-class-remembers
+      statement: An explicit cochain isomorphism makes same-size coupled presentations agree on the declared
+        nonzero-cohomology tests. The operator still determines the coupling in fixed coordinates.
+      scope: Lean proves invariance in the concrete homological fragment. The generic bridge presumes test
+        invariance, and Helfer’s general first-order theorem is cited background.
+      paper_locators:
+      - label: Prop. 2.9 · p. 7
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=7
+      - label: Prop. 2.10 · p. 8
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=8
+      - label: Thm. 3.3 · p. 10
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=10
+      lean_locators:
+      - label: strictIso
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledSemantics.lean#L202
+      - label: closedTestInvariance
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Helfer/CochainModel.lean#L209
+      - label: semanticEquivalence
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledSemantics.lean#L228
+      - label: theory_eq_iff_homotopyEquivalent
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledSemantics.lean#L252
+      - label: degreeOneLaplacian_coordinates
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledGeometry.lean#L211
+      - label: coupling_eq_of_laplacianMatrix_eq
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledGeometry.lean#L239
+      - label: publicCompatibleHodgeAmbiguity_iff_kernelAmbiguous
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP.lean#L167
+      - label: samePublicHomotopyClass
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Palomar/PaperOne/Mechanism/Solution.lean#L173
+    same-observation:
+      title: One observation, different harmonic targets
+      manuscript_section: 2
+      view_kind: math
+      explainer_section: what-the-public-class-remembers
+      statement: Two admitted presentations can give the same public observation and select different harmonic
+        projections. A fixed supplied-lattice CVP oracle cannot choose the operative target from these inputs.
+      scope: The abstract obstruction uses a kernel-separating cochain and a correct oracle fixed independently of
+        the hidden representative. The axis example is a separate construction from fresh-sign encryption.
+      paper_locators:
+      - label: Defs. 2.1–2.2 · p. 5
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=5
+      - label: Defs. 2.3–2.4 · p. 6
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=6
+      - label: Prop. 4.7 · p. 24
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=24
+      - label: Prop. 4.8 · p. 25
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=25
+      - label: Cor. 4.9 · p. 26
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=26
+      lean_locators:
+      - label: cvpOracle_insufficient_of_kernelSeparation
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Hardness.lean#L199
+      - label: publicObservationHasDistinctOperativeTargets
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Palomar/PaperOne/Mechanism/Solution.lean#L231
+    graph-lattice:
+      title: The full intrinsic graph lattice
+      manuscript_section: 3
+      view_kind: math
+      explainer_section: how-a-matrix-selects-the-hidden-lattice
+      statement: The integer graph vectors generate every integral point in the harmonic plane. Lean relates the
+        original point encoding to the integer chart and proves the span, rank, and discreteness.
+      scope: The claim uses the fixed scalar Euclidean profile and its standard integer stalks.
+      paper_locators:
+      - label: Props. 3.1–3.2 · p. 9
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=9
+      lean_locators:
+      - label: harmonicLatticePresentation
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledCVP.lean#L95
+      - label: integerGraphEquiv_eq_point
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledLattice.lean#L129
+      - label: intrinsic_finrank
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledLattice.lean#L148
+      - label: intrinsic_discrete
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledLattice.lean#L206
+      - label: intrinsicInHarmonicSpace_isZLattice
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledLattice.lean#L199
+    transport:
+      title: Two maps and the recovery square
+      manuscript_section: 3
+      view_kind: math
+      explainer_section: two-ways-to-change-presentation
+      statement: Ciphertext transport preserves the message and both opening coordinates. The projection square
+        uses native transport on the ciphertext and the cochain shear on its harmonic part.
+      scope: The native map uses both defining presentations. Preserving opening coordinates does not, by itself,
+        preserve the fresh-sign sampling profile after a key change.
+      paper_locators:
+      - label: Props. 3.4–3.5 · p. 11
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=11
+      lean_locators:
+      - label: transport_nativeEquiv
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledTransport.lean#L161
+      - label: nativeInverse_transport
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledGeometry.lean#L147
+      - label: transport_observed
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledTransport.lean#L194
+      - label: harmonicOneProjection_transport
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledGeometry.lean#L131
+      - label: information_projection_transport
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledGeometry.lean#L152
+      local_checks:
+      - scalar_transports
+    recovery-bytes:
+      title: Canonical bytes and exact coefficient recovery
+      manuscript_section: 3
+      view_kind: math
+      explainer_section: from-real-projections-to-exact-bytes
+      statement: The executable rational decoder agrees with the lattice formulation. Given the operative
+        coupling, it accepts exactly canonical encodings of integer samples and returns their coefficient vectors.
+      scope: The acceptance theorem characterizes the byte language. Authenticating a sender is a separate
+        requirement.
+      paper_locators:
+      - label: Prop. 3.6 · p. 13
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=13
+      lean_locators:
+      - label: decodeCoefficients_realize
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledDecoding.lean#L91
+      - label: recover_refines_lattice
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Storage/CoupledRecovery.lean#L80
+      - label: recoverWithKeyBytes_encode_sample
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Storage/CoupledRecovery.lean#L56
+      - label: recover_eq_some_iff_sampleBytes
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Storage/CoupledRecovery.lean#L97
+      - label: recoverBitsWithKeyBytes_ciphertextBytes
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeSignSampler/Recovery.lean#L29
+      local_checks:
+      - key_relative_membership
+    bounded-circuit:
+      title: Bounded integer equations in a prime field
+      manuscript_section: 3
+      view_kind: math
+      explainer_section: from-real-projections-to-exact-bytes
+      statement: Bounded samples give satisfying field assignments. The range gates and modulus inequalities give
+        a unique bounded integer lift of each full satisfying assignment’s core wires.
+      scope: The lift is relative to the full assignment, including private wires. This is the arithmetic
+        component used by Paper 2’s proof relation.
+      paper_locators:
+      - label: Prop. 3.7 · p. 14
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=14
+      lean_locators:
+      - label: nativeWitness_checked
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCircuitRanges.lean#L270
+      - label: existsUnique_integer_assignment
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCircuitRanges.lean#L282
+      - label: exists_integer_observed
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCircuitRanges.lean#L302
+      local_checks:
+      - range_gate
+    one-use-ciphertext:
+      title: Ciphertext-only probability and sampling diagnostic
+      manuscript_section: 3
+      view_kind: game
+      explainer_section: the-fresh-sign-family-is-a-one-time-pad
+      statement: A fresh uniform sign key gives a ciphertext distribution independent of the message. A separate
+        scalar integer-box sampler permits a demonstrated recovery rate of 7/9.
+      scope: The 7/9 figure belongs to the original bound-one sampler and a particular predictor. The fresh-sign
+        result uses one independent shared key bit per payload bit.
+      paper_locators:
+      - label: §3, finite carrier · p. 14
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=14
+      - label: §3, fresh-sign profile · p. 15
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=15
+      - label: §3.8, public ciphertext · p. 16
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=16
+      lean_locators:
+      - label: ciphertextDistribution_eq
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeSignSampler.lean#L383
+      - label: ciphertext_guess_probability
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeSignPrivacy.lean#L105
+      - label: uniformSeed_recovery
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeRecovery.lean#L217
+      local_checks:
+      - scalar_box
+      - fresh_sign_disclosures
+    checked-sign:
+      title: Fresh-sign acceptance and reuse
+      manuscript_section: 3
+      view_kind: math
+      explainer_section: the-fresh-sign-family-is-a-one-time-pad
+      statement: The checked decoder accepts precisely the canonical ciphertext language of the declared profile.
+        Separate theorems characterize what key reuse reveals and count compatible message pairs.
+      scope: Every valid mask admits a compatible message under every sign key. Canonical encoding and decoder
+        acceptance provide format validation.
+      paper_locators:
+      - label: Prop. 3.8 · p. 15
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=15
+      - label: Prop. 3.10 · p. 17
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=17
+      lean_locators:
+      - label: recover_eq_some_iff_ciphertextBytes
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeSignSampler/CheckedRecovery.lean#L20
+      - label: recoverBitsWithKeyBytes_alternativeSignKey
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeSignSampler/Reuse.lean#L111
+      - label: recoverAgreement_ciphertextBytes
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeSignSampler/Reuse.lean#L49
+      - label: compatible_message_pair_iff
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeSignSampler/Reuse.lean#L130
+      - label: compatible_message_pairs_card
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeSignSampler/Reuse.lean#L154
+      - label: recoverKnownKey_ciphertextBytes
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeSignSampler/Reuse.lean#L62
+      - label: recoverReusedMessage_ciphertextBytes
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeSignSampler/Reuse.lean#L76
+    chordal:
+      title: Distances between hidden planes
+      manuscript_section: 3
+      view_kind: math
+      explainer_section: the-closest-point-depends-on-which-lattice-you-supply
+      statement: Squared chordal distance between the harmonic planes is 4d / (1+d)² times the Hamming distance
+        between the sign keys.
+      scope: The formula uses the fixed Euclidean metric and the fresh-sign Gram identity. It describes the
+        geometry of the alternatives at a shared public class.
+      paper_locators:
+      - label: Prop. 3.9 · p. 16
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=16
+      lean_locators:
+      - label: chordalDistance_eq_zero_iff
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Laplacian/Grassmannian/Metric.lean#L77
+      - label: projectorMatrix_eq_graph
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledProjectorMetric.lean#L76
+      - label: chordalDistance_sq_eq_hamming
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledProjectorMetric.lean#L207
+    committed-instance:
+      title: Committed instance and chosen-operator hiding
+      manuscript_section: 3
+      view_kind: premise
+      explainer_section: what-changes-when-a-commitment-is-public
+      statement: For fixed reference names, an accepted witness preserves the original coefficients or yields a
+        hash collision. The fixed-hash recovery bound adds the advantage of a specified operator-hiding test to
+        the guessing baseline.
+      scope: The fixed-hash reduction leaves the hiding advantage unquantified. Its collision alternative is
+        relative to the reference names, and a replacement digest alone does not authenticate an instance.
+      paper_locators:
+      - label: Prop. 3.11 · p. 18
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=18
+      - label: Thm. 3.12 · p. 19
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=19
+      lean_locators:
+      - label: matrix_eq_or_collision
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Storage/OperatorCommitment.lean#L184
+      - label: check_eq_true_iff
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCommitted.lean#L258
+      - label: decodeWitness_eq_some_iff
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCommitted.lean#L78
+      - label: sampleWitness_bounded
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCommittedPrivacy.lean#L73
+      - label: extracted_target_or_collisions
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCommitted.lean#L378
+      - label: recovery_le_guess_plus_operatorHiding
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCommittedPrivacy.lean#L223
+    one-use-rom:
+      title: One-use recovery with a byte random oracle
+      manuscript_section: 3
+      view_kind: game
+      explainer_section: what-changes-when-a-commitment-is-public
+      statement: Full-message recovery is bounded by 2⁻ⁿ + (Q+2)2⁻²⁵⁶. At positive scale the same bound covers
+        full coefficient extraction, counting failure as unsuccessful.
+      scope: The shared byte oracle starts with an empty cache. The experiment samples one independent uniform
+        key, message, and private 32-byte nonce. Q counts adaptive postrelease public queries, and two more
+        queries hash the credential and ciphertext.
+      paper_locators:
+      - label: Thm. 3.13 · p. 19
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=19
+      lean_locators:
+      - label: hit_probability_le
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Storage/OperatorCommitment/RandomOracle.lean#L76
+      - label: event_probability_le
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Storage/OperatorCommitment/RandomOracle.lean#L129
+      - label: game_query_bound
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCommittedRandomOracle.lean#L155
+      - label: ideal_recovery_probability
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCommittedRandomOracle.lean#L267
+      - label: recovery_probability_le
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCommittedRandomOracle.lean#L288
+      - label: partial_coeff_recovery_probability_le
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCommittedRandomOracle.lean#L325
+      - label: shared_table_recovery_le
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Palomar/PaperOne/Mechanism/Solution.lean#L720
+      - label: canonical_recovery_le
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Palomar/PaperOne/Mechanism/Solution.lean#L909
+    fixed-pair:
+      title: One-use fixed-pair indistinguishability
+      manuscript_section: 3
+      view_kind: game
+      explainer_section: what-changes-when-a-commitment-is-public
+      statement: When a fair bit selects one of two fixed messages, the decoder’s guessing probability differs
+        from 1/2 by at most (Q+2)2⁻²⁵⁶.
+      scope: The pair is chosen before sampling. The model covers one challenge and adaptive byte-oracle queries
+        after release. A concrete hash or broader transcript requires its own analysis.
+      paper_locators:
+      - label: Thm. 3.14 · p. 20
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=20
+      lean_locators:
+      - label: ideal_guess_probability
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCommittedRandomOracle/Indistinguishability.lean#L139
+      - label: guess_probability_le
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCommittedRandomOracle/Indistinguishability.lean#L160
+      - label: half_le_guess_probability_add
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCommittedRandomOracle/Indistinguishability.lean#L174
+    rom-disclosure:
+      title: One-use recovery with deterministic key disclosure
+      manuscript_section: 3
+      view_kind: game
+      explainer_section: what-changes-when-a-commitment-is-public
+      statement: If deterministic key disclosure has M realized values, the upper bound on complete recovery is M
+        / 2ⁿ + (Q+2)2⁻²⁵⁶.
+      scope: The disclosure uses the sign key alone, without nonce input or oracle queries. The bound concerns the
+        complete message.
+      paper_locators:
+      - label: Cor. 3.15 · p. 20
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=20
+      lean_locators:
+      - label: uniform_guess_with_disclosure_range_le
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCommittedRandomOracle/DisclosureGuessing.lean#L31
+      - label: ideal_game_masked
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCommittedRandomOracle/Disclosure.lean#L58
+      - label: ideal_recovery_probability_le
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCommittedRandomOracle/Disclosure.lean#L96
+      - label: recovery_probability_le
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCommittedRandomOracle/Disclosure.lean#L131
+      - label: partial_coeff_recovery_probability_le
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCommittedRandomOracle/Disclosure.lean#L151
+      - label: bit_disclosure_recovery_probability_le
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCommittedRandomOracle/Disclosure.lean#L166
+    arbitrary-cvp:
+      title: Lifts for arbitrary supplied-lattice CVP
+      manuscript_section: 4
+      view_kind: math
+      explainer_section: where-worst-case-hardness-enters
+      statement: Projecting into the lattice span preserves all minimizers. The coupled graph lift solves rational
+        exact CVP with one query to a specified lattice and polynomial-bit preprocessing and readout.
+      scope: The graph lift may break ties among original minimizers. Its oracle receives a generating basis and
+        may be asked about arbitrary targets.
+      paper_locators:
+      - label: Props. 4.2–4.4 · p. 22
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=22
+      lean_locators:
+      - label: solution_iff_projectedInstance
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/UnrestrictedCVPLift.lean#L46
+      - label: squaredDistance_eq_residual_add_gram
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledCVPResidual.lean#L42
+      - label: normalization_spec
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledCVPRationalWork.lean#L143
+      - label: rational_search_on_emitted_query
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledCVPRationalWork.lean#L206
+      - label: trace_time
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledCVPWireLift.lean#L121
+    parity-target:
+      title: NP-completeness for integer parity targets
+      manuscript_section: 4
+      view_kind: premise
+      explainer_section: where-worst-case-hardness-enters
+      statement: Lean checks the threshold transfer, the encoded SUBSET SUM correspondence, and the bounded
+        certificate verifier. The manuscript gives the classical NP-completeness argument.
+      scope: The class-level Lean result takes SUBSET SUM hardness and polynomial-time single-tape implementations
+        of the reduction and verifier as premises. The integer coupling is part of the input.
+      paper_locators:
+      - label: Cor. 4.5 · p. 23
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=23
+      lean_locators:
+      - label: threshold_iff_at_binaryScale
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledCVPSize.lean#L182
+      - label: parityDecision_iff_squaredDistance
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledCVPDecision.lean#L35
+      - label: sourceLanguage_iff_targetLanguage
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledCVPSubsetEncoding.lean#L329
+      - label: targetLanguage_iff_bounded_certificate
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledCVPComplexity.lean#L87
+      - label: target_npComplete
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledCVPComplexity.lean#L140
+      - label: subsetSum_iff_parityTarget
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Palomar/PaperOne/Mechanism/Solution.lean#L580
+      local_checks:
+      - parity_threshold
+    ciphertext-fibers:
+      title: The exact ciphertext partition
+      manuscript_section: 4
+      view_kind: game
+      explainer_section: the-fresh-sign-family-is-a-one-time-pad
+      statement: At fixed positive-scale parameters, 2ⁿ keys and 2ⁿ messages yield 2ⁿ ciphertexts with 2ⁿ
+        compatible pairs each. Each key supplies one compatible message and one distinct lattice.
+      scope: Under independent uniform key and message draws, every compatible pair remains equally likely given
+        the ciphertext. The public answer table omits the generating index.
+      paper_locators:
+      - label: Prop. 4.10 · p. 26
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=26
+      lean_locators:
+      - label: fixedMaskFiberEquiv
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/FiniteRecovery/Native.lean#L35
+      - label: compatible_coefficients_card
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledRecoverySeparation.lean#L103
+      - label: compatible_lattices_card
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledRecoverySeparation.lean#L177
+      - label: knownLattice_recovers_masked_bits
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledRecoverySeparation.lean#L128
+      - label: ciphertext_fiber
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Palomar/PaperOne/Mechanism/Solution.lean#L406
+      - label: key_message_ciphertext_partition
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Palomar/PaperOne/Mechanism/Solution.lean#L479
+      local_checks:
+      - fresh_sign_disclosures
+      - two_bit_lattice_costs
+    residual-gap:
+      title: Equal minimum costs and exact next cost
+      manuscript_section: 4
+      view_kind: math
+      explainer_section: the-closest-point-depends-on-which-lattice-you-supply
+      statement: All compatible lattices have minimum squared cost a²+d(d+1)n. With at least one information
+        coordinate, the next squared cost is exactly d+1 higher.
+      scope: The common scalar cost leaves the candidates indistinguishable in the ciphertext-only view. The full
+        residual includes the signed message in its information coordinates.
+      paper_locators:
+      - label: Prop. 4.11 · p. 26
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=26
+      lean_locators:
+      - label: sample_projection
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Sheaf/HCPCoupledEncoding.lean#L151
+      - label: opening_mask
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeSignSampler.lean#L116
+      - label: squaredDistance_fixed_mask
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledSignResidual.lean#L116
+      - label: cost_at_message
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledSignResidual.lean#L162
+      - label: cost_gap
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledSignResidual.lean#L170
+      - label: cost_gap_attained
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledSignResidual.lean#L198
+      - label: recover_of_cost_lt
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledSignResidual.lean#L190
+      local_checks:
+      - two_bit_lattice_costs
+    finite-disclosure:
+      title: Optimal recovery under finite disclosure
+      manuscript_section: 4
+      view_kind: game
+      explainer_section: what-a-disclosure-reveals
+      statement: The best decoder picks a most frequent target for each disclosed value. In a fresh-sign
+        ciphertext fiber, r distinct disclosed key signs raise exact recovery from 2⁻ⁿ to 2ʳ⁻ⁿ.
+      scope: The formula uses a uniform hidden state, with independent decoder randomness allowed. It also proves
+        why disclosing the common minimum CVP cost leaves the baseline unchanged.
+      paper_locators:
+      - label: Prop. 4.12 · p. 27
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=27
+      lean_locators:
+      - label: fixedObservation_optimal_probability
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/FiniteRecovery/Typed.lean#L39
+      - label: optimalProbability
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/FiniteRecovery.lean#L155
+      - label: successCount_le_optimalCount
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/FiniteRecovery.lean#L99
+      - label: exists_successCount_eq_optimalCount
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/FiniteRecovery.lean#L106
+      - label: randomized_optimal_probability
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/FiniteRecovery/Randomized.lean#L24
+      - label: optimalProbability_eq_view_count
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/FiniteRecovery/Native.lean#L96
+      - label: optimalProbability_le_bit_budget
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/FiniteRecovery/Native.lean#L119
+      - label: optimalProbability_eq_coordinate_disclosure
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/FiniteRecovery/Native.lean#L134
+      - label: optimalProbability_add_minimum_cost
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/FiniteRecovery/Native.lean#L158
+      - label: sharp_disclosure_probability
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Palomar/PaperOne/Mechanism/Solution.lean#L431
+      local_checks:
+      - fresh_sign_disclosures
+    query-separation:
+      title: Supplied-lattice CVP versus public HCP
+      manuscript_section: 4
+      view_kind: game
+      explainer_section: what-changes-when-a-commitment-is-public
+      statement: The supplied-basis decoder recovers the message with one CVP call and zero byte queries. The
+        public decoder retains the one-use byte-query bound even with the same fixed CVP solver.
+      scope: This compares recovery success with different inputs. The CVP solver is fixed independently of the
+        challenge and byte oracle. With a supplied fresh-sign basis, direct rounding also handles arbitrary
+        targets.
+      paper_locators:
+      - label: Thm. 4.13 · p. 28
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=28
+      lean_locators:
+      - label: knownLattice_recovers_bits
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledRecoverySeparation.lean#L49
+      - label: recovery_comparison
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledRecoverySeparation.lean#L189
+      - label: strict_recovery_gap
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledRecoverySeparation.lean#L207
+      - label: one_cvp_query_recovers
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Palomar/PaperOne/Mechanism/Solution.lean#L446
+      - label: exact_recovery_comparison
+        url:
+          https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Palomar/PaperOne/Mechanism/Solution.lean#L540

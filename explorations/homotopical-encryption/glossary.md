@@ -33,11 +33,14 @@ Recovering the projection for the actual hidden model is the
   [Closest Vector Problem](#closest-vector-problem) ·
   [Closest-Vector Oracle](#closest-vector-oracle) · [Coboundary](#coboundary) ·
   [Cochain](#cochain) · [Cochain Blocks](#cochain-blocks) ·
-  [Cochain Isomorphism](#cochain-isomorphism) · [Cohomology](#cohomology) ·
+  [Cochain Complex](#cochain-complex) · [Cochain Isomorphism](#cochain-isomorphism) ·
+  [Cohomology](#cohomology) ·
   [Commitment Binding and Hiding](#commitment-binding-and-hiding) ·
   [Coupling Matrix](#coupling-matrix)
-- **D** [Domain Separation](#domain-separation)
-- **E** [Exact and Coexact](#exact-and-coexact)
+- **D** [Distinguishing Advantage](#distinguishing-advantage) ·
+  [Domain Separation](#domain-separation)
+- **E** [Encoded Machine Realization](#encoded-machine-realization) ·
+  [Exact and Coexact](#exact-and-coexact)
 - **F** [Finite Disclosure](#finite-disclosure) ·
   [Fixed-Pair Indistinguishability](#fixed-pair-indistinguishability) ·
   [Fresh-Sign Profile](#fresh-sign-profile)
@@ -54,16 +57,20 @@ Recovering the projection for the actual hidden model is the
 - **K** [Kernel and Image](#kernel-and-image)
 - **L** [Lattice](#lattice) · [Learning with Errors](#learning-with-errors) ·
   [Lossiness and Kernel Ambiguity](#lossiness-and-kernel-ambiguity)
+- **M** [Modular Wraparound](#modular-wraparound)
 - **N** [Normal Equations](#normal-equations) · [NP-Completeness](#np-completeness)
 - **O** [One-Time Pad](#one-time-pad) · [Operative Recovery](#operative-recovery) ·
   [Operator Commitment](#operator-commitment) · [Operator Nonce](#operator-nonce) ·
   [Orthogonal Projection](#orthogonal-projection)
 - **P** [Perfect Secrecy](#perfect-secrecy) ·
   [Polynomial-Time Reduction](#polynomial-time-reduction) ·
+  [Positive-Definite Matrix](#positive-definite-matrix) ·
   [Post-Quantum Cryptography](#post-quantum-cryptography) ·
-  [Presentation](#presentation) · [Prime Field](#prime-field) ·
-  [Public Classifier](#public-classifier) ·
+  [Posterior Distribution](#posterior-distribution) · [Presentation](#presentation) ·
+  [Prime Field](#prime-field) · [Public Classifier](#public-classifier) ·
+  [Public Observation](#public-observation) ·
   [Public-Key Encryption](#public-key-encryption)
+- **Q** [Quasi-Isomorphism](#quasi-isomorphism)
 - **R** [Random Oracle](#random-oracle) · [Rank-One Constraint](#rank-one-constraint) ·
   [Residual and Closest-Point Gap](#residual-and-closest-point-gap) ·
   [Restriction Map](#restriction-map)
@@ -71,6 +78,7 @@ Recovering the projection for the actual hidden model is the
   [Signed Incidence](#signed-incidence) · [Stalk](#stalk) ·
   [Statement–Lean Correspondence](#statement-lean-correspondence) ·
   [Subset Sum](#subset-sum)
+- **U** [Uniformly Exact Recovery](#uniformly-exact-recovery)
 - **V** [Versioned Public Instance](#versioned-public-instance)
 - **W** [Worst Case and Average Case](#worst-case-and-average-case)
 
@@ -143,6 +151,22 @@ See [Stalk](#stalk), [Coboundary](#coboundary).
 
 [Paper 1, §1](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-primitives.tex),
 [Hansen and Ghrist, §2.2.2](https://arxiv.org/html/1808.01513v2).
+
+<h3 id="cochain-complex">Cochain Complex</h3>
+
+A **cochain complex** is a sequence of spaces and maps that raise degree, with every two
+successive maps composing to zero.
+
+The first map in Paper 1 carries vertex values to edge values.
+The next carries edge values to face values.
+A vertex assignment sent through both maps gives zero.
+
+See [Cochain](#cochain), [Coboundary](#coboundary), [Cohomology](#cohomology).
+
+[See this in the explainer](homotopical-encryption-paper1-explainer.md#a-cochain-as-a-list-of-measurements).
+
+[Paper 1, §1, lines 30–46](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-primitives.tex),
+[Stacks Project, Tag 010V, complexes](https://stacks.math.columbia.edu/tag/010V).
 
 <h3 id="coboundary">Coboundary</h3>
 
@@ -312,7 +336,39 @@ See [Cohomology](#cohomology), [Exact and Coexact](#exact-and-coexact),
 [Paper 1, §1 and Proposition 1.2](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-primitives.tex),
 [Hansen and Ghrist, §2.2.2 and §3.2.1](https://arxiv.org/html/1808.01513v2).
 
+<h3 id="positive-definite-matrix">Positive-Definite Matrix</h3>
+
+A **positive-definite matrix** is a real symmetric matrix whose quadratic form is
+strictly positive at every nonzero vector.
+
+The normal-equation matrix $I+B^{\mathsf T}B$ has quadratic form $\|v\|^2+\|Bv\|^2$.
+Only the zero vector can belong to its kernel, so it is invertible.
+
+See [Normal Equations](#normal-equations), [Gram Matrix](#gram-matrix),
+[Orthogonal Projection](#orthogonal-projection).
+
+[See this in the explainer](homotopical-encryption-paper1-explainer.md#how-a-matrix-selects-the-hidden-lattice).
+
+[Paper 1, §3.3, lines 279–291](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex).
+
 ## Public Class and Hidden Witness
+
+<h3 id="quasi-isomorphism">Quasi-Isomorphism</h3>
+
+A **quasi-isomorphism** is a map of cochain complexes that induces an isomorphism on
+cohomology in every degree.
+
+It can identify cohomology even if some degree maps are not invertible.
+The coupled family in Paper 1 has a strict cochain isomorphism with invertible degree
+maps.
+
+See [Cochain Complex](#cochain-complex), [Cochain Isomorphism](#cochain-isomorphism),
+[Cohomology](#cohomology).
+
+[See this in the explainer](homotopical-encryption-paper1-explainer.md#what-the-public-class-remembers).
+
+[Paper 1, §2, lines 138–153](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-harmonic-cochain-problem.tex),
+[Stacks Project, Tag 0115](https://stacks.math.columbia.edu/tag/0115).
 
 <h3 id="cochain-isomorphism">Cochain Isomorphism</h3>
 
@@ -384,6 +440,22 @@ See [Public Classifier](#public-classifier), [Hodge Laplacian](#hodge-laplacian)
 *Paper usage.*
 [Paper 1, Definitions 2.5–2.7 and Proposition 2.10](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-harmonic-cochain-problem.tex).
 
+<h3 id="public-observation">Public Observation</h3>
+
+A **public observation** in the Harmonic Cochain Problem pairs a cochain in shared
+coordinates with the public label assigned to its generating presentation.
+
+The abstract observation need not be a valid byte ciphertext.
+Byte-level conditions belong to the concrete encryption profile.
+
+See [Harmonic Cochain Problem](#harmonic-cochain-problem),
+[Public Classifier](#public-classifier), [Hidden Hodge Witness](#hidden-hodge-witness).
+
+[See this in the explainer](homotopical-encryption-paper1-explainer.md#what-the-public-class-remembers).
+
+*Paper usage.*
+[Paper 1, Definitions 2.1–2.2, lines 3–29](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-harmonic-cochain-problem.tex).
+
 <h3 id="hidden-hodge-witness">Hidden Hodge Witness</h3>
 
 The **hidden Hodge witness** is the private presentation that produced the observation
@@ -398,11 +470,27 @@ See [Public Classifier](#public-classifier),
 *Paper usage.*
 [Paper 1, Definitions 2.1–2.4](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-harmonic-cochain-problem.tex).
 
+<h3 id="uniformly-exact-recovery">Uniformly Exact Recovery</h3>
+
+In the Harmonic Cochain Problem, **uniformly exact recovery** requires a decoder to
+return the selected projection for every admitted presentation and observed cochain.
+
+Incompatible answers for one public observation defeat this requirement.
+A probability of recovery also requires a sampling law.
+
+See [Harmonic Cochain Problem](#harmonic-cochain-problem),
+[Public Observation](#public-observation), [Operative Recovery](#operative-recovery).
+
+[See this in the explainer](homotopical-encryption-paper1-explainer.md#what-the-public-class-remembers).
+
+*Paper usage.*
+[Paper 1, Definitions 2.3–2.4 and §2, lines 219–244](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-harmonic-cochain-problem.tex).
+
 <h3 id="harmonic-cochain-problem">Harmonic Cochain Problem</h3>
 
-The **Harmonic Cochain Problem (HCP)** asks for the vector obtained by projecting a
-ciphertext in the hidden model that generated it, given only the ciphertext and its
-public class.
+The **Harmonic Cochain Problem (HCP)** asks for the harmonic projection of an observed
+cochain in the hidden presentation that generated the observation, given only the
+cochain and its public label.
 
 Several hidden models can agree with those inputs and require different answers.
 The observation is $(\alpha,b)$ and the target for a fixed witness $x$ is
@@ -684,6 +772,22 @@ See [Cellular Sheaf](#cellular-sheaf), [Coupling Matrix](#coupling-matrix),
 [Paper 1, §1](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-primitives.tex),
 [Paper 1, §§3.1–3.2](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex).
 
+<h3 id="modular-wraparound">Modular Wraparound</h3>
+
+In arithmetic modulo a positive integer, **modular wraparound** occurs when distinct
+integers have the same residue because their difference is a nonzero multiple of the
+modulus.
+
+Paper 1 separately bounds the digit sums in each range check and the arithmetic
+residuals after lifting the wires.
+
+See [Prime Field](#prime-field), [Bounded Integer Lift](#bounded-integer-lift),
+[Rank-One Constraint](#rank-one-constraint).
+
+[See this in the explainer](homotopical-encryption-paper1-explainer.md#from-real-projections-to-exact-bytes).
+
+[Paper 1, §3, finite-field refinement, lines 368–402](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex).
+
 <h3 id="prime-field">Prime Field</h3>
 
 A **prime field** consists of the integers modulo a prime $p$, denoted $\mathbb F_p$,
@@ -819,6 +923,23 @@ See [Random Oracle](#random-oracle), [Closest-Vector Oracle](#closest-vector-ora
 [Paper 1, Theorem 3.13](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-random-oracle.tex),
 [Paper 1, Theorem 4.13](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex).
 
+<h3 id="distinguishing-advantage">Distinguishing Advantage</h3>
+
+A **distinguishing advantage** measures how much a specified test’s outcome
+probabilities differ between two experiments.
+
+Paper 1 compares acceptance probabilities for a fixed-hash chosen-operator test.
+In its separate fixed-pair oracle game it bounds the absolute bias in guessing a fair
+challenge bit. The two quantities use different conventions.
+
+See [Fixed-Pair Indistinguishability](#fixed-pair-indistinguishability),
+[Operator Commitment](#operator-commitment), [Random Oracle](#random-oracle).
+
+[See this in the explainer](homotopical-encryption-paper1-explainer.md#what-changes-when-a-commitment-is-public).
+
+[Paper 1, §3.9, lines 91–107](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-commitment.tex),
+[Paper 1, §3.10, lines 79–99](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-random-oracle.tex).
+
 <h3 id="fixed-pair-indistinguishability">Fixed-Pair Indistinguishability</h3>
 
 The **fixed-pair indistinguishability** game tests whether an observer can tell which of
@@ -833,6 +954,23 @@ See [Random Oracle](#random-oracle), [Byte-Query Budget](#byte-query-budget),
 
 *Paper usage.*
 [Paper 1, Theorem 3.14](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-random-oracle.tex).
+
+<h3 id="posterior-distribution">Posterior Distribution</h3>
+
+A **posterior distribution** assigns probabilities to hidden outcomes after conditioning
+on what was observed.
+
+Compatible outcomes can have unequal posterior probabilities.
+With equal prior weights on each generating state, a target’s posterior weight is
+proportional to how often that target occurs among the compatible states.
+
+See [Ciphertext Fiber](#ciphertext-fiber), [Finite Disclosure](#finite-disclosure),
+[Perfect Secrecy](#perfect-secrecy).
+
+[See this in the explainer](homotopical-encryption-paper1-explainer.md#what-a-disclosure-reveals).
+
+[Paper 1, §4, finite disclosure, lines 501–530](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex),
+[Smith, §4, Definition 3](https://cs.au.dk/~askarov/lbs-course/2017/reading/fossacs09.pdf#page=10).
 
 <h3 id="finite-disclosure">Finite Disclosure</h3>
 
@@ -1020,6 +1158,24 @@ See [Closest Vector Problem](#closest-vector-problem),
 
 [Karp, §2](https://doi.org/10.1007/978-1-4684-2001-2_9),
 [Paper 1, Proposition 4.4](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex).
+
+<h3 id="encoded-machine-realization">Encoded Machine Realization</h3>
+
+An **encoded machine realization** implements a reduction or verifier on a specified
+machine model acting on encoded inputs.
+
+Paper 1’s class-level Lean theorem takes polynomial-time single-tape realizations of the
+concrete reduction and verifier as premises.
+Other lemmas check their mathematical input–output relations.
+
+See [NP-Completeness](#np-completeness),
+[Polynomial-Time Reduction](#polynomial-time-reduction),
+[Statement–Lean Correspondence](#statement-lean-correspondence).
+
+[See this in the explainer](homotopical-encryption-paper1-explainer.md#checking-the-claims-against-lean).
+
+*Paper usage.*
+[Paper 1, Appendix A.1, P1-N09 (decision), lines 140–153](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/appendices.tex).
 
 <h3 id="np-completeness">NP-Completeness</h3>
 
