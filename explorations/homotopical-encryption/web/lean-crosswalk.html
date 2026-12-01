@@ -1,0 +1,1704 @@
+<!doctype html>
+<html lang="en" data-kpress-theme="system" data-kpress-resolved-theme="light" data-kpress-palette="neutral" data-kpress-prose-font="serif" data-kpress-math-text="prose" data-kpress-mono-font="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="generator" content="kpress">
+  <style>/* KPress standalone page-shell reset. render_page owns html/body so `.kpress-page-main`
+   is the single scroll context (no nested window scrollbar). Inlined render-blocking in
+   <head> by render_page only; the embeddable fragment never carries it, so an embedding
+   host's own global styles stay untouched. See kpress-design.md "Standalone scroll model"
+   / Conscious Departures #14/#15. Lives here, in a real CSS file -- not as a Python string. */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+</style>
+  <meta property="og:title" content="Lean Crosswalk">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lean Crosswalk">
+  <title>Lean Crosswalk</title>
+  <script>// KPress pre-paint bootstrap. Inlined render-blocking into <head> by render_page so
+// persisted reader preferences are applied before first paint (no flash of the wrong
+// theme or fonts). It is a classic IIFE (not an ES module) and reads the server-set
+// `data-kpress-theme` attribute, so the renderer never interpolates anything into this
+// source -- it lives here, in a real JS file.
+//
+// It runs before the module runtime exists, so it reads raw localStorage: hosts that
+// swap the kpress.storage adapter (e.g. cookies) re-sync at runtime init; embedded
+// hosts never load this bootstrap at all (fragment path).
+(() => {
+  const root = document.documentElement;
+  // Native MathML uses the browser's math face. Reserve its space until the
+  // enhanced result is ready, with recovery if scripts or font loads fail.
+  root.dataset.kpressMathPending = "true";
+  const mathState = /** @type {typeof globalThis & {kpressMathPendingTimer?: number}} */ (
+    globalThis
+  );
+  mathState.kpressMathPendingTimer = setTimeout(() => {
+    delete root.dataset.kpressMathPending;
+  }, 3000);
+  /** @param {string} key */
+  const stored = (key) => {
+    try {
+      return localStorage.getItem(key);
+    } catch {
+      // localStorage can throw in private/sandboxed contexts; keep defaults.
+      return null;
+    }
+  };
+
+  // Theme: resolve `system` via the OS preference; always stamped.
+  const mode = stored("kpress.theme") || root.dataset.kpressTheme || "system";
+  const resolved =
+    mode === "light" || mode === "dark"
+      ? mode
+      : globalThis.matchMedia?.("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+  root.dataset.kpressTheme = mode;
+  root.dataset.kpressResolvedTheme = resolved;
+
+  // Other persisted reader preferences: stamped only when a choice exists
+  // (CSS defaults apply otherwise).
+  const proseFont = stored("kpress.proseFont");
+  if (proseFont) {
+    root.dataset.kpressProseFont = proseFont;
+  }
+  const fontSet = stored("kpress.fontSet");
+  if (fontSet) {
+    root.dataset.kpressFontSet = fontSet;
+  }
+})();
+</script>
+  <script type="importmap">{"imports": {"./_kpress/js/history.js": "./_kpress/js/history.58f961c5427473a0.js", "./_kpress/js/icons.js": "./_kpress/js/icons.0240229bae537638.js", "./_kpress/js/menu.js": "./_kpress/js/menu.25be240a6ae709b9.js", "./_kpress/js/overlay.js": "./_kpress/js/overlay.319f55d3699ca5f1.js", "./_kpress/js/runtime.js": "./_kpress/js/runtime.17fe05340c4c6480.js", "./_kpress/js/settings-widget.js": "./_kpress/js/settings-widget.c90a7454d24aae69.js", "./_kpress/js/theme-controls.js": "./_kpress/js/theme-controls.9e4a1c0b3df97b9b.js", "./_kpress/js/theme.js": "./_kpress/js/theme.eef4b6281e1a2cdd.js", "./_kpress/js/tooltips.js": "./_kpress/js/tooltips.6077fe35ecde15ac.js", "./_kpress/js/viewport.js": "./_kpress/js/viewport.acab9e9c3e7e92ce.js"}}</script>
+<link rel="stylesheet" href="./_kpress/css/style-tokens.8efb2fa07a0a0370.css">
+<link rel="stylesheet" href="./_kpress/css/syntax.807cf5be35b5a8dd.css">
+<link rel="stylesheet" href="./_kpress/css/document.bc14c4d38a7a4d65.css">
+<link rel="stylesheet" href="./_kpress/css/components.455ce6a0f538267b.css">
+<link rel="stylesheet" href="./_kpress/css/print.8a8f7b928ad6be2f.css">
+<link rel="stylesheet" href="./_kpress/css/print-fonts.f4a0751b8416f372.css">
+<script type="module" src="./_kpress/js/theme.eef4b6281e1a2cdd.js"></script>
+<script type="module" src="./_kpress/js/settings-widget.c90a7454d24aae69.js"></script>
+<script type="module" src="./_kpress/js/tooltips.6077fe35ecde15ac.js"></script>
+<script type="module" src="./_kpress/js/history.58f961c5427473a0.js"></script>
+<style>/* Publication roles and geometry are documented in design-system.md. */
+:root {
+  --kpress-print-footer: "Homotopical Encryption · Paper 1 Explainer";
+  --edition-infographic-radius: 0;
+}
+
+/* Publication roles adapted from Squares' paper-type and paper-publication styles. */
+:root,
+.kpress,
+.kpress-page-main {
+  --edition-sans-base: calc(var(--kpress-font-size-base, 18px) * 19 / 18);
+  --edition-control-size: calc(var(--edition-sans-base) * 0.95);
+  --edition-caption-size: calc(var(--edition-sans-base) * 0.92);
+}
+
+@media screen {
+  :root {
+    --kpress-host-font-size-base: 18px;
+    --edition-reading-measure: calc(var(--kpress-host-font-size-base) * 35);
+  }
+
+  :root,
+  .kpress,
+  .kpress-page-main {
+    --kpress-measure: var(--edition-reading-measure);
+  }
+
+  :root,
+  :is(.kpress, .kpress-page-main, .kpress-tooltip),
+  :is(.kpress, .kpress-page-main, .kpress-tooltip)[data-kpress-palette][data-kpress-resolved-theme] {
+    --kpress-doc-accent: oklch(51.09% 0.0861 186.4);
+    --kpress-doc-link: var(--kpress-doc-accent);
+    --color-primary-light: var(--kpress-doc-accent);
+  }
+
+  :root[data-kpress-resolved-theme="dark"],
+  :where([data-kpress-resolved-theme="dark"]) :is(.kpress, .kpress-page-main, .kpress-tooltip),
+  :is(.kpress, .kpress-page-main, .kpress-tooltip)[data-kpress-palette][data-kpress-resolved-theme="dark"] {
+    --kpress-doc-accent: oklch(76.68% 0.0861 186.4);
+  }
+}
+
+.edition-toolbar,
+.edition-formats {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+.edition-formats {
+  flex-wrap: wrap;
+  min-inline-size: 0;
+  margin: 0;
+  font-family: var(--kpress-font-sans, system-ui);
+}
+
+.edition-toolbar .kpress-settings {
+  flex: none;
+  inset: auto;
+  position: relative;
+}
+
+.edition-toolbar .kpress-settings-btn {
+  display: flex;
+}
+
+.edition-toolbar .kpress-settings-btn svg {
+  display: none;
+}
+
+.edition-toolbar .kpress-settings-btn::before {
+  content: "";
+  inline-size: 0.95rem;
+  block-size: 0.95rem;
+  background: currentColor;
+  mask: url("./contrast-icon.svg") center / contain no-repeat;
+  forced-color-adjust: none;
+}
+
+.edition-formats a {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 1.75rem;
+  padding: 0.11rem 0.5rem;
+  border: 1px solid var(--kpress-doc-border);
+  border-radius: var(--kpress-radius-sm);
+  color: var(--kpress-doc-muted);
+  font-size: calc(var(--edition-sans-base) * 0.85);
+  font-weight: 550;
+  letter-spacing: 0.021em;
+  line-height: normal;
+  text-decoration: none;
+  text-transform: uppercase;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.kpress-page-main > .kpress-site-header {
+  border-bottom: 0;
+}
+
+.kpress .kpress-prose {
+  min-inline-size: 0;
+}
+
+.edition-formats a:hover {
+  background: color-mix(in srgb, var(--kpress-doc-accent) 12%, var(--kpress-doc-bg));
+  border-color: var(--kpress-doc-accent);
+  color: var(--kpress-doc-accent);
+  text-decoration: none;
+}
+
+.edition-formats a:focus-visible,
+.edition-tabs a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+
+/* Squares section tabs are real page links in a joined, centered strip. */
+.edition-tabs {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  margin: 0.7rem auto 0;
+  border: 1px solid var(--kpress-doc-border);
+  background: var(--kpress-doc-border);
+  font: 550 calc(var(--edition-caption-size) * 0.9)/1.3 var(--kpress-font-sans, system-ui);
+}
+
+.edition-tabs a {
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding: 0.35rem clamp(0.52rem, 1.6vw, 1.1rem);
+  background: var(--kpress-doc-bg);
+  color: var(--kpress-doc-muted);
+  letter-spacing: 0.021em;
+  overflow-wrap: anywhere;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.edition-tabs a:is(:hover, :focus-visible) {
+  color: var(--kpress-doc-accent);
+}
+
+.edition-tabs a[aria-current="page"] {
+  background: color-mix(in srgb, var(--kpress-doc-accent) 16%, var(--kpress-doc-bg));
+  color: var(--kpress-doc-text);
+}
+
+.kpress h1,
+.kpress h2,
+.kpress h3,
+.kpress h4 {
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.kpress-prose > h1:first-child,
+.edition-companion .companion-intro h1 {
+  font-family: var(--kpress-font-sans, system-ui);
+  font-size: calc(var(--edition-sans-base) * 1.5);
+  font-weight: 550;
+  letter-spacing: 0.03em;
+  line-height: 1.05;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.kpress-prose > h1:first-child + p:has(a[href$="/papers/paper1/main.pdf"]) {
+  color: var(--kpress-doc-muted);
+  font-family: var(--kpress-font-sans);
+  font-size: calc(var(--edition-sans-base) * 0.95);
+  line-height: 1.4;
+  margin-block: 0.8rem 1.35rem;
+  text-align: center;
+}
+
+.kpress-prose > h1:first-child + p:has(a[href$="/papers/paper1/main.pdf"]) em {
+  font-style: normal;
+}
+
+.kpress-prose > h1:first-child + p:has(a[href$="/papers/paper1/main.pdf"]) a {
+  display: inline-block;
+  max-inline-size: 100%;
+  hyphens: none;
+}
+
+.kpress-prose h2 {
+  font-family: var(--kpress-font-prose);
+  font-size: calc(var(--kpress-font-size-base) * 1.2);
+  font-style: italic;
+  font-weight: var(--_kpress-font-weight-prose);
+  text-align: center;
+}
+
+.kpress-prose > h3,
+.kpress-prose > h4 {
+  font-family: var(--kpress-font-sans);
+  font-variant-caps: normal;
+  font-weight: 680;
+  letter-spacing: normal;
+  line-height: 1.2;
+  text-transform: none;
+}
+
+.kpress-prose > h3 {
+  font-size: var(--edition-sans-base);
+}
+
+.kpress-prose > h4 {
+  font-size: var(--edition-caption-size);
+}
+
+.kpress-prose > h2 + h3,
+.kpress-prose > h3 + h4 {
+  margin-block-start: 0;
+}
+
+.kpress figure.kpress-figure {
+  margin-inline: 0;
+}
+
+.kpress .kpress-figure,
+.kpress .kpress-figure .edition-figure-link,
+.kpress .kpress-figure img,
+.edition-infographic,
+.edition-infographic :is(.infographic-panel, .infographic-label) {
+  border-radius: var(--edition-infographic-radius);
+}
+
+.edition-infographic rect {
+  rx: var(--edition-infographic-radius);
+  ry: var(--edition-infographic-radius);
+}
+
+.edition-figure-link {
+  display: block;
+}
+
+.kpress figure.kpress-figure img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.kpress figure.kpress-figure > figcaption {
+  border-block-start: 0;
+  color: var(--kpress-doc-muted);
+  font-family: var(--kpress-font-sans);
+  font-size: var(--edition-caption-size);
+  font-style: normal;
+  font-weight: var(--kpress-font-weight-sans-regular);
+  margin: 0;
+  padding-block: 0.85rem 1rem;
+  padding-inline: clamp(0.35rem, 2.6vw, 1.4rem);
+  line-height: 1.4;
+  text-align: start;
+}
+
+.kpress .kpress-code-scroll,
+.kpress .kpress-math-block {
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+.kpress table :is(td, th) {
+  overflow-wrap: anywhere;
+}
+
+@media screen {
+  .kpress-doc:has(.lean-crosswalk) {
+    --kpress-measure: 64rem;
+  }
+
+  .kpress-doc:has(.recovery-demo) {
+    --kpress-measure: 51rem;
+  }
+}
+
+.edition-companion-source {
+  margin: 1rem auto;
+  width: min(70rem, calc(100% - 2rem));
+}
+
+.edition-companion {
+  --companion-ground: var(--kpress-doc-bg, white);
+  --companion-ink: var(--kpress-doc-text, #25282d);
+  --companion-muted: var(--kpress-doc-muted, #555d67);
+  --companion-line: var(--kpress-doc-border, #d8dce0);
+  --companion-accent: var(--kpress-doc-accent, #166560);
+  --companion-tint: color-mix(in oklch, var(--companion-accent) 9%, var(--companion-ground));
+  --companion-neutral: color-mix(in oklch, var(--companion-muted) 8%, var(--companion-ground));
+  color: var(--companion-ink);
+  font: 410 var(--edition-control-size)/1.5 var(--kpress-font-sans, system-ui);
+  overflow-wrap: anywhere;
+}
+
+.edition-companion *,
+.edition-companion *::before {
+  box-sizing: border-box;
+}
+
+.edition-companion [hidden],
+.kpress .edition-companion .edition-source-nav {
+  display: none !important;
+}
+
+.edition-companion p {
+  margin-block: 0 0.75rem;
+}
+
+.edition-companion :focus-visible {
+  outline: 2px solid var(--companion-accent);
+  outline-offset: 3px;
+}
+
+.edition-companion .companion-intro {
+  margin: 0 auto 1.5rem;
+  max-inline-size: var(--edition-reading-measure, 35rem);
+  text-align: center;
+}
+
+.edition-companion .companion-intro h1 {
+  margin: 0 0 0.8rem;
+}
+
+.edition-companion .companion-intro p {
+  color: var(--companion-muted);
+  line-height: 1.4;
+}
+
+.edition-companion .companion-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.2rem 1.1rem;
+  font-size: var(--edition-caption-size);
+  margin-block: 0.7rem;
+}
+
+.edition-companion .companion-skip {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 2;
+  padding: 0.5rem;
+  background: var(--companion-ground);
+  white-space: nowrap;
+}
+
+.edition-companion .companion-skip:not(:focus) {
+  clip-path: inset(100%);
+}
+
+.edition-companion .companion-footer {
+  border-block-start: 1px solid var(--companion-line);
+  padding-block: 0.9rem 1.3rem;
+  color: var(--companion-muted);
+  font-size: var(--edition-caption-size);
+}
+
+/* The crosswalk uses wide grids for the section map and declarations. */
+.lean-crosswalk .section-map,
+.lean-crosswalk .recovery-paths,
+.lean-crosswalk .coverage,
+.lean-crosswalk .filter-grid {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.lean-crosswalk .section-map {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-block: 1.5rem 1rem;
+}
+
+.lean-crosswalk .section-map a,
+.lean-crosswalk .recovery-path {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--companion-line);
+  color: var(--companion-ink);
+}
+
+.lean-crosswalk .section-map a {
+  border-block-start: 2px solid var(--companion-accent);
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.lean-crosswalk .section-map a:hover,
+.lean-crosswalk .crosswalk-claim summary:hover,
+.lean-crosswalk button:hover {
+  background: var(--companion-tint);
+}
+
+.lean-crosswalk :is(.section-number, .arrow) {
+  color: var(--companion-accent);
+  font-weight: 680;
+}
+
+.lean-crosswalk .map-label,
+.lean-crosswalk .claim-title {
+  font-weight: 680;
+}
+
+.lean-crosswalk :is(small, .map-count) {
+  display: block;
+  margin-block-start: 0.22rem;
+  font-weight: 410;
+}
+
+.lean-crosswalk :is(small, .map-count, .recovery-path span:first-child, .group-lead p, #results, .locators, .declarations span, .related) {
+  color: var(--companion-muted);
+  font-size: 0.875em;
+}
+
+.lean-crosswalk .recovery-map {
+  margin-block: 1.3rem;
+}
+
+.edition-companion :is(.recovery-map, .history, .group-lead) h2 {
+  margin-block: 0 0.6rem;
+}
+
+.lean-crosswalk .recovery-paths {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.lean-crosswalk .recovery-path {
+  grid-template-columns: 1rem minmax(0, 1fr);
+  gap: 0.15rem 0.4rem;
+  background: var(--companion-tint);
+}
+
+.lean-crosswalk .recovery-path span:first-child {
+  grid-column: 1 / -1;
+}
+
+.lean-crosswalk .coverage {
+  margin-block: 1.25rem 1.5rem;
+}
+
+.lean-crosswalk .coverage > div {
+  display: grid;
+  grid-template-columns: minmax(10rem, 12rem) minmax(0, 1fr);
+  gap: 0.5rem;
+  align-items: baseline;
+}
+
+.lean-crosswalk .coverage dd {
+  margin: 0;
+  color: var(--companion-muted);
+}
+
+.lean-crosswalk .badge {
+  display: inline-block;
+  max-inline-size: 100%;
+  inline-size: fit-content;
+  padding: 0.22rem 0.45rem;
+  background: color-mix(in srgb, var(--badge-hue) 19%, var(--companion-ground));
+  color: var(--companion-ink);
+  font-size: 0.82em;
+  font-weight: 680;
+  line-height: 1.3;
+}
+
+.lean-crosswalk .math { --badge-hue: #26926b; }
+.lean-crosswalk .game { --badge-hue: #377cad; }
+.lean-crosswalk .premise { --badge-hue: #ba801f; }
+
+.lean-crosswalk .filters {
+  margin-block-end: 1rem;
+  padding: 0.85rem;
+  border: 1px solid var(--companion-line);
+  background: var(--companion-neutral);
+}
+
+.lean-crosswalk .filter-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr) auto;
+  align-items: end;
+}
+
+.lean-crosswalk .field {
+  display: grid;
+  gap: 0.25rem;
+  min-inline-size: 0;
+  font-size: 0.875em;
+  font-weight: 550;
+}
+
+.lean-crosswalk :is(input, select, button) {
+  min-block-size: 2.6rem;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--companion-line);
+  border-radius: var(--kpress-radius-sm, 0.2rem);
+  background: var(--companion-ground);
+  color: var(--companion-ink);
+  font: inherit;
+}
+
+.lean-crosswalk button {
+  cursor: pointer;
+  font-weight: 550;
+  font-size: 0.875em;
+  letter-spacing: 0.021em;
+  text-transform: uppercase;
+}
+
+.lean-crosswalk #results {
+  margin: 0.55rem 0 0;
+}
+
+.lean-crosswalk #empty {
+  padding: 1rem;
+  border: 1px dashed var(--companion-line);
+}
+
+.lean-crosswalk .group {
+  display: grid;
+  grid-template-columns: minmax(10rem, 1fr) minmax(0, 3fr);
+  gap: 1.35rem;
+  padding-block: 1.25rem;
+  border-block-start: 1px solid var(--companion-line);
+}
+
+.lean-crosswalk :is(.group, .crosswalk-claim) {
+  scroll-margin-block-start: 1rem;
+}
+
+.lean-crosswalk .group-lead {
+  display: flex;
+  align-items: start;
+  gap: 0.65rem;
+}
+
+.lean-crosswalk .group-lead .section-number {
+  flex: none;
+  white-space: nowrap;
+}
+
+.lean-crosswalk .group-lead h2,
+.lean-crosswalk .history h2 {
+  text-align: start;
+}
+
+.lean-crosswalk .crosswalk-claim {
+  margin-block-end: 0.5rem;
+  border: 1px solid var(--companion-line);
+}
+
+.lean-crosswalk .crosswalk-claim:last-child {
+  margin-block-end: 0;
+}
+
+.lean-crosswalk .crosswalk-claim summary {
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr) fit-content(38%);
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.72rem 0.8rem;
+  cursor: pointer;
+  list-style: none;
+  line-height: 1.3;
+}
+
+.lean-crosswalk .crosswalk-claim summary::-webkit-details-marker { display: none; }
+.edition-companion-source .crosswalk-claim summary::before {
+  content: "+";
+  color: var(--companion-accent);
+}
+
+.edition-companion-source .crosswalk-claim[open] summary::before { content: "−"; }
+
+.lean-crosswalk .claim-body {
+  padding: 0 1rem 0.8rem 2.35rem;
+}
+
+.lean-crosswalk .scope {
+  padding: 0.55rem 0.7rem;
+  border-inline-start: 2px solid var(--companion-accent);
+  background: var(--companion-tint);
+  margin-block: 0.6rem 0.85rem;
+}
+
+.lean-crosswalk .scope p,
+.lean-crosswalk .related {
+  margin: 0;
+}
+
+.lean-crosswalk :is(.scope, .claim-body) > h3 {
+  margin: 0 0 0.4rem;
+  font: 680 0.95em/1.3 var(--kpress-font-sans, system-ui);
+}
+
+.lean-crosswalk .declarations {
+  padding: 0;
+  margin: 0 0 0.75rem;
+  list-style: none;
+}
+
+.lean-crosswalk .declarations li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.12rem 0.65rem;
+  margin: 0;
+  padding-block: 0.3rem;
+  border-block-end: 1px solid var(--companion-line);
+}
+
+.lean-crosswalk .declarations :is(a, code) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.lean-crosswalk .history {
+  max-inline-size: 74ch;
+  padding-block: 1.5rem;
+  border-block-start: 1px solid var(--companion-line);
+}
+
+/* The solid and dashed lines keep the two mathematical roles distinct in either theme. */
+.recovery-demo {
+  --plot-axis: var(--companion-muted);
+  --plot-minus: #963e24;
+}
+
+[data-kpress-resolved-theme="dark"] .recovery-demo {
+  --plot-minus: #f19a7d;
+}
+
+.recovery-demo .workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+
+.recovery-demo .workspace > :is(figure, aside) {
+  min-inline-size: 0;
+  margin: 0;
+  padding: clamp(0.65rem, 2vw, 1.15rem);
+  border: 1px solid var(--companion-line);
+}
+
+.recovery-demo svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1;
+}
+
+.recovery-demo svg text {
+  fill: var(--companion-ink);
+  font-size: 20px;
+}
+
+.recovery-demo svg .name {
+  font-weight: 680;
+  paint-order: stroke;
+  stroke: var(--companion-ground);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.recovery-demo svg .plus text { fill: var(--companion-accent); }
+.recovery-demo svg .minus text { fill: var(--plot-minus); }
+.recovery-demo[data-key="plus"] svg .minus,
+.recovery-demo[data-key="minus"] svg .plus { opacity: 0.32; }
+
+.recovery-demo figcaption {
+  margin: 0;
+  padding: 0.75rem 0 0;
+  border-block-start: 1px solid var(--companion-line);
+  color: var(--companion-muted);
+  font: 410 var(--edition-caption-size)/1.4 var(--kpress-font-sans, system-ui);
+  text-align: start;
+}
+
+.recovery-demo fieldset {
+  min-inline-size: 0;
+  padding: 0;
+  margin: 0 0 1rem;
+  border: 0;
+}
+
+.recovery-demo legend {
+  margin-block-end: 0.35rem;
+  padding: 0;
+  font-weight: 680;
+}
+
+.recovery-demo .choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.recovery-demo label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  max-inline-size: 100%;
+  padding: 0.28rem 0.52rem;
+  border: 1px solid var(--companion-line);
+  border-radius: var(--kpress-radius-sm, 0.2rem);
+  cursor: pointer;
+}
+
+.recovery-demo label:has(input:checked) {
+  border-color: var(--companion-accent);
+  background: var(--companion-tint);
+}
+
+.recovery-demo input {
+  flex: none;
+  margin: 0;
+  accent-color: var(--companion-accent);
+}
+
+.recovery-demo .result {
+  padding: 0.7rem;
+  background: var(--companion-neutral);
+}
+
+.recovery-demo .result p { margin: 0; }
+.recovery-demo .result p + p { margin-block-start: 0.45rem; }
+
+.recovery-demo .note {
+  max-inline-size: 72ch;
+  margin-block-start: 1.15rem;
+  color: var(--companion-muted);
+}
+
+@media (max-width: 52rem) {
+  .lean-crosswalk :is(.section-map, .filter-grid) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lean-crosswalk .group { grid-template-columns: minmax(0, 1fr); gap: 0.45rem; }
+}
+
+@media (max-width: 46rem) {
+  .recovery-demo .workspace { grid-template-columns: minmax(0, 1fr); }
+  .recovery-demo .workspace > aside { grid-row: 1; }
+}
+
+@media (max-width: 32rem) {
+  .lean-crosswalk :is(.coverage > div, .recovery-paths) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
+
+  .lean-crosswalk .crosswalk-claim summary { grid-template-columns: 1rem minmax(0, 1fr); }
+  .lean-crosswalk .crosswalk-claim summary .badge { grid-column: 2; }
+  .lean-crosswalk .claim-body { padding-inline-start: 0.8rem; }
+  .lean-crosswalk .section-map a { padding: 0.5rem; }
+  .lean-crosswalk .field:nth-child(3) { grid-column: 1 / -1; }
+}
+
+@media print {
+  .edition-companion :is(.companion-skip, .filters, #controls, .edition-source-nav) { display: none !important; }
+  .edition-companion :is(.crosswalk-claim, .workspace) { break-inside: avoid; }
+}
+
+@container kpress-doc (max-width: 74.99rem) {
+  .kpress-toc-toggle {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  [data-edition-file] .kpress-toc-toggle {
+    display: none;
+  }
+
+  [data-edition-file] .kpress-toc {
+    position: static;
+    width: auto;
+    max-height: none;
+    margin-inline: 1rem;
+    margin-block-end: 1rem;
+    padding-block-end: 0.5rem;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+    visibility: visible;
+  }
+}
+
+@container kpress-doc (max-width: 47.99rem) {
+  .kpress-long-text {
+    max-inline-size: min(100%, calc(var(--kpress-measure) + 2 * var(--kpress-prose-gutter)));
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .kpress-page-main > .kpress-site-header {
+    padding-block: 0.35rem;
+  }
+}
+
+@media screen {
+  @container kpress-doc (min-width: 75rem) {
+    .kpress-doc-layout.kpress-content-with-toc:has(> .kpress-toc) {
+      grid-template-columns:
+        minmax(0, 1fr)
+        min(100%, calc(var(--kpress-measure) + 2 * var(--kpress-column-inset)))
+        minmax(0, 1fr);
+      column-gap: 0;
+    }
+
+    .kpress-doc-layout.kpress-content-with-toc > .kpress-toc {
+      justify-self: end;
+      inline-size: min(15rem, calc(100% - 0.75rem));
+      min-inline-size: 0;
+      margin-inline-end: 0.75rem;
+    }
+  }
+
+  .kpress-page-main > .kpress-site-header:has(> .edition-tabs) {
+    margin-inline: auto;
+    max-inline-size: none;
+    padding-inline: 2.7rem;
+  }
+
+  .kpress-doc {
+    padding-block-start: 0.65rem;
+  }
+
+  .kpress-prose > h1:first-child {
+    margin-block-start: 0;
+  }
+
+  .kpress-prose h2 {
+    line-height: 1.15;
+    margin-block: calc(var(--kpress-font-size-base) * 2.7) 1.7rem;
+  }
+}
+
+@media print {
+  :root {
+    --kpress-print-page-margin: 0.76in 0.83in 0.75in;
+  }
+
+  :root,
+  .kpress {
+    --kpress-print-font-size: 12pt;
+  }
+
+  /* Let the standalone KPress shell fragment across printed pages. */
+  html,
+  body {
+    height: auto;
+    overflow: visible;
+  }
+
+  .kpress-doc {
+    padding-block-end: 0;
+  }
+
+  .kpress-long-text > :last-child {
+    margin-block-end: 0;
+  }
+
+  .kpress-prose > h1:first-child {
+    margin-block: 0 0.4rem;
+  }
+
+  .kpress-prose h2 {
+    margin-block: calc(var(--kpress-font-size-base) * 2.8) 1.3rem;
+  }
+
+  .kpress figure.kpress-figure > figcaption,
+  .kpress-prose > h1:first-child + p:has(a[href$="/papers/paper1/main.pdf"]) {
+    color: var(--kpress-doc-text);
+    line-height: 1.32;
+  }
+
+  .kpress .kpress-prose a:is([href^="https://"], [href^="http://"]) {
+    color: var(--kpress-doc-text);
+    text-decoration: underline;
+    text-decoration-thickness: 0.065em;
+    text-underline-offset: 0.15em;
+  }
+
+  .kpress figure.kpress-figure {
+    break-inside: avoid;
+    margin-block: 0.7rem 0.9rem;
+  }
+
+  .kpress figure.kpress-figure img {
+    max-block-size: 3.15in;
+    object-fit: contain;
+  }
+
+  .kpress-table-wrap {
+    break-inside: avoid;
+    margin-block: 0.8rem;
+  }
+
+  .kpress .kpress-math-block {
+    overflow: visible;
+  }
+}
+</style><script>
+if (location.protocol === 'file:') {
+  document.documentElement.dataset.editionFile = 'true';
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const viewport = document.querySelector('[data-kpress-viewport]');
+  const toolbar = viewport?.querySelector('.edition-toolbar');
+  const settings = document.querySelector('[data-kpress-widget="settings"]');
+  if (toolbar && settings) toolbar.append(settings);
+
+  const toggle = viewport?.querySelector('[data-kpress-toc-toggle]');
+  const toc = viewport?.querySelector('[data-kpress-toc]');
+  if (location.protocol === 'file:' || !toggle || !toc) return;
+
+  // Use KPress's own toggle so its backdrop, ARIA state, and scroll lock agree.
+  const drawerOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || event.defaultPrevented || !drawerOpen()) return;
+    event.preventDefault();
+    toggle.click();
+    toggle.focus({preventScroll: true});
+  });
+  document.addEventListener('focusin', event => {
+    if (drawerOpen() && !toggle.contains(event.target) && !toc.contains(event.target)) {
+      toggle.click();
+    }
+  });
+  new ResizeObserver(() => {
+    if (drawerOpen() && !toggle.getClientRects().length) toggle.click();
+  }).observe(viewport);
+});
+</script></head>
+<body class="kpress-frame" data-kpress-frame>
+  <main class="kpress-page-main kpress-viewport" data-kpress-viewport>
+<header class="kpress-site-header"><div class="edition-toolbar"><nav class="edition-formats" aria-label="Publication formats"><a href="homotopical-encryption-paper1-explainer.pdf" aria-label="Explainer PDF">PDF</a><a href="homotopical-encryption-paper1-explainer.md">Markdown</a></nav></div><nav class="edition-tabs" aria-label="Reading views"><a href="homotopical-encryption-paper1-explainer.html">Explainer</a><a href="critical-review.html">Review</a><a href="lean-crosswalk.html" aria-current="page">Lean crosswalk</a><a href="glossary.html">Glossary</a><a href="recovery-demo.html">Example</a></nav></header>    <div class="kpress-widget kpress-settings kpress-no-print" id="kpress-settings" data-kpress-widget="settings"></div>
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
+  <!-- KPress icon set. Lucide Icons v1.17.0 (ISC, https://lucide.dev): stroke icons on a
+       24x24 grid. This sprite is the single source of truth for KPress chrome glyphs. The
+       server inlines it once per document; server-render and client JS then reference a
+       symbol via <svg><use href="#kpress-icon-<name>"></svg> (fragment-only -- external
+       file refs render blank in headless Chromium and some CSP/sandbox setups). Color comes
+       from CSS `color` (stroke="currentColor"); size comes from the referencing <svg>. To
+       add or swap a glyph, edit this file -- no SVG lives in Python or JS. See
+       kpress-icons.md. -->
+  <symbol id="kpress-icon-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/>
+    <circle cx="12" cy="12" r="3"/>
+  </symbol>
+  <symbol id="kpress-icon-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect width="20" height="14" x="2" y="3" rx="2"/>
+    <line x1="8" x2="16" y1="21" y2="21"/>
+    <line x1="12" x2="12" y1="17" y2="21"/>
+  </symbol>
+  <symbol id="kpress-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="4"/>
+    <path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/>
+    <path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/>
+    <path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+  </symbol>
+  <symbol id="kpress-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/>
+  </symbol>
+  <symbol id="kpress-icon-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+  </symbol>
+  <symbol id="kpress-icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+  </symbol>
+  <symbol id="kpress-icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 6 9 17l-5-5"/>
+  </symbol>
+  <symbol id="kpress-icon-maximize" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/>
+    <path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/>
+  </symbol>
+  <symbol id="kpress-icon-external-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M15 3h6v6"/><path d="M10 14 21 3"/>
+    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6"/>
+  </symbol>
+  <symbol id="kpress-icon-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/>
+    <path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/>
+  </symbol>
+  <symbol id="kpress-icon-triangle-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/>
+    <path d="M12 9v4"/><path d="M12 17h.01"/>
+  </symbol>
+  <symbol id="kpress-icon-serif" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 20 12 5l5 15"/>
+    <path d="M8.7 15h6.6"/>
+    <path d="M5 20h4"/><path d="M15 20h4"/><path d="M10.5 5h3"/>
+  </symbol>
+  <symbol id="kpress-icon-sans" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 20 12 4l6 16"/>
+    <path d="M8.2 14h7.6"/>
+  </symbol>
+  <symbol id="kpress-icon-chevrons-up-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/>
+  </symbol>
+  <symbol id="kpress-icon-chevrons-down-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/>
+  </symbol>
+</svg>
+<article class="kpress kpress-doc kpress-print-surface" data-kpress-profile="document" data-kpress-fonts="custom" data-kpress-card="off" data-kpress-table-wide-min-columns="6" data-kpress-table-wide-min-row-chars="100" aria-label="Lean Crosswalk"><div class="kpress-doc-layout kpress-content-with-toc"><div class="kpress-prose kpress-long-text">
+  <div class="edition-companion lean-crosswalk">
+  <a class="companion-skip" href="#crosswalk">Skip to the proof map</a>
+  <header class="companion-intro">
+    <div>
+      <h1>Lean Crosswalk</h1>
+      <p>Trace the manuscript’s claims to their formal statements. The proof map keeps algebraic guarantees, sampled security experiments, and external premises visible alongside the declarations.</p>
+      <div class="companion-links">
+        <a href="homotopical-encryption-paper1-explainer.html" class="edition-source-nav">Companion explainer</a>
+        <a href="critical-review.html" class="edition-source-nav">Critical review</a>
+        <a href="glossary.html" class="edition-source-nav">Glossary</a>
+        <a href="https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf">Manuscript PDF</a>
+        <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/appendices.tex#L5">Appendix A.1 source</a>
+        <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Palomar/PaperOne/Mechanism/README.md#L10">Current comparator</a>
+      </div>
+    </div>
+  </header>
+  <div id="crosswalk" tabindex="-1">
+    <nav class="section-map edition-infographic" aria-label="Manuscript sections">
+      <a class="infographic-panel" href="#section-1"><span class="section-number">§1</span><span class="map-label">Primitives<small>Orthogonal decomposition and exact recovery</small></span><span class="map-count">1 claim</span></a>
+      <a class="infographic-panel" href="#section-2"><span class="section-number">§2</span><span class="map-label">The Harmonic Cochain Problem<small>Public equivalence and hidden targets</small></span><span class="map-count">2 claims</span></a>
+      <a class="infographic-panel" href="#section-3"><span class="section-number">§3</span><span class="map-label">Coupled Hodge Encryption<small>Geometry, bytes, and one-use privacy</small></span><span class="map-count">11 claims</span></a>
+      <a class="infographic-panel" href="#section-4"><span class="section-number">§4</span><span class="map-label">CVP Comparison and Kernel Ambiguity<small>Nearest points, disclosure, and complexity</small></span><span class="map-count">6 claims</span></a>
+    </nav>
+    <section class="recovery-map" aria-labelledby="recovery-map-title">
+      <h2 id="recovery-map-title">What the Decoder Receives</h2>
+      <div class="recovery-paths edition-infographic">
+        <div class="recovery-path infographic-panel">
+          <span>Generating lattice and ciphertext</span>
+          <span class="arrow" aria-hidden="true">→</span>
+          <a href="#query-separation">Exact recovery</a>
+        </div>
+        <div class="recovery-path infographic-panel">
+          <span>Public class and ciphertext</span>
+          <span class="arrow" aria-hidden="true">→</span>
+          <a href="#ciphertext-fibers">2ⁿ equally likely messages</a>
+        </div>
+        <div class="recovery-path infographic-panel">
+          <span>Public instance, ciphertext, and Q byte queries</span>
+          <span class="arrow" aria-hidden="true">→</span>
+          <a href="#one-use-rom">At most 2⁻ⁿ + (Q+2)2⁻²⁵⁶ success</a>
+        </div>
+      </div>
+    </section>
+    <dl class="coverage" aria-label="Coverage labels">
+      <div><dt class="badge math">Formalized</dt><dd>The linked declarations prove a mathematical or executable statement.</dd></div>
+      <div><dt class="badge game">Modeled experiment</dt><dd>The theorem quantifies over a specified view, sampling law, or oracle.</dd></div>
+      <div><dt class="badge premise">Explicit premises</dt><dd>An external premise or named assumption is central to the scope of the result.</dd></div>
+    </dl>
+    <form class="filters" id="filters" aria-label="Filter the crosswalk" hidden>
+      <div class="filter-grid">
+        <label class="field" for="section-filter">Section
+          <select id="section-filter">
+            <option value="">All sections</option>
+              <option value="1">§1 Primitives</option>
+              <option value="2">§2 The Harmonic Cochain Problem</option>
+              <option value="3">§3 Coupled Hodge Encryption</option>
+              <option value="4">§4 CVP Comparison and Kernel Ambiguity</option>
+          </select>
+        </label>
+        <label class="field" for="mode-filter">Coverage
+          <select id="mode-filter">
+            <option value="">All coverage</option>
+              <option value="math">Formalized</option>
+              <option value="game">Modeled experiment</option>
+              <option value="premise">Explicit premises</option>
+          </select>
+        </label>
+        <label class="field" for="search-filter">Search claims and declarations
+          <input id="search-filter" type="search" placeholder="e.g. projection, nonce">
+        </label>
+        <button type="reset">Reset</button>
+      </div>
+      <p id="results" role="status" aria-live="polite"></p>
+    </form>
+    <p id="empty" hidden>No claims match these filters.</p>
+    <section id="section-1" class="group" data-section="1" aria-labelledby="heading-1">
+      <div class="group-lead">
+        <span class="section-number" aria-hidden="true">§1</span>
+        <div><h2 id="heading-1">Primitives</h2><p>Orthogonal decomposition and exact recovery</p></div>
+      </div>
+      <div>
+        <details id="decomposition" class="crosswalk-claim" data-mode="math">
+          <summary>
+            <span class="claim-title">Hodge decomposition and private projection</span>
+            <span class="badge math">Formalized</span>
+          </summary>
+          <div class="claim-body">
+            <div class="locators"><a href="https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=4">Prop. 1.2 · p. 4</a> · <a href="https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=5">§1, correctness · p. 5</a></div>
+            <p>A degree-one cochain splits uniquely into harmonic, exact, and coexact parts. The operative harmonic projection recovers the original integer message coefficients in the coupled family.</p>
+            <div class="scope"><h3>Scope</h3><p>The decomposition is finite-dimensional and uses real inner products and consecutive differentials whose composition vanishes. Recovery assumes access to the operative presentation.</p></div>
+            <h3>Lean declarations</h3>
+            <ul class="declarations">
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Palomar/PaperOne/Mechanism/Solution.lean#L36"><code>uniqueHodgeDecomposition</code></a><span>Palomar.<wbr>PaperOne.<wbr>Mechanism.<wbr>Solution</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Palomar/PaperOne/Mechanism/Solution.lean#L202"><code>privateProjectionRecoversMessage</code></a><span>Palomar.<wbr>PaperOne.<wbr>Mechanism.<wbr>Solution</span></li>
+            </ul>
+            <p class="related"><strong>Related claims</strong> <a href="#graph-lattice">The full intrinsic graph lattice</a> · <a href="#recovery-bytes">Canonical bytes and exact coefficient recovery</a></p>
+          </div>
+        </details>
+      </div>
+    </section>
+    <section id="section-2" class="group" data-section="2" aria-labelledby="heading-2">
+      <div class="group-lead">
+        <span class="section-number" aria-hidden="true">§2</span>
+        <div><h2 id="heading-2">The Harmonic Cochain Problem</h2><p>Public equivalence and hidden targets</p></div>
+      </div>
+      <div>
+        <details id="public-class" class="crosswalk-claim" data-mode="math">
+          <summary>
+            <span class="claim-title">Public class and operative geometry</span>
+            <span class="badge math">Formalized</span>
+          </summary>
+          <div class="claim-body">
+            <div class="locators"><a href="https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=7">Prop. 2.9 · p. 7</a> · <a href="https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=8">Prop. 2.10 · p. 8</a> · <a href="https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=10">Thm. 3.3 · p. 10</a> · <span>P1-N02</span></div>
+            <p>An explicit cochain isomorphism makes same-size coupled presentations agree on the declared nonzero-cohomology tests. The operator still determines the coupling in fixed coordinates.</p>
+            <div class="scope"><h3>Scope</h3><p>Lean proves invariance in the concrete homological fragment. The generic bridge presumes test invariance, and Helfer’s general first-order theorem is cited background.</p></div>
+            <h3>Lean declarations</h3>
+            <ul class="declarations">
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledSemantics.lean#L202"><code>strictIso</code></a><span>HCP.<wbr>CoupledSemantics</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Helfer/CochainModel.lean#L209"><code>closedTestInvariance</code></a><span>Helfer.<wbr>CochainModel</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledSemantics.lean#L228"><code>semanticEquivalence</code></a><span>HCP.<wbr>CoupledSemantics</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledSemantics.lean#L252"><code>theory_eq_iff_homotopyEquivalent</code></a><span>HCP.<wbr>CoupledSemantics</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledGeometry.lean#L211"><code>degreeOneLaplacian_coordinates</code></a><span>HCP.<wbr>CoupledGeometry</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledGeometry.lean#L239"><code>coupling_eq_of_laplacianMatrix_eq</code></a><span>HCP.<wbr>CoupledGeometry</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP.lean#L167"><code>publicCompatibleHodgeAmbiguity_iff_kernelAmbiguous</code></a><span>HCP</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Palomar/PaperOne/Mechanism/Solution.lean#L173"><code>samePublicHomotopyClass</code></a><span>Palomar.<wbr>PaperOne.<wbr>Mechanism.<wbr>Solution</span></li>
+            </ul>
+            <p class="related"><strong>Related claims</strong> <a href="#same-observation">One observation, different harmonic targets</a> · <a href="#transport">Two maps and the recovery square</a></p>
+          </div>
+        </details>
+        <details id="same-observation" class="crosswalk-claim" data-mode="math">
+          <summary>
+            <span class="claim-title">One observation, different harmonic targets</span>
+            <span class="badge math">Formalized</span>
+          </summary>
+          <div class="claim-body">
+            <div class="locators"><a href="https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=5">Defs. 2.1–2.2 · p. 5</a> · <a href="https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=6">Defs. 2.3–2.4 · p. 6</a> · <a href="https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=24">Prop. 4.7 · p. 24</a> · <a href="https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=25">Prop. 4.8 · p. 25</a> · <a href="https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=26">Cor. 4.9 · p. 26</a></div>
+            <p>Two admitted presentations can give the same public observation and select different harmonic projections. A fixed supplied-lattice CVP oracle cannot choose the operative target from these inputs.</p>
+            <div class="scope"><h3>Scope</h3><p>The abstract obstruction uses a kernel-separating cochain and a correct oracle fixed independently of the hidden representative. The axis example is a separate construction from fresh-sign encryption.</p></div>
+            <h3>Lean declarations</h3>
+            <ul class="declarations">
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Hardness.lean#L199"><code>cvpOracle_insufficient_of_kernelSeparation</code></a><span>Hardness</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Palomar/PaperOne/Mechanism/Solution.lean#L231"><code>publicObservationHasDistinctOperativeTargets</code></a><span>Palomar.<wbr>PaperOne.<wbr>Mechanism.<wbr>Solution</span></li>
+            </ul>
+            <p class="related"><strong>Related claims</strong> <a href="#ciphertext-fibers">The exact ciphertext partition</a> · <a href="#query-separation">Supplied-lattice CVP versus public HCP</a></p>
+          </div>
+        </details>
+      </div>
+    </section>
+    <section id="section-3" class="group" data-section="3" aria-labelledby="heading-3">
+      <div class="group-lead">
+        <span class="section-number" aria-hidden="true">§3</span>
+        <div><h2 id="heading-3">Coupled Hodge Encryption</h2><p>Geometry, bytes, and one-use privacy</p></div>
+      </div>
+      <div>
+        <details id="graph-lattice" class="crosswalk-claim" data-mode="math">
+          <summary>
+            <span class="claim-title">The full intrinsic graph lattice</span>
+            <span class="badge math">Formalized</span>
+          </summary>
+          <div class="claim-body">
+            <div class="locators"><a href="https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=9">Props. 3.1–3.2 · p. 9</a> · <span>P1-N01</span></div>
+            <p>The integer graph vectors generate every integral point in the harmonic plane. Lean relates the original point encoding to the integer chart and proves the span, rank, and discreteness.</p>
+            <div class="scope"><h3>Scope</h3><p>The claim uses the fixed scalar Euclidean profile and its standard integer stalks.</p></div>
+            <h3>Lean declarations</h3>
+            <ul class="declarations">
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledCVP.lean#L95"><code>harmonicLatticePresentation</code></a><span>HCP.<wbr>CoupledCVP</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledLattice.lean#L129"><code>integerGraphEquiv_eq_point</code></a><span>HCP.<wbr>CoupledLattice</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledLattice.lean#L148"><code>intrinsic_finrank</code></a><span>HCP.<wbr>CoupledLattice</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledLattice.lean#L206"><code>intrinsic_discrete</code></a><span>HCP.<wbr>CoupledLattice</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledLattice.lean#L199"><code>intrinsicInHarmonicSpace_isZLattice</code></a><span>HCP.<wbr>CoupledLattice</span></li>
+            </ul>
+            <p class="related"><strong>Related claims</strong> <a href="#decomposition">Hodge decomposition and private projection</a> · <a href="#arbitrary-cvp">Lifts for arbitrary supplied-lattice CVP</a></p>
+          </div>
+        </details>
+        <details id="transport" class="crosswalk-claim" data-mode="math">
+          <summary>
+            <span class="claim-title">Two maps and the recovery square</span>
+            <span class="badge math">Formalized</span>
+          </summary>
+          <div class="claim-body">
+            <div class="locators"><a href="https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=11">Props. 3.4–3.5 · p. 11</a> · <span>P1-N03</span></div>
+            <p>Ciphertext transport preserves the message and both opening coordinates. The projection square uses native transport on the ciphertext and the cochain shear on its harmonic part.</p>
+            <div class="scope"><h3>Scope</h3><p>The native map uses both defining presentations. Preserving opening coordinates does not, by itself, preserve the fresh-sign sampling profile after a key change.</p></div>
+            <h3>Lean declarations</h3>
+            <ul class="declarations">
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledTransport.lean#L161"><code>transport_nativeEquiv</code></a><span>HCP.<wbr>CoupledTransport</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledGeometry.lean#L147"><code>nativeInverse_transport</code></a><span>HCP.<wbr>CoupledGeometry</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledTransport.lean#L194"><code>transport_observed</code></a><span>HCP.<wbr>CoupledTransport</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledGeometry.lean#L131"><code>harmonicOneProjection_transport</code></a><span>HCP.<wbr>CoupledGeometry</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledGeometry.lean#L152"><code>information_projection_transport</code></a><span>HCP.<wbr>CoupledGeometry</span></li>
+            </ul>
+            <p class="related"><strong>Related claims</strong> <a href="#public-class">Public class and operative geometry</a> · <a href="#recovery-bytes">Canonical bytes and exact coefficient recovery</a></p>
+          </div>
+        </details>
+        <details id="recovery-bytes" class="crosswalk-claim" data-mode="math">
+          <summary>
+            <span class="claim-title">Canonical bytes and exact coefficient recovery</span>
+            <span class="badge math">Formalized</span>
+          </summary>
+          <div class="claim-body">
+            <div class="locators"><a href="https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=13">Prop. 3.6 · p. 13</a> · <span>P1-N04</span></div>
+            <p>The executable rational decoder agrees with the lattice formulation. Given the operative coupling, it accepts exactly canonical encodings of integer samples and returns their coefficient vectors.</p>
+            <div class="scope"><h3>Scope</h3><p>The acceptance theorem characterizes the byte language. Authenticating a sender is a separate requirement.</p></div>
+            <h3>Lean declarations</h3>
+            <ul class="declarations">
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledDecoding.lean#L91"><code>decodeCoefficients_realize</code></a><span>HCP.<wbr>CoupledDecoding</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Storage/CoupledRecovery.lean#L80"><code>recover_refines_lattice</code></a><span>Protocol.<wbr>Storage.<wbr>CoupledRecovery</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Storage/CoupledRecovery.lean#L56"><code>recoverWithKeyBytes_encode_sample</code></a><span>Protocol.<wbr>Storage.<wbr>CoupledRecovery</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Storage/CoupledRecovery.lean#L97"><code>recover_eq_some_iff_sampleBytes</code></a><span>Protocol.<wbr>Storage.<wbr>CoupledRecovery</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeSignSampler/Recovery.lean#L29"><code>recoverBitsWithKeyBytes_ciphertextBytes</code></a><span>Protocol.<wbr>Transfer.<wbr>PathSignature.<wbr>NativeSignSampler.<wbr>Recovery</span></li>
+            </ul>
+            <p class="related"><strong>Related claims</strong> <a href="#bounded-circuit">Bounded integer equations in a prime field</a> · <a href="#checked-sign">Fresh-sign acceptance and reuse</a></p>
+          </div>
+        </details>
+        <details id="bounded-circuit" class="crosswalk-claim" data-mode="math">
+          <summary>
+            <span class="claim-title">Bounded integer equations in a prime field</span>
+            <span class="badge math">Formalized</span>
+          </summary>
+          <div class="claim-body">
+            <div class="locators"><a href="https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=14">Prop. 3.7 · p. 14</a> · <span>P1-N15</span></div>
+            <p>Bounded samples give satisfying field assignments. The range gates and modulus inequalities give a unique bounded integer lift of each full satisfying assignment’s core wires.</p>
+            <div class="scope"><h3>Scope</h3><p>The lift is relative to the full assignment, including private wires. This is the arithmetic component used by Paper 2’s proof relation.</p></div>
+            <h3>Lean declarations</h3>
+            <ul class="declarations">
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCircuitRanges.lean#L270"><code>nativeWitness_checked</code></a><span>Protocol.<wbr>Transfer.<wbr>PathSignature.<wbr>NativeCircuitRanges</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCircuitRanges.lean#L282"><code>existsUnique_integer_assignment</code></a><span>Protocol.<wbr>Transfer.<wbr>PathSignature.<wbr>NativeCircuitRanges</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCircuitRanges.lean#L302"><code>exists_integer_observed</code></a><span>Protocol.<wbr>Transfer.<wbr>PathSignature.<wbr>NativeCircuitRanges</span></li>
+            </ul>
+            <p class="related"><strong>Related claims</strong> <a href="#recovery-bytes">Canonical bytes and exact coefficient recovery</a> · <a href="#committed-instance">Committed instance and chosen-operator hiding</a></p>
+          </div>
+        </details>
+        <details id="one-use-ciphertext" class="crosswalk-claim" data-mode="game">
+          <summary>
+            <span class="claim-title">Ciphertext-only probability and sampling diagnostic</span>
+            <span class="badge game">Modeled experiment</span>
+          </summary>
+          <div class="claim-body">
+            <div class="locators"><a href="https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=14">§3, finite carrier · p. 14</a> · <a href="https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=15">§3, fresh-sign profile · p. 15</a> · <a href="https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=16">§3.8, public ciphertext · p. 16</a> · <span>P1-N05</span></div>
+            <p>A fresh uniform sign key gives a ciphertext distribution independent of the message. A separate scalar integer-box sampler permits a demonstrated recovery rate of 7/9.</p>
+            <div class="scope"><h3>Scope</h3><p>The 7/9 figure belongs to the original bound-one sampler and a particular predictor. The fresh-sign result uses one independent shared key bit per payload bit.</p></div>
+            <h3>Lean declarations</h3>
+            <ul class="declarations">
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeSignSampler.lean#L383"><code>ciphertextDistribution_eq</code></a><span>Protocol.<wbr>Transfer.<wbr>PathSignature.<wbr>NativeSignSampler</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeSignPrivacy.lean#L105"><code>ciphertext_guess_probability</code></a><span>Protocol.<wbr>Transfer.<wbr>PathSignature.<wbr>NativeSignPrivacy</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeRecovery.lean#L217"><code>uniformSeed_recovery</code></a><span>Protocol.<wbr>Transfer.<wbr>PathSignature.<wbr>NativeRecovery</span></li>
+            </ul>
+            <p class="related"><strong>Related claims</strong> <a href="#checked-sign">Fresh-sign acceptance and reuse</a> · <a href="#ciphertext-fibers">The exact ciphertext partition</a> · <a href="#one-use-rom">One-use recovery with a byte random oracle</a></p>
+          </div>
+        </details>
+        <details id="checked-sign" class="crosswalk-claim" data-mode="math">
+          <summary>
+            <span class="claim-title">Fresh-sign acceptance and reuse</span>
+            <span class="badge math">Formalized</span>
+          </summary>
+          <div class="claim-body">
+            <div class="locators"><a href="https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=15">Prop. 3.8 · p. 15</a> · <a href="https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=17">Prop. 3.10 · p. 17</a> · <span>P1-N16</span></div>
+            <p>The checked decoder accepts precisely the canonical ciphertext language of the declared profile. Separate theorems characterize what key reuse reveals and count compatible message pairs.</p>
+            <div class="scope"><h3>Scope</h3><p>Every valid mask admits a compatible message under every sign key. Canonical encoding and decoder acceptance provide format validation.</p></div>
+            <h3>Lean declarations</h3>
+            <ul class="declarations">
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeSignSampler/CheckedRecovery.lean#L20"><code>recover_eq_some_iff_ciphertextBytes</code></a><span>Protocol.<wbr>Transfer.<wbr>PathSignature.<wbr>NativeSignSampler.<wbr>CheckedRecovery</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeSignSampler/Reuse.lean#L111"><code>recoverBitsWithKeyBytes_alternativeSignKey</code></a><span>Protocol.<wbr>Transfer.<wbr>PathSignature.<wbr>NativeSignSampler.<wbr>Reuse</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeSignSampler/Reuse.lean#L49"><code>recoverAgreement_ciphertextBytes</code></a><span>Protocol.<wbr>Transfer.<wbr>PathSignature.<wbr>NativeSignSampler.<wbr>Reuse</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeSignSampler/Reuse.lean#L130"><code>compatible_message_pair_iff</code></a><span>Protocol.<wbr>Transfer.<wbr>PathSignature.<wbr>NativeSignSampler.<wbr>Reuse</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeSignSampler/Reuse.lean#L154"><code>compatible_message_pairs_card</code></a><span>Protocol.<wbr>Transfer.<wbr>PathSignature.<wbr>NativeSignSampler.<wbr>Reuse</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeSignSampler/Reuse.lean#L62"><code>recoverKnownKey_ciphertextBytes</code></a><span>Protocol.<wbr>Transfer.<wbr>PathSignature.<wbr>NativeSignSampler.<wbr>Reuse</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeSignSampler/Reuse.lean#L76"><code>recoverReusedMessage_ciphertextBytes</code></a><span>Protocol.<wbr>Transfer.<wbr>PathSignature.<wbr>NativeSignSampler.<wbr>Reuse</span></li>
+            </ul>
+            <p class="related"><strong>Related claims</strong> <a href="#one-use-ciphertext">Ciphertext-only probability and sampling diagnostic</a> · <a href="#ciphertext-fibers">The exact ciphertext partition</a></p>
+          </div>
+        </details>
+        <details id="chordal" class="crosswalk-claim" data-mode="math">
+          <summary>
+            <span class="claim-title">Distances between hidden planes</span>
+            <span class="badge math">Formalized</span>
+          </summary>
+          <div class="claim-body">
+            <div class="locators"><a href="https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=16">Prop. 3.9 · p. 16</a> · <span>P1-N11</span></div>
+            <p>Squared chordal distance between the harmonic planes is 4d / (1+d)² times the Hamming distance between the sign keys.</p>
+            <div class="scope"><h3>Scope</h3><p>The formula uses the fixed Euclidean metric and the fresh-sign Gram identity. It describes the geometry of the alternatives at a shared public class.</p></div>
+            <h3>Lean declarations</h3>
+            <ul class="declarations">
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Laplacian/Grassmannian/Metric.lean#L77"><code>chordalDistance_eq_zero_iff</code></a><span>Laplacian.<wbr>Grassmannian.<wbr>Metric</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledProjectorMetric.lean#L76"><code>projectorMatrix_eq_graph</code></a><span>HCP.<wbr>CoupledProjectorMetric</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledProjectorMetric.lean#L207"><code>chordalDistance_sq_eq_hamming</code></a><span>HCP.<wbr>CoupledProjectorMetric</span></li>
+            </ul>
+            <p class="related"><strong>Related claims</strong> <a href="#ciphertext-fibers">The exact ciphertext partition</a> · <a href="#residual-gap">Equal minimum costs and exact next cost</a></p>
+          </div>
+        </details>
+        <details id="committed-instance" class="crosswalk-claim" data-mode="premise">
+          <summary>
+            <span class="claim-title">Committed instance and chosen-operator hiding</span>
+            <span class="badge premise">Explicit premises</span>
+          </summary>
+          <div class="claim-body">
+            <div class="locators"><a href="https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=18">Prop. 3.11 · p. 18</a> · <a href="https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=19">Thm. 3.12 · p. 19</a> · <span>P1-N06</span></div>
+            <p>For fixed reference names, an accepted witness preserves the original coefficients or yields a hash collision. The fixed-hash recovery bound adds the advantage of a specified operator-hiding test to the guessing baseline.</p>
+            <div class="scope"><h3>Scope</h3><p>The fixed-hash reduction leaves the hiding advantage unquantified. Its collision alternative is relative to the reference names, and a replacement digest alone does not authenticate an instance.</p></div>
+            <h3>Lean declarations</h3>
+            <ul class="declarations">
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Storage/OperatorCommitment.lean#L184"><code>matrix_eq_or_collision</code></a><span>Protocol.<wbr>Storage.<wbr>OperatorCommitment</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCommitted.lean#L258"><code>check_eq_true_iff</code></a><span>Protocol.<wbr>Transfer.<wbr>PathSignature.<wbr>NativeCommitted</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCommitted.lean#L78"><code>decodeWitness_eq_some_iff</code></a><span>Protocol.<wbr>Transfer.<wbr>PathSignature.<wbr>NativeCommitted</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCommittedPrivacy.lean#L73"><code>sampleWitness_bounded</code></a><span>Protocol.<wbr>Transfer.<wbr>PathSignature.<wbr>NativeCommittedPrivacy</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCommitted.lean#L378"><code>extracted_target_or_collisions</code></a><span>Protocol.<wbr>Transfer.<wbr>PathSignature.<wbr>NativeCommitted</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCommittedPrivacy.lean#L223"><code>recovery_le_guess_plus_operatorHiding</code></a><span>Protocol.<wbr>Transfer.<wbr>PathSignature.<wbr>NativeCommittedPrivacy</span></li>
+            </ul>
+            <p class="related"><strong>Related claims</strong> <a href="#bounded-circuit">Bounded integer equations in a prime field</a> · <a href="#one-use-rom">One-use recovery with a byte random oracle</a></p>
+          </div>
+        </details>
+        <details id="one-use-rom" class="crosswalk-claim" data-mode="game">
+          <summary>
+            <span class="claim-title">One-use recovery with a byte random oracle</span>
+            <span class="badge game">Modeled experiment</span>
+          </summary>
+          <div class="claim-body">
+            <div class="locators"><a href="https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=19">Thm. 3.13 · p. 19</a> · <span>P1-N07</span></div>
+            <p>Full-message recovery is bounded by 2⁻ⁿ + (Q+2)2⁻²⁵⁶. At positive scale the same bound covers full coefficient extraction, counting failure as unsuccessful.</p>
+            <div class="scope"><h3>Scope</h3><p>The shared byte oracle starts with an empty cache. The experiment samples one independent uniform key, message, and private 32-byte nonce. Q counts adaptive postrelease public queries, and two more queries hash the credential and ciphertext.</p></div>
+            <h3>Lean declarations</h3>
+            <ul class="declarations">
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Storage/OperatorCommitment/RandomOracle.lean#L76"><code>hit_probability_le</code></a><span>Protocol.<wbr>Storage.<wbr>OperatorCommitment.<wbr>RandomOracle</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Storage/OperatorCommitment/RandomOracle.lean#L129"><code>event_probability_le</code></a><span>Protocol.<wbr>Storage.<wbr>OperatorCommitment.<wbr>RandomOracle</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCommittedRandomOracle.lean#L155"><code>game_query_bound</code></a><span>Protocol.<wbr>Transfer.<wbr>PathSignature.<wbr>NativeCommittedRandomOracle</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCommittedRandomOracle.lean#L267"><code>ideal_recovery_probability</code></a><span>Protocol.<wbr>Transfer.<wbr>PathSignature.<wbr>NativeCommittedRandomOracle</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCommittedRandomOracle.lean#L288"><code>recovery_probability_le</code></a><span>Protocol.<wbr>Transfer.<wbr>PathSignature.<wbr>NativeCommittedRandomOracle</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCommittedRandomOracle.lean#L325"><code>partial_coeff_recovery_probability_le</code></a><span>Protocol.<wbr>Transfer.<wbr>PathSignature.<wbr>NativeCommittedRandomOracle</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Palomar/PaperOne/Mechanism/Solution.lean#L720"><code>shared_table_recovery_le</code></a><span>Palomar.<wbr>PaperOne.<wbr>Mechanism.<wbr>Solution</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Palomar/PaperOne/Mechanism/Solution.lean#L909"><code>canonical_recovery_le</code></a><span>Palomar.<wbr>PaperOne.<wbr>Mechanism.<wbr>Solution</span></li>
+            </ul>
+            <p class="related"><strong>Related claims</strong> <a href="#committed-instance">Committed instance and chosen-operator hiding</a> · <a href="#fixed-pair">One-use fixed-pair indistinguishability</a> · <a href="#query-separation">Supplied-lattice CVP versus public HCP</a></p>
+          </div>
+        </details>
+        <details id="fixed-pair" class="crosswalk-claim" data-mode="game">
+          <summary>
+            <span class="claim-title">One-use fixed-pair indistinguishability</span>
+            <span class="badge game">Modeled experiment</span>
+          </summary>
+          <div class="claim-body">
+            <div class="locators"><a href="https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=20">Thm. 3.14 · p. 20</a> · <span>P1-N17</span></div>
+            <p>When a fair bit selects one of two fixed messages, the decoder’s guessing probability differs from 1/2 by at most (Q+2)2⁻²⁵⁶.</p>
+            <div class="scope"><h3>Scope</h3><p>The pair is chosen before sampling. The model covers one challenge and adaptive byte-oracle queries after release. A concrete hash or broader transcript requires its own analysis.</p></div>
+            <h3>Lean declarations</h3>
+            <ul class="declarations">
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCommittedRandomOracle/Indistinguishability.lean#L139"><code>ideal_guess_probability</code></a><span>Protocol.<wbr>Transfer.<wbr>PathSignature.<wbr>NativeCommittedRandomOracle.<wbr>Indistinguishability</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCommittedRandomOracle/Indistinguishability.lean#L160"><code>guess_probability_le</code></a><span>Protocol.<wbr>Transfer.<wbr>PathSignature.<wbr>NativeCommittedRandomOracle.<wbr>Indistinguishability</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCommittedRandomOracle/Indistinguishability.lean#L174"><code>half_le_guess_probability_add</code></a><span>Protocol.<wbr>Transfer.<wbr>PathSignature.<wbr>NativeCommittedRandomOracle.<wbr>Indistinguishability</span></li>
+            </ul>
+            <p class="related"><strong>Related claims</strong> <a href="#one-use-rom">One-use recovery with a byte random oracle</a> · <a href="#rom-disclosure">One-use recovery with deterministic key disclosure</a></p>
+          </div>
+        </details>
+        <details id="rom-disclosure" class="crosswalk-claim" data-mode="game">
+          <summary>
+            <span class="claim-title">One-use recovery with deterministic key disclosure</span>
+            <span class="badge game">Modeled experiment</span>
+          </summary>
+          <div class="claim-body">
+            <div class="locators"><a href="https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=20">Cor. 3.15 · p. 20</a> · <span>P1-N14</span></div>
+            <p>If deterministic key disclosure has M realized values, the upper bound on complete recovery is M / 2ⁿ + (Q+2)2⁻²⁵⁶.</p>
+            <div class="scope"><h3>Scope</h3><p>The disclosure uses the sign key alone, without nonce input or oracle queries. The bound concerns the complete message.</p></div>
+            <h3>Lean declarations</h3>
+            <ul class="declarations">
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCommittedRandomOracle/DisclosureGuessing.lean#L31"><code>uniform_guess_with_disclosure_range_le</code></a><span>Protocol.<wbr>Transfer.<wbr>PathSignature.<wbr>NativeCommittedRandomOracle.<wbr>DisclosureGuessing</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCommittedRandomOracle/Disclosure.lean#L58"><code>ideal_game_masked</code></a><span>Protocol.<wbr>Transfer.<wbr>PathSignature.<wbr>NativeCommittedRandomOracle.<wbr>Disclosure</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCommittedRandomOracle/Disclosure.lean#L96"><code>ideal_recovery_probability_le</code></a><span>Protocol.<wbr>Transfer.<wbr>PathSignature.<wbr>NativeCommittedRandomOracle.<wbr>Disclosure</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCommittedRandomOracle/Disclosure.lean#L131"><code>recovery_probability_le</code></a><span>Protocol.<wbr>Transfer.<wbr>PathSignature.<wbr>NativeCommittedRandomOracle.<wbr>Disclosure</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCommittedRandomOracle/Disclosure.lean#L151"><code>partial_coeff_recovery_probability_le</code></a><span>Protocol.<wbr>Transfer.<wbr>PathSignature.<wbr>NativeCommittedRandomOracle.<wbr>Disclosure</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCommittedRandomOracle/Disclosure.lean#L166"><code>bit_disclosure_recovery_probability_le</code></a><span>Protocol.<wbr>Transfer.<wbr>PathSignature.<wbr>NativeCommittedRandomOracle.<wbr>Disclosure</span></li>
+            </ul>
+            <p class="related"><strong>Related claims</strong> <a href="#one-use-rom">One-use recovery with a byte random oracle</a> · <a href="#finite-disclosure">Optimal recovery under finite disclosure</a></p>
+          </div>
+        </details>
+      </div>
+    </section>
+    <section id="section-4" class="group" data-section="4" aria-labelledby="heading-4">
+      <div class="group-lead">
+        <span class="section-number" aria-hidden="true">§4</span>
+        <div><h2 id="heading-4">CVP Comparison and Kernel Ambiguity</h2><p>Nearest points, disclosure, and complexity</p></div>
+      </div>
+      <div>
+        <details id="arbitrary-cvp" class="crosswalk-claim" data-mode="math">
+          <summary>
+            <span class="claim-title">Lifts for arbitrary supplied-lattice CVP</span>
+            <span class="badge math">Formalized</span>
+          </summary>
+          <div class="claim-body">
+            <div class="locators"><a href="https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=22">Props. 4.2–4.4 · p. 22</a> · <span>P1-N09, search</span></div>
+            <p>Projecting into the lattice span preserves all minimizers. The coupled graph lift solves rational exact CVP with one query to a specified lattice and polynomial-bit preprocessing and readout.</p>
+            <div class="scope"><h3>Scope</h3><p>The graph lift may break ties among original minimizers. Its oracle receives a generating basis and may be asked about arbitrary targets.</p></div>
+            <h3>Lean declarations</h3>
+            <ul class="declarations">
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/UnrestrictedCVPLift.lean#L46"><code>solution_iff_projectedInstance</code></a><span>HCP.<wbr>UnrestrictedCVPLift</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledCVPResidual.lean#L42"><code>squaredDistance_eq_residual_add_gram</code></a><span>HCP.<wbr>CoupledCVPResidual</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledCVPRationalWork.lean#L143"><code>normalization_spec</code></a><span>HCP.<wbr>CoupledCVPRationalWork</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledCVPRationalWork.lean#L206"><code>rational_search_on_emitted_query</code></a><span>HCP.<wbr>CoupledCVPRationalWork</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledCVPWireLift.lean#L121"><code>trace_time</code></a><span>HCP.<wbr>CoupledCVPWireLift</span></li>
+            </ul>
+            <p class="related"><strong>Related claims</strong> <a href="#graph-lattice">The full intrinsic graph lattice</a> · <a href="#parity-target">NP-completeness for integer parity targets</a></p>
+          </div>
+        </details>
+        <details id="parity-target" class="crosswalk-claim" data-mode="premise">
+          <summary>
+            <span class="claim-title">NP-completeness for integer parity targets</span>
+            <span class="badge premise">Explicit premises</span>
+          </summary>
+          <div class="claim-body">
+            <div class="locators"><a href="https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=23">Cor. 4.5 · p. 23</a> · <span>P1-N09, decision</span></div>
+            <p>Lean checks the threshold transfer, the encoded SUBSET SUM correspondence, and the bounded certificate verifier. The manuscript gives the classical NP-completeness argument.</p>
+            <div class="scope"><h3>Scope</h3><p>The class-level Lean result takes SUBSET SUM hardness and polynomial-time single-tape implementations of the reduction and verifier as premises. The integer coupling is part of the input.</p></div>
+            <h3>Lean declarations</h3>
+            <ul class="declarations">
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledCVPSize.lean#L182"><code>threshold_iff_at_binaryScale</code></a><span>HCP.<wbr>CoupledCVPSize</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledCVPDecision.lean#L35"><code>parityDecision_iff_squaredDistance</code></a><span>HCP.<wbr>CoupledCVPDecision</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledCVPSubsetEncoding.lean#L329"><code>sourceLanguage_iff_targetLanguage</code></a><span>HCP.<wbr>CoupledCVPSubsetEncoding</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledCVPComplexity.lean#L87"><code>targetLanguage_iff_bounded_certificate</code></a><span>HCP.<wbr>CoupledCVPComplexity</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledCVPComplexity.lean#L140"><code>target_npComplete</code></a><span>HCP.<wbr>CoupledCVPComplexity</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Palomar/PaperOne/Mechanism/Solution.lean#L580"><code>subsetSum_iff_parityTarget</code></a><span>Palomar.<wbr>PaperOne.<wbr>Mechanism.<wbr>Solution</span></li>
+            </ul>
+            <p class="related"><strong>Related claims</strong> <a href="#arbitrary-cvp">Lifts for arbitrary supplied-lattice CVP</a> · <a href="#query-separation">Supplied-lattice CVP versus public HCP</a></p>
+          </div>
+        </details>
+        <details id="ciphertext-fibers" class="crosswalk-claim" data-mode="game">
+          <summary>
+            <span class="claim-title">The exact ciphertext partition</span>
+            <span class="badge game">Modeled experiment</span>
+          </summary>
+          <div class="claim-body">
+            <div class="locators"><a href="https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=26">Prop. 4.10 · p. 26</a> · <span>P1-N10</span></div>
+            <p>At fixed positive-scale parameters, 2ⁿ keys and 2ⁿ messages yield 2ⁿ ciphertexts with 2ⁿ compatible pairs each. Each key supplies one compatible message and one distinct lattice.</p>
+            <div class="scope"><h3>Scope</h3><p>Under independent uniform key and message draws, every compatible pair remains equally likely given the ciphertext. The public answer table omits the generating index.</p></div>
+            <h3>Lean declarations</h3>
+            <ul class="declarations">
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/FiniteRecovery/Native.lean#L35"><code>fixedMaskFiberEquiv</code></a><span>HCP.<wbr>FiniteRecovery.<wbr>Native</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledRecoverySeparation.lean#L103"><code>compatible_coefficients_card</code></a><span>HCP.<wbr>CoupledRecoverySeparation</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledRecoverySeparation.lean#L177"><code>compatible_lattices_card</code></a><span>HCP.<wbr>CoupledRecoverySeparation</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledRecoverySeparation.lean#L128"><code>knownLattice_recovers_masked_bits</code></a><span>HCP.<wbr>CoupledRecoverySeparation</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Palomar/PaperOne/Mechanism/Solution.lean#L406"><code>ciphertext_fiber</code></a><span>Palomar.<wbr>PaperOne.<wbr>Mechanism.<wbr>Solution</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Palomar/PaperOne/Mechanism/Solution.lean#L479"><code>key_message_ciphertext_partition</code></a><span>Palomar.<wbr>PaperOne.<wbr>Mechanism.<wbr>Solution</span></li>
+            </ul>
+            <p class="related"><strong>Related claims</strong> <a href="#same-observation">One observation, different harmonic targets</a> · <a href="#residual-gap">Equal minimum costs and exact next cost</a> · <a href="#finite-disclosure">Optimal recovery under finite disclosure</a></p>
+          </div>
+        </details>
+        <details id="residual-gap" class="crosswalk-claim" data-mode="math">
+          <summary>
+            <span class="claim-title">Equal minimum costs and exact next cost</span>
+            <span class="badge math">Formalized</span>
+          </summary>
+          <div class="claim-body">
+            <div class="locators"><a href="https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=26">Prop. 4.11 · p. 26</a> · <span>P1-N12</span></div>
+            <p>All compatible lattices have minimum squared cost a²+d(d+1)n. With at least one information coordinate, the next squared cost is exactly d+1 higher.</p>
+            <div class="scope"><h3>Scope</h3><p>The common scalar cost leaves the candidates indistinguishable in the ciphertext-only view. The full residual includes the signed message in its information coordinates.</p></div>
+            <h3>Lean declarations</h3>
+            <ul class="declarations">
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Sheaf/HCPCoupledEncoding.lean#L151"><code>sample_projection</code></a><span>Sheaf.<wbr>HCPCoupledEncoding</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeSignSampler.lean#L116"><code>opening_mask</code></a><span>Protocol.<wbr>Transfer.<wbr>PathSignature.<wbr>NativeSignSampler</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledSignResidual.lean#L116"><code>squaredDistance_fixed_mask</code></a><span>HCP.<wbr>CoupledSignResidual</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledSignResidual.lean#L162"><code>cost_at_message</code></a><span>HCP.<wbr>CoupledSignResidual</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledSignResidual.lean#L170"><code>cost_gap</code></a><span>HCP.<wbr>CoupledSignResidual</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledSignResidual.lean#L198"><code>cost_gap_attained</code></a><span>HCP.<wbr>CoupledSignResidual</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledSignResidual.lean#L190"><code>recover_of_cost_lt</code></a><span>HCP.<wbr>CoupledSignResidual</span></li>
+            </ul>
+            <p class="related"><strong>Related claims</strong> <a href="#chordal">Distances between hidden planes</a> · <a href="#ciphertext-fibers">The exact ciphertext partition</a> · <a href="#finite-disclosure">Optimal recovery under finite disclosure</a></p>
+          </div>
+        </details>
+        <details id="finite-disclosure" class="crosswalk-claim" data-mode="game">
+          <summary>
+            <span class="claim-title">Optimal recovery under finite disclosure</span>
+            <span class="badge game">Modeled experiment</span>
+          </summary>
+          <div class="claim-body">
+            <div class="locators"><a href="https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=27">Prop. 4.12 · p. 27</a> · <span>P1-N13</span></div>
+            <p>The best decoder picks a most frequent target for each disclosed value. In a fresh-sign ciphertext fiber, r distinct disclosed key signs raise exact recovery from 2⁻ⁿ to 2ʳ⁻ⁿ.</p>
+            <div class="scope"><h3>Scope</h3><p>The formula uses a uniform hidden state, with independent decoder randomness allowed. It also proves why disclosing the common minimum CVP cost leaves the baseline unchanged.</p></div>
+            <h3>Lean declarations</h3>
+            <ul class="declarations">
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/FiniteRecovery/Typed.lean#L39"><code>fixedObservation_optimal_probability</code></a><span>HCP.<wbr>FiniteRecovery.<wbr>Typed</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/FiniteRecovery.lean#L155"><code>optimalProbability</code></a><span>HCP.<wbr>FiniteRecovery</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/FiniteRecovery.lean#L99"><code>successCount_le_optimalCount</code></a><span>HCP.<wbr>FiniteRecovery</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/FiniteRecovery.lean#L106"><code>exists_successCount_eq_optimalCount</code></a><span>HCP.<wbr>FiniteRecovery</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/FiniteRecovery/Randomized.lean#L24"><code>randomized_optimal_probability</code></a><span>HCP.<wbr>FiniteRecovery.<wbr>Randomized</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/FiniteRecovery/Native.lean#L96"><code>optimalProbability_eq_view_count</code></a><span>HCP.<wbr>FiniteRecovery.<wbr>Native</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/FiniteRecovery/Native.lean#L119"><code>optimalProbability_le_bit_budget</code></a><span>HCP.<wbr>FiniteRecovery.<wbr>Native</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/FiniteRecovery/Native.lean#L134"><code>optimalProbability_eq_coordinate_disclosure</code></a><span>HCP.<wbr>FiniteRecovery.<wbr>Native</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/FiniteRecovery/Native.lean#L158"><code>optimalProbability_add_minimum_cost</code></a><span>HCP.<wbr>FiniteRecovery.<wbr>Native</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Palomar/PaperOne/Mechanism/Solution.lean#L431"><code>sharp_disclosure_probability</code></a><span>Palomar.<wbr>PaperOne.<wbr>Mechanism.<wbr>Solution</span></li>
+            </ul>
+            <p class="related"><strong>Related claims</strong> <a href="#ciphertext-fibers">The exact ciphertext partition</a> · <a href="#rom-disclosure">One-use recovery with deterministic key disclosure</a></p>
+          </div>
+        </details>
+        <details id="query-separation" class="crosswalk-claim" data-mode="game">
+          <summary>
+            <span class="claim-title">Supplied-lattice CVP versus public HCP</span>
+            <span class="badge game">Modeled experiment</span>
+          </summary>
+          <div class="claim-body">
+            <div class="locators"><a href="https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=28">Thm. 4.13 · p. 28</a> · <span>P1-N08</span></div>
+            <p>The supplied-basis decoder recovers the message with one CVP call and zero byte queries. The public decoder retains the one-use byte-query bound even with the same fixed CVP solver.</p>
+            <div class="scope"><h3>Scope</h3><p>This compares recovery success with different inputs. The CVP solver is fixed independently of the challenge and byte oracle. With a supplied fresh-sign basis, direct rounding also handles arbitrary targets.</p></div>
+            <h3>Lean declarations</h3>
+            <ul class="declarations">
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledRecoverySeparation.lean#L49"><code>knownLattice_recovers_bits</code></a><span>HCP.<wbr>CoupledRecoverySeparation</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledRecoverySeparation.lean#L189"><code>recovery_comparison</code></a><span>HCP.<wbr>CoupledRecoverySeparation</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledRecoverySeparation.lean#L207"><code>strict_recovery_gap</code></a><span>HCP.<wbr>CoupledRecoverySeparation</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Palomar/PaperOne/Mechanism/Solution.lean#L446"><code>one_cvp_query_recovers</code></a><span>Palomar.<wbr>PaperOne.<wbr>Mechanism.<wbr>Solution</span></li>
+              <li><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Palomar/PaperOne/Mechanism/Solution.lean#L540"><code>exact_recovery_comparison</code></a><span>Palomar.<wbr>PaperOne.<wbr>Mechanism.<wbr>Solution</span></li>
+            </ul>
+            <p class="related"><strong>Related claims</strong> <a href="#one-use-rom">One-use recovery with a byte random oracle</a> · <a href="#finite-disclosure">Optimal recovery under finite disclosure</a> · <a href="#parity-target">NP-completeness for integer parity targets</a></p>
+          </div>
+        </details>
+      </div>
+    </section>
+    <aside class="history" aria-labelledby="history-title">
+      <h2 id="history-title">Comparator Scope and History</h2>
+      <p>The current mechanism configuration selects 16 theorem statements across the four numbered sections. Appendix A.1 maps a wider set of claims to canonical declarations. The two P1-N09 entries distinguish search from decision.</p>
+      <p>Appendix A.2 records the earlier six-group Palomar comparison and its 36 selected declarations. Its source pin and verification record refer to the earlier submission. The 16-statement Mechanism comparison passed at the revision shown here. The separate Lean CI job built the proofs and ran the byte-recovery examples.</p>
+      <p><a href="https://github.com/what-social-construct/homotopical-encrypt/raw/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf#page=33">PDF Appendix A.2 · p. 33</a> · <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Palomar/PaperOne/README.md">Historical verification record</a> · <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Palomar/PaperOne/Mechanism/comparator.json">Current 16-statement configuration</a></p>
+      <p><a href="https://github.com/what-social-construct/homotopical-encrypt/actions/runs/46356722861/artifacts/15348871861">Exact-revision mechanical report</a> · <a href="https://github.com/what-social-construct/homotopical-encrypt/actions/runs/46356695423/job/141642364171">Exact-revision Lean CI</a></p>
+      <p>The links were checked against the pinned source and the PDF’s pagination. Lean execution and the comparator replay are separate checks documented by the repository.</p>
+    </aside>
+  </div>
+  <footer class="companion-footer">Source revision <a href="https://github.com/what-social-construct/homotopical-encrypt/commit/eac922d4b54a6375f53bac0bb1522dec5c4dbd09"><code>eac922d4b54a</code></a> · <a href="#crosswalk">Back to the proof map</a></footer>
+</div>
+  <script>
+    (() => {
+      const filters = document.getElementById("filters");
+      const section = document.getElementById("section-filter");
+      const mode = document.getElementById("mode-filter");
+      const search = document.getElementById("search-filter");
+      const results = document.getElementById("results");
+      const empty = document.getElementById("empty");
+      const groups = [...document.querySelectorAll(".group")];
+      const entries = groups.flatMap(group => [...group.querySelectorAll(".crosswalk-claim")].map(card => ({
+        group, card, searchText: card.textContent.toLowerCase()
+      })));
+
+      function update() {
+        const words = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+        let count = 0;
+        for (const {group, card, searchText} of entries) {
+          const matches = (!section.value || section.value === group.dataset.section)
+            && (!mode.value || mode.value === card.dataset.mode)
+            && words.every(word => searchText.includes(word));
+          card.hidden = !matches;
+          if (matches) count++;
+        }
+        for (const group of groups) {
+          group.hidden = !group.querySelector(".crosswalk-claim:not([hidden])");
+        }
+        results.textContent = count + " of " + entries.length + " claims";
+        empty.hidden = count !== 0;
+      }
+
+      function showHash() {
+        const target = document.getElementById(location.hash.slice(1));
+        if (!target || !target.matches(".group, .crosswalk-claim")) return;
+        if (target.hidden || target.closest("[hidden]")) {
+          filters.reset();
+          update();
+        }
+        if (target.matches(".crosswalk-claim")) target.open = true;
+        target.scrollIntoView({block: "start"});
+      }
+
+      for (const input of [section, mode, search]) input.addEventListener("input", update);
+      filters.addEventListener("submit", event => event.preventDefault());
+      filters.addEventListener("reset", () => requestAnimationFrame(update));
+      for (const link of document.querySelectorAll('.lean-crosswalk a[href^="#"]')) {
+        link.addEventListener("click", () => {
+          if (link.hash === location.hash) showHash();
+        });
+      }
+      window.addEventListener("hashchange", showHash);
+      filters.hidden = false;
+      update();
+      showHash();
+    })();
+  </script>
+</div></div></article>
+  </main>
+  <div class="kpress-video-backdrop" aria-hidden="true"></div>
+  <section id="kpress-video-popover" class="kpress-video-popover kpress-no-print" hidden aria-hidden="true">
+    <header class="kpress-video-header">
+      <strong id="kpress-video-title">Video</strong>
+      <button type="button" data-kpress-video-close aria-label="Close video"><svg aria-hidden="true"><use href="#kpress-icon-x"></use></svg></button>
+    </header>
+    <iframe id="kpress-video-frame" title="Embedded video" allowfullscreen></iframe>
+  </section>
+  <script type="application/json" id="kpress-page-model">{"headings": [], "profile": "document", "route": "lean-crosswalk.html", "title": "Lean Crosswalk", "version": 1, "widgets": {"settings": {"choosers": ["theme", "reading-font"]}}}</script>
+  <script type="application/json" id="kpress-diagnostics">[]</script>
+</body>
+</html>

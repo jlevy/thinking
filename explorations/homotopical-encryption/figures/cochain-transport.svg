@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 62 1000 350" role="img" aria-labelledby="title desc">
+  <title id="title">The two maps between presentations</title>
+  <desc id="desc">Ciphertext transport first decodes to real coordinates (a,z,u) and reassembles under the target presentation. Projecting before or after transport gives harmonic graphs with the same coefficient z. The semantic shear gives the bottom arrow.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="context-stroke"/>
+    </marker>
+    <style>
+      text { font-family: 'Source Sans 3', 'Helvetica Neue', sans-serif; fill:#152e36; text-anchor:middle }
+      .small { font-size:19px; fill:#455b63 }
+      .label { font-size:21px; font-weight:650 }
+      .math { font-size:25px; font-weight:650 }
+      .vert { font-size:20px; fill:#455b63 }
+    </style>
+  </defs>
+  <rect x="1" y="63" width="998" height="348" fill="#faf9f5" stroke="#d1d7d4" stroke-width="2"/>
+
+  <text x="500" y="100" class="label">Native ciphertext transport</text>
+  <g stroke-width="1.6">
+    <rect x="55" y="150" width="235" height="70" fill="#eaf1f4" stroke="#bacdd5"/>
+    <rect x="710" y="150" width="235" height="70" fill="#eaf1f4" stroke="#bacdd5"/>
+    <rect x="393" y="155" width="214" height="60" fill="#fffdf8" stroke="#cad2cd"/>
+    <rect x="55" y="317" width="235" height="71" fill="#e6f1ed" stroke="#b7d0c7"/>
+    <rect x="710" y="317" width="235" height="71" fill="#e6f1ed" stroke="#b7d0c7"/>
+  </g>
+  <g fill="none" stroke-width="2.4" marker-end="url(#arrow)">
+    <path d="M299 185H381" stroke="#38657d"/>
+    <path d="M617 185H699" stroke="#38657d"/>
+    <path d="M173 229V305" stroke="#617278"/>
+    <path d="M828 229V305" stroke="#617278"/>
+    <path d="M299 352H699" stroke="#17685e"/>
+  </g>
+  <text x="172" y="194" class="math">M<tspan baseline-shift="sub" font-size="16">B</tspan>(a, z, u)</text>
+  <text x="828" y="194" class="math">M<tspan baseline-shift="sub" font-size="16">C</tspan>(a, z, u)</text>
+  <text x="500" y="193" class="math">(a, z, u)</text>
+  <text x="338" y="166" class="small">M<tspan baseline-shift="sub" font-size="13">B</tspan>⁻¹</text>
+  <text x="659" y="166" class="small">M<tspan baseline-shift="sub" font-size="13">C</tspan></text>
+  <text x="172" y="361" class="math">(0, z, Bz)</text>
+  <text x="828" y="361" class="math">(0, z, Cz)</text>
+  <text x="242" y="273" class="vert">Project</text>
+  <text x="897" y="273" class="vert">Project</text>
+  <text x="500" y="329" class="label" fill="#17685e">Semantic shear on harmonic cochains</text>
+</svg>
