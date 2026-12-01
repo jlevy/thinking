@@ -80,7 +80,7 @@ body {
 <link rel="stylesheet" href="./_kpress/css/style-tokens.8efb2fa07a0a0370.css">
 <link rel="stylesheet" href="./_kpress/css/syntax.807cf5be35b5a8dd.css">
 <link rel="stylesheet" href="./_kpress/css/document.bc14c4d38a7a4d65.css">
-<link rel="stylesheet" href="./_kpress/css/components.455ce6a0f538267b.css">
+<link rel="stylesheet" href="./_kpress/css/components.db16f868a121740b.css">
 <link rel="stylesheet" href="./_kpress/css/print.8a8f7b928ad6be2f.css">
 <link rel="stylesheet" href="./_kpress/css/print-fonts.f4a0751b8416f372.css">
 <script type="module" src="./_kpress/js/theme.eef4b6281e1a2cdd.js"></script>
@@ -289,6 +289,13 @@ body {
   display: inline-block;
   max-inline-size: 100%;
   hyphens: none;
+}
+
+@media screen {
+  .kpress .kpress-prose a[href^="glossary.html#"] {
+    text-decoration: underline dotted;
+    text-underline-offset: 0.15em;
+  }
 }
 
 .kpress-prose h2 {

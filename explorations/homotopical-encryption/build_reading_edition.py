@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
 """Build the local web bundle and print its article with KPress and Chromium.
 
-Run with Python 3.12+ and ``kpress[pdf]==0.3.9`` installed. Use ``--chrome-channel
-chrome`` to print with a local Google Chrome, or install Playwright Chromium and
-omit that option. Serve the output with ``python -m http.server -d web`` to use
-all of KPress's browser controls. Add ``--standalone`` for an offline HTML attachment.
+Use the pinned KPress submodule and its locked environment. See design-system.md
+for the build command. Add ``--standalone`` for an offline HTML attachment.
 """
 
 from __future__ import annotations
@@ -16,21 +14,24 @@ import shutil
 from dataclasses import replace
 from functools import partial
 from html import escape
-from importlib.metadata import distribution, version
+from importlib.metadata import version
 from importlib.resources import files
 from pathlib import Path
+from subprocess import check_output
 from urllib.parse import unquote, urlsplit
 
+import kpress
 from frontmatter_format import fmf_read
 from kpress.format import DocumentInput, DocumentTree, RenderOptions, materialize_package_assets
 from kpress.format import render_page
 from playwright.sync_api import Route, sync_playwright
 
 SOURCE = Path(__file__).resolve().parent
+KPRESS = SOURCE.parents[1] / "vendor" / "kpress"
 STYLE = SOURCE / "reading-edition.css"
 EXPLAINER = "homotopical-encryption-paper1-explainer"
 ORIGIN = "http://reading-edition.test"
-KPRESS_VERSION = "0.3.9"
+PUBLISHED_GLOSSARY = "https://jlevy.github.io/thinking/explorations/glossary.html"
 CAPTION = re.compile(
     r'(<figure\b[^>]*>)\s*(<img src="(figures/[^"<>]+)"[^>]*>)\s*</figure>\s*<p><em>'
     r"(Figure \d+\.)(?=\s)((?:(?!</em>).)+)</em>((?:(?!</p>).)*)</p>",
@@ -73,9 +74,13 @@ document.addEventListener('DOMContentLoaded', () => {
   }).observe(viewport);
 });
 </script>"""
-REMOVE_WEB_LINKS = r"""() => {
+REMOVE_WEB_LINKS = r"""(publishedGlossary) => {
   for (const link of document.querySelectorAll('article a[href]')) {
     if (link.origin !== location.origin || link.pathname === location.pathname) continue;
+    if (link.pathname === '/glossary.html' && link.hash) {
+      link.href = publishedGlossary + link.hash;
+      continue;
+    }
     if (link.matches('.edition-figure-link')) {
       link.removeAttribute('href');
       continue;
@@ -187,6 +192,13 @@ def build_web(output: Path) -> None:
         (output / page_name).write_text(page.html, encoding="utf-8")
         assets = page.assets if assets is None else assets.merged(page.assets)
 
+    explainer_html = (output / f"{EXPLAINER}.html").read_text(encoding="utf-8")
+    glossary_html = (output / "glossary.html").read_text(encoding="utf-8")
+    glossary_targets = set(re.findall(r'href="glossary\.html#([^"]+)"', explainer_html))
+    glossary_headings = set(re.findall(r'<h3\b[^>]*\bid="([^"]+)"', glossary_html))
+    if missing := glossary_targets - glossary_headings:
+        raise ValueError(f"Missing glossary entries: {', '.join(sorted(missing))}")
+
     package = output / "_kpress"
     materialize_package_assets(assets, package)
     copy_licenses(package / "licenses")
@@ -197,18 +209,16 @@ def build_web(output: Path) -> None:
 
 def copy_licenses(destination: Path) -> None:
     destination.mkdir(parents=True, exist_ok=True)
-    kpress = distribution("kpress")
-    for entry in kpress.files or ():
-        if entry.parent.name == "licenses" and entry.name in {"LICENSE", "NOTICE.md"}:
-            destination_name = "NOTICE.txt" if entry.name == "NOTICE.md" else entry.name
-            shutil.copyfile(kpress.locate_file(entry), destination / destination_name)
+    shutil.copyfile(KPRESS / "LICENSE", destination / "LICENSE")
+    shutil.copyfile(KPRESS / "NOTICE.md", destination / "NOTICE.txt")
     licenses = files("kpress").joinpath("licenses")
     for name in ("github-slugger", "katex", "lucide", "pt-serif", "source-sans-3", "source-serif-4"):
         filename = f"{name}.txt"
         (destination / filename).write_bytes(licenses.joinpath(filename).read_bytes())
+    commit = check_output(["git", "-C", str(KPRESS), "rev-parse", "HEAD"], text=True).strip()
     (destination / "source.txt").write_text(
-        f"KPress {KPRESS_VERSION} browser assets\n"
-        f"Corresponding source: https://github.com/jlevy/kpress/tree/v{KPRESS_VERSION}\n",
+        f"KPress {version('kpress')} browser assets\n"
+        f"Corresponding source: https://github.com/jlevy/kpress/tree/{commit}\n",
         encoding="utf-8",
     )
 
@@ -248,7 +258,7 @@ def build_pdf(output: Path, channel: str | None) -> None:
                   await Promise.all(figures.map(image => image.decode()));
                 }"""
             )
-            page.evaluate(REMOVE_WEB_LINKS)
+            page.evaluate(REMOVE_WEB_LINKS, PUBLISHED_GLOSSARY)
             page.pdf(
                 path=output / f"{EXPLAINER}.pdf",
                 format="Letter",
@@ -280,7 +290,7 @@ def build_standalone(output: Path, channel: str | None) -> None:
                   return math.length && math.every(node => node.querySelector('.katex'));
                 }"""
             )
-            page.evaluate(REMOVE_WEB_LINKS)
+            page.evaluate(REMOVE_WEB_LINKS, PUBLISHED_GLOSSARY)
             page.evaluate(export, licenses)
             (output / f"{EXPLAINER}-standalone.html").write_text(page.content(), encoding="utf-8")
         finally:
@@ -294,8 +304,8 @@ def main() -> None:
     parser.add_argument("--web-only", action="store_true")
     parser.add_argument("--standalone", action="store_true", help="also write a one-file HTML reading copy")
     args = parser.parse_args()
-    if version("kpress") != KPRESS_VERSION:
-        parser.error(f"Build with kpress[pdf]=={KPRESS_VERSION}.")
+    if not Path(kpress.__file__).resolve().is_relative_to(KPRESS / "src"):
+        parser.error("Run the build with the editable KPress submodule. See design-system.md.")
     output = args.output.resolve()
     build_web(output)
     if not args.web_only:

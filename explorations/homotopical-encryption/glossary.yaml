@@ -7,7 +7,7 @@ softschema:
 glossary:
   title: 'Glossary for Homotopical Encryption'
   paper_revision: eac922d4b54a6375f53bac0bb1522dec5c4dbd09
-  checked_on: '2026-11-30'
+  checked_on: '2026-12-01'
   groups:
     geometry: 'Cellular Cochains and Hodge Geometry'
     semantics: 'Public Class and Hidden Witness'
@@ -66,6 +66,9 @@ glossary:
     lean:
       label: 'Lean Language Reference'
       url: 'https://lean-lang.org/doc/reference/latest/ValidatingProofs/'
+    nist-pqc:
+      label: 'NIST'
+      url: 'https://csrc.nist.gov/pubs/fips/203/final'
   terms:
     signed-incidence:
       term: 'Signed Incidence'
@@ -399,6 +402,18 @@ glossary:
         primitives: '§1.1'
         construction: 'Propositions 3.1–3.2'
       related: [harmonic-cochain, graph-basis, closest-vector-problem]
+    lattice:
+      term: 'Lattice'
+      group: construction
+      scope: standard
+      definition: >-
+        The discrete set of integer linear combinations of a linearly independent
+        set of vectors. Changing the basis can preserve the same lattice.
+        In Paper 1 different witnesses can select different lattices.
+      citations:
+        micciancio: '§1'
+        construction: '§3.2'
+      related: [intrinsic-harmonic-lattice, closest-vector-problem]
     graph-basis:
       term: 'Graph Basis'
       group: construction
@@ -422,6 +437,17 @@ glossary:
         construction: 'Proposition 3.1'
         cvp: 'Proposition 4.3'
       related: [graph-basis, residual-and-gap]
+    normal-equations:
+      term: 'Normal Equations'
+      group: construction
+      scope: standard
+      definition: >-
+        Linear equations for an orthogonal projection. They require the difference
+        between the target and projected point to be perpendicular to every basis
+        vector. In Paper 1 they determine the coordinates of the harmonic projection.
+      citations:
+        construction: '§3.4'
+      related: [orthogonal-projection, gram-matrix]
     shear:
       term: 'Shear'
       group: construction
@@ -671,6 +697,29 @@ glossary:
         cvp: 'Proposition 4.12'
         oracle: 'Corollary 3.15'
       related: [ciphertext-fiber, operative-recovery]
+    public-key-encryption:
+      term: 'Public-Key Encryption'
+      group: privacy
+      scope: standard
+      definition: >-
+        Encryption in which anyone can encrypt with a published key, while the
+        recipient decrypts with a corresponding secret key. The paper’s fresh-sign
+        example assumes the sender and recipient already share a secret.
+      citations:
+        regev: '§1'
+        construction: 'Fresh-sign profile'
+      related: [learning-with-errors, one-time-pad]
+    post-quantum-cryptography:
+      term: 'Post-Quantum Cryptography'
+      group: privacy
+      scope: standard
+      definition: >-
+        Cryptography designed to resist adversaries with quantum computers as well
+        as classical ones. Security depends on the particular construction,
+        parameters, and assumptions.
+      citations:
+        nist-pqc: 'Abstract and §1'
+      related: [learning-with-errors, worst-case-and-average-case]
     learning-with-errors:
       term: 'Learning with Errors'
       group: privacy
