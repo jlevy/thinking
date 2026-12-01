@@ -5,14 +5,15 @@ title: Implement glossary definition previews for hover, keyboard, and touch
 kind: task
 status: open
 priority: 2
-version: 2
+version: 3
+spec_path: explorations/homotopical-encryption/glossary-annotations.plan.md
 labels: []
 dependencies: []
 created_at: 2026-12-01T15:33:47.242Z
-updated_at: 2026-12-01T18:01:13.623Z
+updated_at: 2026-12-01T19:03:20.860Z
 ---
 Follow explorations/homotopical-encryption/glossary-annotations.plan.md. Use cited glossary definitions and preserve the full-entry links for HTML, PDF, and the attachment.
 
 ## Notes
 
-The live Ojoshe gallery proves the authoring and styling path with the Liquidity definition block. The K Guide marks body-owned definitions and uses a hand-assembled glossary. KPress v0.3.12 provides host behavior registration and same-page previews, with neither a glossary behavior nor a page-model data key. Pilot a host-owned definition join over real links and small build-generated preview data. Share the generic overlay with KPress when a second consumer validates the interface.
+Paper 1 glossary pilot in this repo, local branch codex/paper1-definition-previews at 1637a0f9f3ebe2a6ed544132c14f2acb85ab5e54. Uses Soft Schema records, native links, and zero assets on unused pages. Pairs with Ojoshe hosted examples in ojo-1kmc. The Ultimate explainer chat owns the general plan and skill in Thinking #9.
