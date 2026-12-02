@@ -97,7 +97,15 @@
             },
             "definition": {
               "type": "string",
+              "pattern": "\\*\\*[^*\\r\\n]+\\*\\*"
+            },
+            "detail": {
+              "type": "string",
               "pattern": "\\S"
+            },
+            "see_in_paper": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
             },
             "citations": {
               "type": "object",
@@ -118,6 +126,28 @@
                 "type": "string",
                 "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
               }
+            },
+            "defined_terms": {
+              "type": "array",
+              "minItems": 2,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            "aliases": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            "abbreviation": {
+              "type": "string",
+              "pattern": "\\S"
             }
           },
           "additionalProperties": false

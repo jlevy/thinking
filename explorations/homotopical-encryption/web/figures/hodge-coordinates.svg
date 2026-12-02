@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 362" role="img" aria-labelledby="title desc">
+  <title id="title">Adding and recovering the Hodge coordinates of one ciphertext</title>
+  <desc id="desc">The columns are a, x₁, x₂, and y. The exact coordinates (3, 0, 0, 0), harmonic coordinates (0, 2, −1, 1), and coexact coordinates (0, −4, −4, 4) sum to the ciphertext (3, −2, −5, 5). Since B is the row (1, 1), adding its transpose times y to x gives (3, 0). This cancels the coexact contribution to the normal equations.</desc>
+  <defs>
+    <style>
+      text { font-family:'Source Sans 3','Helvetica Neue',Arial,sans-serif; fill:#152e36 }
+      .head,.name,.note { font-size:24px; font-weight:700 }
+      .value { font-size:25px; text-anchor:middle; font-variant-numeric:tabular-nums }
+      .sum { font-weight:700 }
+      .calc { font-size:25px }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="678" height="360" fill="#faf9f5" stroke="#b9c7c6" stroke-width="2"/>
+  <rect x="22" y="61" width="636" height="52" fill="#edf1f2"/>
+  <rect x="22" y="113" width="636" height="52" fill="#e3f0e9"/>
+  <rect x="22" y="165" width="636" height="52" fill="#edf1f2"/>
+  <rect x="22" y="217" width="636" height="52" fill="#daeae4"/>
+  <path d="M286 24V269 M379 24V269 M565 24V269" stroke="#b9c7c6" stroke-width="1.5"/>
+  <path d="M22 217H658" stroke="#203f48" stroke-width="2"/>
+  <text x="44" y="43" class="head">Component</text>
+  <g class="value sum">
+    <text x="332" y="43">a</text><text x="426" y="43">x₁</text><text x="518" y="43">x₂</text><text x="611" y="43">y</text>
+  </g>
+  <g class="name">
+    <text x="44" y="96">Exact</text>
+    <text x="44" y="148">Harmonic</text>
+    <text x="44" y="200">Coexact</text>
+    <text x="44" y="252">Ciphertext</text>
+  </g>
+  <g class="value">
+    <text y="96"><tspan x="332">3</tspan><tspan x="426">0</tspan><tspan x="518">0</tspan><tspan x="611">0</tspan></text>
+    <text y="148"><tspan x="332">0</tspan><tspan x="426">2</tspan><tspan x="518">−1</tspan><tspan x="611">1</tspan></text>
+    <text y="200"><tspan x="332">0</tspan><tspan x="426">−4</tspan><tspan x="518">−4</tspan><tspan x="611">4</tspan></text>
+    <text y="252" class="sum"><tspan x="332">3</tspan><tspan x="426">−2</tspan><tspan x="518">−5</tspan><tspan x="611">5</tspan></text>
+  </g>
+  <text x="44" y="305" class="note">Recovery cancels the coexact part</text>
+  <text x="44" y="339" class="calc">x + Bᵀy = (−2, −5) + (5, 5) = (3, 0)</text>
+</svg>

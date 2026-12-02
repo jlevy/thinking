@@ -17,21 +17,38 @@ from html import escape
 from importlib.metadata import version
 from importlib.resources import files
 from pathlib import Path
-from subprocess import check_output
+from subprocess import CalledProcessError, check_output, run
 from urllib.parse import unquote, urlsplit
 
 import kpress
 from frontmatter_format import fmf_read
-from kpress.format import DocumentInput, DocumentTree, RenderOptions, materialize_package_assets
+from kpress.format import (
+    DocumentInput,
+    DocumentTree,
+    RenderOptions,
+    materialize_package_assets,
+)
 from kpress.format import render_page
 from playwright.sync_api import Route, sync_playwright
+
+from build_glossary import format_glossary_markdown, glossary_markdown, read_glossary
 
 SOURCE = Path(__file__).resolve().parent
 KPRESS = SOURCE.parents[1] / "vendor" / "kpress"
 STYLE = SOURCE / "reading-edition.css"
 EXPLAINER = "homotopical-encryption-paper1-explainer"
 ORIGIN = "http://reading-edition.test"
-PUBLISHED_GLOSSARY = "https://jlevy.github.io/thinking/explorations/glossary.html"
+PUBLISHED_EDITION = "https://jlevy.github.io/thinking/explorations/"
+PREVIEW_TERMS = frozenset(
+    {
+        "cochain",
+        "cohomology",
+        "harmonic-cochain-problem",
+        "hodge-projection",
+        "public-classifier",
+    }
+)
+GLOSSARY_LINK = re.compile(r'<a href="glossary\.html#([a-z0-9-]+)"')
 CAPTION = re.compile(
     r'(<figure\b[^>]*>)\s*(<img src="(figures/[^"<>]+)"[^>]*>)\s*</figure>\s*<p><em>'
     r"(Figure \d+\.)(?=\s)((?:(?!</em>).)+)</em>((?:(?!</p>).)*)</p>",
@@ -40,7 +57,6 @@ CAPTION = re.compile(
 MARKDOWN_LINK = re.compile(rf'href="({EXPLAINER}|glossary|critical-review)\.md(?="|#)')
 COMPANIONS = {
     "lean-crosswalk": "Lean Crosswalk",
-    "recovery-demo": "One Ciphertext, Two Harmonic Lines",
 }
 BROWSER_HOST = """<script>
 if (location.protocol === 'file:') {
@@ -74,11 +90,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }).observe(viewport);
 });
 </script>"""
-REMOVE_WEB_LINKS = r"""(publishedGlossary) => {
+PORTABLE_EDITION_LINKS = r"""(publishedEdition) => {
   for (const link of document.querySelectorAll('article a[href]')) {
     if (link.origin !== location.origin || link.pathname === location.pathname) continue;
-    if (link.pathname === '/glossary.html' && link.hash) {
-      link.href = publishedGlossary + link.hash;
+    if (['/glossary.html', '/critical-review.html', '/lean-crosswalk.html'].includes(link.pathname)) {
+      link.href = new URL(link.pathname.slice(1) + link.search + link.hash, publishedEdition).href;
       continue;
     }
     if (link.matches('.edition-figure-link')) {
@@ -103,12 +119,38 @@ def web_links(html: str) -> str:
 
 def figure_captions(tree: DocumentTree) -> DocumentTree:
     """Keep the Markdown-readable captions attached to their images in both editions."""
-    html = CAPTION.sub(
-        r'\1<a class="edition-figure-link" href="\3" title="Open the full-size figure">\2</a>'
-        r'<figcaption class="kpress-figcaption"><strong>\4</strong>\5\6</figcaption></figure>',
-        tree.html,
-    )
+    def figure(match: re.Match[str]) -> str:
+        tag, image, path, number, caption, tail = match.groups()
+        demo = ""
+        if path == "figures/hidden-lines.svg":
+            tag = tag[:-1] + ' id="one-bit-example">'
+            demo = (SOURCE / "recovery-demo.html").read_text(encoding="utf-8")
+        return (
+            f'{tag}<a class="edition-figure-link" href="{path}" title="Open the full-size figure">'
+            f'{image}</a>{demo}<figcaption class="kpress-figcaption"><strong>{number}</strong>'
+            f'{caption}{tail}</figcaption></figure>'
+        )
+
+    html = CAPTION.sub(figure, tree.html)
     return replace(tree, html=web_links(html))
+
+
+def add_definition_previews(tree: DocumentTree, definitions: dict) -> DocumentTree:
+    tree = figure_captions(tree)
+    used = set()
+
+    def add_definition(match: re.Match[str]) -> str:
+        key = match[1]
+        if key not in definitions or key in used:
+            return match[0]
+        used.add(key)
+        term = definitions[key]
+        return (
+            f'<a data-edition-definition="{escape(term["definition"], quote=True)}" '
+            f'data-edition-term="{escape(term["term"], quote=True)}" ' + match[0][3:]
+        )
+
+    return replace(tree, html=GLOSSARY_LINK.sub(add_definition, tree.html))
 
 
 def reading_navigation(current: str, markdown_source: str) -> str:
@@ -117,7 +159,6 @@ def reading_navigation(current: str, markdown_source: str) -> str:
         ("critical-review.html", "Review"),
         ("lean-crosswalk.html", "Lean crosswalk"),
         ("glossary.html", "Glossary"),
-        ("recovery-demo.html", "Example"),
     )
     tabs = []
     for url, label in sections:
@@ -140,9 +181,17 @@ def companion_tree(source_text: str, title: str, tree: DocumentTree) -> Document
     return replace(tree, html=web_links(body))
 
 
-def build_web(output: Path) -> None:
+def build_web(output: Path, *, previews: bool = False, write_glossary: bool = False) -> None:
     output.mkdir(parents=True, exist_ok=True)
     head_html = f"<style>{STYLE.read_text(encoding='utf-8')}</style>{BROWSER_HOST}"
+    glossary = read_glossary(SOURCE / "glossary.yaml")
+    glossary_source = glossary_markdown(glossary, EXPLAINER)
+    if write_glossary:
+        glossary_path = SOURCE / "glossary.md"
+        glossary_path.write_text(format_glossary_markdown(glossary_source), encoding="utf-8")
+    definitions = {key: glossary["terms"][key] for key in PREVIEW_TERMS} if previews else {}
+    if any("$" in term["definition"] for term in definitions.values()):
+        raise ValueError("Definition previews need plain text. Put notation in the full entry.")
     assets = None
     for stem, default_title in (
         (EXPLAINER, "How Homotopical Encryption Hides a Hodge Projection"),
@@ -152,16 +201,21 @@ def build_web(output: Path) -> None:
     ):
         is_companion = stem in COMPANIONS
         source = SOURCE / f"{stem}.{'html' if is_companion else 'md'}"
-        source_text = source.read_text(encoding="utf-8")
+        source_text = glossary_source if stem == "glossary" else source.read_text(encoding="utf-8")
         if is_companion:
             markdown, frontmatter = f"# {default_title}", {}
             markdown_source = f"{EXPLAINER}.md"
             transform_tree = partial(companion_tree, source_text, default_title)
         else:
-            shutil.copyfile(source, output / source.name)
-            markdown, frontmatter = fmf_read(source)
+            (output / source.name).write_text(source_text, encoding="utf-8")
+            if stem == "glossary":
+                markdown, frontmatter = glossary_source, {}
+            else:
+                markdown, frontmatter = fmf_read(source)
             markdown_source = source.name
             transform_tree = figure_captions
+            if stem == EXPLAINER and definitions:
+                transform_tree = partial(add_definition_previews, definitions=definitions)
         frontmatter = frontmatter or {}
         page_name = f"{stem}.html"
         page = render_page(
@@ -189,15 +243,48 @@ def build_web(output: Path) -> None:
         )
         if page.diagnostics:
             raise RuntimeError(f"KPress diagnostics in {source.name}: {page.diagnostics}")
-        (output / page_name).write_text(page.html, encoding="utf-8")
+        html = page.html
+        extra_head = []
+        if re.search(r"</blockquote>\s*<figure\b", html):
+            extra_head.append(
+                '<style media="print">.kpress-prose > blockquote:has(+ figure) '
+                "{ break-after: avoid; }</style>"
+            )
+        if stem == EXPLAINER and "data-edition-definition=" in html:
+            extra_head.extend((
+                '<link rel="stylesheet" href="./definition-previews.css">',
+                '<script type="module" src="./definition-previews.js"></script>',
+            ))
+        if extra_head:
+            html = html.replace("</head>", "\n".join([*extra_head, "</head>"]), 1)
+        (output / page_name).write_text(html, encoding="utf-8")
         assets = page.assets if assets is None else assets.merged(page.assets)
 
     explainer_html = (output / f"{EXPLAINER}.html").read_text(encoding="utf-8")
     glossary_html = (output / "glossary.html").read_text(encoding="utf-8")
     glossary_targets = set(re.findall(r'href="glossary\.html#([^"]+)"', explainer_html))
-    glossary_headings = set(re.findall(r'<h3\b[^>]*\bid="([^"]+)"', glossary_html))
+    explainer_targets = set(re.findall(r'<h[2-4]\b[^>]*\bid="([^"]+)"', explainer_html))
+    for term in glossary["terms"].values():
+        if (section := term.get("see_in_paper")) and section not in explainer_targets:
+            raise ValueError(f"Missing explainer section for {term['term']}: {section}")
+    if "data-edition-definition=" in explainer_html:
+        for name in ("definition-previews.css", "definition-previews.js"):
+            shutil.copyfile(SOURCE / name, output / name)
+    glossary_ids = re.findall(r'<h3\b[^>]*\bid="([^"]+)"', glossary_html)
+    glossary_headings = set(glossary_ids)
+    if glossary_headings != glossary["terms"].keys() or len(glossary_ids) != len(glossary_headings):
+        raise ValueError("Rendered glossary headings do not match the authored term IDs")
     if missing := glossary_targets - glossary_headings:
         raise ValueError(f"Missing glossary entries: {', '.join(sorted(missing))}")
+
+    example_url = f"{EXPLAINER}.html#one-bit-example"
+    (output / "recovery-demo.html").write_text(
+        '<!doctype html><html lang="en"><meta charset="utf-8">'
+        f'<meta http-equiv="refresh" content="0; url={example_url}">'
+        '<title>One-bit recovery example</title>'
+        f'<p><a href="{example_url}">Open the one-bit recovery example in the explainer</a>.</p></html>\n',
+        encoding="utf-8",
+    )
 
     package = output / "_kpress"
     materialize_package_assets(assets, package)
@@ -258,7 +345,7 @@ def build_pdf(output: Path, channel: str | None) -> None:
                   await Promise.all(figures.map(image => image.decode()));
                 }"""
             )
-            page.evaluate(REMOVE_WEB_LINKS, PUBLISHED_GLOSSARY)
+            page.evaluate(PORTABLE_EDITION_LINKS, PUBLISHED_EDITION)
             page.pdf(
                 path=output / f"{EXPLAINER}.pdf",
                 format="Letter",
@@ -290,7 +377,7 @@ def build_standalone(output: Path, channel: str | None) -> None:
                   return math.length && math.every(node => node.querySelector('.katex'));
                 }"""
             )
-            page.evaluate(REMOVE_WEB_LINKS, PUBLISHED_GLOSSARY)
+            page.evaluate(PORTABLE_EDITION_LINKS, PUBLISHED_EDITION)
             page.evaluate(export, licenses)
             (output / f"{EXPLAINER}-standalone.html").write_text(page.content(), encoding="utf-8")
         finally:
@@ -302,12 +389,52 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=SOURCE / "web")
     parser.add_argument("--chrome-channel", choices=("chrome", "msedge"))
     parser.add_argument("--web-only", action="store_true")
-    parser.add_argument("--standalone", action="store_true", help="also write a one-file HTML reading copy")
+    parser.add_argument(
+        "--standalone",
+        action="store_true",
+        help="also write a one-file HTML reading copy",
+    )
+    parser.add_argument(
+        "--definition-previews",
+        action="store_true",
+        help="enable the Paper 1 web pilot",
+    )
+    parser.add_argument(
+        "--write-glossary",
+        action="store_true",
+        help="refresh the checked-in glossary Markdown",
+    )
+    parser.add_argument(
+        "--check-glossary",
+        action="store_true",
+        help="check the Soft Schema, defining emphasis, and generated Markdown without rendering",
+    )
     args = parser.parse_args()
+    if args.check_glossary:
+        source = SOURCE / "glossary.yaml"
+        try:
+            run(
+                ["softschema", "validate", str(source), "--require", "structural"],
+                text=True,
+                capture_output=True,
+                check=True,
+            )
+            expected = format_glossary_markdown(glossary_markdown(read_glossary(source), EXPLAINER))
+        except ValueError as error:
+            parser.error(str(error))
+        except CalledProcessError as error:
+            detail = (error.stderr or error.stdout or "").strip()
+            parser.error(detail or f"{error.cmd[0]} failed")
+        except FileNotFoundError as error:
+            parser.error(f"Install {error.filename} to check the glossary")
+        if (SOURCE / "glossary.md").read_text(encoding="utf-8") != expected:
+            parser.error("Glossary Markdown is stale. Rebuild with --write-glossary.")
+        print("Glossary schema, defining emphasis, and Markdown match.")
+        return
     if not Path(kpress.__file__).resolve().is_relative_to(KPRESS / "src"):
         parser.error("Run the build with the editable KPress submodule. See design-system.md.")
     output = args.output.resolve()
-    build_web(output)
+    build_web(output, previews=args.definition_previews, write_glossary=args.write_glossary)
     if not args.web_only:
         build_pdf(output, args.chrome_channel)
     if args.standalone:

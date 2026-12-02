@@ -1,87 +1,71 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>One Ciphertext, Two Harmonic Lines</title>
-  <link rel="stylesheet" href="reading-edition.css">
-</head>
-<body class="edition-companion-source">
-<div class="edition-companion recovery-demo" data-key="hidden">
-  <nav class="companion-links edition-source-nav" aria-label="Companion pages">
-    <a href="homotopical-encryption-paper1-explainer.md">Explainer</a>
-    <a href="glossary.md">Glossary</a>
-    <a href="lean-crosswalk.html">Lean crosswalk</a>
-  </nav>
-  <header class="companion-intro">
-    <h1>One Ciphertext, Two Harmonic Lines</h1>
-    <p>Change the public mask to move the ciphertext. Reveal a private key to see which of the two nearest points encodes the message.</p>
-  </header>
+<div class="edition-companion recovery-demo" data-key="hidden" hidden>
+  <p>Change the public mask to move the ciphertext. Reveal the generating key to see which projection recovers the message.</p>
   <div class="workspace">
-    <figure class="edition-infographic">
-      <svg viewBox="0 0 512 512" role="img" aria-labelledby="plot-title plot-description">
-        <title id="plot-title">The ciphertext and its two perpendicular projections</title>
-        <desc id="plot-description">The target is (0, 2) and the candidate points are (1, 1) and (−1, 1). Both have squared distance two.</desc>
+    <div class="edition-infographic plot">
+      <svg viewBox="0 0 512 512" role="img" aria-labelledby="recovery-plot-title recovery-plot-description">
+        <title id="recovery-plot-title">The ciphertext and its two perpendicular projections</title>
+        <desc id="recovery-plot-description">The target is (0, 2) and the candidate points are (1, 1) and (−1, 1). Both have squared distance two.</desc>
         <defs>
-          <marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <marker id="recovery-tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
             <path d="M0 0L10 5L0 10Z" fill="var(--plot-axis)"/>
           </marker>
         </defs>
         <path d="M48 84H464 M48 172H464 M48 348H464 M48 436H464 M80 52V468 M168 52V468 M344 52V468 M432 52V468" fill="none" stroke="var(--companion-line)"/>
-        <path d="M48 260H479 M256 468V42" fill="none" stroke="var(--plot-axis)" stroke-width="1.6" marker-end="url(#tip)"/>
+        <path d="M48 260H479 M256 468V42" fill="none" stroke="var(--plot-axis)" stroke-width="1.6" marker-end="url(#recovery-tip)"/>
         <text x="274" y="50">parity y</text>
         <text x="353" y="288">information x</text>
         <text x="240" y="286" text-anchor="end">0</text>
         <g class="plus" fill="var(--companion-accent)">
           <path d="M53 463L459 57" fill="none" stroke="var(--companion-accent)" stroke-width="3.5"/>
           <circle cx="80" cy="436" r="4.5"/><circle cx="168" cy="348" r="4.5"/><circle cx="344" cy="172" r="4.5"/><circle cx="432" cy="84" r="4.5"/>
-          <path id="plus-drop" d="M256 84L344 172" fill="none" stroke="var(--companion-accent)" stroke-width="2.5" stroke-dasharray="4 5"/>
-          <circle id="plus-point" cx="344" cy="172" r="8" stroke="var(--companion-ground)" stroke-width="2"/>
-          <text id="plus-label" class="name" x="360" y="195">(1, 1)</text>
+          <path id="recovery-plus-drop" d="M256 84L344 172" fill="none" stroke="var(--companion-accent)" stroke-width="2.5" stroke-dasharray="4 5"/>
+          <circle id="recovery-plus-point" cx="344" cy="172" r="8" stroke="var(--companion-ground)" stroke-width="2"/>
+          <text id="recovery-plus-label" class="name" x="360" y="195">(1, 1)</text>
         </g>
         <g class="minus" fill="var(--plot-minus)">
           <path d="M53 57L459 463" fill="none" stroke="var(--plot-minus)" stroke-width="3.5" stroke-dasharray="9 5"/>
           <circle cx="80" cy="84" r="4.5"/><circle cx="168" cy="172" r="4.5"/><circle cx="344" cy="348" r="4.5"/><circle cx="432" cy="436" r="4.5"/>
-          <path id="minus-drop" d="M256 84L168 172" fill="none" stroke="var(--plot-minus)" stroke-width="2.5" stroke-dasharray="4 5"/>
-          <circle id="minus-point" cx="168" cy="172" r="8" stroke="var(--companion-ground)" stroke-width="2"/>
-          <text id="minus-label" class="name" x="152" y="195" text-anchor="end">(−1, 1)</text>
+          <path id="recovery-minus-drop" d="M256 84L168 172" fill="none" stroke="var(--plot-minus)" stroke-width="2.5" stroke-dasharray="4 5"/>
+          <circle id="recovery-minus-point" cx="168" cy="172" r="8" stroke="var(--companion-ground)" stroke-width="2"/>
+          <text id="recovery-minus-label" class="name" x="152" y="195" text-anchor="end">(−1, 1)</text>
         </g>
         <circle cx="256" cy="260" r="4.5" fill="var(--plot-axis)"/>
-        <circle id="target" cx="256" cy="84" r="8" fill="var(--companion-ink)" stroke="var(--companion-ground)" stroke-width="2"/>
-        <text id="target-label" class="name" x="270" y="100">b</text>
+        <circle id="recovery-target" cx="256" cy="84" r="8" fill="var(--companion-ink)" stroke="var(--companion-ground)" stroke-width="2"/>
+        <text id="recovery-target-label" class="name" x="270" y="100">b</text>
       </svg>
-      <figcaption>The solid line belongs to the positive key. The dashed line belongs to the negative key. Dots on each line are lattice points.</figcaption>
-    </figure>
+      <p class="plot-legend">Solid line for key +1. Dashed line for key −1. The dots are lattice points.</p>
+    </div>
     <aside class="panel" aria-label="Projection controls and result">
-      <div id="controls" hidden>
+      <div class="controls">
         <fieldset>
           <legend>Public mask τ</legend>
           <div class="choices">
-            <label><input type="radio" name="mask" value="1" checked>+1</label>
-            <label><input type="radio" name="mask" value="-1">−1</label>
+            <label><input type="radio" name="recovery-mask" value="1" checked>+1</label>
+            <label><input type="radio" name="recovery-mask" value="-1">−1</label>
           </div>
         </fieldset>
         <fieldset>
           <legend>Generating key</legend>
           <div class="choices">
-            <label><input type="radio" name="key" value="hidden" checked>Keep hidden</label>
-            <label><input type="radio" name="key" value="plus">Reveal +1</label>
-            <label><input type="radio" name="key" value="minus">Reveal −1</label>
+            <label><input type="radio" name="recovery-key" value="hidden" checked>Keep hidden</label>
+            <label><input type="radio" name="recovery-key" value="plus">Reveal +1</label>
+            <label><input type="radio" name="recovery-key" value="minus">Reveal −1</label>
           </div>
         </fieldset>
       </div>
       <div class="result edition-infographic" role="status">
-        <p id="observation"><strong>Visible target</strong> (0, 2)</p>
-        <p id="result">Both candidate points have squared distance 2. With a uniform key and message, each remains equally likely.</p>
+        <p data-observation><strong>Visible target</strong> (0, 2)</p>
+        <p data-result>Both candidate points have squared distance 2. With a uniform key and message, each remains equally likely.</p>
       </div>
     </aside>
   </div>
-  <p class="note">This example uses the paper’s profile with one bit, public matrix [1], scale 1, and exact coordinate zero. The plotted information coordinate is the message sign. A positive sign encodes bit 1. A negative sign encodes bit 0.</p>
+  <p class="note">The information coordinate gives the message sign. A positive sign encodes bit 1 and a negative sign encodes bit 0.</p>
 </div>
 <script>
   (() => {
-    const $ = (id) => document.getElementById(id);
-    const selected = (name) => document.querySelector(`input[name="${name}"]:checked`).value;
+    const demo = document.currentScript.previousElementSibling;
+    const $ = (id) => demo.querySelector(`#recovery-${id}`);
+    const selected = (name) => demo.querySelector(`input[name="recovery-${name}"]:checked`).value;
     const number = (value) => String(value).replace('-', '−');
     const pair = (x, y) => `(${number(x)}, ${number(y)})`;
 
@@ -90,7 +74,7 @@
       const key = selected('key');
       const targetY = 260 - 176 * mask;
       const pointY = 260 - 88 * mask;
-      document.querySelector('.recovery-demo').dataset.key = key;
+      demo.dataset.key = key;
       $('target').setAttribute('cy', targetY);
       $('target-label').setAttribute('y', targetY + 16);
 
@@ -108,22 +92,18 @@
       }
 
       $('plot-description').textContent = `The target is ${pair(0, 2 * mask)}. The two projections are ${pair(mask, mask)} and ${pair(-mask, mask)}, each with squared distance two.`;
-      $('observation').replaceChildren(Object.assign(document.createElement('strong'), {textContent: 'Visible target'}), ` ${pair(0, 2 * mask)}`);
+      demo.querySelector('[data-observation]').replaceChildren(Object.assign(document.createElement('strong'), {textContent: 'Visible target'}), ` ${pair(0, 2 * mask)}`);
       if (key === 'hidden') {
-        $('result').textContent = 'Both candidate points have squared distance 2. With a uniform key and message, each remains equally likely.';
+        demo.querySelector('[data-result]').textContent = 'Both candidate points have squared distance 2. With a uniform key and message, each remains equally likely.';
         return;
       }
       const info = (key === 'plus' ? 1 : -1) * mask;
-      $('result').textContent = `The generating lattice selects ${pair(info, mask)}. Its information sign gives message bit ${info > 0 ? '1' : '0'}.`;
+      demo.querySelector('[data-result]').textContent = `The generating lattice selects ${pair(info, mask)}. Its information sign gives message bit ${info > 0 ? '1' : '0'}.`;
     }
 
-    $('controls').addEventListener('change', update);
-    $('controls').hidden = false;
+    demo.querySelector('.controls').addEventListener('change', update);
     update();
+    demo.hidden = false;
+    demo.parentElement.dataset.recoveryActive = '';
   })();
 </script>
-</body>
-</html>
-<!-- This document follows common-doc-guidelines.md.
-See github.com/jlevy/practical-prose and review guidelines before editing.
--->

@@ -37,6 +37,17 @@ async (licenses) => {
     return css.replace(pattern, () => 'url("' + urls[position++] + '")');
   }
 
+  document.getElementById("edition-definition-preview")?.remove();
+  document.querySelector('link[href="./definition-previews.css"]')?.remove();
+  for (const term of document.querySelectorAll("[data-edition-definition]")) {
+    for (const attribute of ["data-edition-definition", "data-edition-term", "aria-controls", "aria-expanded"]) {
+      term.removeAttribute(attribute);
+    }
+  }
+
+  document.querySelector("#one-bit-example .recovery-demo")?.remove();
+  document.getElementById("one-bit-example")?.removeAttribute("data-recovery-active");
+
   const styles = [...document.querySelectorAll('link[rel="stylesheet"], style')];
   await Promise.all(styles.map(async node => {
     if (node.tagName === "STYLE") {

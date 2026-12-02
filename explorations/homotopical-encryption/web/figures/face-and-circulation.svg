@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330" role="img" aria-labelledby="title desc">
+  <title id="title">The same edge values on a filled triangle and on a bare loop</title>
+  <desc id="desc">The arrows carry +2, +3, and −4 in both panels. In the filled triangle a face checks the sum, +1, so the edge assignment is not closed. In the bare loop there is no face to check, so the assignment is closed. Its nonzero circulation rules out vertex differences in both panels.</desc>
+  <defs>
+    <style>
+      text { font-family:'Source Sans 3','Helvetica Neue',Arial,sans-serif; fill:#152e36; text-anchor:middle }
+      .head,.result,.edge { font-size:24px; font-weight:700 }
+      .detail { font-size:22px }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L10 5 0 10Z" fill="#203f48"/>
+    </marker>
+    <g id="edges">
+      <g stroke="#203f48" stroke-width="2.5" fill="none" marker-mid="url(#arrow)">
+        <path d="M67 201L119 138 166 82"/>
+        <path d="M166 82L210 135 265 201"/>
+        <path d="M265 201H178 67"/>
+      </g>
+      <g fill="#203f48">
+        <circle cx="67" cy="201" r="4"/><circle cx="166" cy="82" r="4"/><circle cx="265" cy="201" r="4"/>
+      </g>
+      <g class="edge">
+        <text x="90" y="129">+2</text><text x="242" y="129">+3</text><text x="166" y="230">−4</text>
+      </g>
+    </g>
+  </defs>
+  <rect x="1" y="1" width="678" height="328" fill="#faf9f5" stroke="#b9c7c6" stroke-width="2"/>
+  <path d="M340 18V312 M22 247H658" fill="none" stroke="#b9c7c6" stroke-width="1.5"/>
+  <text x="166" y="48" class="head">Filled triangle</text>
+  <text x="514" y="48" class="head">Bare loop</text>
+  <path d="M67 201L166 82 265 201Z" fill="#daeae4"/>
+  <use href="#edges"/>
+  <use href="#edges" x="348"/>
+  <text x="166" y="179" class="detail">face</text>
+  <text x="166" y="279" class="detail">Face sum is +1</text>
+  <text x="514" y="279" class="detail">No face to check</text>
+  <text x="166" y="308" class="result">Fails closedness</text>
+  <text x="514" y="308" class="result">Closed</text>
+</svg>
