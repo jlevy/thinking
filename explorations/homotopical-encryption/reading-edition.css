@@ -120,6 +120,29 @@
   outline-offset: -3px;
 }
 
+.edition-papers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 0.85rem;
+  margin: 0.35rem auto 0;
+  color: var(--kpress-doc-muted);
+  font: 550 calc(var(--edition-caption-size) * 0.9)/1.35 var(--kpress-font-sans, system-ui);
+}
+
+.kpress-page-main .edition-papers a {
+  color: var(--kpress-doc-accent);
+  text-decoration: none;
+}
+
+.kpress-page-main .edition-papers a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+
+.edition-papers [aria-current] {
+  color: var(--kpress-doc-text);
+}
+
 /* Squares section tabs are real page links in a joined, centered strip. */
 .edition-tabs {
   box-sizing: border-box;
@@ -147,6 +170,14 @@
   text-align: center;
   text-decoration: none;
   text-transform: uppercase;
+}
+
+@media (max-width: 420px) {
+  .edition-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    inline-size: min(100%, 19rem);
+  }
 }
 
 .edition-tabs a:is(:hover, :focus-visible) {

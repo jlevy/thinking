@@ -13,6 +13,7 @@ glossary:
     semantics: 'Public Class and Hidden Witness'
     construction: 'Coupled Construction and Encodings'
     privacy: 'Privacy and Integrity'
+    protocol: 'Encrypted Records, Transactions, and Verification'
     complexity: 'Nearest Points, Complexity, and Verification'
   sources:
     primitives:
@@ -78,6 +79,36 @@ glossary:
     quasi:
       label: 'Stacks Project'
       url: 'https://stacks.math.columbia.edu/tag/0115'
+    protocol-artifacts:
+      label: 'Paper 2'
+      url: 'https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L57-L149'
+    protocol-delivery:
+      label: 'Paper 2'
+      url: 'https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L150-L234'
+    protocol-transfer:
+      label: 'Paper 2'
+      url: 'https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/owned-transfer.tex#L1-L71'
+    protocol-certificates:
+      label: 'Paper 2'
+      url: 'https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L239-L319'
+    protocol-sample:
+      label: 'Paper 2'
+      url: 'https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L321-L373'
+    protocol-profiles:
+      label: 'Paper 2'
+      url: 'https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L377-L501'
+    protocol-security:
+      label: 'Paper 2'
+      url: 'https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L509-L595'
+    pair-metric:
+      label: 'Paper 3'
+      url: 'https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper3/sections/07-application-interface.tex#L1-L20'
+    artifact-context:
+      label: 'Lean formalization'
+      url: 'https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Storage/Context.lean#L40-L47'
+    intent-fields:
+      label: 'Lean formalization'
+      url: 'https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Evidence/TransferTranscript.lean#L159-L179'
   terms:
     signed-incidence:
       term: 'Signed Incidence'
@@ -1212,3 +1243,187 @@ glossary:
         cvp: 'Corollary 4.5 and Theorem 4.13'
         regev: '§1'
       related: [np-completeness, fresh-sign-profile, operative-recovery]
+    exact-artifact:
+      term: 'Exact Artifact'
+      group: protocol
+      scope: paper-specific
+      definition: >-
+        An **exact artifact** is the record of the exact cochain payload and its digest.
+      detail: >-
+        The storage context separately supplies the interpretation and snapshot binding.
+        The exact artifact can stay fixed when a change in the harmonic message or
+        coexact opening produces a different full ciphertext.
+      see_in_paper2: one-exact-component-three-ciphertexts
+      citations:
+        protocol-artifacts: 'Encryption interface and artifact binding'
+        artifact-context: 'Storage context fields'
+      related: [exact-and-coexact, two-slot-manifest]
+    content-addressed-record:
+      term: 'Content-Addressed Record'
+      group: protocol
+      scope: standard
+      definition: >-
+        A **content-addressed record** is data retrieved by a digest of its complete bytes,
+        which a reader can recompute to check a returned candidate.
+      detail: >-
+        Paper 2 uses the SHA-256 digest of the canonical ciphertext. The expected digest
+        must come from a trusted or authenticated context.
+      see_in_paper2: what-the-recipient-needs-after-a-restart
+      citations:
+        protocol-artifacts: 'Content-addressed encrypted cells'
+      related: [canonical-encoding, authentication, two-slot-manifest]
+    two-slot-manifest:
+      term: 'Two-Slot Manifest'
+      group: protocol
+      scope: paper-specific
+      definition: >-
+        A **two-slot manifest** is a record that separately names the exact artifact and
+        the complete ciphertext for one transaction.
+      detail: >-
+        Paper 2 carries the canonical manifest root through the signed intent, checked
+        transfer, and accepted history.
+      see_in_paper2: two-slots-give-the-owner-something-precise-to-sign
+      citations:
+        protocol-delivery: 'Native ciphertext manifests and history'
+      related: [exact-artifact, content-addressed-record, signed-intent]
+    signed-intent:
+      term: 'Signed Intent'
+      group: protocol
+      scope: paper-specific
+      definition: >-
+        A **signed intent** is the structured message by which the owner authorizes one
+        named action under a specific public context and manifest root.
+      detail: >-
+        The intent includes the pre-proof draft and the previous evidence root. The proof
+        and signature are appended to form the checked packet.
+      see_in_paper2: what-the-owner-authorizes
+      citations:
+        protocol-transfer: 'From the packet to the computed state'
+        intent-fields: 'Intent structure'
+      related: [two-slot-manifest, authentication, checked-transfer]
+    checked-transfer:
+      term: 'Checked Transfer'
+      group: protocol
+      scope: paper-specific
+      definition: >-
+        A **checked transfer** is an accepted state transition that consumes an active
+        resource and creates a distinct output of the same asset and amount.
+      detail: >-
+        Paper 2 derives these consequences from the accepted packet under its stated
+        authorization and payload-soundness contracts.
+      see_in_paper2: why-a-fresh-packet-still-cannot-spend-resource-0
+      citations:
+        protocol-transfer: 'Accepted update and replay rejection'
+      related: [signed-intent, proof-subject]
+    original-observation-certificate:
+      term: 'Original-Observation Certificate'
+      group: protocol
+      scope: paper-specific
+      definition: >-
+        An **original-observation certificate** is evidence relating the manifest's
+        selected ciphertext bytes and context to the original Hodge observation.
+      detail: >-
+        It supplies a statement about how the bytes were generated. A digest check
+        establishes that the obtained bytes match the original name or exhibit a collision.
+      see_in_paper2: two-slots-give-the-owner-something-precise-to-sign
+      citations:
+        protocol-delivery: 'Native ciphertext manifests and history'
+      related: [two-slot-manifest, hidden-hodge-witness, scoped-delivery-token]
+    scoped-delivery-token:
+      term: 'Scoped Delivery Token'
+      group: protocol
+      scope: paper-specific
+      definition: >-
+        A **scoped delivery token** carries the transport map between two private
+        presentations and names the recipient, epochs, and storage contexts for which it
+        was issued.
+      detail: >-
+        In Paper 2, canonical token execution takes the named bytes through the recipient’s
+        checked recovery or transport interface under the declared scope.
+      see_in_paper2: which-bytes-the-recipient-can-read
+      citations:
+        protocol-delivery: 'Scoped token delivery and recipient recovery'
+      related: [ciphertext-transport, original-observation-certificate, checked-decoder]
+    proof-subject:
+      term: 'Certificate Subject'
+      aliases: ['Proof Subject']
+      group: protocol
+      scope: paper-specific
+      definition: >-
+        A **certificate subject (or proof subject)** is the statement a certificate is checked against, including
+        the intended action, metadata, ciphertext digest, and verification profile.
+      detail: >-
+        Canonical decoding identifies the expected subject in the actual submission.
+        Later checks consume the retained evidence for that same subject.
+      see_in_paper2: what-the-proof-verifier-checks
+      citations:
+        protocol-certificates: 'Certificate reflection at the proof boundary'
+      related: [signed-intent, predecessor-gate]
+    predecessor-gate:
+      term: 'Predecessor Gate'
+      group: protocol
+      scope: paper-specific
+      definition: >-
+        A **predecessor gate** requires a later verification step to include the required
+        earlier checks on the same submitted evidence bundle.
+      see_in_paper2: what-the-proof-verifier-checks
+      citations:
+        protocol-certificates: 'Certificate reflection at the proof boundary'
+      related: [proof-subject, original-observation-certificate]
+    common-reference-string:
+      term: 'Common Reference String'
+      abbreviation: 'CRS'
+      group: protocol
+      scope: standard
+      definition: >-
+        A **common reference string (CRS)** is setup data shared by a prover and verifier
+        and used by their proof algorithms.
+      detail: >-
+        Paper 2's approved owner checker fixes the program, verifier key, and common
+        reference string expected by the selected profile.
+      see_in_paper2: a-forgery-bound-for-the-raw-matrix-hash
+      citations:
+        protocol-security: 'Bounded adaptive CRS reference construction'
+      related: [proof-subject, release-simulation]
+    release-simulation:
+      term: 'Release Simulation'
+      group: protocol
+      scope: paper-specific
+      definition: >-
+        A **release simulation** is a model of the public release whose evidence and
+        accompanying state can be compared with the output of the actual release.
+      detail: >-
+        Paper 2 needs a joint comparison that preserves the hidden message and the live
+        oracle cache for the recovery experiment.
+      see_in_paper2: can-an-observer-recover-the-whole-message
+      citations:
+        protocol-profiles: 'Recovery after the nonce-bearing transfer release'
+      related: [random-oracle, versioned-public-instance, distinguishing-advantage]
+    scalar-fold:
+      term: 'Scalar Fold'
+      group: protocol
+      scope: paper-specific
+      definition: >-
+        A **scalar fold** combines two columns into one word by multiplying the second
+        column by a scalar challenge and adding the first.
+      detail: >-
+        The Paper 2 verifier fixes the retained pair before a single uniform draw and
+        also checks the original packet.
+      see_in_paper2: the-optional-paper-3-challenge
+      citations:
+        protocol-sample: 'A sampled check on the retained pair'
+      related: [prime-field, modular-cochain-distance]
+    modular-cochain-distance:
+      term: 'Modular Cochain Distance'
+      group: protocol
+      scope: paper-specific
+      definition: >-
+        A **modular cochain distance** measures how much of a reduced cochain must change
+        to make it exact, using a declared count of sites or scalar entries.
+      detail: >-
+        The two counts have different normalizations in the systematic two-column layout.
+        Converting a bound to a Euclidean residual needs separate hypotheses.
+      see_in_paper2: the-optional-paper-3-challenge
+      citations:
+        pair-metric: 'Distances for the committed cochain'
+      related: [scalar-fold, exact-and-coexact, hodge-projection]

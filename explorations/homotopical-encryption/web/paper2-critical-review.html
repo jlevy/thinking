@@ -1,0 +1,1338 @@
+<!doctype html>
+<html lang="en" data-kpress-theme="system" data-kpress-resolved-theme="light" data-kpress-palette="neutral" data-kpress-prose-font="serif" data-kpress-math-text="prose" data-kpress-mono-font="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="generator" content="kpress">
+  <style>/* KPress standalone page-shell reset. render_page owns html/body so `.kpress-page-main`
+   is the single scroll context (no nested window scrollbar). Inlined render-blocking in
+   <head> by render_page only; the embeddable fragment never carries it, so an embedding
+   host's own global styles stay untouched. See kpress-design.md "Standalone scroll model"
+   / Conscious Departures #14/#15. Lives here, in a real CSS file -- not as a Python string. */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+</style>
+  <meta property="og:title" content="Critical Review of Homotopical Encryption Paper 2">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Critical Review of Homotopical Encryption Paper 2">
+  <meta property="og:description" content="What the transfer specification proves, what the fixture exercises, and where deployment would need stronger evidence.">
+  <meta name="twitter:description" content="What the transfer specification proves, what the fixture exercises, and where deployment would need stronger evidence.">
+  <title>Critical Review of Homotopical Encryption Paper 2</title>
+  <script>// KPress pre-paint bootstrap. Inlined render-blocking into <head> by render_page so
+// persisted reader preferences are applied before first paint (no flash of the wrong
+// theme or fonts). It is a classic IIFE (not an ES module) and reads the server-set
+// `data-kpress-theme` attribute, so the renderer never interpolates anything into this
+// source -- it lives here, in a real JS file.
+//
+// It runs before the module runtime exists, so it reads raw localStorage: hosts that
+// swap the kpress.storage adapter (e.g. cookies) re-sync at runtime init; embedded
+// hosts never load this bootstrap at all (fragment path).
+(() => {
+  const root = document.documentElement;
+  // Native MathML uses the browser's math face. Reserve its space until the
+  // enhanced result is ready, with recovery if scripts or font loads fail.
+  root.dataset.kpressMathPending = "true";
+  const mathState = /** @type {typeof globalThis & {kpressMathPendingTimer?: number}} */ (
+    globalThis
+  );
+  mathState.kpressMathPendingTimer = setTimeout(() => {
+    delete root.dataset.kpressMathPending;
+  }, 3000);
+  /** @param {string} key */
+  const stored = (key) => {
+    try {
+      return localStorage.getItem(key);
+    } catch {
+      // localStorage can throw in private/sandboxed contexts; keep defaults.
+      return null;
+    }
+  };
+
+  // Theme: resolve `system` via the OS preference; always stamped.
+  const mode = stored("kpress.theme") || root.dataset.kpressTheme || "system";
+  const resolved =
+    mode === "light" || mode === "dark"
+      ? mode
+      : globalThis.matchMedia?.("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+  root.dataset.kpressTheme = mode;
+  root.dataset.kpressResolvedTheme = resolved;
+
+  // Other persisted reader preferences: stamped only when a choice exists
+  // (CSS defaults apply otherwise).
+  const proseFont = stored("kpress.proseFont");
+  if (proseFont) {
+    root.dataset.kpressProseFont = proseFont;
+  }
+  const fontSet = stored("kpress.fontSet");
+  if (fontSet) {
+    root.dataset.kpressFontSet = fontSet;
+  }
+})();
+</script>
+  <script type="importmap">{"imports": {"./_kpress/js/history.js": "./_kpress/js/history.58f961c5427473a0.js", "./_kpress/js/icons.js": "./_kpress/js/icons.0240229bae537638.js", "./_kpress/js/menu.js": "./_kpress/js/menu.25be240a6ae709b9.js", "./_kpress/js/overlay.js": "./_kpress/js/overlay.319f55d3699ca5f1.js", "./_kpress/js/runtime.js": "./_kpress/js/runtime.17fe05340c4c6480.js", "./_kpress/js/settings-widget.js": "./_kpress/js/settings-widget.c90a7454d24aae69.js", "./_kpress/js/theme-controls.js": "./_kpress/js/theme-controls.9e4a1c0b3df97b9b.js", "./_kpress/js/theme.js": "./_kpress/js/theme.eef4b6281e1a2cdd.js", "./_kpress/js/toc.js": "./_kpress/js/toc.e1f77d46623f0032.js", "./_kpress/js/tooltips.js": "./_kpress/js/tooltips.f339466e30f029e3.js", "./_kpress/js/viewport.js": "./_kpress/js/viewport.acab9e9c3e7e92ce.js"}}</script>
+<link rel="stylesheet" href="./_kpress/css/style-tokens.8efb2fa07a0a0370.css">
+<link rel="stylesheet" href="./_kpress/css/syntax.807cf5be35b5a8dd.css">
+<link rel="stylesheet" href="./_kpress/css/document.bc14c4d38a7a4d65.css">
+<link rel="stylesheet" href="./_kpress/css/components.db16f868a121740b.css">
+<link rel="stylesheet" href="./_kpress/css/print.8a8f7b928ad6be2f.css">
+<link rel="stylesheet" href="./_kpress/css/print-fonts.f4a0751b8416f372.css">
+<script type="module" src="./_kpress/js/theme.eef4b6281e1a2cdd.js"></script>
+<script type="module" src="./_kpress/js/settings-widget.c90a7454d24aae69.js"></script>
+<script type="module" src="./_kpress/js/toc.e1f77d46623f0032.js"></script>
+<script type="module" src="./_kpress/js/tooltips.f339466e30f029e3.js"></script>
+<script type="module" src="./_kpress/js/history.58f961c5427473a0.js"></script>
+<style>/* Publication roles and geometry are documented in design-system.md. */
+:root {
+  --kpress-print-footer: "Homotopical Encryption · Paper 1 Explainer";
+  --edition-infographic-radius: 0;
+  --edition-teal: oklch(51.09% 0.0861 186.4);
+}
+
+/* Publication roles adapted from Squares' paper-type and paper-publication styles. */
+:root,
+.kpress,
+.kpress-page-main {
+  --edition-sans-base: calc(var(--kpress-font-size-base, 18px) * 19 / 18);
+  --edition-control-size: calc(var(--edition-sans-base) * 0.95);
+  --edition-caption-size: calc(var(--edition-sans-base) * 0.92);
+}
+
+@media screen {
+  :root {
+    --kpress-host-font-size-base: 18px;
+    --edition-reading-measure: calc(var(--kpress-host-font-size-base) * 35);
+  }
+
+  :root,
+  .kpress,
+  .kpress-page-main {
+    --kpress-measure: var(--edition-reading-measure);
+  }
+
+  :root,
+  :is(.kpress, .kpress-page-main, .kpress-tooltip),
+  :is(.kpress, .kpress-page-main, .kpress-tooltip)[data-kpress-palette][data-kpress-resolved-theme] {
+    --kpress-doc-accent: var(--edition-teal);
+    --kpress-doc-link: var(--kpress-doc-accent);
+    --color-primary-light: var(--kpress-doc-accent);
+  }
+
+  :root[data-kpress-resolved-theme="dark"],
+  :where([data-kpress-resolved-theme="dark"]) :is(.kpress, .kpress-page-main, .kpress-tooltip),
+  :is(.kpress, .kpress-page-main, .kpress-tooltip)[data-kpress-palette][data-kpress-resolved-theme="dark"] {
+    --kpress-doc-accent: oklch(76.68% 0.0861 186.4);
+  }
+}
+
+.edition-toolbar,
+.edition-formats {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+.edition-formats {
+  flex-wrap: wrap;
+  min-inline-size: 0;
+  margin: 0;
+  font-family: var(--kpress-font-sans, system-ui);
+}
+
+.edition-toolbar .kpress-settings {
+  flex: none;
+  inset: auto;
+  position: relative;
+}
+
+.edition-toolbar .kpress-settings-btn {
+  display: flex;
+}
+
+.edition-toolbar .kpress-settings-btn svg {
+  display: none;
+}
+
+.edition-toolbar .kpress-settings-btn::before {
+  content: "";
+  inline-size: 0.95rem;
+  block-size: 0.95rem;
+  background: currentColor;
+  mask: url("./contrast-icon.svg") center / contain no-repeat;
+  forced-color-adjust: none;
+}
+
+.edition-formats a {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 1.75rem;
+  padding: 0.11rem 0.5rem;
+  border: 1px solid var(--kpress-doc-border);
+  border-radius: var(--kpress-radius-sm);
+  color: var(--kpress-doc-muted);
+  font-size: calc(var(--edition-sans-base) * 0.85);
+  font-weight: 550;
+  letter-spacing: 0.021em;
+  line-height: normal;
+  text-decoration: none;
+  text-transform: uppercase;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.kpress-page-main > .kpress-site-header {
+  border-bottom: 0;
+}
+
+.kpress .kpress-prose {
+  min-inline-size: 0;
+}
+
+.edition-formats a:hover {
+  background: color-mix(in srgb, var(--kpress-doc-accent) 12%, var(--kpress-doc-bg));
+  border-color: var(--kpress-doc-accent);
+  color: var(--kpress-doc-accent);
+  text-decoration: none;
+}
+
+.edition-formats a:focus-visible,
+.edition-tabs a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+
+.edition-papers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 0.85rem;
+  margin: 0.35rem auto 0;
+  color: var(--kpress-doc-muted);
+  font: 550 calc(var(--edition-caption-size) * 0.9)/1.35 var(--kpress-font-sans, system-ui);
+}
+
+.kpress-page-main .edition-papers a {
+  color: var(--kpress-doc-accent);
+  text-decoration: none;
+}
+
+.kpress-page-main .edition-papers a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+
+.edition-papers [aria-current] {
+  color: var(--kpress-doc-text);
+}
+
+/* Squares section tabs are real page links in a joined, centered strip. */
+.edition-tabs {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  margin: 0.7rem auto 0;
+  border: 1px solid var(--kpress-doc-border);
+  background: var(--kpress-doc-border);
+  font: 550 calc(var(--edition-caption-size) * 0.9)/1.3 var(--kpress-font-sans, system-ui);
+}
+
+.edition-tabs a {
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding: 0.35rem clamp(0.52rem, 1.6vw, 1.1rem);
+  background: var(--kpress-doc-bg);
+  color: var(--kpress-doc-muted);
+  letter-spacing: 0.021em;
+  overflow-wrap: anywhere;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+@media (max-width: 420px) {
+  .edition-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    inline-size: min(100%, 19rem);
+  }
+}
+
+.edition-tabs a:is(:hover, :focus-visible) {
+  color: var(--kpress-doc-accent);
+}
+
+.edition-tabs a[aria-current="page"] {
+  background: color-mix(in srgb, var(--kpress-doc-accent) 16%, var(--kpress-doc-bg));
+  color: var(--kpress-doc-text);
+}
+
+.kpress h1,
+.kpress h2,
+.kpress h3,
+.kpress h4 {
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.kpress-prose > h1:first-child,
+.edition-companion .companion-intro h1 {
+  font-family: var(--kpress-font-sans, system-ui);
+  font-size: calc(var(--edition-sans-base) * 1.5);
+  font-weight: 550;
+  letter-spacing: 0.03em;
+  line-height: 1.05;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.kpress-prose > .edition-front {
+  color: var(--kpress-doc-text);
+  font-family: var(--kpress-font-sans);
+  font-size: var(--edition-sans-base);
+  font-weight: 410;
+  line-height: 1.45;
+  margin-block: 2.25rem 2.2rem;
+}
+
+.kpress-prose > .edition-front p {
+  margin-block: 0;
+  text-align: center;
+}
+
+.kpress-prose > .edition-front p + p {
+  margin-block-start: clamp(0.75rem, 2vw, 1.6rem);
+}
+
+.kpress-prose > .edition-front strong {
+  font-weight: 680;
+}
+
+.kpress-prose > .edition-front a {
+  display: inline-block;
+  max-inline-size: 100%;
+  hyphens: none;
+}
+
+.kpress .kpress-footnote-ref a,
+.kpress a.kpress-footnote-backref,
+.kpress-tooltip .kpress-footnote-nav-link {
+  font-family: var(--kpress-font-sans);
+  font-feature-settings: var(--kpress-font-features-sans);
+  font-variant-caps: normal;
+  font-weight: var(--kpress-font-weight-sans-medium);
+}
+
+.kpress :is(figcaption, .kpress-footnotes) a:not(.kpress-footnote-backref) {
+  color: inherit;
+}
+
+@media screen {
+  .kpress-prose a:focus-visible,
+  .kpress-tooltip a:hover,
+  .kpress-tooltip a:focus-visible {
+    text-decoration: underline;
+  }
+
+  .kpress-tooltip a,
+  .edition-definition-preview > a {
+    text-decoration: none;
+  }
+
+  .edition-definition-preview > a:is(:hover, :focus-visible) {
+    text-decoration: underline;
+  }
+
+  .kpress .kpress-prose a[data-edition-definition][aria-controls] {
+    text-decoration: underline dotted;
+    text-decoration-color: color-mix(in srgb, currentColor 65%, transparent);
+    text-underline-offset: 0.15em;
+  }
+}
+
+.kpress-prose h2 {
+  font-family: var(--kpress-font-prose);
+  font-size: calc(var(--kpress-font-size-base) * 1.2);
+  font-style: italic;
+  font-weight: var(--_kpress-font-weight-prose);
+  text-align: center;
+}
+
+.kpress-prose > h4 {
+  font-family: var(--kpress-font-sans);
+  font-size: var(--edition-caption-size);
+  font-variant-caps: normal;
+  font-weight: 680;
+  letter-spacing: normal;
+  line-height: 1.2;
+  text-transform: none;
+}
+
+.kpress-prose > h3 + h4 {
+  margin-block-start: 0;
+}
+
+.kpress figure.kpress-figure {
+  margin-inline: 0;
+}
+
+.kpress .kpress-figure,
+.kpress .kpress-figure .edition-figure-link,
+.kpress .kpress-figure img,
+.edition-infographic,
+.edition-infographic :is(.infographic-panel, .infographic-label) {
+  border-radius: var(--edition-infographic-radius);
+}
+
+.edition-infographic rect {
+  rx: var(--edition-infographic-radius);
+  ry: var(--edition-infographic-radius);
+}
+
+.edition-figure-link {
+  display: block;
+}
+
+.kpress figure.kpress-figure img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.kpress figure.kpress-figure > figcaption {
+  border-block-start: 0;
+  color: var(--kpress-doc-muted);
+  font-family: var(--kpress-font-sans);
+  font-size: var(--edition-caption-size);
+  font-style: normal;
+  font-weight: var(--kpress-font-weight-sans-regular);
+  margin: 0;
+  padding-block: 0.85rem 1rem;
+  padding-inline: clamp(0.35rem, 2.6vw, 1.4rem);
+  line-height: 1.4;
+  text-align: start;
+}
+
+.kpress .kpress-code-scroll,
+.kpress .kpress-math-block {
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+.kpress table :is(td, th) {
+  overflow-wrap: anywhere;
+}
+
+@media screen {
+  .kpress-doc:has(.lean-crosswalk) {
+    --kpress-measure: 64rem;
+  }
+}
+
+.edition-companion-source {
+  margin: 1rem auto;
+  width: min(70rem, calc(100% - 2rem));
+}
+
+.edition-companion {
+  --companion-ground: var(--kpress-doc-bg, white);
+  --companion-ink: var(--kpress-doc-text, #25282d);
+  --companion-muted: var(--kpress-doc-muted, #555d67);
+  --companion-line: var(--kpress-doc-border, #d8dce0);
+  --companion-accent: var(--kpress-doc-accent, #166560);
+  --companion-tint: color-mix(in oklch, var(--companion-accent) 9%, var(--companion-ground));
+  --companion-neutral: color-mix(in oklch, var(--companion-muted) 8%, var(--companion-ground));
+  color: var(--companion-ink);
+  font: 410 var(--edition-control-size)/1.5 var(--kpress-font-sans, system-ui);
+  overflow-wrap: anywhere;
+}
+
+.edition-companion *,
+.edition-companion *::before {
+  box-sizing: border-box;
+}
+
+.edition-companion [hidden],
+.kpress .edition-companion .edition-source-nav {
+  display: none !important;
+}
+
+.edition-companion p {
+  margin-block: 0 0.75rem;
+}
+
+.edition-companion :focus-visible {
+  outline: 2px solid var(--companion-accent);
+  outline-offset: 3px;
+}
+
+.edition-companion .companion-intro {
+  margin: 0 auto 1.5rem;
+  max-inline-size: var(--edition-reading-measure, 35rem);
+  text-align: center;
+}
+
+.edition-companion .companion-intro h1 {
+  margin: 0 0 0.8rem;
+}
+
+.edition-companion .companion-intro p {
+  color: var(--companion-muted);
+  line-height: 1.4;
+}
+
+.edition-companion .companion-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.2rem 1.1rem;
+  font-size: var(--edition-caption-size);
+  margin-block: 0.7rem;
+}
+
+.edition-companion .companion-skip {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 2;
+  padding: 0.5rem;
+  background: var(--companion-ground);
+  white-space: nowrap;
+}
+
+.edition-companion .companion-skip:not(:focus) {
+  clip-path: inset(100%);
+}
+
+.edition-companion .companion-footer {
+  border-block-start: 1px solid var(--companion-line);
+  padding-block: 0.9rem 1.3rem;
+  color: var(--companion-muted);
+  font-size: var(--edition-caption-size);
+}
+
+/* The crosswalk uses wide grids for the section map and declarations. */
+.lean-crosswalk .section-map,
+.lean-crosswalk .recovery-paths,
+.lean-crosswalk .coverage,
+.lean-crosswalk .filter-grid {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.lean-crosswalk .section-map {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-block: 1.5rem 1rem;
+}
+
+.lean-crosswalk .section-map a,
+.lean-crosswalk .recovery-path {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--companion-line);
+  color: var(--companion-ink);
+}
+
+.lean-crosswalk .section-map a {
+  border-block-start: 2px solid var(--companion-accent);
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.lean-crosswalk .section-map a:hover,
+.lean-crosswalk .crosswalk-claim summary:hover,
+.lean-crosswalk button:hover {
+  background: var(--companion-tint);
+}
+
+.lean-crosswalk :is(.section-number, .arrow) {
+  color: var(--companion-accent);
+  font-weight: 680;
+}
+
+.lean-crosswalk .map-label,
+.lean-crosswalk .claim-title {
+  font-weight: 680;
+}
+
+.lean-crosswalk :is(small, .map-count) {
+  display: block;
+  margin-block-start: 0.22rem;
+  font-weight: 410;
+}
+
+.lean-crosswalk :is(small, .map-count, .recovery-path span:first-child, .group-lead p, #results, .locators, .declarations span, .related) {
+  color: var(--companion-muted);
+  font-size: 0.875em;
+}
+
+.lean-crosswalk .recovery-map {
+  margin-block: 1.3rem;
+}
+
+.edition-companion :is(.recovery-map, .history, .group-lead) h2 {
+  margin-block: 0 0.6rem;
+}
+
+.lean-crosswalk .recovery-paths {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.lean-crosswalk .recovery-path {
+  grid-template-columns: 1rem minmax(0, 1fr);
+  gap: 0.15rem 0.4rem;
+  background: var(--companion-tint);
+}
+
+.lean-crosswalk .recovery-path span:first-child {
+  grid-column: 1 / -1;
+}
+
+.lean-crosswalk .coverage {
+  margin-block: 1.25rem 1.5rem;
+}
+
+.lean-crosswalk .coverage > div {
+  display: grid;
+  grid-template-columns: minmax(10rem, 12rem) minmax(0, 1fr);
+  gap: 0.5rem;
+  align-items: baseline;
+}
+
+.lean-crosswalk .coverage dd {
+  margin: 0;
+  color: var(--companion-muted);
+}
+
+.lean-crosswalk .badge {
+  display: inline-block;
+  max-inline-size: 100%;
+  inline-size: fit-content;
+  padding: 0.22rem 0.45rem;
+  background: color-mix(in srgb, var(--badge-hue) 19%, var(--companion-ground));
+  color: var(--companion-ink);
+  font-size: 0.82em;
+  font-weight: 680;
+  line-height: 1.3;
+}
+
+.lean-crosswalk .math { --badge-hue: #26926b; }
+.lean-crosswalk .game { --badge-hue: #377cad; }
+.lean-crosswalk .premise { --badge-hue: #ba801f; }
+
+.lean-crosswalk .filters {
+  margin-block-end: 1rem;
+  padding: 0.85rem;
+  border: 1px solid var(--companion-line);
+  background: var(--companion-neutral);
+}
+
+.lean-crosswalk .filter-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr) auto;
+  align-items: end;
+}
+
+.lean-crosswalk .field {
+  display: grid;
+  gap: 0.25rem;
+  min-inline-size: 0;
+  font-size: 0.875em;
+  font-weight: 550;
+}
+
+.lean-crosswalk :is(input, select, button) {
+  min-block-size: 2.6rem;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--companion-line);
+  border-radius: var(--kpress-radius-sm, 0.2rem);
+  background: var(--companion-ground);
+  color: var(--companion-ink);
+  font: inherit;
+}
+
+.lean-crosswalk button {
+  cursor: pointer;
+  font-weight: 550;
+  font-size: 0.875em;
+  letter-spacing: 0.021em;
+  text-transform: uppercase;
+}
+
+.lean-crosswalk #results {
+  margin: 0.55rem 0 0;
+}
+
+.lean-crosswalk #empty {
+  padding: 1rem;
+  border: 1px dashed var(--companion-line);
+}
+
+.lean-crosswalk .group {
+  display: grid;
+  grid-template-columns: minmax(10rem, 1fr) minmax(0, 3fr);
+  gap: 1.35rem;
+  padding-block: 1.25rem;
+  border-block-start: 1px solid var(--companion-line);
+}
+
+.lean-crosswalk :is(.group, .crosswalk-claim) {
+  scroll-margin-block-start: 1rem;
+}
+
+.lean-crosswalk .group-lead {
+  display: flex;
+  align-items: start;
+  gap: 0.65rem;
+}
+
+.lean-crosswalk .group-lead .section-number {
+  flex: none;
+  white-space: nowrap;
+}
+
+.lean-crosswalk .group-lead h2,
+.lean-crosswalk .history h2 {
+  text-align: start;
+}
+
+.lean-crosswalk .crosswalk-claim {
+  margin-block-end: 0.5rem;
+  border: 1px solid var(--companion-line);
+}
+
+.lean-crosswalk .crosswalk-claim:last-child {
+  margin-block-end: 0;
+}
+
+.lean-crosswalk .crosswalk-claim summary {
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr) fit-content(38%);
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.72rem 0.8rem;
+  cursor: pointer;
+  list-style: none;
+  line-height: 1.3;
+}
+
+.lean-crosswalk .crosswalk-claim summary::-webkit-details-marker { display: none; }
+.edition-companion-source .crosswalk-claim summary::before {
+  content: "+";
+  color: var(--companion-accent);
+}
+
+.edition-companion-source .crosswalk-claim[open] summary::before { content: "−"; }
+
+.lean-crosswalk .claim-body {
+  padding: 0 1rem 0.8rem 2.35rem;
+}
+
+.lean-crosswalk .scope {
+  padding: 0.55rem 0.7rem;
+  border-inline-start: 2px solid var(--companion-accent);
+  background: var(--companion-tint);
+  margin-block: 0.6rem 0.85rem;
+}
+
+.lean-crosswalk .scope p,
+.lean-crosswalk .related {
+  margin: 0;
+}
+
+.lean-crosswalk :is(.scope, .claim-body) > h3 {
+  margin: 0 0 0.4rem;
+  font: 680 0.95em/1.3 var(--kpress-font-sans, system-ui);
+}
+
+.lean-crosswalk .declarations {
+  padding: 0;
+  margin: 0 0 0.75rem;
+  list-style: none;
+}
+
+.lean-crosswalk .declarations li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.12rem 0.65rem;
+  margin: 0;
+  padding-block: 0.3rem;
+  border-block-end: 1px solid var(--companion-line);
+}
+
+.lean-crosswalk .declarations :is(a, code) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.lean-crosswalk .history {
+  max-inline-size: 74ch;
+  padding-block: 1.5rem;
+  border-block-start: 1px solid var(--companion-line);
+}
+
+/* The solid and dashed lines keep the two mathematical roles distinct in either theme. */
+@media screen {
+  #one-bit-example[data-recovery-active] > .edition-figure-link {
+    display: none;
+  }
+}
+
+@media print {
+  #one-bit-example .recovery-demo {
+    display: none !important;
+  }
+}
+
+.recovery-demo[hidden] {
+  display: none !important;
+}
+
+.recovery-demo {
+  margin-block-end: 0.8rem;
+  text-align: start;
+  --plot-axis: var(--companion-muted);
+  --plot-minus: #963e24;
+}
+
+[data-kpress-resolved-theme="dark"] .recovery-demo {
+  --plot-minus: #f19a7d;
+}
+
+.recovery-demo .workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+
+.recovery-demo .workspace > :is(.plot, aside) {
+  min-inline-size: 0;
+  margin: 0;
+  padding: clamp(0.65rem, 2vw, 1.15rem);
+  border: 1px solid var(--companion-line);
+}
+
+.recovery-demo svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1;
+}
+
+.recovery-demo svg text {
+  fill: var(--companion-ink);
+  font-size: 20px;
+}
+
+.recovery-demo svg .name {
+  font-weight: 680;
+  paint-order: stroke;
+  stroke: var(--companion-ground);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.recovery-demo svg .plus text { fill: var(--companion-accent); }
+.recovery-demo svg .minus text { fill: var(--plot-minus); }
+.recovery-demo[data-key="plus"] svg .minus,
+.recovery-demo[data-key="minus"] svg .plus { opacity: 0.32; }
+
+.recovery-demo .plot-legend {
+  margin: 0;
+  padding: 0.75rem 0 0;
+  border-block-start: 1px solid var(--companion-line);
+  color: var(--companion-muted);
+  font: 410 var(--edition-caption-size)/1.4 var(--kpress-font-sans, system-ui);
+  text-align: start;
+}
+
+.recovery-demo fieldset {
+  min-inline-size: 0;
+  padding: 0;
+  margin: 0 0 1rem;
+  border: 0;
+}
+
+.recovery-demo legend {
+  margin-block-end: 0.35rem;
+  padding: 0;
+  font-weight: 680;
+}
+
+.recovery-demo .choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.recovery-demo label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  max-inline-size: 100%;
+  padding: 0.28rem 0.52rem;
+  border: 1px solid var(--companion-line);
+  border-radius: var(--kpress-radius-sm, 0.2rem);
+  cursor: pointer;
+}
+
+.recovery-demo label:has(input:checked) {
+  border-color: var(--companion-accent);
+  background: var(--companion-tint);
+}
+
+.recovery-demo input {
+  flex: none;
+  margin: 0;
+  accent-color: var(--companion-accent);
+}
+
+.recovery-demo .result {
+  padding: 0.7rem;
+  background: var(--companion-neutral);
+}
+
+.recovery-demo .result p { margin: 0; }
+.recovery-demo .result p + p { margin-block-start: 0.45rem; }
+
+.recovery-demo .note {
+  margin-block: 0.7rem 0;
+  color: var(--companion-muted);
+}
+
+@media (max-width: 52rem) {
+  .lean-crosswalk :is(.section-map, .filter-grid) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lean-crosswalk .group { grid-template-columns: minmax(0, 1fr); gap: 0.45rem; }
+}
+
+@media (max-width: 46rem) {
+  .recovery-demo .workspace { grid-template-columns: minmax(0, 1fr); }
+  .recovery-demo .workspace > aside { grid-row: 1; }
+}
+
+@media (max-width: 32rem) {
+  .lean-crosswalk :is(.coverage > div, .recovery-paths) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
+
+  .lean-crosswalk .crosswalk-claim summary { grid-template-columns: 1rem minmax(0, 1fr); }
+  .lean-crosswalk .crosswalk-claim summary .badge { grid-column: 2; }
+  .lean-crosswalk .claim-body { padding-inline-start: 0.8rem; }
+  .lean-crosswalk .section-map a { padding: 0.5rem; }
+  .lean-crosswalk .field:nth-child(3) { grid-column: 1 / -1; }
+}
+
+@media print {
+  .edition-companion :is(.companion-skip, .filters, .edition-source-nav) { display: none !important; }
+  .edition-companion :is(.crosswalk-claim, .workspace) { break-inside: avoid; }
+}
+
+@container kpress-doc (max-width: 74.99rem) {
+  .kpress-toc-toggle {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  [data-edition-file] .kpress-toc-toggle {
+    display: none;
+  }
+
+  [data-edition-file] .kpress-toc {
+    position: static;
+    width: auto;
+    max-height: none;
+    margin-inline: 1rem;
+    margin-block-end: 1rem;
+    padding-block-end: 0.5rem;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+    visibility: visible;
+  }
+}
+
+@container kpress-doc (max-width: 47.99rem) {
+  .kpress-long-text {
+    max-inline-size: min(100%, calc(var(--kpress-measure) + 2 * var(--kpress-prose-gutter)));
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .kpress-page-main > .kpress-site-header {
+    padding-block: 0.35rem;
+  }
+}
+
+@media screen {
+  @container kpress-doc (min-width: 75rem) {
+    .kpress-doc-layout.kpress-content-with-toc:has(> .kpress-toc) {
+      grid-template-columns:
+        minmax(0, 1fr)
+        min(100%, calc(var(--kpress-measure) + 2 * var(--kpress-column-inset)))
+        minmax(0, 1fr);
+      column-gap: 0;
+    }
+
+    .kpress-doc-layout.kpress-content-with-toc > .kpress-toc {
+      justify-self: end;
+      inline-size: min(22rem, calc(100% - 0.75rem));
+      min-inline-size: 0;
+      margin-inline-end: 0.75rem;
+    }
+  }
+
+  .kpress-page-main > .kpress-site-header:has(> .edition-tabs) {
+    margin-inline: auto;
+    max-inline-size: none;
+    padding-inline: 2.7rem;
+  }
+
+  .kpress-doc {
+    padding-block-start: 0.65rem;
+  }
+
+  .kpress-prose > h1:first-child {
+    margin-block-start: 0;
+  }
+
+  .kpress-prose > h3 {
+    line-height: 1.15;
+  }
+
+  .kpress-prose h2 {
+    line-height: 1.15;
+    margin-block: calc(var(--kpress-font-size-base) * 2.7) 1.7rem;
+  }
+}
+
+@media print {
+  :root {
+    --kpress-print-page-margin: 0.76in 1.25in 0.75in;
+  }
+
+  :root,
+  .kpress {
+    --kpress-print-font-size: 12pt;
+  }
+
+  /* Let the standalone KPress shell fragment across printed pages. */
+  html,
+  body {
+    height: auto;
+    overflow: visible;
+  }
+
+  .kpress-doc {
+    padding-block-end: 0;
+  }
+
+  .kpress-long-text > :last-child {
+    margin-block-end: 0;
+  }
+
+  .kpress-prose > h1:first-child {
+    margin-block: 0 0.4rem;
+  }
+
+  .kpress-prose h2 {
+    font-size: 16.2pt;
+    line-height: 1.15;
+    margin-block: calc(var(--kpress-font-size-base) * 2.8) 1.3rem;
+  }
+
+  .kpress figure.kpress-figure > figcaption {
+    color: var(--kpress-doc-text);
+    line-height: 1.32;
+  }
+
+  .kpress-prose > .edition-front {
+    margin-block-start: 2rem;
+  }
+
+  .kpress-prose > .edition-front p + p {
+    margin-block-start: 0.85rem;
+  }
+
+  .kpress .kpress-prose a {
+    text-decoration: none;
+  }
+
+  .kpress .kpress-prose a:is([href^="https://"], [href^="http://"]) {
+    color: var(--edition-teal);
+  }
+
+  .kpress .kpress-prose :is(figcaption, .kpress-footnotes) a:not(.kpress-footnote-backref) {
+    color: inherit;
+  }
+
+  .kpress figure.kpress-figure {
+    break-inside: avoid;
+    margin-block: 0.7rem 0.9rem;
+  }
+
+  .kpress figure.kpress-figure img {
+    max-block-size: 3.15in;
+    object-fit: contain;
+  }
+
+  .kpress-table-wrap {
+    break-inside: avoid;
+    margin-block: 0.8rem;
+  }
+
+  .kpress .kpress-math-block {
+    overflow: visible;
+  }
+}
+</style><script>
+if (location.protocol === 'file:') {
+  document.documentElement.dataset.editionFile = 'true';
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const viewport = document.querySelector('[data-kpress-viewport]');
+  const toolbar = viewport?.querySelector('.edition-toolbar');
+  const settings = document.querySelector('[data-kpress-widget="settings"]');
+  if (toolbar && settings) toolbar.append(settings);
+
+  const toggle = viewport?.querySelector('[data-kpress-toc-toggle]');
+  const toc = viewport?.querySelector('[data-kpress-toc]');
+  if (location.protocol === 'file:' || !toggle || !toc) return;
+
+  // Use KPress's own toggle so its backdrop, ARIA state, and scroll lock agree.
+  const drawerOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || event.defaultPrevented || !drawerOpen()) return;
+    event.preventDefault();
+    toggle.click();
+    toggle.focus({preventScroll: true});
+  });
+  document.addEventListener('focusin', event => {
+    if (drawerOpen() && !toggle.contains(event.target) && !toc.contains(event.target)) {
+      toggle.click();
+    }
+  });
+  new ResizeObserver(() => {
+    if (drawerOpen() && !toggle.getClientRects().length) toggle.click();
+  }).observe(viewport);
+});
+</script></head>
+<body class="kpress-frame" data-kpress-frame>
+  <main class="kpress-page-main kpress-viewport" data-kpress-viewport>
+<header class="kpress-site-header"><div class="edition-toolbar"><nav class="edition-formats" aria-label="Publication formats"><a href="homotopical-encryption-paper2-explainer.pdf" aria-label="Explainer PDF">PDF</a><a href="paper2-critical-review.md">Markdown</a></nav></div><nav class="edition-papers" aria-label="Papers"><a href="homotopical-encryption-paper1-explainer.html">Paper 1</a><span aria-current="location">Paper 2</span></nav><nav class="edition-tabs" aria-label="Reading views"><a href="homotopical-encryption-paper2-explainer.html">Explainer</a><a href="paper2-critical-review.html" aria-current="page">Review</a><a href="paper2-lean-crosswalk.html">Lean crosswalk</a><a href="glossary.html">Glossary</a></nav></header>    <div class="kpress-widget kpress-settings kpress-no-print" id="kpress-settings" data-kpress-widget="settings"></div>
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
+  <!-- KPress icon set. Lucide Icons v1.17.0 (ISC, https://lucide.dev): stroke icons on a
+       24x24 grid. This sprite is the single source of truth for KPress chrome glyphs. The
+       server inlines it once per document; server-render and client JS then reference a
+       symbol via <svg><use href="#kpress-icon-<name>"></svg> (fragment-only -- external
+       file refs render blank in headless Chromium and some CSP/sandbox setups). Color comes
+       from CSS `color` (stroke="currentColor"); size comes from the referencing <svg>. To
+       add or swap a glyph, edit this file -- no SVG lives in Python or JS. See
+       kpress-icons.md. -->
+  <symbol id="kpress-icon-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/>
+    <circle cx="12" cy="12" r="3"/>
+  </symbol>
+  <symbol id="kpress-icon-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect width="20" height="14" x="2" y="3" rx="2"/>
+    <line x1="8" x2="16" y1="21" y2="21"/>
+    <line x1="12" x2="12" y1="17" y2="21"/>
+  </symbol>
+  <symbol id="kpress-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="4"/>
+    <path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/>
+    <path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/>
+    <path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+  </symbol>
+  <symbol id="kpress-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/>
+  </symbol>
+  <symbol id="kpress-icon-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+  </symbol>
+  <symbol id="kpress-icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+  </symbol>
+  <symbol id="kpress-icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 6 9 17l-5-5"/>
+  </symbol>
+  <symbol id="kpress-icon-maximize" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/>
+    <path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/>
+  </symbol>
+  <symbol id="kpress-icon-external-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M15 3h6v6"/><path d="M10 14 21 3"/>
+    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6"/>
+  </symbol>
+  <symbol id="kpress-icon-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/>
+    <path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/>
+  </symbol>
+  <symbol id="kpress-icon-triangle-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/>
+    <path d="M12 9v4"/><path d="M12 17h.01"/>
+  </symbol>
+  <symbol id="kpress-icon-serif" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 20 12 5l5 15"/>
+    <path d="M8.7 15h6.6"/>
+    <path d="M5 20h4"/><path d="M15 20h4"/><path d="M10.5 5h3"/>
+  </symbol>
+  <symbol id="kpress-icon-sans" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 20 12 4l6 16"/>
+    <path d="M8.2 14h7.6"/>
+  </symbol>
+  <symbol id="kpress-icon-chevrons-up-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/>
+  </symbol>
+  <symbol id="kpress-icon-chevrons-down-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/>
+  </symbol>
+</svg>
+<article class="kpress kpress-doc kpress-print-surface" data-kpress-profile="document" data-kpress-fonts="custom" data-kpress-card="off" data-kpress-table-wide-min-columns="6" data-kpress-table-wide-min-row-chars="100" aria-label="Critical Review of Homotopical Encryption Paper 2"><div class="kpress-doc-layout kpress-content-with-toc"><button class="kpress-toc-toggle" type="button" data-kpress-toc-toggle aria-expanded="false" aria-label="Table of contents" title="Table of contents"><svg class="kpress-toc-toggle-icon" width="20" height="20" aria-hidden="true"><use href="#kpress-icon-list"></use></svg></button><div class="kpress-toc-backdrop" data-kpress-toc-backdrop aria-hidden="true"></div><nav class="kpress-toc kpress-no-print" aria-label="Table of contents" data-kpress-toc><a href="#" class="kpress-toc-title toc-link toc-title" data-kpress-toc-top>Contents</a><ol class="toc-list"><li class="kpress-toc-level-1 toc-h1"><a class="toc-link" href="#what-supports-the-central-claims">What Supports the Central Claims</a></li><li class="kpress-toc-level-1 toc-h1"><a class="toc-link" href="#where-claims-need-their-conditions">Where Claims Need Their Conditions</a></li><li class="kpress-toc-level-1 toc-h1"><a class="toc-link" href="#what-would-establish-practical-value">What Would Establish Practical Value</a></li><li class="kpress-toc-level-1 toc-h1"><a class="toc-link" href="#source-notes">Source Notes</a></li></ol></nav><div class="kpress-prose kpress-long-text"><h1 id="critical-review-of-homotopical-encryption-paper-2">Critical Review of Homotopical Encryption Paper 2</h1>
+<p>The review uses the 13-page manuscript at revision eac922d4, the corresponding Lean
+sources, and the upstream build records.
+The bounded manuscript is the source of the claims reviewed here.
+The author’s longer inventory also describes interfaces and possible
+applications.<sup class="kpress-footnote-ref"><a href="#fn-1" id="fnref-1" data-kpress-footnote-ref="1">1</a></sup></p>
+<h2 id="what-supports-the-central-claims">What Supports the Central Claims</h2>
+<p>The checker’s clearest contribution is that acceptance relates the processed packet to
+one precisely named object and derives a particular successor state.
+The owner intent carries the manifest root, the packet must match the expected intent,
+and the accepted history retains the manifest.
+Under the configured authorization and payload-soundness contracts, the update consumes
+the active input, creates the new output with the same asset and amount, and rejects use
+of that input from the successor.
+This property concerns a specified state transition.
+Agreement on which successor becomes authoritative is a separate consensus
+problem.<sup class="kpress-footnote-ref"><a href="#fn-2" id="fnref-2" data-kpress-footnote-ref="2">2</a></sup></p>
+<p>The seven-unit fixture is a good check of control flow and serialization.
+Its amount comes from a catalogue entry.
+The exact payload is zero and the ciphertext slot contains the three fixture bytes 3, 8,
+and 13. The fixture uses a byte-sum digest and a signature and proof checker supplied by
+the test. The manuscript reports a 3,524-byte packet.
+The independent source audit inspected what the test asserts, including acceptance,
+manifest substitution, and two replay cases.
+Upstream CI compiled the protocol and manuscript and ran a separate byte-recovery
+example. The pinned workflow does not exercise the owned-transfer fixture.<sup class="kpress-footnote-ref"><a href="#fn-3" id="fnref-3" data-kpress-footnote-ref="3">3</a></sup></p>
+<p>The explainer’s cochain and scalar-fold figures have separate arithmetic checks.
+The small fold example enumerates all 25 affine words, their 625 ordered pairs, and all
+five challenges over the integers modulo five.
+<a href="figures/data/paper2-examples.json">Exact results</a> ·
+<a href="figures/data/replay-paper2-examples.py">Replay source</a></p>
+<h2 id="where-claims-need-their-conditions">Where Claims Need Their Conditions</h2>
+<p><strong>Authenticated storage starts with a trusted name.</strong> A digest can identify the expected
+bytes if the reader learned that digest from an authenticated context.
+A directory binds identifiers and digests.
+Checking a file against a digest the storage server itself selected gives a weaker
+property. The restart and history interfaces require a trusted pin or starting state.
+Cooperation by local writers and atomic rename do not establish power-loss durability or
+global consensus.<sup class="kpress-footnote-ref"><a href="#fn-4" id="fnref-4" data-kpress-footnote-ref="4">4</a></sup></p>
+<p><strong>The two security profiles answer different questions.</strong> The raw-root experiment bounds
+fresh forgery of the full signing input by a sum of terms involving the backend and the
+experiment. The nonce-bearing release experiment bounds exact message recovery for a
+single fresh-sign sample.
+Its simulation has to preserve the joint view, including the hidden sampled target and
+live byte-oracle cache.
+The work of establishing those bounds for an actual backend remains open.
+Public resource IDs and direct digest lookups also reveal information outside the
+message-recovery event.<sup class="kpress-footnote-ref"><a href="#fn-5" id="fnref-5" data-kpress-footnote-ref="5">5</a></sup></p>
+<p><strong>The scalar check has its own scope.</strong> The retained intent fixes the pair and radius
+before a single uniform challenge.
+The verifier reads all 4,096 entries of the fold and still requires the original packet
+check. Its error bound is the bad challenge fraction for the fixed pair.
+The value 1/12,289 applies to the specified diagonal example, with an otherwise
+accepting packet and the stated radius.
+An implementation must enforce the one-draw rule for each retained attempt.<sup class="kpress-footnote-ref"><a href="#fn-6" id="fnref-6" data-kpress-footnote-ref="6">6</a></sup></p>
+<h2 id="what-would-establish-practical-value">What Would Establish Practical Value</h2>
+<p>A conventional baseline would use authenticated encryption for the payload, a signed
+manifest naming the action and complete ciphertext bytes, and a proof relation
+expressing the same authorization and state transition.
+Content-addressed file systems already illustrate the digest-based lookup step.
+Proof-carrying data is an antecedent for attaching evidence of compliance to carried
+data. The project’s distinctive claim concerns how private geometry enters recovery and
+transports message coefficients between presentations while the protocol retains the
+original record’s identity.<sup class="kpress-footnote-ref"><a href="#fn-7" id="fnref-7" data-kpress-footnote-ref="7">7</a></sup></p>
+<p>A comparison could ask whether that transport relation enables a change of presentation
+the baseline cannot express as cleanly, or reduces proof, coordination, or
+re-authorization costs for the same task.
+Measure the authenticated data and proof bytes, prover and verifier work, availability
+requirements, and the additional information released by repeated use.
+The manuscript gives the relations for setting up that test.
+Its proposed private trade has further routing, escrow, and communication
+assumptions.<sup class="kpress-footnote-ref"><a href="#fn-8" id="fnref-8" data-kpress-footnote-ref="8">8</a></sup></p>
+<h2 id="source-notes">Source Notes</h2>
+<!-- This document follows common-doc-guidelines.md.
+See github.com/jlevy/practical-prose and review guidelines before editing.
+-->
+<section class="kpress-footnotes">
+<ol>
+<li id="fn-1" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/construction.pdf" target="_blank" rel="noopener noreferrer">Bounded manuscript</a>
+and
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/DRAFT.md#L1-L24" target="_blank" rel="noopener noreferrer">the author’s working inventory</a>. <a href="#fnref-1" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-2" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/owned-transfer.tex#L17-L71" target="_blank" rel="noopener noreferrer">Accepted update, state theorem, and recipient scope</a>
+and
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/README.md#L50-L59" target="_blank" rel="noopener noreferrer">remaining consensus and lifecycle obligations</a>. <a href="#fnref-2" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-3" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/Owned/DemoFixture.lean#L69-L185" target="_blank" rel="noopener noreferrer">Fixture configuration and assertions</a>,
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/owned-transfer.tex#L73-L89" target="_blank" rel="noopener noreferrer">manuscript report of execution</a>,
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/.github/workflows/ci.yml#L21-L47" target="_blank" rel="noopener noreferrer">the CI workflow and its selected executable</a>,
+and
+<a href="https://github.com/what-social-construct/homotopical-encrypt/actions/runs/46356695423" target="_blank" rel="noopener noreferrer">the run at the reviewed revision</a>. <a href="#fnref-3" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-4" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L83-L149" target="_blank" rel="noopener noreferrer">Storage and trusted-root interfaces</a>
+and
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Storage/CellDirectory/Persistence.lean#L9-L60" target="_blank" rel="noopener noreferrer">the local publication model</a>. <a href="#fnref-4" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-5" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeSecurity.lean#L374-L387" target="_blank" rel="noopener noreferrer">Full-ciphertext forgery bound</a>,
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCommittedRelease/Simulation.lean#L146-L171" target="_blank" rel="noopener noreferrer">joint-prefix recovery bound</a>,
+and
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/Confidentiality.lean#L117-L151" target="_blank" rel="noopener noreferrer">distinguishing public resource IDs</a>. <a href="#fnref-5" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-6" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L321-L373" target="_blank" rel="noopener noreferrer">Sampled check on the retained pair</a>. <a href="#fnref-6" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-7" class="kpress-footnote-item"><p><a href="https://arxiv.org/abs/1407.3561" target="_blank" rel="noopener noreferrer">Benet, <em>IPFS — Content Addressed, Versioned, P2P File System</em></a>,
+<a href="https://cs-people.bu.edu/tromer/papers/pcd.pdf" target="_blank" rel="noopener noreferrer">Chiesa and Tromer, <em>Proof-Carrying Data and Hearsay Arguments from Signature Cards</em></a>,
+and
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L150-L174" target="_blank" rel="noopener noreferrer">Paper 2’s use of transport</a>. <a href="#fnref-7" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-8" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/README.md#L114-L146" target="_blank" rel="noopener noreferrer">Author’s proposed private-trade example</a>. <a href="#fnref-8" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+</ol>
+</section></div></div></article>
+  </main>
+  <div class="kpress-video-backdrop" aria-hidden="true"></div>
+  <section id="kpress-video-popover" class="kpress-video-popover kpress-no-print" hidden aria-hidden="true">
+    <header class="kpress-video-header">
+      <strong id="kpress-video-title">Video</strong>
+      <button type="button" data-kpress-video-close aria-label="Close video"><svg aria-hidden="true"><use href="#kpress-icon-x"></use></svg></button>
+    </header>
+    <iframe id="kpress-video-frame" title="Embedded video" allowfullscreen></iframe>
+  </section>
+  <script type="application/json" id="kpress-page-model">{"headings": [{"href": "#what-supports-the-central-claims", "level": 1, "title": "What Supports the Central Claims"}, {"href": "#where-claims-need-their-conditions", "level": 1, "title": "Where Claims Need Their Conditions"}, {"href": "#what-would-establish-practical-value", "level": 1, "title": "What Would Establish Practical Value"}, {"href": "#source-notes", "level": 1, "title": "Source Notes"}], "profile": "document", "route": "paper2-critical-review.html", "title": "Critical Review of Homotopical Encryption Paper 2", "version": 1, "widgets": {"settings": {"choosers": ["theme", "reading-font"]}}}</script>
+  <script type="application/json" id="kpress-diagnostics">[]</script>
+</body>
+</html>

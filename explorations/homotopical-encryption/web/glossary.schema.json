@@ -85,6 +85,7 @@
                 "semantics",
                 "construction",
                 "privacy",
+                "protocol",
                 "complexity"
               ]
             },
@@ -104,6 +105,10 @@
               "pattern": "\\S"
             },
             "see_in_paper": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "see_in_paper2": {
               "type": "string",
               "pattern": "^[a-z][a-z0-9-]*$"
             },

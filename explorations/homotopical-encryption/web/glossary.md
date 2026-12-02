@@ -2,9 +2,9 @@
 
 # Glossary for Homotopical Encryption
 
-Look up a term as the paper uses it. Each entry gives a short definition, source locators, and related concepts. Entries marked *Paper usage* describe this construction or its conventions.
+Look up a term as the series uses it. Each entry gives a short definition, source locators, and related concepts. Entries marked *Paper usage* describe this construction or its conventions.
 
-[Paper 1, revision `eac922d4`](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf)
+[Paper 1 manuscript](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf) · [Paper 2 manuscript](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/construction.pdf)
 
 ## Start With the Decoding Problem
 
@@ -17,22 +17,23 @@ The ciphertext is a [cochain](#cochain). The sender’s model fixes a [Hodge pro
 
 - **A** [Adjoint](#adjoint) · [Authentication](#authentication) · [Axiom Audit](#axiom-audit)
 - **B** [Bounded Integer Lift](#bounded-integer-lift) · [Bounded Witness](#bounded-witness) · [Byte-Query Budget](#byte-query-budget)
-- **C** [Canonical Encoding](#canonical-encoding) · [Cellular Sheaf](#cellular-sheaf) · [Checked Decoder](#checked-decoder) · [Chordal Distance](#chordal-distance) · [Ciphertext Fiber](#ciphertext-fiber) · [Ciphertext Transport](#ciphertext-transport) · [Closed Cochain](#closed-cochain) · [Closed Test](#closed-test) · [Closest Vector Problem](#closest-vector-problem) · [Closest-Vector Oracle](#closest-vector-oracle) · [Coboundary](#coboundary) · [Cochain](#cochain) · [Cochain Blocks](#cochain-blocks) · [Cochain Complex](#cochain-complex) · [Cochain Isomorphism](#cochain-isomorphism) · [Cohomology](#cohomology) · [Commitment Binding and Hiding](#commitment-binding-and-hiding) · [Coupling Matrix](#coupling-matrix)
+- **C** [Canonical Encoding](#canonical-encoding) · [Cellular Sheaf](#cellular-sheaf) · [Certificate Subject](#proof-subject) · [Checked Decoder](#checked-decoder) · [Checked Transfer](#checked-transfer) · [Chordal Distance](#chordal-distance) · [Ciphertext Fiber](#ciphertext-fiber) · [Ciphertext Transport](#ciphertext-transport) · [Closed Cochain](#closed-cochain) · [Closed Test](#closed-test) · [Closest Vector Problem](#closest-vector-problem) · [Closest-Vector Oracle](#closest-vector-oracle) · [Coboundary](#coboundary) · [Cochain](#cochain) · [Cochain Blocks](#cochain-blocks) · [Cochain Complex](#cochain-complex) · [Cochain Isomorphism](#cochain-isomorphism) · [Cohomology](#cohomology) · [Commitment Binding and Hiding](#commitment-binding-and-hiding) · [Common Reference String](#common-reference-string) · [Content-Addressed Record](#content-addressed-record) · [Coupling Matrix](#coupling-matrix)
 - **D** [Distinguishing Advantage](#distinguishing-advantage) · [Domain Separation](#domain-separation)
-- **E** [Encoded Machine Realization](#encoded-machine-realization) · [Exact and Coexact](#exact-and-coexact)
+- **E** [Encoded Machine Realization](#encoded-machine-realization) · [Exact and Coexact](#exact-and-coexact) · [Exact Artifact](#exact-artifact)
 - **F** [Finite Disclosure](#finite-disclosure) · [Fixed-Pair Indistinguishability](#fixed-pair-indistinguishability) · [Fresh-Sign Profile](#fresh-sign-profile)
 - **G** [Gram Matrix](#gram-matrix) · [Graph Basis](#graph-basis)
 - **H** [Harmonic Cochain](#harmonic-cochain) · [Harmonic Cochain Problem](#harmonic-cochain-problem) · [Hidden Hodge Witness](#hidden-hodge-witness) · [Hodge Decomposition](#hodge-decomposition) · [Hodge Laplacian](#hodge-laplacian) · [Hodge Opening](#hodge-opening) · [Hodge Projection](#hodge-projection) · [Homomorphic Encryption](#homomorphic-encryption) · [Homotopy Equivalence](#homotopy-equivalence)
 - **I** [Intrinsic Harmonic Lattice](#intrinsic-harmonic-lattice) · [Isometry](#isometry)
 - **K** [Kernel and Image](#kernel-and-image)
 - **L** [Lattice](#lattice) · [Learning with Errors](#learning-with-errors) · [Lossiness and Kernel Ambiguity](#lossiness-and-kernel-ambiguity)
-- **M** [Modular Wraparound](#modular-wraparound)
+- **M** [Modular Cochain Distance](#modular-cochain-distance) · [Modular Wraparound](#modular-wraparound)
 - **N** [Normal Equations](#normal-equations) · [NP-Completeness](#np-completeness)
-- **O** [One-Time Pad](#one-time-pad) · [Operative Recovery](#operative-recovery) · [Operator Commitment](#operator-commitment) · [Operator Nonce](#operator-nonce) · [Orthogonal Projection](#orthogonal-projection)
-- **P** [Perfect Secrecy](#perfect-secrecy) · [Polynomial-Time Reduction](#polynomial-time-reduction) · [Positive-Definite Matrix](#positive-definite-matrix) · [Post-Quantum Cryptography](#post-quantum-cryptography) · [Posterior Distribution](#posterior-distribution) · [Presentation](#presentation) · [Prime Field](#prime-field) · [Public Classifier](#public-classifier) · [Public Observation](#public-observation) · [Public-Key Encryption](#public-key-encryption)
+- **O** [One-Time Pad](#one-time-pad) · [Operative Recovery](#operative-recovery) · [Operator Commitment](#operator-commitment) · [Operator Nonce](#operator-nonce) · [Original-Observation Certificate](#original-observation-certificate) · [Orthogonal Projection](#orthogonal-projection)
+- **P** [Perfect Secrecy](#perfect-secrecy) · [Polynomial-Time Reduction](#polynomial-time-reduction) · [Positive-Definite Matrix](#positive-definite-matrix) · [Post-Quantum Cryptography](#post-quantum-cryptography) · [Posterior Distribution](#posterior-distribution) · [Predecessor Gate](#predecessor-gate) · [Presentation](#presentation) · [Prime Field](#prime-field) · [Public Classifier](#public-classifier) · [Public Observation](#public-observation) · [Public-Key Encryption](#public-key-encryption)
 - **Q** [Quasi-Isomorphism](#quasi-isomorphism)
-- **R** [Random Oracle](#random-oracle) · [Rank-One Constraint](#rank-one-constraint) · [Residual and Closest-Point Gap](#residual-and-closest-point-gap) · [Restriction Map](#restriction-map)
-- **S** [Shear](#shear) · [Sign Mask](#sign-mask) · [Signed Incidence](#signed-incidence) · [Stalk](#stalk) · [Statement–Lean Correspondence](#statement-lean-correspondence) · [Subset Sum](#subset-sum)
+- **R** [Random Oracle](#random-oracle) · [Rank-One Constraint](#rank-one-constraint) · [Release Simulation](#release-simulation) · [Residual and Closest-Point Gap](#residual-and-closest-point-gap) · [Restriction Map](#restriction-map)
+- **S** [Scalar Fold](#scalar-fold) · [Scoped Delivery Token](#scoped-delivery-token) · [Shear](#shear) · [Sign Mask](#sign-mask) · [Signed Incidence](#signed-incidence) · [Signed Intent](#signed-intent) · [Stalk](#stalk) · [Statement–Lean Correspondence](#statement-lean-correspondence) · [Subset Sum](#subset-sum)
+- **T** [Two-Slot Manifest](#two-slot-manifest)
 - **U** [Uniformly Exact Recovery](#uniformly-exact-recovery)
 - **V** [Versioned Public Instance](#versioned-public-instance)
 - **W** [Worst Case and Average Case](#worst-case-and-average-case)
@@ -93,7 +94,7 @@ A degree-zero cochain assigns vertex values. A degree-one cochain assigns edge v
 
 See [Stalk](#stalk), [Coboundary](#coboundary).
 
-[See this in the explainer](homotopical-encryption-paper1-explainer.md#a-cochain-as-a-list-of-measurements).
+[See this in Paper 1's explainer](homotopical-encryption-paper1-explainer.md#a-cochain-as-a-list-of-measurements).
 
 [Paper 1, §1](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-primitives.tex),
 [Hansen and Ghrist, §2.2.2](https://arxiv.org/html/1808.01513v2).
@@ -106,7 +107,7 @@ The first map in Paper 1 carries vertex values to edge values. The next carries 
 
 See [Cochain](#cochain), [Coboundary](#coboundary), [Cohomology](#cohomology).
 
-[See this in the explainer](homotopical-encryption-paper1-explainer.md#a-cochain-as-a-list-of-measurements).
+[See this in Paper 1's explainer](homotopical-encryption-paper1-explainer.md#a-cochain-as-a-list-of-measurements).
 
 [Paper 1, §1, lines 30–46](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-primitives.tex),
 [Stacks Project, Tag 010V, complexes](https://stacks.math.columbia.edu/tag/010V).
@@ -141,7 +142,7 @@ A single class can contain many different vectors. In degree one, $H^1=\ker\delt
 
 See [Coboundary](#coboundary), [Harmonic Cochain](#harmonic-cochain), [Closed Test](#closed-test), [Closed Cochain](#closed-cochain).
 
-[See this in the explainer](homotopical-encryption-paper1-explainer.md#a-cochain-as-a-list-of-measurements).
+[See this in Paper 1's explainer](homotopical-encryption-paper1-explainer.md#a-cochain-as-a-list-of-measurements).
 
 [Hansen and Ghrist, §2.2.2 and Theorem 3.1](https://arxiv.org/html/1808.01513v2),
 [Paper 1, Definition 2.8](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-harmonic-cochain-problem.tex).
@@ -198,7 +199,7 @@ Paper 1 uses this operation to recover the message from the ciphertext. For fixe
 
 See [Orthogonal Projection](#orthogonal-projection), [Harmonic Cochain](#harmonic-cochain), [Hodge Decomposition](#hodge-decomposition), [Closest Vector Problem](#closest-vector-problem).
 
-[See this in the explainer](homotopical-encryption-paper1-explainer.md#a-cochain-as-a-list-of-measurements).
+[See this in Paper 1's explainer](homotopical-encryption-paper1-explainer.md#a-cochain-as-a-list-of-measurements).
 
 [Paper 1, Definition 1.1 and Proposition 1.2](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-primitives.tex),
 [Hansen and Ghrist, §3.2.1](https://arxiv.org/html/1808.01513v2).
@@ -254,7 +255,7 @@ The normal-equation matrix $I+B^{\mathsf T}B$ has quadratic form $\|v\|^2+\|Bv\|
 
 See [Normal Equations](#normal-equations), [Gram Matrix](#gram-matrix), [Orthogonal Projection](#orthogonal-projection).
 
-[See this in the explainer](homotopical-encryption-paper1-explainer.md#how-a-matrix-selects-the-hidden-lattice).
+[See this in Paper 1's explainer](homotopical-encryption-paper1-explainer.md#how-a-matrix-selects-the-hidden-lattice).
 
 [Paper 1, §3.3, lines 279–291](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex).
 
@@ -268,7 +269,7 @@ It can identify cohomology even if some degree maps are not invertible. The coup
 
 See [Cochain Complex](#cochain-complex), [Cochain Isomorphism](#cochain-isomorphism), [Cohomology](#cohomology).
 
-[See this in the explainer](homotopical-encryption-paper1-explainer.md#what-the-public-class-remembers).
+[See this in Paper 1's explainer](homotopical-encryption-paper1-explainer.md#what-the-public-class-remembers).
 
 [Paper 1, §2, lines 138–153](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-harmonic-cochain-problem.tex),
 [Stacks Project, Tag 0115](https://stacks.math.columbia.edu/tag/0115).
@@ -316,7 +317,7 @@ The fiber $\pi^{-1}(\alpha)$ contains every presentation with label $\alpha$. In
 
 See [Closed Test](#closed-test), [Hidden Hodge Witness](#hidden-hodge-witness).
 
-[See this in the explainer](homotopical-encryption-paper1-explainer.md#what-the-public-class-remembers).
+[See this in Paper 1's explainer](homotopical-encryption-paper1-explainer.md#what-the-public-class-remembers).
 
 *Paper usage.*
 [Paper 1, §1](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-primitives.tex),
@@ -339,7 +340,7 @@ The abstract observation need not be a valid byte ciphertext. Byte-level conditi
 
 See [Harmonic Cochain Problem](#harmonic-cochain-problem), [Public Classifier](#public-classifier), [Hidden Hodge Witness](#hidden-hodge-witness).
 
-[See this in the explainer](homotopical-encryption-paper1-explainer.md#what-the-public-class-remembers).
+[See this in Paper 1's explainer](homotopical-encryption-paper1-explainer.md#what-the-public-class-remembers).
 
 *Paper usage.*
 [Paper 1, Definitions 2.1–2.2, lines 3–29](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-harmonic-cochain-problem.tex).
@@ -363,7 +364,7 @@ Incompatible answers for one public observation defeat this requirement. A proba
 
 See [Harmonic Cochain Problem](#harmonic-cochain-problem), [Public Observation](#public-observation), [Operative Recovery](#operative-recovery).
 
-[See this in the explainer](homotopical-encryption-paper1-explainer.md#what-the-public-class-remembers).
+[See this in Paper 1's explainer](homotopical-encryption-paper1-explainer.md#what-the-public-class-remembers).
 
 *Paper usage.*
 [Paper 1, Definitions 2.3–2.4 and §2, lines 219–244](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-harmonic-cochain-problem.tex).
@@ -376,7 +377,7 @@ Several hidden models can agree with those inputs and require different answers.
 
 See [Hidden Hodge Witness](#hidden-hodge-witness), [Lossiness and Kernel Ambiguity](#lossiness-and-kernel-ambiguity), [Closest Vector Problem](#closest-vector-problem).
 
-[See this in the explainer](homotopical-encryption-paper1-explainer.md#what-the-public-class-remembers).
+[See this in Paper 1's explainer](homotopical-encryption-paper1-explainer.md#what-the-public-class-remembers).
 
 *Paper usage.*
 [Paper 1, Definitions 2.1–2.4](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-harmonic-cochain-problem.tex),
@@ -597,7 +598,7 @@ Paper 1 separately bounds the digit sums in each range check and the arithmetic 
 
 See [Prime Field](#prime-field), [Bounded Integer Lift](#bounded-integer-lift), [Rank-One Constraint](#rank-one-constraint).
 
-[See this in the explainer](homotopical-encryption-paper1-explainer.md#from-real-projections-to-exact-bytes).
+[See this in Paper 1's explainer](homotopical-encryption-paper1-explainer.md#from-real-projections-to-exact-bytes).
 
 [Paper 1, §3, finite-field refinement, lines 368–402](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex).
 
@@ -713,7 +714,7 @@ Paper 1 compares acceptance probabilities for a fixed-hash chosen-operator test.
 
 See [Fixed-Pair Indistinguishability](#fixed-pair-indistinguishability), [Operator Commitment](#operator-commitment), [Random Oracle](#random-oracle).
 
-[See this in the explainer](homotopical-encryption-paper1-explainer.md#what-changes-when-a-commitment-is-public).
+[See this in Paper 1's explainer](homotopical-encryption-paper1-explainer.md#what-changes-when-a-commitment-is-public).
 
 [Paper 1, §3.9, lines 91–107](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-commitment.tex),
 [Paper 1, §3.10, lines 79–99](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-random-oracle.tex).
@@ -737,7 +738,7 @@ Compatible outcomes can have unequal posterior probabilities. With equal prior w
 
 See [Ciphertext Fiber](#ciphertext-fiber), [Finite Disclosure](#finite-disclosure), [Perfect Secrecy](#perfect-secrecy).
 
-[See this in the explainer](homotopical-encryption-paper1-explainer.md#what-a-disclosure-reveals).
+[See this in Paper 1's explainer](homotopical-encryption-paper1-explainer.md#what-a-disclosure-reveals).
 
 [Paper 1, §4, finite disclosure, lines 501–530](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex),
 [Smith, §4, Definition 3](https://cs.au.dk/~askarov/lbs-course/2017/reading/fossacs09.pdf#page=10).
@@ -831,6 +832,175 @@ See [Canonical Encoding](#canonical-encoding), [Operator Commitment](#operator-c
 [Paper 1, §§3.4 and 3.6](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex),
 [Paper 1, §3.9](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-commitment.tex).
 
+## Encrypted Records, Transactions, and Verification
+
+<h3 id="exact-artifact">Exact Artifact</h3>
+
+An **exact artifact** is the record of the exact cochain payload and its digest.
+
+The storage context separately supplies the interpretation and snapshot binding. The exact artifact can stay fixed when a change in the harmonic message or coexact opening produces a different full ciphertext.
+
+See [Exact and Coexact](#exact-and-coexact), [Two-Slot Manifest](#two-slot-manifest).
+
+[See this in Paper 2's explainer](homotopical-encryption-paper2-explainer.md#one-exact-component-three-ciphertexts).
+
+*Paper usage.*
+[Paper 2, Encryption interface and artifact binding](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L57-L149),
+[Lean formalization, Storage context fields](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Storage/Context.lean#L40-L47).
+
+<h3 id="content-addressed-record">Content-Addressed Record</h3>
+
+A **content-addressed record** is data retrieved by a digest of its complete bytes, which a reader can recompute to check a returned candidate.
+
+Paper 2 uses the SHA-256 digest of the canonical ciphertext. The expected digest must come from a trusted or authenticated context.
+
+See [Canonical Encoding](#canonical-encoding), [Authentication](#authentication), [Two-Slot Manifest](#two-slot-manifest).
+
+[See this in Paper 2's explainer](homotopical-encryption-paper2-explainer.md#what-the-recipient-needs-after-a-restart).
+
+[Paper 2, Content-addressed encrypted cells](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L57-L149).
+
+<h3 id="two-slot-manifest">Two-Slot Manifest</h3>
+
+A **two-slot manifest** is a record that separately names the exact artifact and the complete ciphertext for one transaction.
+
+Paper 2 carries the canonical manifest root through the signed intent, checked transfer, and accepted history.
+
+See [Exact Artifact](#exact-artifact), [Content-Addressed Record](#content-addressed-record), [Signed Intent](#signed-intent).
+
+[See this in Paper 2's explainer](homotopical-encryption-paper2-explainer.md#two-slots-give-the-owner-something-precise-to-sign).
+
+*Paper usage.*
+[Paper 2, Native ciphertext manifests and history](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L150-L234).
+
+<h3 id="signed-intent">Signed Intent</h3>
+
+A **signed intent** is the structured message by which the owner authorizes one named action under a specific public context and manifest root.
+
+The intent includes the pre-proof draft and the previous evidence root. The proof and signature are appended to form the checked packet.
+
+See [Two-Slot Manifest](#two-slot-manifest), [Authentication](#authentication), [Checked Transfer](#checked-transfer).
+
+[See this in Paper 2's explainer](homotopical-encryption-paper2-explainer.md#what-the-owner-authorizes).
+
+*Paper usage.*
+[Paper 2, From the packet to the computed state](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/owned-transfer.tex#L1-L71),
+[Lean formalization, Intent structure](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Evidence/TransferTranscript.lean#L159-L179).
+
+<h3 id="checked-transfer">Checked Transfer</h3>
+
+A **checked transfer** is an accepted state transition that consumes an active resource and creates a distinct output of the same asset and amount.
+
+Paper 2 derives these consequences from the accepted packet under its stated authorization and payload-soundness contracts.
+
+See [Signed Intent](#signed-intent), [Certificate Subject](#proof-subject).
+
+[See this in Paper 2's explainer](homotopical-encryption-paper2-explainer.md#why-a-fresh-packet-still-cannot-spend-resource-0).
+
+*Paper usage.*
+[Paper 2, Accepted update and replay rejection](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/owned-transfer.tex#L1-L71).
+
+<h3 id="original-observation-certificate">Original-Observation Certificate</h3>
+
+An **original-observation certificate** is evidence relating the manifest's selected ciphertext bytes and context to the original Hodge observation.
+
+It supplies a statement about how the bytes were generated. A digest check establishes that the obtained bytes match the original name or exhibit a collision.
+
+See [Two-Slot Manifest](#two-slot-manifest), [Hidden Hodge Witness](#hidden-hodge-witness), [Scoped Delivery Token](#scoped-delivery-token).
+
+[See this in Paper 2's explainer](homotopical-encryption-paper2-explainer.md#two-slots-give-the-owner-something-precise-to-sign).
+
+*Paper usage.*
+[Paper 2, Native ciphertext manifests and history](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L150-L234).
+
+<h3 id="scoped-delivery-token">Scoped Delivery Token</h3>
+
+A **scoped delivery token** carries the transport map between two private presentations and names the recipient, epochs, and storage contexts for which it was issued.
+
+In Paper 2, canonical token execution takes the named bytes through the recipient’s checked recovery or transport interface under the declared scope.
+
+See [Ciphertext Transport](#ciphertext-transport), [Original-Observation Certificate](#original-observation-certificate), [Checked Decoder](#checked-decoder).
+
+[See this in Paper 2's explainer](homotopical-encryption-paper2-explainer.md#which-bytes-the-recipient-can-read).
+
+*Paper usage.*
+[Paper 2, Scoped token delivery and recipient recovery](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L150-L234).
+
+<h3 id="proof-subject">Certificate Subject</h3>
+
+A **certificate subject (or proof subject)** is the statement a certificate is checked against, including the intended action, metadata, ciphertext digest, and verification profile.
+
+Canonical decoding identifies the expected subject in the actual submission. Later checks consume the retained evidence for that same subject.
+
+See [Signed Intent](#signed-intent), [Predecessor Gate](#predecessor-gate).
+
+[See this in Paper 2's explainer](homotopical-encryption-paper2-explainer.md#what-the-proof-verifier-checks).
+
+*Paper usage.*
+[Paper 2, Certificate reflection at the proof boundary](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L239-L319).
+
+<h3 id="predecessor-gate">Predecessor Gate</h3>
+
+A **predecessor gate** requires a later verification step to include the required earlier checks on the same submitted evidence bundle.
+
+See [Certificate Subject](#proof-subject), [Original-Observation Certificate](#original-observation-certificate).
+
+[See this in Paper 2's explainer](homotopical-encryption-paper2-explainer.md#what-the-proof-verifier-checks).
+
+*Paper usage.*
+[Paper 2, Certificate reflection at the proof boundary](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L239-L319).
+
+<h3 id="common-reference-string">Common Reference String</h3>
+
+A **common reference string (CRS)** is setup data shared by a prover and verifier and used by their proof algorithms.
+
+Paper 2's approved owner checker fixes the program, verifier key, and common reference string expected by the selected profile.
+
+See [Certificate Subject](#proof-subject), [Release Simulation](#release-simulation).
+
+[See this in Paper 2's explainer](homotopical-encryption-paper2-explainer.md#a-forgery-bound-for-the-raw-matrix-hash).
+
+[Paper 2, Bounded adaptive CRS reference construction](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L509-L595).
+
+<h3 id="release-simulation">Release Simulation</h3>
+
+A **release simulation** is a model of the public release whose evidence and accompanying state can be compared with the output of the actual release.
+
+Paper 2 needs a joint comparison that preserves the hidden message and the live oracle cache for the recovery experiment.
+
+See [Random Oracle](#random-oracle), [Versioned Public Instance](#versioned-public-instance), [Distinguishing Advantage](#distinguishing-advantage).
+
+[See this in Paper 2's explainer](homotopical-encryption-paper2-explainer.md#can-an-observer-recover-the-whole-message).
+
+*Paper usage.*
+[Paper 2, Recovery after the nonce-bearing transfer release](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L377-L501).
+
+<h3 id="scalar-fold">Scalar Fold</h3>
+
+A **scalar fold** combines two columns into one word by multiplying the second column by a scalar challenge and adding the first.
+
+The Paper 2 verifier fixes the retained pair before a single uniform draw and also checks the original packet.
+
+See [Prime Field](#prime-field), [Modular Cochain Distance](#modular-cochain-distance).
+
+[See this in Paper 2's explainer](homotopical-encryption-paper2-explainer.md#the-optional-paper-3-challenge).
+
+*Paper usage.*
+[Paper 2, A sampled check on the retained pair](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L321-L373).
+
+<h3 id="modular-cochain-distance">Modular Cochain Distance</h3>
+
+A **modular cochain distance** measures how much of a reduced cochain must change to make it exact, using a declared count of sites or scalar entries.
+
+The two counts have different normalizations in the systematic two-column layout. Converting a bound to a Euclidean residual needs separate hypotheses.
+
+See [Scalar Fold](#scalar-fold), [Exact and Coexact](#exact-and-coexact), [Hodge Projection](#hodge-projection).
+
+[See this in Paper 2's explainer](homotopical-encryption-paper2-explainer.md#the-optional-paper-3-challenge).
+
+*Paper usage.*
+[Paper 3, Distances for the committed cochain](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper3/sections/07-application-interface.tex#L1-L20).
+
 ## Nearest Points, Complexity, and Verification
 
 <h3 id="closest-vector-problem">Closest Vector Problem</h3>
@@ -896,7 +1066,7 @@ Paper 1's class-level Lean theorem takes polynomial-time single-tape realization
 
 See [NP-Completeness](#np-completeness), [Polynomial-Time Reduction](#polynomial-time-reduction), [Statement–Lean Correspondence](#statement-lean-correspondence).
 
-[See this in the explainer](homotopical-encryption-paper1-explainer.md#checking-the-claims-against-lean).
+[See this in Paper 1's explainer](homotopical-encryption-paper1-explainer.md#checking-the-claims-against-lean).
 
 *Paper usage.*
 [Paper 1, Appendix A.1, P1-N09 (decision), lines 140–153](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/appendices.tex).

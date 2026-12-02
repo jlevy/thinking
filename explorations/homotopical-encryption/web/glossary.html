@@ -217,6 +217,29 @@ body {
   outline-offset: -3px;
 }
 
+.edition-papers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 0.85rem;
+  margin: 0.35rem auto 0;
+  color: var(--kpress-doc-muted);
+  font: 550 calc(var(--edition-caption-size) * 0.9)/1.35 var(--kpress-font-sans, system-ui);
+}
+
+.kpress-page-main .edition-papers a {
+  color: var(--kpress-doc-accent);
+  text-decoration: none;
+}
+
+.kpress-page-main .edition-papers a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+
+.edition-papers [aria-current] {
+  color: var(--kpress-doc-text);
+}
+
 /* Squares section tabs are real page links in a joined, centered strip. */
 .edition-tabs {
   box-sizing: border-box;
@@ -244,6 +267,14 @@ body {
   text-align: center;
   text-decoration: none;
   text-transform: uppercase;
+}
+
+@media (max-width: 420px) {
+  .edition-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    inline-size: min(100%, 19rem);
+  }
 }
 
 .edition-tabs a:is(:hover, :focus-visible) {
@@ -1115,7 +1146,7 @@ document.addEventListener('DOMContentLoaded', () => {
 </script></head>
 <body class="kpress-frame" data-kpress-frame>
   <main class="kpress-page-main kpress-viewport" data-kpress-viewport>
-<header class="kpress-site-header"><div class="edition-toolbar"><nav class="edition-formats" aria-label="Publication formats"><a href="homotopical-encryption-paper1-explainer.pdf" aria-label="Explainer PDF">PDF</a><a href="glossary.md">Markdown</a></nav></div><nav class="edition-tabs" aria-label="Reading views"><a href="homotopical-encryption-paper1-explainer.html">Explainer</a><a href="critical-review.html">Review</a><a href="lean-crosswalk.html">Lean crosswalk</a><a href="glossary.html" aria-current="page">Glossary</a></nav></header>    <div class="kpress-widget kpress-settings kpress-no-print" id="kpress-settings" data-kpress-widget="settings"></div>
+<header class="kpress-site-header"><div class="edition-toolbar"><nav class="edition-formats" aria-label="Publication formats"><a href="homotopical-encryption-paper1-explainer.pdf" aria-label="Explainer PDF">PDF</a><a href="glossary.md">Markdown</a></nav></div><nav class="edition-papers" aria-label="Papers"><a href="homotopical-encryption-paper1-explainer.html">Paper 1</a><a href="homotopical-encryption-paper2-explainer.html">Paper 2</a></nav><nav class="edition-tabs" aria-label="Reading views"><a href="homotopical-encryption-paper1-explainer.html">Explainer</a><a href="critical-review.html">Review</a><a href="lean-crosswalk.html">Lean crosswalk</a><a href="glossary.html" aria-current="page">Glossary</a></nav></header>    <div class="kpress-widget kpress-settings kpress-no-print" id="kpress-settings" data-kpress-widget="settings"></div>
     <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
   <!-- KPress icon set. Lucide Icons v1.17.0 (ISC, https://lucide.dev): stroke icons on a
        24x24 grid. This sprite is the single source of truth for KPress chrome glyphs. The
@@ -1185,10 +1216,10 @@ document.addEventListener('DOMContentLoaded', () => {
     <path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/>
   </symbol>
 </svg>
-<article class="kpress kpress-doc kpress-print-surface" data-kpress-profile="document" data-kpress-fonts="custom" data-kpress-card="off" data-kpress-table-wide-min-columns="6" data-kpress-table-wide-min-row-chars="100" aria-label="Glossary for Homotopical Encryption"><div class="kpress-doc-layout kpress-content-with-toc"><button class="kpress-toc-toggle" type="button" data-kpress-toc-toggle aria-expanded="false" aria-label="Table of contents" title="Table of contents"><svg class="kpress-toc-toggle-icon" width="20" height="20" aria-hidden="true"><use href="#kpress-icon-list"></use></svg></button><div class="kpress-toc-backdrop" data-kpress-toc-backdrop aria-hidden="true"></div><nav class="kpress-toc kpress-no-print" aria-label="Table of contents" data-kpress-toc><a href="#" class="kpress-toc-title toc-link toc-title" data-kpress-toc-top>Contents</a><ol class="toc-list"><li class="kpress-toc-level-1 toc-h1"><a class="toc-link" href="#start-with-the-decoding-problem">Start With the Decoding Problem</a></li><li class="kpress-toc-level-1 toc-h1"><a class="toc-link" href="#find-a-term">Find a Term</a></li><li class="kpress-toc-level-1 toc-h1"><a class="toc-link" href="#cellular-cochains-and-hodge-geometry">Cellular Cochains and Hodge Geometry</a></li><li class="kpress-toc-level-1 toc-h1"><a class="toc-link" href="#public-class-and-hidden-witness">Public Class and Hidden Witness</a></li><li class="kpress-toc-level-1 toc-h1"><a class="toc-link" href="#coupled-construction-and-encodings">Coupled Construction and Encodings</a></li><li class="kpress-toc-level-1 toc-h1"><a class="toc-link" href="#privacy-and-integrity">Privacy and Integrity</a></li><li class="kpress-toc-level-1 toc-h1"><a class="toc-link" href="#nearest-points-complexity-and-verification">Nearest Points, Complexity, and Verification</a></li><li class="kpress-toc-level-1 toc-h1"><a class="toc-link" href="#structured-glossary">Structured Glossary</a></li></ol></nav><div class="kpress-prose kpress-long-text"><!-- Generated from glossary.yaml by build_reading_edition.py. -->
+<article class="kpress kpress-doc kpress-print-surface" data-kpress-profile="document" data-kpress-fonts="custom" data-kpress-card="off" data-kpress-table-wide-min-columns="6" data-kpress-table-wide-min-row-chars="100" aria-label="Glossary for Homotopical Encryption"><div class="kpress-doc-layout kpress-content-with-toc"><button class="kpress-toc-toggle" type="button" data-kpress-toc-toggle aria-expanded="false" aria-label="Table of contents" title="Table of contents"><svg class="kpress-toc-toggle-icon" width="20" height="20" aria-hidden="true"><use href="#kpress-icon-list"></use></svg></button><div class="kpress-toc-backdrop" data-kpress-toc-backdrop aria-hidden="true"></div><nav class="kpress-toc kpress-no-print" aria-label="Table of contents" data-kpress-toc><a href="#" class="kpress-toc-title toc-link toc-title" data-kpress-toc-top>Contents</a><ol class="toc-list"><li class="kpress-toc-level-1 toc-h1"><a class="toc-link" href="#start-with-the-decoding-problem">Start With the Decoding Problem</a></li><li class="kpress-toc-level-1 toc-h1"><a class="toc-link" href="#find-a-term">Find a Term</a></li><li class="kpress-toc-level-1 toc-h1"><a class="toc-link" href="#cellular-cochains-and-hodge-geometry">Cellular Cochains and Hodge Geometry</a></li><li class="kpress-toc-level-1 toc-h1"><a class="toc-link" href="#public-class-and-hidden-witness">Public Class and Hidden Witness</a></li><li class="kpress-toc-level-1 toc-h1"><a class="toc-link" href="#coupled-construction-and-encodings">Coupled Construction and Encodings</a></li><li class="kpress-toc-level-1 toc-h1"><a class="toc-link" href="#privacy-and-integrity">Privacy and Integrity</a></li><li class="kpress-toc-level-1 toc-h1"><a class="toc-link" href="#encrypted-records-transactions-and-verification">Encrypted Records, Transactions, and Verification</a></li><li class="kpress-toc-level-1 toc-h1"><a class="toc-link" href="#nearest-points-complexity-and-verification">Nearest Points, Complexity, and Verification</a></li><li class="kpress-toc-level-1 toc-h1"><a class="toc-link" href="#structured-glossary">Structured Glossary</a></li></ol></nav><div class="kpress-prose kpress-long-text"><!-- Generated from glossary.yaml by build_reading_edition.py. -->
 <h1 id="glossary-for-homotopical-encryption">Glossary for Homotopical Encryption</h1>
-<p>Look up a term as the paper uses it. Each entry gives a short definition, source locators, and related concepts. Entries marked <em>Paper usage</em> describe this construction or its conventions.</p>
-<p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf" target="_blank" rel="noopener noreferrer">Paper 1, revision <code>eac922d4</code></a></p>
+<p>Look up a term as the series uses it. Each entry gives a short definition, source locators, and related concepts. Entries marked <em>Paper usage</em> describe this construction or its conventions.</p>
+<p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf" target="_blank" rel="noopener noreferrer">Paper 1 manuscript</a> · <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/construction.pdf" target="_blank" rel="noopener noreferrer">Paper 2 manuscript</a></p>
 <h2 id="start-with-the-decoding-problem">Start With the Decoding Problem</h2>
 <p>The ciphertext is a <a href="#cochain">cochain</a>. The sender’s model fixes a <a href="#hodge-projection">Hodge projection</a>. The <a href="#public-classifier">public classifier</a> can assign one label to several models. Recovering the projection for the actual hidden model is the <a href="#harmonic-cochain-problem">Harmonic Cochain Problem</a>.</p>
 <h2 id="find-a-term">Find a Term</h2>
@@ -1197,22 +1228,23 @@ document.addEventListener('DOMContentLoaded', () => {
 <ul>
 <li><strong>A</strong> <a href="#adjoint">Adjoint</a> · <a href="#authentication">Authentication</a> · <a href="#axiom-audit">Axiom Audit</a></li>
 <li><strong>B</strong> <a href="#bounded-integer-lift">Bounded Integer Lift</a> · <a href="#bounded-witness">Bounded Witness</a> · <a href="#byte-query-budget">Byte-Query Budget</a></li>
-<li><strong>C</strong> <a href="#canonical-encoding">Canonical Encoding</a> · <a href="#cellular-sheaf">Cellular Sheaf</a> · <a href="#checked-decoder">Checked Decoder</a> · <a href="#chordal-distance">Chordal Distance</a> · <a href="#ciphertext-fiber">Ciphertext Fiber</a> · <a href="#ciphertext-transport">Ciphertext Transport</a> · <a href="#closed-cochain">Closed Cochain</a> · <a href="#closed-test">Closed Test</a> · <a href="#closest-vector-problem">Closest Vector Problem</a> · <a href="#closest-vector-oracle">Closest-Vector Oracle</a> · <a href="#coboundary">Coboundary</a> · <a href="#cochain">Cochain</a> · <a href="#cochain-blocks">Cochain Blocks</a> · <a href="#cochain-complex">Cochain Complex</a> · <a href="#cochain-isomorphism">Cochain Isomorphism</a> · <a href="#cohomology">Cohomology</a> · <a href="#commitment-binding-and-hiding">Commitment Binding and Hiding</a> · <a href="#coupling-matrix">Coupling Matrix</a></li>
+<li><strong>C</strong> <a href="#canonical-encoding">Canonical Encoding</a> · <a href="#cellular-sheaf">Cellular Sheaf</a> · <a href="#proof-subject">Certificate Subject</a> · <a href="#checked-decoder">Checked Decoder</a> · <a href="#checked-transfer">Checked Transfer</a> · <a href="#chordal-distance">Chordal Distance</a> · <a href="#ciphertext-fiber">Ciphertext Fiber</a> · <a href="#ciphertext-transport">Ciphertext Transport</a> · <a href="#closed-cochain">Closed Cochain</a> · <a href="#closed-test">Closed Test</a> · <a href="#closest-vector-problem">Closest Vector Problem</a> · <a href="#closest-vector-oracle">Closest-Vector Oracle</a> · <a href="#coboundary">Coboundary</a> · <a href="#cochain">Cochain</a> · <a href="#cochain-blocks">Cochain Blocks</a> · <a href="#cochain-complex">Cochain Complex</a> · <a href="#cochain-isomorphism">Cochain Isomorphism</a> · <a href="#cohomology">Cohomology</a> · <a href="#commitment-binding-and-hiding">Commitment Binding and Hiding</a> · <a href="#common-reference-string">Common Reference String</a> · <a href="#content-addressed-record">Content-Addressed Record</a> · <a href="#coupling-matrix">Coupling Matrix</a></li>
 <li><strong>D</strong> <a href="#distinguishing-advantage">Distinguishing Advantage</a> · <a href="#domain-separation">Domain Separation</a></li>
-<li><strong>E</strong> <a href="#encoded-machine-realization">Encoded Machine Realization</a> · <a href="#exact-and-coexact">Exact and Coexact</a></li>
+<li><strong>E</strong> <a href="#encoded-machine-realization">Encoded Machine Realization</a> · <a href="#exact-and-coexact">Exact and Coexact</a> · <a href="#exact-artifact">Exact Artifact</a></li>
 <li><strong>F</strong> <a href="#finite-disclosure">Finite Disclosure</a> · <a href="#fixed-pair-indistinguishability">Fixed-Pair Indistinguishability</a> · <a href="#fresh-sign-profile">Fresh-Sign Profile</a></li>
 <li><strong>G</strong> <a href="#gram-matrix">Gram Matrix</a> · <a href="#graph-basis">Graph Basis</a></li>
 <li><strong>H</strong> <a href="#harmonic-cochain">Harmonic Cochain</a> · <a href="#harmonic-cochain-problem">Harmonic Cochain Problem</a> · <a href="#hidden-hodge-witness">Hidden Hodge Witness</a> · <a href="#hodge-decomposition">Hodge Decomposition</a> · <a href="#hodge-laplacian">Hodge Laplacian</a> · <a href="#hodge-opening">Hodge Opening</a> · <a href="#hodge-projection">Hodge Projection</a> · <a href="#homomorphic-encryption">Homomorphic Encryption</a> · <a href="#homotopy-equivalence">Homotopy Equivalence</a></li>
 <li><strong>I</strong> <a href="#intrinsic-harmonic-lattice">Intrinsic Harmonic Lattice</a> · <a href="#isometry">Isometry</a></li>
 <li><strong>K</strong> <a href="#kernel-and-image">Kernel and Image</a></li>
 <li><strong>L</strong> <a href="#lattice">Lattice</a> · <a href="#learning-with-errors">Learning with Errors</a> · <a href="#lossiness-and-kernel-ambiguity">Lossiness and Kernel Ambiguity</a></li>
-<li><strong>M</strong> <a href="#modular-wraparound">Modular Wraparound</a></li>
+<li><strong>M</strong> <a href="#modular-cochain-distance">Modular Cochain Distance</a> · <a href="#modular-wraparound">Modular Wraparound</a></li>
 <li><strong>N</strong> <a href="#normal-equations">Normal Equations</a> · <a href="#np-completeness">NP-Completeness</a></li>
-<li><strong>O</strong> <a href="#one-time-pad">One-Time Pad</a> · <a href="#operative-recovery">Operative Recovery</a> · <a href="#operator-commitment">Operator Commitment</a> · <a href="#operator-nonce">Operator Nonce</a> · <a href="#orthogonal-projection">Orthogonal Projection</a></li>
-<li><strong>P</strong> <a href="#perfect-secrecy">Perfect Secrecy</a> · <a href="#polynomial-time-reduction">Polynomial-Time Reduction</a> · <a href="#positive-definite-matrix">Positive-Definite Matrix</a> · <a href="#post-quantum-cryptography">Post-Quantum Cryptography</a> · <a href="#posterior-distribution">Posterior Distribution</a> · <a href="#presentation">Presentation</a> · <a href="#prime-field">Prime Field</a> · <a href="#public-classifier">Public Classifier</a> · <a href="#public-observation">Public Observation</a> · <a href="#public-key-encryption">Public-Key Encryption</a></li>
+<li><strong>O</strong> <a href="#one-time-pad">One-Time Pad</a> · <a href="#operative-recovery">Operative Recovery</a> · <a href="#operator-commitment">Operator Commitment</a> · <a href="#operator-nonce">Operator Nonce</a> · <a href="#original-observation-certificate">Original-Observation Certificate</a> · <a href="#orthogonal-projection">Orthogonal Projection</a></li>
+<li><strong>P</strong> <a href="#perfect-secrecy">Perfect Secrecy</a> · <a href="#polynomial-time-reduction">Polynomial-Time Reduction</a> · <a href="#positive-definite-matrix">Positive-Definite Matrix</a> · <a href="#post-quantum-cryptography">Post-Quantum Cryptography</a> · <a href="#posterior-distribution">Posterior Distribution</a> · <a href="#predecessor-gate">Predecessor Gate</a> · <a href="#presentation">Presentation</a> · <a href="#prime-field">Prime Field</a> · <a href="#public-classifier">Public Classifier</a> · <a href="#public-observation">Public Observation</a> · <a href="#public-key-encryption">Public-Key Encryption</a></li>
 <li><strong>Q</strong> <a href="#quasi-isomorphism">Quasi-Isomorphism</a></li>
-<li><strong>R</strong> <a href="#random-oracle">Random Oracle</a> · <a href="#rank-one-constraint">Rank-One Constraint</a> · <a href="#residual-and-closest-point-gap">Residual and Closest-Point Gap</a> · <a href="#restriction-map">Restriction Map</a></li>
-<li><strong>S</strong> <a href="#shear">Shear</a> · <a href="#sign-mask">Sign Mask</a> · <a href="#signed-incidence">Signed Incidence</a> · <a href="#stalk">Stalk</a> · <a href="#statement-lean-correspondence">Statement–Lean Correspondence</a> · <a href="#subset-sum">Subset Sum</a></li>
+<li><strong>R</strong> <a href="#random-oracle">Random Oracle</a> · <a href="#rank-one-constraint">Rank-One Constraint</a> · <a href="#release-simulation">Release Simulation</a> · <a href="#residual-and-closest-point-gap">Residual and Closest-Point Gap</a> · <a href="#restriction-map">Restriction Map</a></li>
+<li><strong>S</strong> <a href="#scalar-fold">Scalar Fold</a> · <a href="#scoped-delivery-token">Scoped Delivery Token</a> · <a href="#shear">Shear</a> · <a href="#sign-mask">Sign Mask</a> · <a href="#signed-incidence">Signed Incidence</a> · <a href="#signed-intent">Signed Intent</a> · <a href="#stalk">Stalk</a> · <a href="#statement-lean-correspondence">Statement–Lean Correspondence</a> · <a href="#subset-sum">Subset Sum</a></li>
+<li><strong>T</strong> <a href="#two-slot-manifest">Two-Slot Manifest</a></li>
 <li><strong>U</strong> <a href="#uniformly-exact-recovery">Uniformly Exact Recovery</a></li>
 <li><strong>V</strong> <a href="#versioned-public-instance">Versioned Public Instance</a></li>
 <li><strong>W</strong> <a href="#worst-case-and-average-case">Worst Case and Average Case</a></li>
@@ -1247,14 +1279,14 @@ document.addEventListener('DOMContentLoaded', () => {
 <p>A <strong>cochain</strong> assigns one value to each cell of a fixed dimension. In Paper 1, the value is a vector from the space attached to that cell.</p>
 <p>A degree-zero cochain assigns vertex values. A degree-one cochain assigns edge values. The degree-one space is the direct sum of the edge stalks. Paper 1 compares different degree-one spaces in common Euclidean coordinates <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(V\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi></mrow></math></span></span>.</p>
 <p>See <a href="#stalk">Stalk</a>, <a href="#coboundary">Coboundary</a>.</p>
-<p><a href="homotopical-encryption-paper1-explainer.html#a-cochain-as-a-list-of-measurements">See this in the explainer</a>.</p>
+<p><a href="homotopical-encryption-paper1-explainer.html#a-cochain-as-a-list-of-measurements">See this in Paper 1's explainer</a>.</p>
 <p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-primitives.tex" target="_blank" rel="noopener noreferrer">Paper 1, §1</a>,
 <a href="https://arxiv.org/html/1808.01513v2" target="_blank" rel="noopener noreferrer">Hansen and Ghrist, §2.2.2</a>.</p>
 <h3 id="cochain-complex">Cochain Complex</h3>
 <p>A <strong>cochain complex</strong> is a sequence of spaces and maps that raise degree, with every two successive maps composing to zero.</p>
 <p>The first map in Paper 1 carries vertex values to edge values. The next carries edge values to face values. A vertex assignment sent through both maps gives zero.</p>
 <p>See <a href="#cochain">Cochain</a>, <a href="#coboundary">Coboundary</a>, <a href="#cohomology">Cohomology</a>.</p>
-<p><a href="homotopical-encryption-paper1-explainer.html#a-cochain-as-a-list-of-measurements">See this in the explainer</a>.</p>
+<p><a href="homotopical-encryption-paper1-explainer.html#a-cochain-as-a-list-of-measurements">See this in Paper 1's explainer</a>.</p>
 <p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-primitives.tex" target="_blank" rel="noopener noreferrer">Paper 1, §1, lines 30–46</a>,
 <a href="https://stacks.math.columbia.edu/tag/010V" target="_blank" rel="noopener noreferrer">Stacks Project, Tag 010V, complexes</a>.</p>
 <h3 id="coboundary">Coboundary</h3>
@@ -1273,7 +1305,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <p><strong>Cohomology</strong> groups together closed cochains that differ by an exact cochain.</p>
 <p>A single class can contain many different vectors. In degree one, <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(H^1=\ker\delta_1/\operatorname{im}\delta_0\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>H</mi><mn>1</mn></msup><mo>&#x0003D;</mo><mi>ker</mi><msub><mi>&#x003B4;</mi><mn>1</mn></msub><mo>&#x0002F;</mo><mo>im</mo><msub><mi>&#x003B4;</mi><mn>0</mn></msub></mrow></math></span></span>. Once inner products are fixed, there is one harmonic representative of each class.</p>
 <p>See <a href="#coboundary">Coboundary</a>, <a href="#harmonic-cochain">Harmonic Cochain</a>, <a href="#closed-test">Closed Test</a>, <a href="#closed-cochain">Closed Cochain</a>.</p>
-<p><a href="homotopical-encryption-paper1-explainer.html#a-cochain-as-a-list-of-measurements">See this in the explainer</a>.</p>
+<p><a href="homotopical-encryption-paper1-explainer.html#a-cochain-as-a-list-of-measurements">See this in Paper 1's explainer</a>.</p>
 <p><a href="https://arxiv.org/html/1808.01513v2" target="_blank" rel="noopener noreferrer">Hansen and Ghrist, §2.2.2 and Theorem 3.1</a>,
 <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-harmonic-cochain-problem.tex" target="_blank" rel="noopener noreferrer">Paper 1, Definition 2.8</a>.</p>
 <h3 id="adjoint">Adjoint</h3>
@@ -1304,7 +1336,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <p>The <strong>Hodge projection</strong> takes a cochain to the harmonic part of its orthogonal decomposition.</p>
 <p>Paper 1 uses this operation to recover the message from the ciphertext. For fixed inner products the projector <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(P\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi></mrow></math></span></span> onto <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(\ker\Delta\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>ker</mi><mi>&#x00394;</mi></mrow></math></span></span> keeps the harmonic component and kills the exact and coexact components. The projection acts on the real cochain space. Searching a discrete lattice for a nearest point is a different problem.</p>
 <p>See <a href="#orthogonal-projection">Orthogonal Projection</a>, <a href="#harmonic-cochain">Harmonic Cochain</a>, <a href="#hodge-decomposition">Hodge Decomposition</a>, <a href="#closest-vector-problem">Closest Vector Problem</a>.</p>
-<p><a href="homotopical-encryption-paper1-explainer.html#a-cochain-as-a-list-of-measurements">See this in the explainer</a>.</p>
+<p><a href="homotopical-encryption-paper1-explainer.html#a-cochain-as-a-list-of-measurements">See this in Paper 1's explainer</a>.</p>
 <p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-primitives.tex" target="_blank" rel="noopener noreferrer">Paper 1, Definition 1.1 and Proposition 1.2</a>,
 <a href="https://arxiv.org/html/1808.01513v2" target="_blank" rel="noopener noreferrer">Hansen and Ghrist, §3.2.1</a>.</p>
 <h3 id="exact-and-coexact">Exact and Coexact</h3>
@@ -1334,14 +1366,14 @@ document.addEventListener('DOMContentLoaded', () => {
 <p>A <strong>positive-definite matrix</strong> is a real symmetric matrix whose quadratic form is strictly positive at every nonzero vector.</p>
 <p>The normal-equation matrix <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(I+B^{\mathsf T}B\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi><mo>&#x0002B;</mo><msup><mi>B</mi><mrow><mi mathvariant="sans-serif">T</mi></mrow></msup><mi>B</mi></mrow></math></span></span> has quadratic form <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(\|v\|^2+\|Bv\|^2\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo fence="false" stretchy="false">&#x02016;</mo><mi>v</mi><msup><mo fence="false" stretchy="false">&#x02016;</mo><mn>2</mn></msup><mo>&#x0002B;</mo><mo fence="false" stretchy="false">&#x02016;</mo><mi>B</mi><mi>v</mi><msup><mo fence="false" stretchy="false">&#x02016;</mo><mn>2</mn></msup></mrow></math></span></span>. Only the zero vector can belong to its kernel, so it is invertible.</p>
 <p>See <a href="#normal-equations">Normal Equations</a>, <a href="#gram-matrix">Gram Matrix</a>, <a href="#orthogonal-projection">Orthogonal Projection</a>.</p>
-<p><a href="homotopical-encryption-paper1-explainer.html#how-a-matrix-selects-the-hidden-lattice">See this in the explainer</a>.</p>
+<p><a href="homotopical-encryption-paper1-explainer.html#how-a-matrix-selects-the-hidden-lattice">See this in Paper 1's explainer</a>.</p>
 <p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex" target="_blank" rel="noopener noreferrer">Paper 1, §3.3, lines 279–291</a>.</p>
 <h2 id="public-class-and-hidden-witness">Public Class and Hidden Witness</h2>
 <h3 id="quasi-isomorphism">Quasi-Isomorphism</h3>
 <p>A <strong>quasi-isomorphism</strong> is a map of cochain complexes that induces an isomorphism on cohomology in every degree.</p>
 <p>It can identify cohomology even if some degree maps are not invertible. The coupled family in Paper 1 has a strict cochain isomorphism with invertible degree maps.</p>
 <p>See <a href="#cochain-complex">Cochain Complex</a>, <a href="#cochain-isomorphism">Cochain Isomorphism</a>, <a href="#cohomology">Cohomology</a>.</p>
-<p><a href="homotopical-encryption-paper1-explainer.html#what-the-public-class-remembers">See this in the explainer</a>.</p>
+<p><a href="homotopical-encryption-paper1-explainer.html#what-the-public-class-remembers">See this in Paper 1's explainer</a>.</p>
 <p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-harmonic-cochain-problem.tex" target="_blank" rel="noopener noreferrer">Paper 1, §2, lines 138–153</a>,
 <a href="https://stacks.math.columbia.edu/tag/0115" target="_blank" rel="noopener noreferrer">Stacks Project, Tag 0115</a>.</p>
 <h3 id="cochain-isomorphism">Cochain Isomorphism</h3>
@@ -1368,7 +1400,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <p>A <strong>public classifier</strong> assigns the same label to every presentation that gives the same answers to the selected tests.</p>
 <p>The fiber <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(\pi^{-1}(\alpha)\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x003C0;</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mo stretchy="false">&#x00028;</mo><mi>&#x003B1;</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></span> contains every presentation with label <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(\alpha\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B1;</mi></mrow></math></span></span>. In Paper 1’s coupled family the label records which degrees have nonzero cohomology. These tests do not determine the harmonic projection.</p>
 <p>See <a href="#closed-test">Closed Test</a>, <a href="#hidden-hodge-witness">Hidden Hodge Witness</a>.</p>
-<p><a href="homotopical-encryption-paper1-explainer.html#what-the-public-class-remembers">See this in the explainer</a>.</p>
+<p><a href="homotopical-encryption-paper1-explainer.html#what-the-public-class-remembers">See this in Paper 1's explainer</a>.</p>
 <p><em>Paper usage.</em>
 <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-primitives.tex" target="_blank" rel="noopener noreferrer">Paper 1, §1</a>,
 <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-harmonic-cochain-problem.tex" target="_blank" rel="noopener noreferrer">Paper 1, Definitions 2.5 and 2.8, Proposition 2.9</a>.</p>
@@ -1381,7 +1413,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <p>A <strong>public observation</strong> in the Harmonic Cochain Problem pairs a cochain in shared coordinates with the public label assigned to its generating presentation.</p>
 <p>The abstract observation need not be a valid byte ciphertext. Byte-level conditions belong to the concrete encryption profile.</p>
 <p>See <a href="#harmonic-cochain-problem">Harmonic Cochain Problem</a>, <a href="#public-classifier">Public Classifier</a>, <a href="#hidden-hodge-witness">Hidden Hodge Witness</a>.</p>
-<p><a href="homotopical-encryption-paper1-explainer.html#what-the-public-class-remembers">See this in the explainer</a>.</p>
+<p><a href="homotopical-encryption-paper1-explainer.html#what-the-public-class-remembers">See this in Paper 1's explainer</a>.</p>
 <p><em>Paper usage.</em>
 <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-harmonic-cochain-problem.tex" target="_blank" rel="noopener noreferrer">Paper 1, Definitions 2.1–2.2, lines 3–29</a>.</p>
 <h3 id="hidden-hodge-witness">Hidden Hodge Witness</h3>
@@ -1394,14 +1426,14 @@ document.addEventListener('DOMContentLoaded', () => {
 <p>In the Harmonic Cochain Problem, <strong>uniformly exact recovery</strong> requires a decoder to return the selected projection for every admitted presentation and observed cochain.</p>
 <p>Incompatible answers for one public observation defeat this requirement. A probability of recovery also requires a sampling law.</p>
 <p>See <a href="#harmonic-cochain-problem">Harmonic Cochain Problem</a>, <a href="#public-observation">Public Observation</a>, <a href="#operative-recovery">Operative Recovery</a>.</p>
-<p><a href="homotopical-encryption-paper1-explainer.html#what-the-public-class-remembers">See this in the explainer</a>.</p>
+<p><a href="homotopical-encryption-paper1-explainer.html#what-the-public-class-remembers">See this in Paper 1's explainer</a>.</p>
 <p><em>Paper usage.</em>
 <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-harmonic-cochain-problem.tex" target="_blank" rel="noopener noreferrer">Paper 1, Definitions 2.3–2.4 and §2, lines 219–244</a>.</p>
 <h3 id="harmonic-cochain-problem">Harmonic Cochain Problem</h3>
 <p>The <strong>Harmonic Cochain Problem (HCP)</strong> asks for the harmonic projection of an observed cochain in the hidden presentation that generated the observation, given only the cochain and its public label.</p>
 <p>Several hidden models can agree with those inputs and require different answers. The observation is <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\((\alpha,b)\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>&#x003B1;</mi><mo>&#x0002C;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></span> and the target for a fixed witness <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(x\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span></span> is <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(P_{\ker\Delta_x}b\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>P</mi><mrow><mi>ker</mi><msub><mi>&#x00394;</mi><mi>x</mi></msub></mrow></msub><mi>b</mi></mrow></math></span></span>. A success probability also needs a distribution on the generating choices.</p>
 <p>See <a href="#hidden-hodge-witness">Hidden Hodge Witness</a>, <a href="#lossiness-and-kernel-ambiguity">Lossiness and Kernel Ambiguity</a>, <a href="#closest-vector-problem">Closest Vector Problem</a>.</p>
-<p><a href="homotopical-encryption-paper1-explainer.html#what-the-public-class-remembers">See this in the explainer</a>.</p>
+<p><a href="homotopical-encryption-paper1-explainer.html#what-the-public-class-remembers">See this in Paper 1's explainer</a>.</p>
 <p><em>Paper usage.</em>
 <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-harmonic-cochain-problem.tex" target="_blank" rel="noopener noreferrer">Paper 1, Definitions 2.1–2.4</a>,
 <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex" target="_blank" rel="noopener noreferrer">Paper 1, Definition 4.6</a>.</p>
@@ -1522,7 +1554,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <p>In arithmetic modulo a positive integer, <strong>modular wraparound</strong> occurs when distinct integers have the same residue because their difference is a nonzero multiple of the modulus.</p>
 <p>Paper 1 separately bounds the digit sums in each range check and the arithmetic residuals after lifting the wires.</p>
 <p>See <a href="#prime-field">Prime Field</a>, <a href="#bounded-integer-lift">Bounded Integer Lift</a>, <a href="#rank-one-constraint">Rank-One Constraint</a>.</p>
-<p><a href="homotopical-encryption-paper1-explainer.html#from-real-projections-to-exact-bytes">See this in the explainer</a>.</p>
+<p><a href="homotopical-encryption-paper1-explainer.html#from-real-projections-to-exact-bytes">See this in Paper 1's explainer</a>.</p>
 <p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex" target="_blank" rel="noopener noreferrer">Paper 1, §3, finite-field refinement, lines 368–402</a>.</p>
 <h3 id="prime-field">Prime Field</h3>
 <p>A <strong>prime field</strong> consists of the integers modulo a prime <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(p\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span></span>, denoted <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(\mathbb F_p\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi mathvariant="double-struck">F</mi><mi>p</mi></msub></mrow></math></span></span>, with addition and multiplication modulo <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(p\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span></span>.</p>
@@ -1586,7 +1618,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <p>A <strong>distinguishing advantage</strong> measures how much a specified test's outcome probabilities differ between two experiments.</p>
 <p>Paper 1 compares acceptance probabilities for a fixed-hash chosen-operator test. In its separate fixed-pair oracle game it bounds the absolute bias in guessing a fair challenge bit. The two quantities use different conventions.</p>
 <p>See <a href="#fixed-pair-indistinguishability">Fixed-Pair Indistinguishability</a>, <a href="#operator-commitment">Operator Commitment</a>, <a href="#random-oracle">Random Oracle</a>.</p>
-<p><a href="homotopical-encryption-paper1-explainer.html#what-changes-when-a-commitment-is-public">See this in the explainer</a>.</p>
+<p><a href="homotopical-encryption-paper1-explainer.html#what-changes-when-a-commitment-is-public">See this in Paper 1's explainer</a>.</p>
 <p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-commitment.tex" target="_blank" rel="noopener noreferrer">Paper 1, §3.9, lines 91–107</a>,
 <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-random-oracle.tex" target="_blank" rel="noopener noreferrer">Paper 1, §3.10, lines 79–99</a>.</p>
 <h3 id="fixed-pair-indistinguishability">Fixed-Pair Indistinguishability</h3>
@@ -1599,7 +1631,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <p>A <strong>posterior distribution</strong> assigns probabilities to hidden outcomes after conditioning on what was observed.</p>
 <p>Compatible outcomes can have unequal posterior probabilities. With equal prior weights on each generating state, a target's posterior weight is proportional to how often that target occurs among the compatible states.</p>
 <p>See <a href="#ciphertext-fiber">Ciphertext Fiber</a>, <a href="#finite-disclosure">Finite Disclosure</a>, <a href="#perfect-secrecy">Perfect Secrecy</a>.</p>
-<p><a href="homotopical-encryption-paper1-explainer.html#what-a-disclosure-reveals">See this in the explainer</a>.</p>
+<p><a href="homotopical-encryption-paper1-explainer.html#what-a-disclosure-reveals">See this in Paper 1's explainer</a>.</p>
 <p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex" target="_blank" rel="noopener noreferrer">Paper 1, §4, finite disclosure, lines 501–530</a>,
 <a href="https://cs.au.dk/~askarov/lbs-course/2017/reading/fossacs09.pdf#page=10" target="_blank" rel="noopener noreferrer">Smith, §4, Definition 3</a>.</p>
 <h3 id="finite-disclosure">Finite Disclosure</h3>
@@ -1651,6 +1683,97 @@ document.addEventListener('DOMContentLoaded', () => {
 <p>See <a href="#canonical-encoding">Canonical Encoding</a>, <a href="#operator-commitment">Operator Commitment</a>, <a href="#versioned-public-instance">Versioned Public Instance</a>.</p>
 <p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex" target="_blank" rel="noopener noreferrer">Paper 1, §§3.4 and 3.6</a>,
 <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-commitment.tex" target="_blank" rel="noopener noreferrer">Paper 1, §3.9</a>.</p>
+<h2 id="encrypted-records-transactions-and-verification">Encrypted Records, Transactions, and Verification</h2>
+<h3 id="exact-artifact">Exact Artifact</h3>
+<p>An <strong>exact artifact</strong> is the record of the exact cochain payload and its digest.</p>
+<p>The storage context separately supplies the interpretation and snapshot binding. The exact artifact can stay fixed when a change in the harmonic message or coexact opening produces a different full ciphertext.</p>
+<p>See <a href="#exact-and-coexact">Exact and Coexact</a>, <a href="#two-slot-manifest">Two-Slot Manifest</a>.</p>
+<p><a href="homotopical-encryption-paper2-explainer.html#one-exact-component-three-ciphertexts">See this in Paper 2's explainer</a>.</p>
+<p><em>Paper usage.</em>
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L57-L149" target="_blank" rel="noopener noreferrer">Paper 2, Encryption interface and artifact binding</a>,
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Storage/Context.lean#L40-L47" target="_blank" rel="noopener noreferrer">Lean formalization, Storage context fields</a>.</p>
+<h3 id="content-addressed-record">Content-Addressed Record</h3>
+<p>A <strong>content-addressed record</strong> is data retrieved by a digest of its complete bytes, which a reader can recompute to check a returned candidate.</p>
+<p>Paper 2 uses the SHA-256 digest of the canonical ciphertext. The expected digest must come from a trusted or authenticated context.</p>
+<p>See <a href="#canonical-encoding">Canonical Encoding</a>, <a href="#authentication">Authentication</a>, <a href="#two-slot-manifest">Two-Slot Manifest</a>.</p>
+<p><a href="homotopical-encryption-paper2-explainer.html#what-the-recipient-needs-after-a-restart">See this in Paper 2's explainer</a>.</p>
+<p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L57-L149" target="_blank" rel="noopener noreferrer">Paper 2, Content-addressed encrypted cells</a>.</p>
+<h3 id="two-slot-manifest">Two-Slot Manifest</h3>
+<p>A <strong>two-slot manifest</strong> is a record that separately names the exact artifact and the complete ciphertext for one transaction.</p>
+<p>Paper 2 carries the canonical manifest root through the signed intent, checked transfer, and accepted history.</p>
+<p>See <a href="#exact-artifact">Exact Artifact</a>, <a href="#content-addressed-record">Content-Addressed Record</a>, <a href="#signed-intent">Signed Intent</a>.</p>
+<p><a href="homotopical-encryption-paper2-explainer.html#two-slots-give-the-owner-something-precise-to-sign">See this in Paper 2's explainer</a>.</p>
+<p><em>Paper usage.</em>
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L150-L234" target="_blank" rel="noopener noreferrer">Paper 2, Native ciphertext manifests and history</a>.</p>
+<h3 id="signed-intent">Signed Intent</h3>
+<p>A <strong>signed intent</strong> is the structured message by which the owner authorizes one named action under a specific public context and manifest root.</p>
+<p>The intent includes the pre-proof draft and the previous evidence root. The proof and signature are appended to form the checked packet.</p>
+<p>See <a href="#two-slot-manifest">Two-Slot Manifest</a>, <a href="#authentication">Authentication</a>, <a href="#checked-transfer">Checked Transfer</a>.</p>
+<p><a href="homotopical-encryption-paper2-explainer.html#what-the-owner-authorizes">See this in Paper 2's explainer</a>.</p>
+<p><em>Paper usage.</em>
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/owned-transfer.tex#L1-L71" target="_blank" rel="noopener noreferrer">Paper 2, From the packet to the computed state</a>,
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Evidence/TransferTranscript.lean#L159-L179" target="_blank" rel="noopener noreferrer">Lean formalization, Intent structure</a>.</p>
+<h3 id="checked-transfer">Checked Transfer</h3>
+<p>A <strong>checked transfer</strong> is an accepted state transition that consumes an active resource and creates a distinct output of the same asset and amount.</p>
+<p>Paper 2 derives these consequences from the accepted packet under its stated authorization and payload-soundness contracts.</p>
+<p>See <a href="#signed-intent">Signed Intent</a>, <a href="#proof-subject">Certificate Subject</a>.</p>
+<p><a href="homotopical-encryption-paper2-explainer.html#why-a-fresh-packet-still-cannot-spend-resource-0">See this in Paper 2's explainer</a>.</p>
+<p><em>Paper usage.</em>
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/owned-transfer.tex#L1-L71" target="_blank" rel="noopener noreferrer">Paper 2, Accepted update and replay rejection</a>.</p>
+<h3 id="original-observation-certificate">Original-Observation Certificate</h3>
+<p>An <strong>original-observation certificate</strong> is evidence relating the manifest's selected ciphertext bytes and context to the original Hodge observation.</p>
+<p>It supplies a statement about how the bytes were generated. A digest check establishes that the obtained bytes match the original name or exhibit a collision.</p>
+<p>See <a href="#two-slot-manifest">Two-Slot Manifest</a>, <a href="#hidden-hodge-witness">Hidden Hodge Witness</a>, <a href="#scoped-delivery-token">Scoped Delivery Token</a>.</p>
+<p><a href="homotopical-encryption-paper2-explainer.html#two-slots-give-the-owner-something-precise-to-sign">See this in Paper 2's explainer</a>.</p>
+<p><em>Paper usage.</em>
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L150-L234" target="_blank" rel="noopener noreferrer">Paper 2, Native ciphertext manifests and history</a>.</p>
+<h3 id="scoped-delivery-token">Scoped Delivery Token</h3>
+<p>A <strong>scoped delivery token</strong> carries the transport map between two private presentations and names the recipient, epochs, and storage contexts for which it was issued.</p>
+<p>In Paper 2, canonical token execution takes the named bytes through the recipient’s checked recovery or transport interface under the declared scope.</p>
+<p>See <a href="#ciphertext-transport">Ciphertext Transport</a>, <a href="#original-observation-certificate">Original-Observation Certificate</a>, <a href="#checked-decoder">Checked Decoder</a>.</p>
+<p><a href="homotopical-encryption-paper2-explainer.html#which-bytes-the-recipient-can-read">See this in Paper 2's explainer</a>.</p>
+<p><em>Paper usage.</em>
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L150-L234" target="_blank" rel="noopener noreferrer">Paper 2, Scoped token delivery and recipient recovery</a>.</p>
+<h3 id="proof-subject">Certificate Subject</h3>
+<p>A <strong>certificate subject (or proof subject)</strong> is the statement a certificate is checked against, including the intended action, metadata, ciphertext digest, and verification profile.</p>
+<p>Canonical decoding identifies the expected subject in the actual submission. Later checks consume the retained evidence for that same subject.</p>
+<p>See <a href="#signed-intent">Signed Intent</a>, <a href="#predecessor-gate">Predecessor Gate</a>.</p>
+<p><a href="homotopical-encryption-paper2-explainer.html#what-the-proof-verifier-checks">See this in Paper 2's explainer</a>.</p>
+<p><em>Paper usage.</em>
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L239-L319" target="_blank" rel="noopener noreferrer">Paper 2, Certificate reflection at the proof boundary</a>.</p>
+<h3 id="predecessor-gate">Predecessor Gate</h3>
+<p>A <strong>predecessor gate</strong> requires a later verification step to include the required earlier checks on the same submitted evidence bundle.</p>
+<p>See <a href="#proof-subject">Certificate Subject</a>, <a href="#original-observation-certificate">Original-Observation Certificate</a>.</p>
+<p><a href="homotopical-encryption-paper2-explainer.html#what-the-proof-verifier-checks">See this in Paper 2's explainer</a>.</p>
+<p><em>Paper usage.</em>
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L239-L319" target="_blank" rel="noopener noreferrer">Paper 2, Certificate reflection at the proof boundary</a>.</p>
+<h3 id="common-reference-string">Common Reference String</h3>
+<p>A <strong>common reference string (CRS)</strong> is setup data shared by a prover and verifier and used by their proof algorithms.</p>
+<p>Paper 2's approved owner checker fixes the program, verifier key, and common reference string expected by the selected profile.</p>
+<p>See <a href="#proof-subject">Certificate Subject</a>, <a href="#release-simulation">Release Simulation</a>.</p>
+<p><a href="homotopical-encryption-paper2-explainer.html#a-forgery-bound-for-the-raw-matrix-hash">See this in Paper 2's explainer</a>.</p>
+<p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L509-L595" target="_blank" rel="noopener noreferrer">Paper 2, Bounded adaptive CRS reference construction</a>.</p>
+<h3 id="release-simulation">Release Simulation</h3>
+<p>A <strong>release simulation</strong> is a model of the public release whose evidence and accompanying state can be compared with the output of the actual release.</p>
+<p>Paper 2 needs a joint comparison that preserves the hidden message and the live oracle cache for the recovery experiment.</p>
+<p>See <a href="#random-oracle">Random Oracle</a>, <a href="#versioned-public-instance">Versioned Public Instance</a>, <a href="#distinguishing-advantage">Distinguishing Advantage</a>.</p>
+<p><a href="homotopical-encryption-paper2-explainer.html#can-an-observer-recover-the-whole-message">See this in Paper 2's explainer</a>.</p>
+<p><em>Paper usage.</em>
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L377-L501" target="_blank" rel="noopener noreferrer">Paper 2, Recovery after the nonce-bearing transfer release</a>.</p>
+<h3 id="scalar-fold">Scalar Fold</h3>
+<p>A <strong>scalar fold</strong> combines two columns into one word by multiplying the second column by a scalar challenge and adding the first.</p>
+<p>The Paper 2 verifier fixes the retained pair before a single uniform draw and also checks the original packet.</p>
+<p>See <a href="#prime-field">Prime Field</a>, <a href="#modular-cochain-distance">Modular Cochain Distance</a>.</p>
+<p><a href="homotopical-encryption-paper2-explainer.html#the-optional-paper-3-challenge">See this in Paper 2's explainer</a>.</p>
+<p><em>Paper usage.</em>
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L321-L373" target="_blank" rel="noopener noreferrer">Paper 2, A sampled check on the retained pair</a>.</p>
+<h3 id="modular-cochain-distance">Modular Cochain Distance</h3>
+<p>A <strong>modular cochain distance</strong> measures how much of a reduced cochain must change to make it exact, using a declared count of sites or scalar entries.</p>
+<p>The two counts have different normalizations in the systematic two-column layout. Converting a bound to a Euclidean residual needs separate hypotheses.</p>
+<p>See <a href="#scalar-fold">Scalar Fold</a>, <a href="#exact-and-coexact">Exact and Coexact</a>, <a href="#hodge-projection">Hodge Projection</a>.</p>
+<p><a href="homotopical-encryption-paper2-explainer.html#the-optional-paper-3-challenge">See this in Paper 2's explainer</a>.</p>
+<p><em>Paper usage.</em>
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper3/sections/07-application-interface.tex#L1-L20" target="_blank" rel="noopener noreferrer">Paper 3, Distances for the committed cochain</a>.</p>
 <h2 id="nearest-points-complexity-and-verification">Nearest Points, Complexity, and Verification</h2>
 <h3 id="closest-vector-problem">Closest Vector Problem</h3>
 <p>The <strong>closest vector problem (CVP)</strong> asks for a closest lattice point given a lattice basis and a target in Euclidean space.</p>
@@ -1686,7 +1809,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <p>An <strong>encoded machine realization</strong> implements a reduction or verifier on a specified machine model acting on encoded inputs.</p>
 <p>Paper 1's class-level Lean theorem takes polynomial-time single-tape realizations of the concrete reduction and verifier as premises. Other lemmas check their mathematical input–output relations.</p>
 <p>See <a href="#np-completeness">NP-Completeness</a>, <a href="#polynomial-time-reduction">Polynomial-Time Reduction</a>, <a href="#statement-lean-correspondence">Statement–Lean Correspondence</a>.</p>
-<p><a href="homotopical-encryption-paper1-explainer.html#checking-the-claims-against-lean">See this in the explainer</a>.</p>
+<p><a href="homotopical-encryption-paper1-explainer.html#checking-the-claims-against-lean">See this in Paper 1's explainer</a>.</p>
 <p><em>Paper usage.</em>
 <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/appendices.tex" target="_blank" rel="noopener noreferrer">Paper 1, Appendix A.1, P1-N09 (decision), lines 140–153</a>.</p>
 <h3 id="np-completeness">NP-Completeness</h3>
@@ -1736,7 +1859,7 @@ See github.com/jlevy/practical-prose and review guidelines before editing.
     </header>
     <iframe id="kpress-video-frame" title="Embedded video" allowfullscreen></iframe>
   </section>
-  <script type="application/json" id="kpress-page-model">{"headings": [{"href": "#start-with-the-decoding-problem", "level": 1, "title": "Start With the Decoding Problem"}, {"href": "#find-a-term", "level": 1, "title": "Find a Term"}, {"href": "#cellular-cochains-and-hodge-geometry", "level": 1, "title": "Cellular Cochains and Hodge Geometry"}, {"href": "#public-class-and-hidden-witness", "level": 1, "title": "Public Class and Hidden Witness"}, {"href": "#coupled-construction-and-encodings", "level": 1, "title": "Coupled Construction and Encodings"}, {"href": "#privacy-and-integrity", "level": 1, "title": "Privacy and Integrity"}, {"href": "#nearest-points-complexity-and-verification", "level": 1, "title": "Nearest Points, Complexity, and Verification"}, {"href": "#structured-glossary", "level": 1, "title": "Structured Glossary"}], "profile": "document", "route": "glossary.html", "title": "Glossary for Homotopical Encryption", "version": 1, "widgets": {"settings": {"choosers": ["theme", "reading-font"]}}}</script>
+  <script type="application/json" id="kpress-page-model">{"headings": [{"href": "#start-with-the-decoding-problem", "level": 1, "title": "Start With the Decoding Problem"}, {"href": "#find-a-term", "level": 1, "title": "Find a Term"}, {"href": "#cellular-cochains-and-hodge-geometry", "level": 1, "title": "Cellular Cochains and Hodge Geometry"}, {"href": "#public-class-and-hidden-witness", "level": 1, "title": "Public Class and Hidden Witness"}, {"href": "#coupled-construction-and-encodings", "level": 1, "title": "Coupled Construction and Encodings"}, {"href": "#privacy-and-integrity", "level": 1, "title": "Privacy and Integrity"}, {"href": "#encrypted-records-transactions-and-verification", "level": 1, "title": "Encrypted Records, Transactions, and Verification"}, {"href": "#nearest-points-complexity-and-verification", "level": 1, "title": "Nearest Points, Complexity, and Verification"}, {"href": "#structured-glossary", "level": 1, "title": "Structured Glossary"}], "profile": "document", "route": "glossary.html", "title": "Glossary for Homotopical Encryption", "version": 1, "widgets": {"settings": {"choosers": ["theme", "reading-font"]}}}</script>
   <script type="application/json" id="kpress-diagnostics">[]</script>
 </body>
 </html>

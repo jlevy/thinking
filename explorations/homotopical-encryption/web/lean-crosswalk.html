@@ -209,6 +209,29 @@ body {
   outline-offset: -3px;
 }
 
+.edition-papers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 0.85rem;
+  margin: 0.35rem auto 0;
+  color: var(--kpress-doc-muted);
+  font: 550 calc(var(--edition-caption-size) * 0.9)/1.35 var(--kpress-font-sans, system-ui);
+}
+
+.kpress-page-main .edition-papers a {
+  color: var(--kpress-doc-accent);
+  text-decoration: none;
+}
+
+.kpress-page-main .edition-papers a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+
+.edition-papers [aria-current] {
+  color: var(--kpress-doc-text);
+}
+
 /* Squares section tabs are real page links in a joined, centered strip. */
 .edition-tabs {
   box-sizing: border-box;
@@ -236,6 +259,14 @@ body {
   text-align: center;
   text-decoration: none;
   text-transform: uppercase;
+}
+
+@media (max-width: 420px) {
+  .edition-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    inline-size: min(100%, 19rem);
+  }
 }
 
 .edition-tabs a:is(:hover, :focus-visible) {
@@ -1107,7 +1138,7 @@ document.addEventListener('DOMContentLoaded', () => {
 </script></head>
 <body class="kpress-frame" data-kpress-frame>
   <main class="kpress-page-main kpress-viewport" data-kpress-viewport>
-<header class="kpress-site-header"><div class="edition-toolbar"><nav class="edition-formats" aria-label="Publication formats"><a href="homotopical-encryption-paper1-explainer.pdf" aria-label="Explainer PDF">PDF</a><a href="homotopical-encryption-paper1-explainer.md">Markdown</a></nav></div><nav class="edition-tabs" aria-label="Reading views"><a href="homotopical-encryption-paper1-explainer.html">Explainer</a><a href="critical-review.html">Review</a><a href="lean-crosswalk.html" aria-current="page">Lean crosswalk</a><a href="glossary.html">Glossary</a></nav></header>    <div class="kpress-widget kpress-settings kpress-no-print" id="kpress-settings" data-kpress-widget="settings"></div>
+<header class="kpress-site-header"><div class="edition-toolbar"><nav class="edition-formats" aria-label="Publication formats"><a href="homotopical-encryption-paper1-explainer.pdf" aria-label="Explainer PDF">PDF</a><a href="homotopical-encryption-paper1-explainer.md">Markdown</a></nav></div><nav class="edition-papers" aria-label="Papers"><span aria-current="location">Paper 1</span><a href="homotopical-encryption-paper2-explainer.html">Paper 2</a></nav><nav class="edition-tabs" aria-label="Reading views"><a href="homotopical-encryption-paper1-explainer.html">Explainer</a><a href="critical-review.html">Review</a><a href="lean-crosswalk.html" aria-current="page">Lean crosswalk</a><a href="glossary.html">Glossary</a></nav></header>    <div class="kpress-widget kpress-settings kpress-no-print" id="kpress-settings" data-kpress-widget="settings"></div>
     <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
   <!-- KPress icon set. Lucide Icons v1.17.0 (ISC, https://lucide.dev): stroke icons on a
        24x24 grid. This sprite is the single source of truth for KPress chrome glyphs. The

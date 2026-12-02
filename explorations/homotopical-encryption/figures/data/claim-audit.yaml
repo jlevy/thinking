@@ -20,7 +20,7 @@ audit:
       access: Pinned full text and TeX inspected
     appendix:
       url:
-        https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/appendices.tex#L5-L222
+        https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/appendices.tex#L5-L251
       locator: Appendix A.1
       access: Pinned TeX inspected
     shannon:

@@ -1,4 +1,4 @@
-"""Render the reader glossary from the Paper 1 Soft Schema record."""
+"""Render the reader glossary from the series Soft Schema record."""
 
 from collections import defaultdict
 from html import escape
@@ -69,7 +69,7 @@ def format_glossary_markdown(source: str) -> str:
         return path.read_text(encoding="utf-8")
 
 
-def glossary_markdown(glossary: dict, explainer: str) -> str:
+def glossary_markdown(glossary: dict, explainer: str, paper2: str) -> str:
     terms, groups, sources = (glossary[field] for field in ("terms", "groups", "sources"))
     check_definition_style(terms)
     revision = glossary["paper_revision"]
@@ -77,15 +77,16 @@ def glossary_markdown(glossary: dict, explainer: str) -> str:
         "https://github.com/what-social-construct/homotopical-encrypt"
         f"/blob/{revision}/papers/paper1/main.pdf"
     )
+    protocol = paper.replace("/paper1/main.pdf", "/paper2/construction.pdf")
     blocks = [
         "<!-- Generated from glossary.yaml by build_reading_edition.py. -->",
         f"# {glossary['title']}",
         (
-            "Look up a term as the paper uses it. Each entry gives a short definition, "
+            "Look up a term as the series uses it. Each entry gives a short definition, "
             "source locators, and related concepts. Entries marked *Paper usage* describe "
             "this construction or its conventions."
         ),
-        f"[Paper 1, revision `{revision[:8]}`]({paper})",
+        f"[Paper 1 manuscript]({paper}) · [Paper 2 manuscript]({protocol})",
         "## Start With the Decoding Problem",
         (
             "The ciphertext is a [cochain](#cochain). The sender’s model fixes a "
@@ -126,7 +127,9 @@ def glossary_markdown(glossary: dict, explainer: str) -> str:
             )
             blocks.append(f"See {related}.")
             if section := entry.get("see_in_paper"):
-                blocks.append(f"[See this in the explainer]({explainer}.md#{section}).")
+                blocks.append(f"[See this in Paper 1's explainer]({explainer}.md#{section}).")
+            if section := entry.get("see_in_paper2"):
+                blocks.append(f"[See this in Paper 2's explainer]({paper2}.md#{section}).")
             citations = ",\n".join(
                 f"[{sources[source]['label']}, {locator}]({sources[source]['url']})"
                 for source, locator in entry["citations"].items()

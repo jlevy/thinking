@@ -23,8 +23,8 @@ body {
   <meta property="og:description" content="Why hide the geometry used to decrypt a message? A first-principles guide to Chloe van der Vlugt’s construction, its cryptographic precedents, and the guarantees it proves">
   <meta name="twitter:description" content="Why hide the geometry used to decrypt a message? A first-principles guide to Chloe van der Vlugt’s construction, its cryptographic precedents, and the guarantees it proves">
   <title>How Homotopical Encryption Hides a Hodge Projection</title>
-  
-  
+
+
 <style>/* KPress design tokens -- the source of truth for the KPress design system.
  *
  * STRUCTURE (one comment-headed section per group; the public subset is pinned by
@@ -5784,6 +5784,29 @@ body {
   outline-offset: -3px;
 }
 
+.edition-papers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 0.85rem;
+  margin: 0.35rem auto 0;
+  color: var(--kpress-doc-muted);
+  font: 550 calc(var(--edition-caption-size) * 0.9)/1.35 var(--kpress-font-sans, system-ui);
+}
+
+.kpress-page-main .edition-papers a {
+  color: var(--kpress-doc-accent);
+  text-decoration: none;
+}
+
+.kpress-page-main .edition-papers a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+
+.edition-papers [aria-current] {
+  color: var(--kpress-doc-text);
+}
+
 /* Squares section tabs are real page links in a joined, centered strip. */
 .edition-tabs {
   box-sizing: border-box;
@@ -5811,6 +5834,14 @@ body {
   text-align: center;
   text-decoration: none;
   text-transform: uppercase;
+}
+
+@media (max-width: 420px) {
+  .edition-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    inline-size: min(100%, 19rem);
+  }
 }
 
 .edition-tabs a:is(:hover, :focus-visible) {
@@ -6658,7 +6689,7 @@ body.kpress-frame { transform: none; }
 .portable-contents ul { margin-block: 0.3em; }</style></head>
 <body class="kpress-frame" data-kpress-frame="">
   <main class="kpress-page-main kpress-viewport" data-kpress-viewport="">
-    
+
     <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
   <!-- KPress icon set. Lucide Icons v1.17.0 (ISC, https://lucide.dev): stroke icons on a
        24x24 grid. This sprite is the single source of truth for KPress chrome glyphs. The
@@ -6745,7 +6776,10 @@ Each operation raises a question about what structure the system can expose and 
 recipient must still know to read the message.
 Van der Vlugt’s first paper studies that separation in a finite algebraic model.
 Her second uses encrypted cell records in a protocol for proof-carrying transactions and
-storage.<sup class="kpress-footnote-ref"><a href="#fn-1" id="fnref-1" data-kpress-footnote-ref="1">1</a></sup></p>
+storage. The
+<a href="https://jlevy.github.io/thinking/explorations/homotopical-encryption-paper2-explainer.html#the-owner-the-packet-and-the-new-state">Paper 2 explainer</a>
+follows one of those transactions from the owner’s signed intent to a checked state
+update.<sup class="kpress-footnote-ref"><a href="#fn-1" id="fnref-1" data-kpress-footnote-ref="1">1</a></sup></p>
 <p>Paper 1 keeps a coarse description of the encryption model public and uses a private
 witness to select the geometry of decryption.
 The sender writes a message along directions from that geometry and adds an opening in
@@ -7861,8 +7895,8 @@ and
     </header>
     <iframe id="kpress-video-frame" title="Embedded video" allowfullscreen=""></iframe>
   </section>
-  
-  
+
+
 
 
 <template id="asset-licenses"><pre>LICENSE

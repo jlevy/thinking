@@ -28,7 +28,7 @@ jobs:
         with:
           persist-credentials: false
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-      - name: Stage the unlisted explainer
+      - name: Stage the unlisted explainers
         run: |
           python3 - <<'PY'
           from pathlib import Path
@@ -36,9 +36,11 @@ jobs:
 
           source = Path("explorations/homotopical-encryption/web")
           destination = Path("_site/explorations")
-          basename = "homotopical-encryption-paper1-explainer"
-          assert (source / f"{basename}.html").is_file()
-          assert (source / f"{basename}.pdf").is_file()
+          for name in ("homotopical-encryption-paper1-explainer",
+                       "homotopical-encryption-paper2-explainer"):
+              for extension in ("html", "pdf"):
+                  artifact = source / f"{name}.{extension}"
+                  assert artifact.is_file(), artifact
           assert not (source / "index.html").exists()
           assert not any(path.is_symlink() for path in source.rglob("*"))
 
