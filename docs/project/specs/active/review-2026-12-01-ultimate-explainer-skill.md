@@ -4,6 +4,8 @@
 
 This review covers the plan, the copy intended to ship, and upstream ownership.
 It serves the skill implementer and editors assessing the two pilots.
+The [KPress implementation handoff](handoff-2026-12-01-kpress-v0-4-0.md) gives the
+receiving agent the release baseline, PR sequence, and verification gates.
 The comparison uses Practical Prose revision `9ce79e5`. End-to-end pilot runs of the
 skill remain pending.
 
