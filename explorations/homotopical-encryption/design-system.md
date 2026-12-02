@@ -61,15 +61,19 @@ equivalent while leaving the print body at 12 pt.
 
 ## Math Structural Devices
 
-Use one restrained, square-edged blockquote treatment with a visible label and a single
-left rule. The label carries the distinction in print and plain Markdown.
-Paper 1 uses three roles.
+Write each device in the Markdown source as a blockquote whose bold run-in label names
+its role, as in `> **Worked example. One ciphertext, two possible messages.** …`. The
+build renders these as KPress devices in one restrained, neutral treatment: a visible
+label with its role icon and a single left rule.
+The label carries the distinction in print and plain Markdown.
+Paper 1 uses four roles.
 
 | Role | What it helps readers do | How to use it |
 | --- | --- | --- |
 | Worked example | Follow the general mechanism on a complete small input. | Put the numbers and a checkable answer together. Put a figure or a longer interactive example beside the block. |
 | Notation | Match symbols to their objects at the first equation that uses them. | Put short local meanings near the equation. Link reusable concepts to the glossary. |
 | What this shows | See the scope of the immediate deduction. | State the assumptions for the conclusion. Place the block close to the inference it qualifies. |
+| Pitfall | Avoid a plausible inference the argument does not support. | Name the misreading in the title. State what the result does cover and what it would take to cover more. |
 
 A separate definition block helps when the reader will reuse the distinction in the next
 argument. Use an inline definition for a short term and an entry link for a deeper
@@ -87,9 +91,9 @@ Squares for the paper’s typography and spacing.
 Use the Squares teal accent for links in the main prose in web and print.
 Captions and end notes keep the surrounding text color.
 Ordinary links gain an underline on web hover or keyboard focus.
-A subtle dotted underline marks a term with a working definition preview.
-On desktop the preview opens on hover or keyboard focus.
-On a phone it opens on tap.
+A subtle dotted underline marks a link to a glossary term.
+On desktop a selected term’s preview opens on hover or keyboard focus.
+On a phone a tap opens the full glossary entry.
 Every preview links to the full glossary entry.
 
 Cite claim evidence with a numbered note at the sentence it supports.
@@ -165,11 +169,16 @@ uv --project vendor/kpress --config-file vendor/kpress/uv.toml run --locked --ex
 
 Set `edition_output` to a fresh directory before running the command.
 Use the local Chrome channel or omit the flag when Playwright Chromium is installed.
+The build enables the KPress devices and definitions modules.
+[The glossary adapter](build_glossary.py) turns the Soft Schema record into KPress
+definition records. KPress renders the glossary entries, term links, and previews.
+The build rewrites the sources’ GitHub links to `glossary.md` as term links and their
+labeled blockquotes as devices, and leaves the tracked Markdown unchanged.
 Pass `--definition-previews` to enable the selected glossary previews in both articles.
 Pass `--write-glossary` after editing `glossary.yaml` to refresh the tracked Markdown.
-Run the builder with `--check-glossary` to validate the Soft Schema record, check
-defining emphasis, and confirm the generated Markdown is current without rendering.
-The command uses `softschema` and `flowmark` on the command path.
+Run the builder with `--check-glossary` to validate the Soft Schema record, run the
+KPress definition checks, and confirm the generated Markdown is current without
+rendering. The command uses `softschema` and `flowmark` on the command path.
 
 ## GitHub Pages
 

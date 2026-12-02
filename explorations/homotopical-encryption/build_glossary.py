@@ -1,14 +1,40 @@
-"""Render the reader glossary from the series Soft Schema record."""
+"""Adapt the series Soft Schema glossary record to the KPress definitions module.
+
+``glossary.yaml`` stays the authored record, and its Soft Schema contract stays
+host-owned. ``definition_set`` turns the record into a ``kpress.definitions``
+``DefinitionSet`` that KPress checks and renders. The glossary page renders its
+entries from ``::: glossary``. The tracked ``glossary.md`` twin expands the same
+entries with ``DefinitionsModule.entry_markdown`` for reading on GitHub.
+"""
 
 from collections import defaultdict
+from collections.abc import Mapping
 from html import escape
 from pathlib import Path
 import re
 from subprocess import run
 from tempfile import TemporaryDirectory
 
-from markdown_it import MarkdownIt
+from kpress.definitions import (
+    SCHEMA_VERSION,
+    Alternate,
+    DefinitionEntry,
+    DefinitionGroup,
+    DefinitionSet,
+    DefinitionsModule,
+    SourceRef,
+)
 from ruamel.yaml import YAML
+
+PAPER_USAGE = "*Paper usage.*"
+TEACHING_LABEL = "See this in the explainer"
+# The class lines KPress writes into generated entry Markdown, which GitHub shows as text.
+ENTRY_ATTRIBUTES = re.compile(r"^\{\.kpress-term-[a-z]+\}\n", re.MULTILINE)
+GENERATED_LINES = ("{.kpress-term-related}", "{.kpress-term-sources}", "{.kpress-term-teaching}")
+TERM_LINK = re.compile(r"\]\(term:([a-z0-9-]+)\)")
+ANGLE_DESTINATION = re.compile(r"\]\(<([^<>\s()]+)>\)")
+# KPress escapes all punctuation in record labels. These escapes only add noise there.
+LABEL_ESCAPE = re.compile(r"\\([,.():;/']|-(?! ))")
 
 
 def read_glossary(source: Path) -> dict:
@@ -16,44 +42,78 @@ def read_glossary(source: Path) -> dict:
     return YAML(typ="safe").load(source.read_text(encoding="utf-8"))["glossary"]
 
 
-def check_definition_style(terms: dict) -> None:
-    """Check defining emphasis independently of the glossary layout."""
-    markdown = MarkdownIt()
-    for key, entry in terms.items():
-        expected = list(entry.get("defined_terms", [entry["term"]]))
-        alternates = [*entry.get("aliases", ())]
-        if abbreviation := entry.get("abbreviation"):
-            alternates.insert(0, abbreviation)
-        if alternates:
-            label = " or ".join(alternates)
-            if len(alternates) == 1 and not abbreviation:
-                label = "or " + label
-            expected[0] += f" ({label})"
-        definition = entry["definition"]
-        tokens = markdown.parseInline(definition)[0].children or []
-        strong_terms = []
-        for index, token in enumerate(tokens):
-            if token.type == "strong_open":
-                value, end = tokens[index + 1 : index + 3]
-                if token.markup != "**" or value.type != "text" or end.type != "strong_close":
-                    raise ValueError(f"{key}: use plain text inside each bold term")
-                strong_terms.append(value.content)
-        if [term.casefold() for term in strong_terms] != [
-            term.casefold() for term in expected
-        ] or definition.count("**") != 2 * len(expected):
-            wanted = ", ".join(f"**{term}**" for term in expected)
-            raise ValueError(
-                f"{key}: bold only the defined terms and their declared alternates: {wanted}"
+def term_lines(source: Path) -> dict[str, int]:
+    """Return the one-based line of each term record, for checker diagnostics."""
+    terms = YAML().load(source.read_text(encoding="utf-8"))["glossary"]["terms"]
+    return {key: terms.lc.key(key)[0] + 1 for key in terms}
+
+
+def definition_set(
+    glossary: Mapping,
+    teaching: Mapping[str, tuple[str, str]],
+    lines: Mapping[str, int] | None = None,
+) -> DefinitionSet:
+    """Turn the Soft Schema record into a KPress definition set.
+
+    ``teaching`` maps each ``see_in_*`` field to the explainer page holding the section
+    it names and the label of that backlink. A KPress entry has one teaching link, so a
+    second backlink joins the detail.
+    """
+    sources = glossary["sources"]
+    entries = []
+    for key, record in glossary["terms"].items():
+        alternates = [
+            Alternate("abbreviation", text) for text in filter(None, [record.get("abbreviation")])
+        ]
+        alternates.extend(Alternate("alias", alias) for alias in record.get("aliases", ()))
+        defined = record.get("defined_terms", ())
+        detail = record.get("detail")
+        if record["scope"] == "paper-specific":
+            detail = f"{PAPER_USAGE} {detail}" if detail else PAPER_USAGE
+        backlinks = [
+            (f"{page}#{record[field]}", label)
+            for field, (page, label) in teaching.items()
+            if field in record
+        ]
+        for href, label in backlinks[1:]:
+            detail = "\n\n".join(filter(None, (detail, f"[{label}]({href})")))
+        if unknown := record["citations"].keys() - sources.keys():
+            raise ValueError(f"{key}: unknown sources {', '.join(sorted(unknown))}")
+        entries.append(
+            DefinitionEntry(
+                id=key,
+                term=record["term"],
+                short_definition=record["definition"],
+                alternates=tuple(alternates),
+                co_definitions=tuple(defined[1:]),
+                defined_form=defined[0] if defined else None,
+                sources=tuple(
+                    SourceRef(sources[source]["label"], sources[source]["url"], locator)
+                    for source, locator in record["citations"].items()
+                ),
+                detail=detail,
+                related=tuple(record["related"]),
+                teaching_href=backlinks[0][0] if backlinks else None,
+                group=record["group"],
+                location=f"glossary.yaml:{lines[key]}" if lines and key in lines else key,
             )
-        for field in ("definition", "detail"):
-            content = entry.get(field, "")
-            raw_bold = re.search(r"<(?:b|strong)\b", content, re.IGNORECASE)
-            detail_bold = field == "detail" and any(
-                token.type == "strong_open"
-                for token in markdown.parseInline(content)[0].children or []
-            )
-            if raw_bold or detail_bold:
-                raise ValueError(f"{key}: reserve bold for terms in the definition sentence")
+        )
+    groups = tuple(DefinitionGroup(group, title) for group, title in glossary["groups"].items())
+    return DefinitionSet(version=SCHEMA_VERSION, entries=tuple(entries), groups=groups)
+
+
+def name_teaching_links(text: str, teaching: Mapping[str, tuple[str, str]]) -> str:
+    """Name the paper each backlink leads to. KPress gives every entry one label."""
+    generic = re.escape(TEACHING_LABEL)
+    for page, label in teaching.values():
+        stem = re.escape(page.removesuffix(".md"))
+        text = re.sub(rf"\[{generic}\](?=\(<?{stem}\.md#)", f"[{label}]", text)
+        text = re.sub(
+            rf'(<a href="{stem}\.(?:md|html)#[^"]*"[^>]*>){generic}(?=</a>)',
+            lambda match, label=label: match[1] + label,
+            text,
+        )
+    return text
 
 
 def format_glossary_markdown(source: str) -> str:
@@ -69,9 +129,29 @@ def format_glossary_markdown(source: str) -> str:
         return path.read_text(encoding="utf-8")
 
 
-def glossary_markdown(glossary: dict, explainer: str, paper2: str) -> str:
-    terms, groups, sources = (glossary[field] for field in ("terms", "groups", "sources"))
-    check_definition_style(terms)
+def twin_entries(module: DefinitionsModule, teaching: Mapping[str, tuple[str, str]]) -> str:
+    """Expand ``::: glossary`` into Markdown that GitHub renders with the same anchors."""
+    by_group = defaultdict(list)
+    for entry in module.definitions.entries:
+        by_group[entry.group].append(entry)
+    blocks = []
+    for group in module.definitions.groups:
+        blocks.append(f"## {group.title}")
+        for entry in by_group[group.id]:
+            _, *parts = module.entry_markdown(entry).strip().split("\n\n")
+            anchor = escape(module.anchor(entry.id), quote=True)
+            blocks.append(f'<h3 id="{anchor}">{escape(entry.term)}</h3>')
+            for part in parts:
+                if part.startswith(GENERATED_LINES):
+                    part = TERM_LINK.sub(lambda match: f"](#{module.anchor(match[1])})", part)
+                    part = LABEL_ESCAPE.sub(r"\1", ANGLE_DESTINATION.sub(r"](\1)", part))
+                blocks.append(ENTRY_ATTRIBUTES.sub("", part))
+    return name_teaching_links("\n\n".join(blocks), teaching)
+
+
+def glossary_markdown(glossary: Mapping, entries: str) -> str:
+    """Wrap the entries in the page's own introduction, index, and record notes."""
+    terms = glossary["terms"]
     revision = glossary["paper_revision"]
     paper = (
         "https://github.com/what-social-construct/homotopical-encrypt"
@@ -103,43 +183,10 @@ def glossary_markdown(glossary: dict, explainer: str, paper2: str) -> str:
     blocks.append(
         "\n".join(f"- **{letter}** " + " · ".join(items) for letter, items in alphabetical.items())
     )
-    blocks.append("</details>")
-
-    by_group = defaultdict(list)
-    for key, entry in terms.items():
-        by_group[entry["group"]].append((key, entry))
-    unknown_groups = by_group.keys() - groups.keys()
-    if unknown_groups:
-        raise ValueError(f"Unknown glossary groups: {', '.join(sorted(unknown_groups))}")
-    for group, title in groups.items():
-        blocks.append(f"## {title}")
-        for key, entry in by_group[group]:
-            blocks.extend(
-                (
-                    f'<h3 id="{escape(key, quote=True)}">{escape(entry["term"])}</h3>',
-                    entry["definition"],
-                )
-            )
-            if detail := entry.get("detail"):
-                blocks.append(detail)
-            related = ", ".join(
-                f"[{terms[target]['term']}](#{target})" for target in entry["related"]
-            )
-            blocks.append(f"See {related}.")
-            if section := entry.get("see_in_paper"):
-                blocks.append(f"[See this in Paper 1's explainer]({explainer}.md#{section}).")
-            if section := entry.get("see_in_paper2"):
-                blocks.append(f"[See this in Paper 2's explainer]({paper2}.md#{section}).")
-            citations = ",\n".join(
-                f"[{sources[source]['label']}, {locator}]({sources[source]['url']})"
-                for source, locator in entry["citations"].items()
-            )
-            if entry["scope"] == "paper-specific":
-                citations = f"*Paper usage.*\n{citations}"
-            blocks.append(f"{citations}.")
-
     blocks.extend(
         (
+            "</details>",
+            entries,
             "## Structured Glossary",
             (
                 f"Last source check {glossary['checked_on']}. The [records](glossary.yaml) "

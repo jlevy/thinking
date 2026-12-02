@@ -61,11 +61,12 @@ Record the reason in the editorial review when a definition depends on its place
   In a joint entry, bold each defined term where its own meaning is introduced.
 - Example. A **cochain** assigns one value to each cell of a fixed dimension.
   This sentence works on its own and the reader can recognize the term immediately.
-- The Paper 1 builder checks the exact bold spans against authored terms and declared
-  alternates, rejects extra bold in a definition or its detail, and verifies stable
-  target IDs during the web build.
-  Run `--check-glossary` to check Soft Schema, defining emphasis, and the generated
-  Markdown without rendering.
+- The KPress definitions checker compares the exact bold spans with authored terms and
+  declared alternates and rejects extra bold in a definition or its detail.
+  The Paper 1 builder runs it on the adapted record and verifies stable target IDs
+  during the web build.
+  Run `--check-glossary` to check Soft Schema, the KPress definition rules, and the
+  generated Markdown without rendering.
 - The reviewer reads each definition with the heading hidden.
   Check that the opening identifies the thing and its scope, makes no circular appeal to
   the term, and makes sense without clicking an example or source.
@@ -99,17 +100,18 @@ link.
 
 ## Preview Behavior
 
-The opt-in Paper 1 web pilot uses a native nonmodal popover on the first marked link for
+The opt-in Paper 1 previews use the KPress definitions module on every marked link for
 cochain, cohomology, Hodge projection, Harmonic Cochain Problem, and public classifier.
 The hosted glossary remains available from every other marked term.
-This is a local test of the interaction and page-asset contract for a supported KPress
-behavior. Keep the link’s real glossary destination.
-On desktop, hover and keyboard focus reveal the short definition.
+The link keeps its real glossary destination.
+On desktop, hover and keyboard focus reveal the short definition, and Tab moves into the
+panel’s link to the full entry.
 Clicking the term or pressing Enter opens its glossary entry.
-On touch, the first tap opens a full-width bottom panel with the same gutters as
-footnote previews. Include a clearly labeled link to the full entry.
-Escape, the close control, and an outside tap dismiss the preview without scrolling the
-article. Returning from the glossary should restore the reader’s previous position.
+On touch, KPress keeps native navigation, so a tap opens the full entry.
+A first tap that opens a full-width bottom panel, as footnote previews do, remains a
+proposed KPress option.
+Escape and an outside click dismiss the preview without scrolling the article.
+Returning from the glossary should restore the reader’s previous position.
 
 Give term links a subtle dotted underline and keep the normal focus outline.
 The preview must remain legible at mobile widths and with large text.
@@ -124,12 +126,12 @@ Test a short term, a term with mathematical notation, an acronym, a link close t
 footnote, and a repeat mention in a later section.
 Cover touch, mouse, keyboard, and navigation with scripts disabled.
 
-Paper 1 supplies the glossary pilot.
-Ojoshe supplies a second host example for styled definitions, callouts, and icons.
+Paper 1 supplied the glossary pilot, and Ojoshe supplied a second host for styled
+definitions, callouts, and icons.
+The shared presentation and preview behavior now lives in the alpha KPress devices and
+definitions modules.
 Reuse a tested KPress pin and native fragment navigation.
-Take shared presentation and preview behavior upstream in separate changes once both
-hosts exercise the contract.
-The homotopical encryption vocabulary stays with Paper 1.
+The homotopical encryption vocabulary and its Soft Schema record stay with Paper 1.
 
 ## Fit With the Ultimate Explainer Plan
 

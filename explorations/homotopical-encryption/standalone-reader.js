@@ -37,12 +37,12 @@ async (licenses) => {
     return css.replace(pattern, () => 'url("' + urls[position++] + '")');
   }
 
-  document.getElementById("edition-definition-preview")?.remove();
-  document.querySelector('link[href="./definition-previews.css"]')?.remove();
-  for (const term of document.querySelectorAll("[data-edition-definition]")) {
-    for (const attribute of ["data-edition-definition", "data-edition-term", "aria-controls", "aria-expanded"]) {
-      term.removeAttribute(attribute);
-    }
+  // Term links stay links to the hosted glossary. The previews need scripts.
+  for (const preview of document.querySelectorAll(
+    ".kpress-term-preview-anchor, template[data-kpress-term-previews]",
+  )) preview.remove();
+  for (const term of document.querySelectorAll(".kpress-term-link[aria-describedby]")) {
+    term.removeAttribute("aria-describedby");
   }
 
   document.querySelector("#one-bit-example .recovery-demo")?.remove();
