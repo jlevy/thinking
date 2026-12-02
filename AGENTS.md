@@ -56,7 +56,8 @@ Three rules worth knowing before changing any of this:
   bypasses the exclusion list.
   Do not “optimise” the hook to `{staged_files}`.
 - **The flowmark version is pinned** in the `Makefile` (currently the latest Rust build,
-  `flowmark-rs==0.3.2` — the Rust port is the fast one).
+  `flowmark-rs==0.4.0` — the Rust port is the fast one).
+  0.4.0 keeps inline and display math intact, which the tracked Markdown relies on.
   Pinned rather than floating so it is not an unpinned zero-install runner, which
   `tbd guidelines supply-chain-hardening` rule 6 warns against.
   Bumping the pin is a deliberate, reviewable change.
