@@ -31,6 +31,11 @@ An expert can go directly to the precise statements, assumptions, derivations, a
 evidence. Existing single-purpose skills still serve a quick summary, an isolated copy
 edit, or a format conversion.
 
+The explainer earns both readers’ trust by teaching each indispensable prerequisite or
+giving a usable route to learn it, while preserving the precision an expert expects.
+Make it easy to choose a path on arrival and to return directly to a statement,
+definition, example, or check.
+
 The [recipe catalog](#recipe-catalog) describes what users can select.
 The [implementation plan](#implementation-plan) defines the build and pilot sequence.
 The [skill copy](#implementation-ready-skill-copy) gives the text to package.
@@ -604,6 +609,11 @@ Use an independent subject-matter expert when available and authorized.
 Identify a model’s expert-perspective read as such and retain gaps that still warrant
 specialist review.
 
+Compare the explanatory and correctness findings on the same central claims.
+This applies the ‘100% intelligent and 100% ignorant’ standard.
+The newcomer can acquire the prerequisites needed to understand the reasoning, and the
+expert can confirm that the accessible treatment preserves its force and limits.
+Check both first arrival and a later lookup.
 The editor fixes the prerequisite, explanation, definition, or presentation where the
 reader needs it. A citation can carry extended background if the nearby text gives the
 answer needed to proceed and explains what the cited passage adds.
@@ -727,6 +737,25 @@ reproducibility. Favor a current compatible first-party revision when adopting a
 | Softschema | General validation, migration, diagnostics, or composition improvements. Explainer-specific contracts stay with the skill. |
 | Practical Prose | General editorial guidance, assessment improvements, and examples that transfer across documents. |
 | Squares | Its own paper/site design source, fixtures, and adoption of shared features that improve its real pages. |
+
+#### What Practical Prose Already Covers
+
+Use [Common Doc §§1, 2, and 4][pp-common] for rapid orientation, progressive disclosure,
+and the intelligent reader with no subject background.
+[P1][pp-suitability] covers a useful opening and links to depth.
+[P4][pp-depth], [R2][pp-soundness], and [R3][pp-precision] cover depth proportionate to
+the claim, visible assumptions, and technical precision.
+[F1][pp-organization] already covers the hierarchy, stable targets, and descriptive
+cross-references needed for first visits and later lookup.
+[G1][pp-verifiability] covers the evidence and source locators.
+Use the existing rules and distinguish them from this skill’s way of exercising them.
+
+Keep the paired newcomer and expert review and its two navigation tasks here as an
+explainer workflow. Consider a worked example for Practical Prose’s guide or Purpose
+audit if pilots in two genres show a failure that its existing instructions miss.
+Bring the baseline, revised process, independently observed difference, and example.
+Apply Practical Prose to the proposed text and its rationale before opening any upstream
+PR. Existing coverage alone calls for a reference.
 
 #### Proposed Practical Prose Additions
 
@@ -967,7 +996,8 @@ while shared features are still under review.
 | Adversarial review | Seed three independent failures in one draft: an undefined term needed to follow the example, an incorrect computed result, and an unrelated section nested under speculation. Each pass records its finding at first use or evidence. Fix all three, run a comparable new case, and verify that a nearby correct claim holds. Include one optional background reference, with a locator and an explanation of its relevance at the point of use. A review-only run preserves the draft. |
 | Portable skill package | Install the exact tag or commit into clean Codex and Claude Code project locations without the source checkout. From each, discover the skill, follow all relative recipe links, and exercise a selected recipe without installing KPress. Missing edition tools leave the editorial recipe usable. |
 | Reader and author tasks | A newcomer can explain the worked example and distinguish the result from its assumptions. An expert can jump straight to the exact result, verify an essential step, and find its evidence and scope. The author can act on a located substantive finding. |
-| Expert read | Seed a correct worked example and an overbroad general claim that omits a necessary condition. The expert-perspective reviewer retains the example and flags the condition with a source locator or counterexample. Reporting preserves whether a model or an independent specialist did the review. |
+| First visit and return navigation | From the opening, a first-time reader finds the teaching path and an expert finds the exact statement directly. From contents or a saved deep link, a returning reader recovers the intended definition, result, example, or check in context. Verify stable targets, descriptive labels, and the outline in the selected editions. |
+| Paired newcomer and expert reads | Seed a correct worked example and an overbroad general claim that omits a necessary condition. The newcomer can reach the prerequisite and explain the corrected example. The expert retains the example and flags the condition with a source locator or counterexample. Both trace the same claim to the same scoped statement and evidence. Reporting preserves whether a model or an independent specialist did the review. |
 | Recipe selection | A paper-only run needs no repository or clarification records. Given adequate inputs, a glossary-only request produces the cited glossary and its records. A render-only request reuses the supplied prose. A full local run completes without creating an external release. |
 | Revision | New guidance at the same source revision updates only affected outputs and checks. In a new source revision, a moved citation, changed assumption, renamed term, and removed claim trigger the appropriate dependent rechecks. Publishable views have no stale support, and a failed rebuild leaves the prior bundle usable. |
 | Structure and reasoning | A reviewer reading the outline alone distinguishes factual context, construction, checks, and speculative implications. A seeded flat outline and an observation-to-implication leap each produce a located finding. Central claims have ordered rungs and specific support or stated assumptions. |
@@ -1030,6 +1060,8 @@ Identify the intended reader, the source revision, and the requested outputs.
 Give newcomers the prerequisites in time and give experts direct routes to the formal
 claims, assumptions, derivations, and evidence.
 Use the reader’s stated background when choosing what the main path develops.
+Provide a route to learn each prerequisite the central argument assumes, and keep its
+exact technical content easy to find on first visit or return.
 
 ## Select Recipes
 
@@ -1300,7 +1332,16 @@ main path still explains their role and keeps enough reasoning to evaluate the r
 Draw accurate analogies, state where they stop, and preserve the original’s technical
 conditions and terminology where they matter.
 Use direct links for named resources and claim-level citations for supporting evidence.
-Deliver the Markdown draft and list the claims that still need review.
+Carry every material hypothesis, caveat, and exact result through the detailed route.
+Where a prerequisite remains outside the main text, link a teaching passage or a source
+the reader can follow from the brief’s stated background.
+Say what to learn there and where it is used.
+Keep the main argument checkable from the edition.
+
+Offer a short route at the opening to foundations and a direct route to the exact result
+or method. Give sections specific headings and stable links so a returning reader can
+find definitions, examples, proofs, and evidence from the relevant heading or companion
+view. Deliver the Markdown draft and list the claims that still need review.
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
@@ -1664,6 +1705,10 @@ Withhold earlier verdicts until first findings are recorded.
    pass. Check headings, terminology, captions, meaningful link labels, citation
    placement, navigation, typography and figure legibility against the intended editions
    and the host design system.
+   Check navigation from first arrival and on return.
+   From the opening, locate both the foundations and the precise result.
+   Then return by contents, bookmark, or saved link and recover a sought passage in
+   context. Check that headings and link labels distinguish destinations.
    Flag a wrong placement or misleading visual independently of the underlying claim’s
    correctness. Verify rendered findings in the selected web, Markdown, and PDF outputs
    when built.
@@ -1696,13 +1741,17 @@ Withhold earlier verdicts until first findings are recorded.
    For an application task, use a comparable unfamiliar case without hints.
    After a substantive technical correction, rerun the expert challenge or proof check
    and confirm the expert’s route still reaches the updated support.
+   Compare what the newcomer learned with the expert’s verified version of the same
+   claim. A repair fails if it hides a necessary assumption or technical distinction, or
+   requires knowledge the reader has no route to acquire.
+   Give each finding an observable retest for its reading path.
    Check an unchanged passage where a repair could cause collateral edits.
 4. Repeat only where a material finding remains, a change introduced a new one, or a
    dependency changed. Close a material finding only when the recheck demonstrates the
    fix, or record the remaining limitation or question and its effect.
-   A full release with an unresolved central defect stays in review.
-   When the requested scope or available evidence prevents further work, deliver the
-   located open findings and the checks still needed.
+   A full release stays in review if either reading path has an unresolved central
+   defect. When the requested scope or available evidence prevents further work, deliver
+   the located open findings and the checks still needed.
 
 Deliver the revised draft when authorized and a review record with evidence,
 dispositions and retest results.
@@ -2001,6 +2050,11 @@ See github.com/jlevy/practical-prose and review guidelines before editing.
 [kpress-publish-runbook]: https://github.com/jlevy/kpress/blob/main/docs/kpress-static-publish.runbook.md
 [kpress-host-integration]: https://github.com/jlevy/kpress/blob/main/docs/kpress-operations-and-host-integration.md
 [kpress-structural-plan]: https://github.com/jlevy/kpress/pull/93
+[pp-suitability]: https://github.com/jlevy/practical-prose/blob/main/docs/practical-prose-guidelines.md#p1-suitability
+[pp-depth]: https://github.com/jlevy/practical-prose/blob/main/docs/practical-prose-guidelines.md#p4-depth
+[pp-soundness]: https://github.com/jlevy/practical-prose/blob/main/docs/practical-prose-guidelines.md#r2-soundness
+[pp-precision]: https://github.com/jlevy/practical-prose/blob/main/docs/practical-prose-guidelines.md#r3-precision
+[pp-verifiability]: https://github.com/jlevy/practical-prose/blob/main/docs/practical-prose-guidelines.md#g1-verifiability
 [pp-organization]: https://github.com/jlevy/practical-prose/blob/main/docs/practical-prose-guidelines.md#f1-organization
 [pp-discipline]: https://github.com/jlevy/practical-prose/blob/main/docs/practical-prose-guidelines.md#r1-discipline
 [paper1]: https://jlevy.github.io/thinking/explorations/homotopical-encryption-paper1-explainer.html

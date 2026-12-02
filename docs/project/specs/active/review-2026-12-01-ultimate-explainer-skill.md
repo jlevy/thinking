@@ -74,6 +74,16 @@ readers can use the selected editions.
 This separates P1 and P4 from R2, G1 and G2, and keeps presentation findings
 attributable to the relevant E and F rules.
 
+The two readers must arrive at the same claim with its assumptions intact.
+Repair a prerequisite in the newcomer’s path and verify it against the exact statement
+in the expert’s path.
+Test both routes from the opening and a lookup from the outline or a saved link.
+Common Doc already covers reader respect and orientation.
+Practical Prose P1, P4, F1, R2, and R3 cover the underlying standards.
+The skill owns the paired review method.
+A further upstream example needs evidence that the current guidance misses a recurring
+problem across genres.
+
 The plan uses this editorial control case for the next implementation test.
 
 | Seeded passage or property | Expected finding and retest |
