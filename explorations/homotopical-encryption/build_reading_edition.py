@@ -279,10 +279,11 @@ def build_web(output: Path, *, previews: bool = False, write_glossary: bool = Fa
 
     example_url = f"{EXPLAINER}.html#one-bit-example"
     (output / "recovery-demo.html").write_text(
-        '<!doctype html><html lang="en"><meta charset="utf-8">'
+        '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         f'<meta http-equiv="refresh" content="0; url={example_url}">'
-        '<title>One-bit recovery example</title>'
-        f'<p><a href="{example_url}">Open the one-bit recovery example in the explainer</a>.</p></html>\n',
+        '<title>One-bit recovery example</title></head><body>'
+        f'<p><a href="{example_url}">Open the one-bit recovery example in the explainer</a>.</p>'
+        '</body></html>\n',
         encoding="utf-8",
     )
 
