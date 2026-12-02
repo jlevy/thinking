@@ -16,8 +16,7 @@ Explainer v0.1.4
 First published November 30, 2026
 
 Paper 1 by **Chloe van der Vlugt** · Source revision **eac922d4**\
-[Original paper (PDF)][paper] · [Author’s GitHub repository][author-repo] ·
-[Glossary](glossary.md)
+[Original paper (PDF)][paper] · [Author’s GitHub repository][author-repo]
 
 </div>
 

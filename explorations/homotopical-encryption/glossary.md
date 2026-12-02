@@ -6,7 +6,6 @@ Look up a term as the paper uses it.
 Each entry gives a short definition, source locators, and related concepts.
 Entries marked *Paper usage* describe this construction or its conventions.
 
-[Explainer](homotopical-encryption-paper1-explainer.md) ·
 [Paper 1, revision `eac922d4`](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf)
 
 ## Start With the Decoding Problem

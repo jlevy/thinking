@@ -29,7 +29,9 @@ The same build renders web and print.
   a distinct line style.
 - Put the reading views in a centered, joined tab strip with the active tab tinted,
   following the [Squares section tabs][squares-tabs]. Each tab links to a separate page
-  and marks the active page with `aria-current`.
+  and marks the active page with `aria-current`. Use those tabs for navigation between
+  reading views. Keep links near the title for sources and destinations the tab strip
+  does not already show.
 - Keep PDF and Markdown as format chips above the tabs.
   The PDF chip opens the explainer PDF, and Markdown opens the current text edition when
   one exists.
