@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the local web bundle and print its article with KPress and Chromium.
+"""Build the local web bundle and print both articles with KPress and Chromium.
 
 Use the pinned KPress submodule and its locked environment. See design-system.md
 for the build command. Add ``--standalone`` for an offline HTML attachment.
@@ -37,6 +37,13 @@ SOURCE = Path(__file__).resolve().parent
 KPRESS = SOURCE.parents[1] / "vendor" / "kpress"
 STYLE = SOURCE / "reading-edition.css"
 EXPLAINER = "homotopical-encryption-paper1-explainer"
+PAPER2 = "homotopical-encryption-paper2-explainer"
+SERIES = "homotopical-encryption-series"
+PAPERS = (EXPLAINER, PAPER2)
+READING_VIEWS = {
+    EXPLAINER: ("critical-review", "lean-crosswalk"),
+    PAPER2: ("paper2-critical-review", "paper2-lean-crosswalk"),
+}
 ORIGIN = "http://reading-edition.test"
 PUBLISHED_EDITION = "https://jlevy.github.io/thinking/explorations/"
 PREVIEW_TERMS = frozenset(
@@ -54,7 +61,12 @@ CAPTION = re.compile(
     r"(Figure \d+\.)(?=\s)((?:(?!</em>).)+)</em>((?:(?!</p>).)*)</p>",
     re.S,
 )
-MARKDOWN_LINK = re.compile(rf'href="({EXPLAINER}|glossary|critical-review)\.md(?="|#)')
+READING_SOURCES = (
+    *PAPERS, SERIES, "glossary", *READING_VIEWS[EXPLAINER], *READING_VIEWS[PAPER2]
+)
+MARKDOWN_LINK = re.compile(
+    rf'href="({"|".join(map(re.escape, READING_SOURCES))})\.md(?="|#)'
+)
 COMPANIONS = {
     "lean-crosswalk": "Lean Crosswalk",
 }
@@ -90,10 +102,14 @@ document.addEventListener('DOMContentLoaded', () => {
   }).observe(viewport);
 });
 </script>"""
-PORTABLE_EDITION_LINKS = r"""(publishedEdition) => {
+PRINT_READERS = {
+    "publishedEdition": PUBLISHED_EDITION,
+    "readingPaths": [f"/{stem}.html" for stem in READING_SOURCES],
+}
+PORTABLE_EDITION_LINKS = r"""({publishedEdition, readingPaths}) => {
   for (const link of document.querySelectorAll('article a[href]')) {
     if (link.origin !== location.origin || link.pathname === location.pathname) continue;
-    if (['/glossary.html', '/critical-review.html', '/lean-crosswalk.html'].includes(link.pathname)) {
+    if (readingPaths.includes(link.pathname)) {
       link.href = new URL(link.pathname.slice(1) + link.search + link.hash, publishedEdition).href;
       continue;
     }
@@ -153,22 +169,37 @@ def add_definition_previews(tree: DocumentTree, definitions: dict) -> DocumentTr
     return replace(tree, html=GLOSSARY_LINK.sub(add_definition, tree.html))
 
 
-def reading_navigation(current: str, markdown_source: str) -> str:
+def reading_navigation(stem: str, markdown_source: str) -> str:
+    paper = PAPER2 if stem in (PAPER2, *READING_VIEWS[PAPER2]) else EXPLAINER
+    pdf = f'<a href="{paper}.pdf" aria-label="Explainer PDF">PDF</a>' if stem != SERIES else ""
+    toolbar = (
+        '<div class="edition-toolbar"><nav class="edition-formats" aria-label="Publication formats">'
+        f'{pdf}<a href="{escape(markdown_source)}">Markdown</a></nav></div>'
+    )
+    if stem == SERIES:
+        return toolbar
+
+    series_links = [f'<a href="{SERIES}.html">Series</a>']
+    for index, destination in enumerate(PAPERS, 1):
+        if destination == paper and stem != "glossary":
+            series_links.append(f'<span aria-current="location">Paper {index}</span>')
+        else:
+            series_links.append(f'<a href="{destination}.html">Paper {index}</a>')
+    review, crosswalk = READING_VIEWS[paper]
     sections = (
-        (f"{EXPLAINER}.html", "Explainer"),
-        ("critical-review.html", "Review"),
-        ("lean-crosswalk.html", "Lean crosswalk"),
-        ("glossary.html", "Glossary"),
+        (paper, "Explainer"),
+        (review, "Review"),
+        (crosswalk, "Lean crosswalk"),
+        ("glossary", "Glossary"),
     )
     tabs = []
-    for url, label in sections:
-        flags = ' aria-current="page"' if url == current else ""
-        tabs.append(f'<a href="{escape(url)}"{flags}>{escape(label)}</a>')
+    for destination, label in sections:
+        flags = ' aria-current="page"' if destination == stem else ""
+        tabs.append(f'<a href="{destination}.html"{flags}>{label}</a>')
     return (
-        '<div class="edition-toolbar"><nav class="edition-formats" aria-label="Publication formats">'
-        f'<a href="{EXPLAINER}.pdf" aria-label="Explainer PDF">PDF</a>'
-        f'<a href="{escape(markdown_source)}">Markdown</a></nav></div>'
-        '<nav class="edition-tabs" aria-label="Reading views">' + "".join(tabs) + "</nav>"
+        toolbar
+        + '<nav class="edition-series" aria-label="Research series">' + "".join(series_links) + "</nav>"
+        + '<nav class="edition-tabs" aria-label="Reading views">' + "".join(tabs) + "</nav>"
     )
 
 
@@ -185,16 +216,25 @@ def build_web(output: Path, *, previews: bool = False, write_glossary: bool = Fa
     output.mkdir(parents=True, exist_ok=True)
     head_html = f"<style>{STYLE.read_text(encoding='utf-8')}</style>{BROWSER_HOST}"
     glossary = read_glossary(SOURCE / "glossary.yaml")
-    glossary_source = glossary_markdown(glossary, EXPLAINER)
+    glossary_source = glossary_markdown(glossary, EXPLAINER, PAPER2)
     if write_glossary:
         glossary_path = SOURCE / "glossary.md"
         glossary_path.write_text(format_glossary_markdown(glossary_source), encoding="utf-8")
-    definitions = {key: glossary["terms"][key] for key in PREVIEW_TERMS} if previews else {}
-    if any("$" in term["definition"] for term in definitions.values()):
-        raise ValueError("Definition previews need plain text. Put notation in the full entry.")
+    preview_keys = {
+        EXPLAINER: PREVIEW_TERMS,
+        PAPER2: frozenset({
+            "two-slot-manifest", "scoped-delivery-token", "proof-subject", "release-simulation"
+        }),
+    }
+    if not previews:
+        preview_keys.clear()
     assets = None
     for stem, default_title in (
         (EXPLAINER, "How Homotopical Encryption Hides a Hodge Projection"),
+        (PAPER2, "How a Ledger Transfer Stays Bound to Its Ciphertext"),
+        (SERIES, "Homotopical Encryption"),
+        ("paper2-critical-review", "Critical Review of Homotopical Encryption Paper 2"),
+        ("paper2-lean-crosswalk", "Paper 2 Lean Crosswalk"),
         ("glossary", "Glossary for Homotopical Encryption"),
         ("critical-review", "Critical Review of Homotopical Encryption Paper 1"),
         *COMPANIONS.items(),
@@ -214,10 +254,16 @@ def build_web(output: Path, *, previews: bool = False, write_glossary: bool = Fa
                 markdown, frontmatter = fmf_read(source)
             markdown_source = source.name
             transform_tree = figure_captions
-            if stem == EXPLAINER and definitions:
+            if keys := preview_keys.get(stem):
+                definitions = {key: glossary["terms"][key] for key in keys}
+                if any("$" in term["definition"] for term in definitions.values()):
+                    raise ValueError("Definition previews need plain text. Put notation in the full entry.")
                 transform_tree = partial(add_definition_previews, definitions=definitions)
         frontmatter = frontmatter or {}
         page_name = f"{stem}.html"
+        page_head = head_html
+        if stem == PAPER2:
+            page_head += '<style>:root { --kpress-print-footer: "Homotopical Encryption · Paper 2 Explainer"; }</style>'
         page = render_page(
             DocumentInput(
                 title=str(frontmatter.get("title") or default_title),
@@ -231,13 +277,13 @@ def build_web(output: Path, *, previews: bool = False, write_glossary: bool = Fa
                 asset_mode="hashed",
                 asset_url_prefix="./_kpress/",
                 mono_font="system",
-                include_toc="off" if is_companion else "on",
+                include_toc="off" if is_companion or stem == SERIES else "on",
                 toc_collapse_depth=1,
                 show_frontmatter=False,
                 content_card=False,
                 widgets={"settings": {"choosers": ["theme", "reading-font"]}},
-                header_html=reading_navigation(page_name, markdown_source),
-                head_extra_html=head_html,
+                header_html=reading_navigation(stem, markdown_source),
+                head_extra_html=page_head,
                 transform_tree=transform_tree,
             ),
         )
@@ -250,7 +296,7 @@ def build_web(output: Path, *, previews: bool = False, write_glossary: bool = Fa
                 '<style media="print">.kpress-prose > blockquote:has(+ figure) '
                 "{ break-after: avoid; }</style>"
             )
-        if stem == EXPLAINER and "data-edition-definition=" in html:
+        if "data-edition-definition=" in html:
             extra_head.extend((
                 '<link rel="stylesheet" href="./definition-previews.css">',
                 '<script type="module" src="./definition-previews.js"></script>',
@@ -260,14 +306,16 @@ def build_web(output: Path, *, previews: bool = False, write_glossary: bool = Fa
         (output / page_name).write_text(html, encoding="utf-8")
         assets = page.assets if assets is None else assets.merged(page.assets)
 
-    explainer_html = (output / f"{EXPLAINER}.html").read_text(encoding="utf-8")
     glossary_html = (output / "glossary.html").read_text(encoding="utf-8")
-    glossary_targets = set(re.findall(r'href="glossary\.html#([^"]+)"', explainer_html))
-    explainer_targets = set(re.findall(r'<h[2-4]\b[^>]*\bid="([^"]+)"', explainer_html))
-    for term in glossary["terms"].values():
-        if (section := term.get("see_in_paper")) and section not in explainer_targets:
-            raise ValueError(f"Missing explainer section for {term['term']}: {section}")
-    if "data-edition-definition=" in explainer_html:
+    glossary_targets = set()
+    for paper, field in zip(PAPERS, ("see_in_paper", "see_in_paper2"), strict=True):
+        article_html = (output / f"{paper}.html").read_text(encoding="utf-8")
+        glossary_targets.update(re.findall(r'href="glossary\.html#([^"]+)"', article_html))
+        explainer_targets = set(re.findall(r'<h[2-4]\b[^>]*\bid="([^"]+)"', article_html))
+        for term in glossary["terms"].values():
+            if (section := term.get(field)) and section not in explainer_targets:
+                raise ValueError(f"Missing explainer section for {term['term']}: {section}")
+    if previews:
         for name in ("definition-previews.css", "definition-previews.js"):
             shutil.copyfile(SOURCE / name, output / name)
     glossary_ids = re.findall(r'<h3\b[^>]*\bid="([^"]+)"', glossary_html)
@@ -324,13 +372,13 @@ def serve_asset(route: Route, root: Path) -> None:
         route.fulfill(path=path, content_type=media_type)
 
 
-def build_pdf(output: Path, channel: str | None) -> None:
+def build_pdf(output: Path, channel: str | None, stem: str = EXPLAINER) -> None:
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(channel=channel)
         try:
             page = browser.new_page()
             page.route("**/*", lambda route: serve_asset(route, output))
-            page.goto(f"{ORIGIN}/{EXPLAINER}.html", wait_until="networkidle")
+            page.goto(f"{ORIGIN}/{stem}.html", wait_until="networkidle")
             page.emulate_media(media="print")
             page.evaluate(
                 """async () => {
@@ -346,9 +394,9 @@ def build_pdf(output: Path, channel: str | None) -> None:
                   await Promise.all(figures.map(image => image.decode()));
                 }"""
             )
-            page.evaluate(PORTABLE_EDITION_LINKS, PUBLISHED_EDITION)
+            page.evaluate(PORTABLE_EDITION_LINKS, PRINT_READERS)
             page.pdf(
-                path=output / f"{EXPLAINER}.pdf",
+                path=output / f"{stem}.pdf",
                 format="Letter",
                 print_background=True,
                 prefer_css_page_size=True,
@@ -359,7 +407,7 @@ def build_pdf(output: Path, channel: str | None) -> None:
             browser.close()
 
 
-def build_standalone(output: Path, channel: str | None) -> None:
+def build_standalone(output: Path, channel: str | None, stem: str = EXPLAINER) -> None:
     """Capture KPress's rendered math and embed every resource used by the reading copy."""
     export = (SOURCE / "standalone-reader.js").read_text(encoding="utf-8")
     licenses = "\n\n".join(
@@ -371,16 +419,16 @@ def build_standalone(output: Path, channel: str | None) -> None:
         try:
             page = browser.new_page(color_scheme="light")
             page.route("**/*", lambda route: serve_asset(route, output))
-            page.goto(f"{ORIGIN}/{EXPLAINER}.html", wait_until="load")
+            page.goto(f"{ORIGIN}/{stem}.html", wait_until="load")
             page.wait_for_function(
                 """() => {
                   const math = [...document.querySelectorAll('.kpress-math-render')];
                   return math.length && math.every(node => node.querySelector('.katex'));
                 }"""
             )
-            page.evaluate(PORTABLE_EDITION_LINKS, PUBLISHED_EDITION)
+            page.evaluate(PORTABLE_EDITION_LINKS, PRINT_READERS)
             page.evaluate(export, licenses)
-            (output / f"{EXPLAINER}-standalone.html").write_text(page.content(), encoding="utf-8")
+            (output / f"{stem}-standalone.html").write_text(page.content(), encoding="utf-8")
         finally:
             browser.close()
 
@@ -398,7 +446,7 @@ def main() -> None:
     parser.add_argument(
         "--definition-previews",
         action="store_true",
-        help="enable the Paper 1 web pilot",
+        help="enable the contextual glossary previews",
     )
     parser.add_argument(
         "--write-glossary",
@@ -420,7 +468,7 @@ def main() -> None:
                 capture_output=True,
                 check=True,
             )
-            expected = format_glossary_markdown(glossary_markdown(read_glossary(source), EXPLAINER))
+            expected = format_glossary_markdown(glossary_markdown(read_glossary(source), EXPLAINER, PAPER2))
         except ValueError as error:
             parser.error(str(error))
         except CalledProcessError as error:
@@ -436,10 +484,11 @@ def main() -> None:
         parser.error("Run the build with the editable KPress submodule. See design-system.md.")
     output = args.output.resolve()
     build_web(output, previews=args.definition_previews, write_glossary=args.write_glossary)
-    if not args.web_only:
-        build_pdf(output, args.chrome_channel)
-    if args.standalone:
-        build_standalone(output, args.chrome_channel)
+    for stem in PAPERS:
+        if not args.web_only:
+            build_pdf(output, args.chrome_channel, stem)
+        if args.standalone:
+            build_standalone(output, args.chrome_channel, stem)
     print(output)
 
 

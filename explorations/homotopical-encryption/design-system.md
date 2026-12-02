@@ -8,6 +8,11 @@ The same build renders web and print.
 
 ## Reading and Navigation
 
+The series overview links to each paper’s explainer or original manuscript.
+Use a quiet series row to move between papers and a separate strip to change views
+within a paper. A paper’s PDF chip opens that edition.
+The shared glossary labels backlinks with the paper they lead to.
+
 - Set sustained prose in the KPress reading face at 18 px on screen and 12 pt in print.
   The web reading column is 35 em.
   Allow the crosswalk to use a wider grid while its introduction stays at reading width.
@@ -160,7 +165,7 @@ uv --project vendor/kpress --config-file vendor/kpress/uv.toml run --locked --ex
 
 Set `edition_output` to a fresh directory before running the command.
 Use the local Chrome channel or omit the flag when Playwright Chromium is installed.
-Pass `--definition-previews` for the five-term web pilot.
+Pass `--definition-previews` to enable the selected glossary previews in both articles.
 Pass `--write-glossary` after editing `glossary.yaml` to refresh the tracked Markdown.
 Run the builder with `--check-glossary` to validate the Soft Schema record, check
 defining emphasis, and confirm the generated Markdown is current without rendering.

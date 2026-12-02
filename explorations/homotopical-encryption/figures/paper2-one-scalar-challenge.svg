@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330" role="img" aria-labelledby="title desc">
+  <title id="title">One multiplier hides the quadratic shape of the fixed pair</title>
+  <desc id="desc">Work modulo five on sites one through four. Both columns are the values 1,4,4,1 of a quadratic. Challenges 0,1,2,3 give folds 1441,2332,3223,4114, each two changes from a line word. Challenge 4, which is minus one modulo five, gives zeros and passes a scalar test requiring fewer than two changes. The input pair stays the same.</desc>
+  <defs>
+    <style>
+      text {font-family:'Source Sans 3','Helvetica Neue',Arial,sans-serif;fill:#152e36}
+      .head {font-size:23px;font-weight:700}
+      .body {font-size:24px;text-anchor:middle}
+    </style>
+  </defs>
+  <rect x="1" y="1" width="678" height="328" fill="#faf9f5" stroke="#b9c7c6" stroke-width="2"/>
+  <text x="26" y="37" class="head">Both columns are (1, 4, 4, 1) modulo 5.</text>
+  <rect x="22" y="87" width="636" height="158" fill="#edf1f2"/>
+  <rect x="22" y="245" width="636" height="39" fill="#daeae4" stroke="#63877b"/>
+  <path d="M192 86V284 M454 86V284 M22 127H658 M22 166H658 M22 205H658" stroke="#b9c7c6" stroke-width="1.5" fill="none"/>
+  <g class="head" text-anchor="middle">
+    <text x="107" y="76">Challenge</text>
+    <text x="323" y="76">Fold</text>
+    <text x="556" y="76">Edits to a line</text>
+  </g>
+  <g class="body">
+    <text x="107" y="115">0</text><text x="323" y="115">1 4 4 1</text><text x="556" y="115">2</text>
+    <text x="107" y="154">1</text><text x="323" y="154">2 3 3 2</text><text x="556" y="154">2</text>
+    <text x="107" y="193">2</text><text x="323" y="193">3 2 2 3</text><text x="556" y="193">2</text>
+    <text x="107" y="232">3</text><text x="323" y="232">4 1 1 4</text><text x="556" y="232">2</text>
+    <text x="107" y="272" font-weight="700">4 = −1</text><text x="323" y="272" font-weight="700">0 0 0 0</text><text x="556" y="272" font-weight="700">0</text>
+  </g>
+  <text x="26" y="314" class="head">Only the last fold passes a fewer-than-two edit test.</text>
+</svg>
