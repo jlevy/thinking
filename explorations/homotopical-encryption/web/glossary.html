@@ -85,7 +85,7 @@ body {
 <link rel="stylesheet" href="./_kpress/css/print-fonts.f4a0751b8416f372.css">
 <link rel="stylesheet" href="./_kpress/katex/katex.min.css">
 <link rel="stylesheet" href="./_kpress/katex/katex-text-face.css">
-<link rel="stylesheet" href="./_kpress/modules/definitions/definitions.3bf8ad94d48d55dd.css">
+<link rel="stylesheet" href="./_kpress/modules/definitions/definitions.244d4696b2b253da.css">
 <script type="module" src="./_kpress/js/theme.eef4b6281e1a2cdd.js"></script>
 <script type="module" src="./_kpress/js/settings-widget.c90a7454d24aae69.js"></script>
 <script type="module" src="./_kpress/js/toc.e1f77d46623f0032.js"></script>
@@ -357,25 +357,6 @@ body {
   .kpress-tooltip a {
     text-decoration: none;
   }
-}
-
-/* Workarounds for the alpha KPress modules. Remove each once KPress makes the fix. */
-
-/* A term preview follows its link, so it would inherit the bold of a defining link. */
-.kpress .kpress-term-preview {
-  font-style: normal;
-  font-weight: var(--_kpress-font-weight-prose);
-}
-
-/* A glossary link targets the entry heading, so give the heading the scroll margin. */
-.kpress .kpress-term > h3 {
-  scroll-margin-block-start: 1.5rem;
-}
-
-/* Keep the icon of a wrapped device title on its first line. */
-.kpress .kpress-device[data-kpress-device-icon] > .kpress-device-label::before {
-  align-self: flex-start;
-  margin-block-start: calc((1lh - var(--kpress-device-icon-size)) / 2);
 }
 
 .kpress-prose h2 {

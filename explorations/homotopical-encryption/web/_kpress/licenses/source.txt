@@ -1,2 +1,2 @@
-KPress 0.3.14.dev17+d1bd274 browser assets
-Corresponding source: https://github.com/jlevy/kpress/tree/d1bd27497f28844f6f2857c2620e6078eacccb9f
+KPress 0.3.14.dev23+772689d browser assets
+Corresponding source: https://github.com/jlevy/kpress/tree/772689d272ba40d62fd9e33850b90295f6079430

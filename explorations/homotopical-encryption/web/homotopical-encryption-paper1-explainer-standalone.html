@@ -5759,8 +5759,32 @@ body {
   color: var(--kpress-doc-muted);
 }
 
+/* The label row: the kind's caps label, then any author title in sentence case. The
+   separator is real text (": ") so print, copy, and screen readers keep it; visually a
+   middle space is enough. */
+.kpress .kpress-device-label {
+  flex-wrap: wrap;
+}
+
+.kpress .kpress-device-label > :is(.kpress-device-kind, .kpress-device-separator) {
+  flex: none;
+}
+
+.kpress .kpress-device-separator {
+  margin-inline-start: -0.45em;
+}
+
+.kpress .kpress-device-title {
+  color: var(--kpress-doc-text);
+  flex: 1 1 12rem;
+  min-inline-size: 0;
+  font-variant-caps: normal;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
 /* An author title is inline Markdown; keep its emphasis but not a second weight. */
-.kpress .kpress-device-label :is(strong, b) {
+.kpress .kpress-device-title :is(strong, b) {
   font-weight: inherit;
 }
 
@@ -5805,8 +5829,9 @@ body {
   flex: none;
   inline-size: var(--kpress-device-icon-size);
   mask: var(--kpress-device-icon) no-repeat center / contain;
-  /* Sit on the first line's baseline band, whatever the label wraps to. */
-  align-self: center;
+  /* Sit on the first line, centered in its line box, however far a title wraps. */
+  align-self: flex-start;
+  margin-block-start: calc((1lh - var(--kpress-device-icon-size)) / 2);
 }
 
 @media (forced-colors: active) {
@@ -5943,6 +5968,10 @@ body {
   margin-block: 1.4rem;
   margin-inline-start: -0.85rem;
   padding-inline-start: calc(0.85rem - 2px);
+}
+
+/* The anchor is on the entry heading, so the landing offset belongs there too. */
+.kpress .kpress-term > :is(h2, h3, h4, h5, h6) {
   scroll-margin-block-start: 1.5rem;
 }
 
@@ -5987,6 +6016,14 @@ body {
 /* --- The preview panel ------------------------------------------------------------------ */
 
 .kpress .kpress-term-preview {
+  /* The panel sits inside the term's inline context (bold, italic, small caps, a
+     heading); start from the document's own text style instead. */
+  font-style: normal;
+  font-variant-caps: normal;
+  font-weight: normal;
+  letter-spacing: normal;
+  text-decoration: none;
+  text-transform: none;
   background: var(--kpress-doc-bg);
   border: 1px solid var(--kpress-doc-border);
   box-shadow: var(--kpress-card-shadow, 0 6px 24px rgb(0 0 0 / 0.16));
@@ -6303,25 +6340,6 @@ body {
   .kpress-tooltip a {
     text-decoration: none;
   }
-}
-
-/* Workarounds for the alpha KPress modules. Remove each once KPress makes the fix. */
-
-/* A term preview follows its link, so it would inherit the bold of a defining link. */
-.kpress .kpress-term-preview {
-  font-style: normal;
-  font-weight: var(--_kpress-font-weight-prose);
-}
-
-/* A glossary link targets the entry heading, so give the heading the scroll margin. */
-.kpress .kpress-term > h3 {
-  scroll-margin-block-start: 1.5rem;
-}
-
-/* Keep the icon of a wrapped device title on its first line. */
-.kpress .kpress-device[data-kpress-device-icon] > .kpress-device-label::before {
-  align-self: flex-start;
-  margin-block-start: calc((1lh - var(--kpress-device-icon-size)) / 2);
 }
 
 .kpress-prose h2 {
@@ -7180,7 +7198,7 @@ The <strong><a href="https://jlevy.github.io/thinking/explorations/glossary.html
 the result of projecting the ciphertext in the generating model, given only the
 ciphertext and that public description.<sup class="kpress-footnote-ref"><a href="#fn-2" id="fnref-2" data-kpress-footnote-ref="2">2</a></sup></p>
 <div class="kpress-device" data-kpress-device="worked-example" data-kpress-device-tone="neutral" data-kpress-device-icon="pencil-ruler">
-<p class="kpress-device-label">Worked example. One ciphertext, two possible messages</p>
+<p class="kpress-device-label"><span class="kpress-device-kind">Worked example</span><span class="kpress-device-separator">: </span><span class="kpress-device-title">One ciphertext, two possible messages</span></p>
 <div class="kpress-device-body">
 <p>Put a dot at <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex" data-kpress-math-rendered="true"><span class="kpress-math-render" aria-hidden="true" style=""><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0,2)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 1em; vertical-align: -0.25em;"></span><span class="mopen">(</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right: 0.1667em;"></span><span class="mord">2</span><span class="mclose">)</span></span></span></span></span></span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></mrow></math></span></span> and
 draw the lines <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex" data-kpress-math-rendered="true"><span class="kpress-math-render" aria-hidden="true" style=""><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y=x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.721em; vertical-align: -0.209em;"></span><span class="mord mathnormal" style="margin-right: 0.02em;">y</span><span class="mspace" style="margin-right: 0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right: 0.2778em;"></span></span><span class="base"><span class="strut" style="height: 0.513em; vertical-align: -0.006em;"></span><span class="mord mathnormal" style="margin-right: 0.013em;">x</span></span></span></span></span></span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi><mo>=</mo><mi>x</mi></mrow></math></span></span> and <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex" data-kpress-math-rendered="true"><span class="kpress-math-render" aria-hidden="true" style=""><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mo>−</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y=-x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.721em; vertical-align: -0.209em;"></span><span class="mord mathnormal" style="margin-right: 0.02em;">y</span><span class="mspace" style="margin-right: 0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right: 0.2778em;"></span></span><span class="base"><span class="strut" style="height: 0.6667em; vertical-align: -0.0833em;"></span><span class="mord">−</span><span class="mord mathnormal" style="margin-right: 0.013em;">x</span></span></span></span></span></span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi><mo>=</mo><mo>−</mo><mi>x</mi></mrow></math></span></span>. The nearest point on the first line is <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex" data-kpress-math-rendered="true"><span class="kpress-math-render" aria-hidden="true" style=""><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1,1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 1em; vertical-align: -0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right: 0.1667em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span></span></span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></math></span></span>. On
@@ -7327,7 +7345,7 @@ hypotheses.<sup class="kpress-footnote-ref"><a href="#fn-9" id="fnref-9" data-kp
 <p>Collect all the vertex, edge, and face stalks in three spaces.
 Summing the signed maps gives two <strong><a href="https://jlevy.github.io/thinking/explorations/glossary.html#coboundary" class="kpress-term-link" data-kpress-term="coboundary">coboundaries</a></strong>.</p>
 <aside class="kpress-device" data-kpress-device="notation" data-kpress-device-tone="neutral" data-kpress-device-icon="variable">
-<p class="kpress-device-label">Notation. From vertices to edges to faces</p>
+<p class="kpress-device-label"><span class="kpress-device-kind">Notation</span><span class="kpress-device-separator">: </span><span class="kpress-device-title">From vertices to edges to faces</span></p>
 <div class="kpress-device-body">
 <p><span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex" data-kpress-math-rendered="true"><span class="kpress-math-render" aria-hidden="true" style=""><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>C</mi><mn>0</mn></msup></mrow><annotation encoding="application/x-tex">C^0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8734em; vertical-align: -0.012em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.034em;">C</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height: 0.8614em;"><span class="" style="top: -3.063em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span></span></span></span></span></span></span></span></span></span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>C</mi><mn>0</mn></msup></mrow></math></span></span>, <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex" data-kpress-math-rendered="true"><span class="kpress-math-render" aria-hidden="true" style=""><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>C</mi><mn>1</mn></msup></mrow><annotation encoding="application/x-tex">C^1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8734em; vertical-align: -0.012em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.034em;">C</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height: 0.8614em;"><span class="" style="top: -3.063em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span></span></span></span></span></span></span></span></span></span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>C</mi><mn>1</mn></msup></mrow></math></span></span>, and <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex" data-kpress-math-rendered="true"><span class="kpress-math-render" aria-hidden="true" style=""><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>C</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">C^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8734em; vertical-align: -0.012em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.034em;">C</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height: 0.8614em;"><span class="" style="top: -3.063em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>C</mi><mn>2</mn></msup></mrow></math></span></span> hold vertex,
 edge, and face values.
@@ -7486,7 +7504,7 @@ The two lines in Figure 1 have different kernels and different projections of th
 witnesses. A different public input can be unambiguous even for those same witnesses.
 Both projections of the zero vector are zero.<sup class="kpress-footnote-ref"><a href="#fn-19" id="fnref-19" data-kpress-footnote-ref="19">19</a></sup></p>
 <div class="kpress-device" data-kpress-device="key-point" data-kpress-device-tone="neutral" data-kpress-device-icon="key-round">
-<p class="kpress-device-label">What this shows</p>
+<p class="kpress-device-label"><span class="kpress-device-kind">What this shows</span></p>
 <div class="kpress-device-body">
 <p>The public input can leave the intended projection ambiguous.
 A quantitative recovery bound also needs a distribution on the key and message.
@@ -7566,7 +7584,7 @@ Different witnesses can still yield the same public ciphertext.
 These gates cover the ciphertext arithmetic in the companion proof
 protocol.<sup class="kpress-footnote-ref"><a href="#fn-24" id="fnref-24" data-kpress-footnote-ref="24">24</a></sup></p>
 <div class="kpress-device" data-kpress-device="worked-example" data-kpress-device-tone="neutral" data-kpress-device-icon="pencil-ruler">
-<p class="kpress-device-label">Worked example. Why the digit bound matters</p>
+<p class="kpress-device-label"><span class="kpress-device-kind">Worked example</span><span class="kpress-device-separator">: </span><span class="kpress-device-title">Why the digit bound matters</span></p>
 <div class="kpress-device-body">
 <p>For a wire of bound <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex" data-kpress-math-rendered="true"><span class="kpress-math-render" aria-hidden="true" style=""><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.712em;"></span><span class="mord">2</span></span></span></span></span></span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn></mrow></math></span></span>, the range
 gadget uses three digits for each sum.
@@ -7881,7 +7899,7 @@ In both reductions the solver <strong>receives</strong> the constructed lattice.
 A reduction to recovery given only the public HCP view remains an open
 problem.<sup class="kpress-footnote-ref"><a href="#fn-45" id="fnref-45" data-kpress-footnote-ref="45">45</a></sup></p>
 <div class="kpress-device" data-kpress-device="pitfall" data-kpress-device-tone="neutral" data-kpress-device-icon="shield-alert">
-<p class="kpress-device-label">Pitfall. NP-completeness here is not a security proof</p>
+<p class="kpress-device-label"><span class="kpress-device-kind">Pitfall</span><span class="kpress-device-separator">: </span><span class="kpress-device-title">NP-completeness here is not a security proof</span></p>
 <div class="kpress-device-body">
 <p>Both reductions hand the
 solver the lattice and concern the hardest supplied instances.
@@ -9042,6 +9060,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 source.txt
 
-KPress 0.3.14.dev17+d1bd274 browser assets
-Corresponding source: https://github.com/jlevy/kpress/tree/d1bd27497f28844f6f2857c2620e6078eacccb9f
+KPress 0.3.14.dev23+772689d browser assets
+Corresponding source: https://github.com/jlevy/kpress/tree/772689d272ba40d62fd9e33850b90295f6079430
 </pre></template></body></html>

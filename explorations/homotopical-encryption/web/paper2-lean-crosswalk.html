@@ -352,25 +352,6 @@ body {
   }
 }
 
-/* Workarounds for the alpha KPress modules. Remove each once KPress makes the fix. */
-
-/* A term preview follows its link, so it would inherit the bold of a defining link. */
-.kpress .kpress-term-preview {
-  font-style: normal;
-  font-weight: var(--_kpress-font-weight-prose);
-}
-
-/* A glossary link targets the entry heading, so give the heading the scroll margin. */
-.kpress .kpress-term > h3 {
-  scroll-margin-block-start: 1.5rem;
-}
-
-/* Keep the icon of a wrapped device title on its first line. */
-.kpress .kpress-device[data-kpress-device-icon] > .kpress-device-label::before {
-  align-self: flex-start;
-  margin-block-start: calc((1lh - var(--kpress-device-icon-size)) / 2);
-}
-
 .kpress-prose h2 {
   font-family: var(--kpress-font-prose);
   font-size: calc(var(--kpress-font-size-base) * 1.2);
