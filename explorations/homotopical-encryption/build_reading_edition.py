@@ -309,7 +309,7 @@ def build_web(output: Path, *, previews: bool = False, write_glossary: bool = Fa
         else:
             (output / source.name).write_text(source_text, encoding="utf-8")
             if stem == "glossary":
-                markdown, frontmatter = glossary_markdown(glossary, "::: glossary\n:::"), {}
+                markdown, frontmatter = glossary_markdown(glossary, '<k-block kind="glossary">\n\n</k-block>'), {}
             else:
                 markdown, frontmatter = fmf_read(source)
                 markdown = labeled_devices(term_links(markdown, glossary["terms"]))
