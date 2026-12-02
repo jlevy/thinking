@@ -5,12 +5,12 @@ title: Implement the Ultimate Explainer skill
 kind: feature
 status: in_progress
 priority: 2
-version: 12
+version: 13
 spec_path: docs/project/specs/active/plan-2026-12-01-ultimate-explainer-skill.md
 labels: []
 dependencies: []
 created_at: 2026-12-01T18:13:25.842Z
-updated_at: 2026-12-02T01:35:14.061Z
+updated_at: 2026-12-02T01:42:08.243Z
 ---
 Implement the reviewed plan and exact skill copy. Exercise selected and full workflows, paired novice and expert audits, final structured cross-reference and citation checks, source revision, and optional publishing. Run the Paper 1 and second-domain pilots. Bring up the standalone skill repository and test the tagged package in clean agent installations. Upstream improvements follow their own review and release paths.
 
@@ -31,3 +31,5 @@ The public KPress v0.4.0 implementation handoff is linked from the Thinking revi
 Thinking #9 at 72f1747 adds the FAQ companion, default-on for full explainers and independently selectable. It records first-read questions and technical confusions, routes answers to the final evidence audit, and exposes unresolved status with approved public wording. Both local 20-file copies match at e9d656a. FAQ edition behavior remains an implementation pilot check.
 
 Standalone handoff published at Thinking 41b8b32. The owner creates jlevy/ultimate-explainer-skill. The receiving agent has an exercised exact extractor for the reviewed 20-file bundle, the durable docs/ultimate-explainer-skill-design.md coverage checklist, Practical Prose licensing, the pilot sequence, and release gates. Standalone repository implementation and live pilots remain open.
+
+Thinking #9 was squash-merged into main at d64afb0. The plan, both handoffs, and editorial review are published. This bead remains open for standalone implementation and pilots.
