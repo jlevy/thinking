@@ -63,7 +63,10 @@ The publication profile comes from the project’s needs.
 
 ## Adversarial Review and Skill Distribution
 
-The three passes assign distinct questions to the same snapshot.
+The paired reads assign distinct questions to the same draft.
+The final citation and cross-reference reviewer checks the revised snapshot after the
+pair’s repairs. Presentation may run in parallel with that audit or afterward, with
+rechecks for changed placements or targets.
 The explanatory pass tests whether the intended newcomer can follow the complete reading
 path. The technical pass checks truth and scope, including whether an expert could
 scrutinize the exact argument.
@@ -93,12 +96,31 @@ The plan uses this editorial control case for the next implementation test.
 | The repaired example is correct, but the general rule claims it works for any weights. | The expert-perspective reviewer retains the example and requires a nonzero sum of weights. For an ordinary weighted mean, also state the nonnegative-weight convention. Give the formal statement and boundary case a direct link from the main path. |
 | The worked example is nested under speculative applications. | The presentation reviewer moves it under the explanation of the method, before use elsewhere, and checks the resulting heading hierarchy and navigation. |
 
+For the technical mapping control, an import can identify the file containing a
+declaration. It establishes no proof-dependency edge by itself.
+A cited theorem under a finite-input assumption cannot support an unconditional claim.
+Retain a correctly labeled scope-limited mapping.
+Check that locators and return links still resolve after editorial moves and in the
+selected editions. This exercises Practical Prose G1, G2, and F1.
+
 A source link can answer an optional extension if the explanation states the source’s
 result and relevance at the point of use.
 The weighted mean formula itself stays in the explainer because the reader needs it to
 check the example. This applies the Common Doc first-principles and layering rules along
 with Practical Prose G1 and G3. The control is an editorial walkthrough, and the forward
 test still needs to be run.
+
+Keep check records granular enough for parallel verification.
+The validator receives the claim, its scope and precise target at the checked revision.
+A resolved URL is a positive navigation control, while weakly related text at that URL
+is a negative evidence control.
+Check target and claim together, record the verdict per relationship, and reserve expert
+attention for material or ambiguous cases.
+
+Paper 1’s local visual pilot illustrates how aligned inputs make a changed condition
+visible and how a static comparison can preserve an interactive figure’s conclusion.
+The visual acceptance case asks the same question of each edition and checks layout and
+links separately.
 
 The standalone layout keeps the entry point small and provides one portable folder for
 clean installs.

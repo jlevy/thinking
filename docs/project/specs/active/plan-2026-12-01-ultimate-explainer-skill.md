@@ -149,7 +149,7 @@ the selected task have been checked.
 | 4c | Explain Visually | Reader tasks, examples, and any visual preferences | A justified selection of figures and formats, checked outputs, and static alternatives where needed |
 | 5a | Review Technical Claims | The original or derivative under review and its available evidence | Material findings, independent checks where possible, and proposed fixes |
 | 5b | Review Structure | A draft, evidence records, and the reader brief | An outline and inference audit with located findings and prioritized structural changes |
-| 5c | Improve by Adversarial Review | A coherent draft, reader brief, evidence, and publication profile | Independent explanatory, correctness, and presentation findings, with repairs and retests in scope |
+| 5c | Improve by Adversarial Review | A coherent draft, reader brief, evidence, and publication profile | Independent explanatory, correctness, presentation, and citation and cross-reference findings, with repairs and retests in scope |
 | 5d | Edit and Evaluate | The prose, reader brief, and any findings to incorporate | A revised draft or review, with Practical Prose findings and a retest record as requested |
 | 6 | Build Local Editions | Selected Markdown views, assets, and any data records | A verified KPress web bundle, Markdown, PDF, and the selected data downloads |
 | Optional | Publish to GitHub Pages | A checked bundle, a destination, and authorization to publish it | A live URL and verification of the deployed files |
@@ -273,7 +273,10 @@ stabilize.
    equivalent. Validate what the figure and caption imply, including edge types,
    uncertainty, and where an example stops.
 6. **Review and improve the draft.** Audit the outline and central inferences, then run
-   explanatory, correctness, and presentation passes over the complete draft.
+   explanatory and correctness passes over the complete draft.
+   Reconcile them, then have a dedicated reviewer audit citations, links, and crosswalks
+   against the revised snapshot.
+   The expository presentation pass can run alongside that audit or after it.
    Bring what readers ask, what evidence supports, and how the edition presents it into
    a single repair and retest round.
    Reopen affected checks after each substantive fix.
@@ -315,16 +318,21 @@ Compiled-schema validation needs no executable source model.
 | Record | Proposed stable fields |
 | --- | --- |
 | Source and research candidate | ID, canonical URL or local pointer, revision or access date, kind, extraction status, reading status, and locators. Record relevance, reason, and relationships for considered sources. |
-| Evidence and claim | Claim ID, exact scope, evidence links with locators and their role, assumptions, and verification status or limits. Evidence may be a source passage, a replayable check, or a stated assumption. |
+| Evidence and claim | Claim ID, exact statement and scope, assumptions, evidence IDs with locators and their role, and verification status or limits. Evidence may be a source passage, a replayable check, or a stated assumption. |
+| Citation or link check | Stable ID, citing artifact and locator, claim ID or navigation purpose, expected target kind and locator, source ID and revision for external evidence, checked revision, outcome, evidence or reason, and review method. |
 | Glossary term | ID, canonical label, defining sentence with Markdown emphasis, sources with locators, and optional displayed alternates, search aliases, notation, related terms, and example. |
-| Review finding and crosswalk link | Finding or link ID, claim ID, target and scope, evidence, and coverage or disposition. Findings also carry severity, consequence, and a concrete fix or check. |
+| Review finding and crosswalk link | Stable ID, claim and target IDs, pinned locators for both ends, relation and direction, abstraction levels, assumptions or scope differences, basis for the match, explicitness, coverage, and check status. Findings carry severity, consequence, repair and retest disposition. |
 | Clarification | ID, kind, state, source snapshot, affected claims or passages, evidence checked, one question, consequence, and any work it blocks. |
 | Edition manifest | Source identities, edition and build identity, skill and guidance versions, selected recipes, artifact paths, dependency IDs and fingerprints, check results, and access or publication settings. |
 
 Check unique IDs, resolvable links, and registry membership across files.
 Reject generated glossary and crosswalk pages that drift from their source records.
 A schema can check whether a citation is present.
-A reviewer still checks that it supports the assertion.
+The final reviewer checks that its locator and content support the assertion.
+Give each check a small independently reviewable record.
+Batch source access and link resolution where useful, then review individual claims
+without losing their context.
+Record verdicts by check ID, not by batch.
 Use the same defining sentence and emphasis in the full entry, print, and any preview.
 Put preview behavior behind an accessible opt-in pattern.
 
@@ -588,7 +596,11 @@ correctness checks still examine whether the inferences hold.
 
 Use [Improve by Adversarial Review](#referencesimprove-by-adversarial-reviewmd) on the
 first complete reading draft, then revisit passages after substantive revisions.
-Run three independently framed passes on the same snapshot.
+Start the paired explanatory and correctness reads on the same snapshot.
+After their repairs and retests, assign a separate agent when authorized to perform the
+final citations and cross-references pass.
+The expository presentation pass may run alongside that audit or follow it.
+Recheck any audited material changed during editing.
 The explanatory reviewer gets the reader brief and intended reading path.
 The correctness reviewer gets the original, evidence and current explainer.
 The presentation reviewer gets the publication profile and applicable editorial
@@ -615,8 +627,13 @@ The newcomer can acquire the prerequisites needed to understand the reasoning, a
 expert can confirm that the accessible treatment preserves its force and limits.
 Check both first arrival and a later lookup.
 The editor fixes the prerequisite, explanation, definition, or presentation where the
-reader needs it. A citation can carry extended background if the nearby text gives the
-answer needed to proceed and explains what the cited passage adds.
+reader needs it. The final source audit covers coverage and accuracy for internal and
+external links. For technical inputs, verify each material correspondence across levels
+of abstraction, from the reader-facing statement to the exact source, behavior,
+declaration, measurement, or proof obligation.
+Use claim-level citations and direct links when no separate crosswalk is useful.
+A citation can carry extended background if the nearby text gives the answer needed to
+proceed and explains what the cited passage adds.
 An essential derivation or premise stays available within the edition.
 Retest findings on the revised draft, including affected companion views.
 Preserve open questions with an accurate claim boundary.
@@ -634,7 +651,12 @@ One figure can serve multiple compatible questions.
 Where the user requests sign-off, confirm the shortlist before producing those figures
 and continue independent work.
 
-Compare what the reader has to do.
+Rank candidate figures by the inference they let a reader make and how early it helps
+the argument. Ask the reader’s question before choosing a format.
+For a comparison, keep shared inputs fixed and align repeated inputs where helpful.
+Show the outcomes an aggregate can hide when that difference matters.
+
+Draw the static reasoning path first.
 A static diagram carries a stable relationship or small sequence.
 An interactive earns its cost when the reader needs to change inputs, probe cases, or
 inspect a hierarchy.
@@ -650,8 +672,12 @@ Use examples from open-source work where they help explain the choice.
 Squares shows how small Canvas and SVG figures can combine with ordinary controls and
 readouts. Metabrowser shows weighted hierarchy, drill-down, and explicit treatment of
 small cells and excluded data.
-The [visual tool reference](#referencesvisual-toolsmd) covers these and independent
-libraries. Adopt the host’s typography, semantic colors, and label rules.
+The Paper 1 pilot aligns the same input values across comparisons to show which changed
+condition causes a different result.
+It also uses one representative static state when that state preserves the claimed
+comparison. The [visual tool reference](#referencesvisual-toolsmd) covers formats and
+independent libraries.
+Adopt the host’s typography, semantic colors, and label rules.
 Keep source and dependency versions reproducible and feature assets local to pages that
 use them.
 
@@ -750,9 +776,11 @@ cross-references needed for first visits and later lookup.
 [G1][pp-verifiability] covers the evidence and source locators.
 Use the existing rules and distinguish them from this skill’s way of exercising them.
 
-Keep the paired newcomer and expert review and its two navigation tasks here as an
-explainer workflow. Consider a worked example for Practical Prose’s guide or Purpose
-audit if pilots in two genres show a failure that its existing instructions miss.
+Keep the paired newcomer and expert review, navigation tasks, and claim-to-source audit
+workflow here.
+Existing Practical Prose already covers verifying locators and claim-level
+evidence. Consider a worked example for Practical Prose’s guide or Purpose audit if
+pilots in two genres show a failure that its existing instructions miss.
 Bring the baseline, revised process, independently observed difference, and example.
 Apply Practical Prose to the proposed text and its rationale before opening any upstream
 PR. Existing coverage alone calls for a reference.
@@ -902,8 +930,8 @@ quick invocation. Use this invocation once the package is installed:
 
 > Use Ultimate Explainer on this paper.
 > Assume I know general mathematics but none of this field’s terminology.
-> Build the first-principles explainer and cited glossary, run all three review passes,
-> and give me local HTML, Markdown, and PDF. Keep publication local.
+> Build the first-principles explainer and cited glossary, run the full adversarial
+> review, and give me local HTML, Markdown, and PDF. Keep publication local.
 
 Add a glossary-only invocation and a rerun example that identifies the prior edition and
 the new source. State which capabilities need optional tools, link the packaged entry
@@ -954,7 +982,8 @@ while shared features are still under review.
 - [ ] Exercise the revision recipe first with changed editorial guidance and then with a
   changed source. Verify that stale checks are invalidated and that any reused result has
   recorded evidence of equivalence.
-- [ ] Write the first draft and run the structural and three-pass adversarial reviews.
+- [ ] Write the first draft and run structural and adversarial review, including a
+  separate final citation and cross-reference audit.
   Retain the outline, first findings, claim and source locators, and retest results.
   Exercise the controls below before automating any handoff.
 
@@ -996,12 +1025,14 @@ while shared features are still under review.
 | Adversarial review | Seed three independent failures in one draft: an undefined term needed to follow the example, an incorrect computed result, and an unrelated section nested under speculation. Each pass records its finding at first use or evidence. Fix all three, run a comparable new case, and verify that a nearby correct claim holds. Include one optional background reference, with a locator and an explanation of its relevance at the point of use. A review-only run preserves the draft. |
 | Portable skill package | Install the exact tag or commit into clean Codex and Claude Code project locations without the source checkout. From each, discover the skill, follow all relative recipe links, and exercise a selected recipe without installing KPress. Missing edition tools leave the editorial recipe usable. |
 | Reader and author tasks | A newcomer can explain the worked example and distinguish the result from its assumptions. An expert can jump straight to the exact result, verify an essential step, and find its evidence and scope. The author can act on a located substantive finding. |
+| Final citation and cross-reference audit | Given a corrected draft, detect a material uncited claim, a resolving citation that supports only a weaker statement, a stale internal target, and a link that wrongly treats a Lean import as a proof dependency. Include a software or data counterpart that exercises only part of the claimed behavior. Retain an accurately labeled partial match and mark unavailable external evidence. Recheck the selected HTML, Markdown, and PDF targets after editorial changes. |
+| Parallel citation validation | Batch a small set of records by pinned source revision. A validator can issue a located result per claim or navigation target without reading the whole draft. A link linter accepts a resolving URL, and a semantic reviewer still rejects the claim that its passage does not support. When one locator or revision changes, recheck only the affected records and preserve the rest. |
 | First visit and return navigation | From the opening, a first-time reader finds the teaching path and an expert finds the exact statement directly. From contents or a saved deep link, a returning reader recovers the intended definition, result, example, or check in context. Verify stable targets, descriptive labels, and the outline in the selected editions. |
 | Paired newcomer and expert reads | Seed a correct worked example and an overbroad general claim that omits a necessary condition. The newcomer can reach the prerequisite and explain the corrected example. The expert retains the example and flags the condition with a source locator or counterexample. Both trace the same claim to the same scoped statement and evidence. Reporting preserves whether a model or an independent specialist did the review. |
 | Recipe selection | A paper-only run needs no repository or clarification records. Given adequate inputs, a glossary-only request produces the cited glossary and its records. A render-only request reuses the supplied prose. A full local run completes without creating an external release. |
 | Revision | New guidance at the same source revision updates only affected outputs and checks. In a new source revision, a moved citation, changed assumption, renamed term, and removed claim trigger the appropriate dependent rechecks. Publishable views have no stale support, and a failed rebuild leaves the prior bundle usable. |
 | Structure and reasoning | A reviewer reading the outline alone distinguishes factual context, construction, checks, and speculative implications. A seeded flat outline and an observation-to-implication leap each produce a located finding. Central claims have ordered rungs and specific support or stated assumptions. |
-| Visual judgment and intake | In a delegated run the agent compares formats and chooses the count without requesting sign-off. In a guided run it carries preferences into the shortlist. With sign-off requested it waits only on affected production. A figure, interactive, or animation preserves the same key finding in its plain or print representation. |
+| Visual judgment and intake | Select and order candidate figures by the inference they help readers make. Follow delegated, guided, or sign-off preferences. Pose the same reader question to the web, print, and offline or no-script figure and recover the same answer. Verify small-phone layout and web themes, non-color cues, caption page breaks, and PDF source links. |
 | Publishing | Web and PDF share the same edition and source. Tabs, deep links, downloads, preview dismissal, and return links work. Check phone and wide desktop, both themes, long terms, no-script fallback, and full PDF pages for overflow, legibility, and clickable links. |
 | Optional feature cost | With a feature enabled elsewhere in the project, an unused page adds zero bytes or requests for it. A page that uses the feature receives its required support. KPress owns the minimal fixtures, and consumers check their own upgrade pins. |
 | Repeatability | Rebuild from clean pinned inputs with a manifest. Missing sources or failed checks are reported. A failed rerun leaves the last complete bundle usable. |
@@ -1050,7 +1081,7 @@ Scripts, schemas, build assets, and test fixtures are implementation work.
 ~~~markdown
 ---
 name: ultimate-explainer
-description: Explain, adversarially review, or revise a technical paper, codebase, or Lean project. Use the full workflow or select a recipe for reader, correctness, or presentation review, source and prior work, a cited glossary, proofs and code crosswalks, visuals, or web and PDF editions.
+description: Explain, adversarially review, or revise a technical paper, codebase, or Lean project. Use the full workflow or select a recipe for reader, correctness, presentation, or citation and cross-reference review, source and prior work, a cited glossary, proofs and code crosswalks, visuals, or web and PDF editions.
 ---
 # Ultimate Explainer
 
@@ -1081,7 +1112,7 @@ and which requested output is partial.
 | 4c | [Explain Visually](references/explain-visually.md) | Compare graphic formats and choose how many the teaching tasks need. |
 | 5a | [Review Technical Claims](references/review-technical-claims.md) | Check the original or draft and give the author actionable findings. |
 | 5b | [Review Structure](references/review-structure.md) | Check the outline, reader tasks, and ladder of inference before production. |
-| 5c | [Improve by Adversarial Review](references/improve-by-adversarial-review.md) | Review the draft as a newcomer, correctness auditor, and presentation reviewer. Repair and retest findings in scope. |
+| 5c | [Improve by Adversarial Review](references/improve-by-adversarial-review.md) | Review the draft as a newcomer, correctness auditor, presentation reviewer, or citation and cross-reference auditor. Repair and retest findings in scope. |
 | 5d | [Edit and Evaluate](references/edit-and-evaluate.md) | Improve prose and check how well it serves the intended reader. |
 | 6 | [Build Local Editions](references/build-local-editions.md) | Package the selected views as HTML, PDF, Markdown, and data downloads. |
 | Optional | [Publish to GitHub Pages](references/publish-to-github-pages.md) | Stage or publish a checked bundle at an authorized destination. |
@@ -1404,16 +1435,27 @@ passages, tests, data, or experiments.
    Link directly to the target at the checked revision.
    For repository-only input, trace the explainer’s claim to its source and check
    without assuming a manuscript.
-2. Record whether the target covers the claim, covers part of it, or has no identified
-   counterpart. Explain material differences in scope, assumptions, inputs, or success
-   conditions. Report whether you ran a check or inspected another party’s result.
+2. For each material correspondence, name the source and target levels and what the link
+   asserts. An informal intuition may illustrate a precise result, a public interface may
+   delegate to code, a theorem may formalize one part of a claim, and a test may
+   reproduce behavior under stated inputs.
+   Give each end a stable locator and record the relation, direction, assumptions, and
+   checked revision. State full, partial, or missing coverage and whether the connection
+   is explicit in the source or inferred.
+   Explain the warrant for an inferred relation.
+   Distinguish module imports from declaration-level proof dependence, implementation
+   from a passing test, and measured evidence from a general guarantee.
+   Report checks run and upstream results inspected separately.
 3. Produce a table that can be read in either direction.
    Add filters or a dependency figure when they help readers find a relationship.
    Keep the static text or table usable in print and without scripts.
 
 Deliver crosswalk records and a readable view.
-Test that every displayed link resolves and that a reader can identify a coverage gap
-from its row.
+If a few named links let readers trace all material relationships, use them directly.
+Check reachability and meaning independently.
+For a final audit, sample navigation in both directions as appropriate and confirm each
+central claim-to-evidence edge at its declared granularity.
+Record missing or ambiguous edges and preserve qualified partial matches.
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
@@ -1435,7 +1477,10 @@ Start with the reader’s task, the evidence, and the intended editions.
    interactive examples, motion, existing assets, or a production limit.
    If preferences remain unspecified, continue with delegated selection and state the
    assumptions.
-2. Name what the reader should be able to see or do.
+2. Write the question the reader can answer from each figure.
+   Rank candidates by what their answer unlocks and put the more useful answer where it
+   is first needed. Try aligned repeated inputs, a one-variable contrast, or a display of
+   outcomes an average hides.
    Compare at least two plausible formats for each central visual idea.
    Use a simple table, annotated sketch, or sequence of stills as a baseline where it
    fits. Compare what the alternatives teach, what evidence or controls they require, and
@@ -1447,13 +1492,22 @@ Start with the reader’s task, the evidence, and the intended editions.
    Record each selected visual’s question, format, reason, evidence, and static
    equivalent. If the user asked for sign-off, show the shortlist before producing those
    items. Continue independent work while awaiting a decision.
-4. Follow the host design system.
+4. Draw the static reasoning path first.
+   Use aligned panels, labeled states, or a small table when a still alone would hide
+   the comparison. Keep inputs, labels, results, figure number, caption, and sources
+   consistent across editions.
+   Add interaction to the same figure when readers need to vary a meaningful input or
+   test a prediction. Use a representative state in the static version when it preserves
+   the inference. Follow the host design system.
    Keep labels legible and within their containers.
    Use status words or another cue alongside color.
    Place captions beside the figure and state the conditions and limits of the example.
    Give interactions keyboard and touch paths and give animation a text or still-frame
-   equivalent. Verify that the web, print, and reduced-motion experiences preserve the
-   same central claim.
+   equivalent. Ask the figure’s reader question in the web edition, with scripts
+   disabled, and in the PDF at reading width.
+   Require the same central answer.
+   Inspect the smallest supported phone width, both web themes, non-color cues, figure
+   and caption page breaks, and source link annotations in PDF.
 
 Deliver the selected visuals and their captions, text alternatives, editable source,
 verified evidence, and any necessary fallback.
@@ -1653,15 +1707,20 @@ See github.com/jlevy/practical-prose and review guidelines before editing.
 ~~~markdown
 # Improve by Adversarial Review
 
-Use this recipe for a full explainer or for any selected subset of its three review
-passes on an existing edition.
+Use this recipe for a full explainer or for any selected subset of its review passes on
+an existing edition.
 Start with an identifiable reading draft, its reader brief, and the current source and
 evidence records. Respect review-only requests.
 Record findings without editing the manuscript when the user asks only for review.
 
-## Read the Same Draft Three Ways
+## Run the Review Passes
 
-Give each reviewer the same version and a different task.
+Give the explanatory and correctness reviewers the same draft and distinct tasks.
+Reconcile their findings and revise the draft before the final citation and
+cross-reference audit.
+The expository presentation pass can run alongside that audit or after it.
+Reopen affected citation and cross-reference checks when presentation edits move
+targets, change a claim, or change its link or context.
 When delegation is authorized, use independent reviewers and give the explanatory pass
 to a strong available model such as Astra or Fable.
 Otherwise, use separate contexts where available and record the actual method.
@@ -1681,6 +1740,7 @@ Withhold earlier verdicts until first findings are recorded.
    If it is answered later, record where and whether the reader needed it sooner.
    Ask for answers to a worked example or a comparable new case where applying a rule is
    the reader task.
+
 2. **Correctness.** Follow [Review Technical Claims](review-technical-claims.md) against
    the original and the current draft.
    Independently check precise statements, assumptions, derivations, calculations,
@@ -1694,6 +1754,7 @@ Withhold earlier verdicts until first findings are recorded.
    to follow its reasoning.
    Apply the same claim boundaries and level of factual care in both paths.
    Editorial preferences belong to the other passes.
+
 3. **Presentation.** Apply the
    [Common Doc Guidelines](https://github.com/jlevy/practical-prose/blob/main/docs/common-doc-guidelines.md)
    to every durable document written for the run.
@@ -1712,6 +1773,25 @@ Withhold earlier verdicts until first findings are recorded.
    Flag a wrong placement or misleading visual independently of the underlying claim’s
    correctness. Verify rendered findings in the selected web, Markdown, and PDF outputs
    when built.
+
+4. **Citations and cross-references.** Assign a dedicated reviewer when delegation is
+   authorized. Give them the revised snapshot, source inventory, claim and term records,
+   and any crosswalk. Audit citation completeness and accuracy, and check internal and
+   external links. Identify material claims or quotations without support, check that
+   references resolve to the intended version and precise passage, and read each cited
+   passage needed for a material assertion.
+   Record inaccessible sources or ambiguous locators.
+   Check that descriptions and brief summaries match what the cited content says.
+   Check headings, definitions, figures, results, and companion links for correctly
+   named destinations and working returns where expected.
+   For code, Lean, and other technical inputs, follow
+   [Build a Crosswalk](build-a-crosswalk.md) to check the meaning and scope of each
+   material mapping from informal idea to exact source or evidence and back as
+   appropriate. Record where a connection is direct, inferred, partial, or missing.
+   Check that citations and links survive in the built editions.
+   Use the [citation and evidence records](evidence-and-run-records.md) and divide the
+   work into independent checks so a later validator can reuse the inputs and recheck
+   only what changed.
 
 ## Repair and Retest
 
@@ -1747,8 +1827,10 @@ Withhold earlier verdicts until first findings are recorded.
    Give each finding an observable retest for its reading path.
    Check an unchanged passage where a repair could cause collateral edits.
 4. Repeat only where a material finding remains, a change introduced a new one, or a
-   dependency changed. Close a material finding only when the recheck demonstrates the
-   fix, or record the remaining limitation or question and its effect.
+   dependency changed. Reaudit affected source links after fixes and use the current
+   artifact revision for disposition.
+   Close a material finding only when the recheck demonstrates the fix, or record the
+   remaining limitation or question and its effect.
    A full release stays in review if either reading path has an unresolved central
    defect. When the requested scope or available evidence prevents further work, deliver
    the located open findings and the checks still needed.
@@ -1953,9 +2035,47 @@ Store observations about a cited passage or check at the revision where they wer
 | Source | ID, canonical URL or local pointer, revision or access date, locators, access and reading status, and relevance when considered |
 | Claim | ID, scope, assumptions, evidence and locators, evidence status, and any unsupported inference or remaining check |
 | Glossary term | ID, label, defining sentence with Markdown emphasis, and cited source locators, with displayed alternates, search aliases, notation, or related terms as useful |
-| Crosswalk or finding | Claim, target, or finding ID, pass where applicable, revision and locator, question or failure, consequence, evidence, proposed repair, disposition, and retest result |
+| Crosswalk | Stable link ID, claim and target IDs, pinned locators, relation and direction, abstraction levels, assumptions, basis, explicitness, coverage, and verification status |
+| Citation or link check | Stable check ID, citing artifact revision and locator, claim ID or navigation purpose, expected target and locator, source ID and revision, verdict, evidence or reason, and review method |
+| Review finding | ID, owning pass, affected records, revision and locator, question or failure, consequence, evidence, proposed repair, disposition, and retest result |
 | Clarification | Stable ID, kind, state, snapshot, question, consequence, checked evidence, affected IDs, blocking IDs, and the relevant request, resolution, or revisit condition |
 | Run and edition | Selected recipes, inputs and versions, artifact paths, dependency links, checks with status, edition and build identities, and publication details when applicable |
+
+## Cite the Exact Support
+
+Put a named citation or footnote beside the statement it supports.
+Follow the project’s citation style consistently.
+A short reference to the whole work can support a claim about the work as a whole.
+For precise claims, link the page, section, theorem, table, figure or data field needed
+to check them.
+For code, use a commit permalink to the relevant path and line range, such
+as `blob/<full-commit>/<path>#L20-L31`. Cite the range that supplies the warrant.
+For Lean add the fully qualified declaration name, module, and checked revision.
+Tie a test or runtime claim to the exact case and recorded conditions.
+Give further-reading citations a brief explanation of what the passage answers and why
+it matters here. Use Softschema source IDs and locators to supply the same links to
+Markdown, HTML, PDF and generated views.
+
+## Make Citation Checks Independent
+
+Keep one reviewable check per claim-to-evidence link or navigation target.
+Supply the checked statement in context, scope or assumptions, expected relationship,
+target excerpt or locator, and both revisions.
+Keep internal links checkable relative to the published root.
+Let checkers report `supported`, `partial`, `unsupported`, or `unverified` for evidence,
+and record whether navigation reaches the intended target.
+An HTTP success code or an existing heading establishes reachability only.
+Keep the reason and the evidence consulted with the verdict.
+
+Use resolver and structural checks for IDs, paths, anchors, and versioning.
+Where delegation is authorized, batch independent citation comparisons by source and
+revision and let a fast available model compare each claim with the relevant excerpt in
+parallel. Ask it for a located verdict and reason per check.
+A strong reviewer examines central inferences, partial or unsupported evidence,
+ambiguous targets, disagreements, and unavailable sources.
+Sample accepted routine checks.
+Keep unreviewed items visible and invalidate affected checks if the claim, source,
+locator, or relative route changes.
 
 Keep evidence status and inference separate.
 Evidence status describes how a claim was established, such as reported, derived,
