@@ -27,7 +27,6 @@ from kpress.definitions import (
 from ruamel.yaml import YAML
 
 PAPER_USAGE = "*Paper usage.*"
-TEACHING_LABEL = "See this in the explainer"
 # The class lines KPress writes into generated entry Markdown, which GitHub shows as text.
 ENTRY_ATTRIBUTES = re.compile(r"^\{\.kpress-term-[a-z]+\}\n", re.MULTILINE)
 GENERATED_LINES = ("{.kpress-term-related}", "{.kpress-term-sources}", "{.kpress-term-teaching}")
@@ -94,26 +93,13 @@ def definition_set(
                 detail=detail,
                 related=tuple(record["related"]),
                 teaching_href=backlinks[0][0] if backlinks else None,
+                teaching_label=backlinks[0][1] if backlinks else None,
                 group=record["group"],
                 location=f"glossary.yaml:{lines[key]}" if lines and key in lines else key,
             )
         )
     groups = tuple(DefinitionGroup(group, title) for group, title in glossary["groups"].items())
     return DefinitionSet(version=SCHEMA_VERSION, entries=tuple(entries), groups=groups)
-
-
-def name_teaching_links(text: str, teaching: Mapping[str, tuple[str, str]]) -> str:
-    """Name the paper each backlink leads to. KPress gives every entry one label."""
-    generic = re.escape(TEACHING_LABEL)
-    for page, label in teaching.values():
-        stem = re.escape(page.removesuffix(".md"))
-        text = re.sub(rf"\[{generic}\](?=\(<?{stem}\.md#)", f"[{label}]", text)
-        text = re.sub(
-            rf'(<a href="{stem}\.(?:md|html)#[^"]*"[^>]*>){generic}(?=</a>)',
-            lambda match, label=label: match[1] + label,
-            text,
-        )
-    return text
 
 
 def format_glossary_markdown(source: str) -> str:
@@ -129,7 +115,7 @@ def format_glossary_markdown(source: str) -> str:
         return path.read_text(encoding="utf-8")
 
 
-def twin_entries(module: DefinitionsModule, teaching: Mapping[str, tuple[str, str]]) -> str:
+def twin_entries(module: DefinitionsModule) -> str:
     """Expand ``::: glossary`` into Markdown that GitHub renders with the same anchors."""
     by_group = defaultdict(list)
     for entry in module.definitions.entries:
@@ -146,7 +132,7 @@ def twin_entries(module: DefinitionsModule, teaching: Mapping[str, tuple[str, st
                     part = TERM_LINK.sub(lambda match: f"](#{module.anchor(match[1])})", part)
                     part = LABEL_ESCAPE.sub(r"\1", ANGLE_DESTINATION.sub(r"](\1)", part))
                 blocks.append(ENTRY_ATTRIBUTES.sub("", part))
-    return name_teaching_links("\n\n".join(blocks), teaching)
+    return "\n\n".join(blocks)
 
 
 def glossary_markdown(glossary: Mapping, entries: str) -> str:

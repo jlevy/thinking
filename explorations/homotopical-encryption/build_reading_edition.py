@@ -36,11 +36,9 @@ from markdown_it import MarkdownIt
 from playwright.sync_api import Route, sync_playwright
 
 from build_glossary import (
-    TEACHING_LABEL,
     definition_set,
     format_glossary_markdown,
     glossary_markdown,
-    name_teaching_links,
     read_glossary,
     term_lines,
     twin_entries,
@@ -195,11 +193,6 @@ def figure_captions(tree: DocumentTree) -> DocumentTree:
     return replace(tree, html=web_links(html))
 
 
-def glossary_page(tree: DocumentTree) -> DocumentTree:
-    tree = figure_captions(tree)
-    return replace(tree, html=name_teaching_links(tree.html, TEACHING))
-
-
 def checked_glossary(source: Path) -> tuple[dict, DefinitionsModule]:
     """Read the record and return it with a KPress module for its checked definitions."""
     glossary = read_glossary(source)
@@ -216,7 +209,6 @@ def checked_glossary(source: Path) -> tuple[dict, DefinitionsModule]:
         glossary_href="glossary.html",
         anchor_prefix="",
         related_label="See also",
-        teaching_label=TEACHING_LABEL,
     )
     return glossary, module
 
@@ -234,7 +226,7 @@ def term_links(markdown: str, terms: Mapping) -> str:
 def labeled_devices(markdown: str) -> str:
     """Render the labeled blockquotes of the tracked Markdown as KPress devices.
 
-    The label stays in the device title: KPress shows a title in place of the label.
+    The run-in label names the device kind, and the sentence after it is the title.
     """
     lines = re.split(r"(?<=\n)", markdown)
     quotes = [
@@ -245,10 +237,8 @@ def labeled_devices(markdown: str) -> str:
     for start, end in reversed(quotes):
         quote = "".join(re.sub(r"^ {0,3}> ?", "", line) for line in lines[start:end])
         if match := LABELED_QUOTE.match(quote):
-            label, title = match[1], match[2]
-            title = f"{label}. {title.removesuffix('.')}" if title else None
-            body = quote[match.end():]
-            lines[start:end] = [device_markdown(DEVICE_ROLES[label], body, title=title)]
+            kind, title = DEVICE_ROLES[match[1]], match[2] and match[2].removesuffix(".")
+            lines[start:end] = [device_markdown(kind, quote[match.end():], title=title)]
     return "".join(lines)
 
 
@@ -297,7 +287,7 @@ def build_web(output: Path, *, previews: bool = False, write_glossary: bool = Fa
     head_html = f"<style>{STYLE.read_text(encoding='utf-8')}</style>{BROWSER_HOST}"
     glossary, definitions = checked_glossary(SOURCE / "glossary.yaml")
     if write_glossary:
-        twin = glossary_markdown(glossary, twin_entries(definitions, TEACHING))
+        twin = glossary_markdown(glossary, twin_entries(definitions))
         (SOURCE / "glossary.md").write_text(format_glossary_markdown(twin), encoding="utf-8")
     assets = None
     for stem, default_title in (
@@ -320,12 +310,11 @@ def build_web(output: Path, *, previews: bool = False, write_glossary: bool = Fa
             (output / source.name).write_text(source_text, encoding="utf-8")
             if stem == "glossary":
                 markdown, frontmatter = glossary_markdown(glossary, "::: glossary\n:::"), {}
-                transform_tree = glossary_page
             else:
                 markdown, frontmatter = fmf_read(source)
                 markdown = labeled_devices(term_links(markdown, glossary["terms"]))
-                transform_tree = figure_captions
             markdown_source = source.name
+            transform_tree = figure_captions
         preview_ids = PREVIEW_TERMS.get(stem) if previews else None
         terms = replace(definitions, previews=bool(preview_ids), preview_ids=preview_ids)
         frontmatter = frontmatter or {}
@@ -534,7 +523,7 @@ def main() -> None:
             )
             glossary, definitions = checked_glossary(source)
             expected = format_glossary_markdown(
-                glossary_markdown(glossary, twin_entries(definitions, TEACHING))
+                glossary_markdown(glossary, twin_entries(definitions))
             )
         except ValueError as error:
             parser.error(str(error))
