@@ -111,6 +111,7 @@ Ojoshe’s catalogs and source dialect adapters belong to its host.
 | Normalized source bundle | Inspect an accessible transcription or conversion, jump to the original, and identify any inaccessible or uncertain passages. |
 | Explainer | Read a standalone paper with a question, result, worked examples, prior work, derivation or mechanism, and calibrated limitations. |
 | Critical review | See what was checked, which issues matter, what the author could clarify or fix, and what remains unresolved. |
+| FAQ | Find first-read questions, technical distinctions, and clearly marked gaps, with links to exact passages or sources. |
 | Clarifications register | Give the author or reviewer a working list of consequential questions, the evidence already checked, the passages affected, and the next action. |
 | Glossary | Find a cited definition in context, distinguish nearby concepts, and follow related terms. |
 | Crosswalk and figures | Navigate between claims and source sections, formal declarations, code, data, or experiments. Use a diagram, comparison, or interactive when the relationship is easier to see than to read. |
@@ -136,6 +137,9 @@ State which existing inputs meet its prerequisites, what the recipe will produce
 which limits follow from missing evidence.
 Read the source and perform the checks essential to the requested work.
 Offer a separate recipe if filling a gap would materially expand scope.
+Include the FAQ by default on a full explainer.
+It can be omitted or requested on its own.
+A selected recipe keeps its requested scope.
 Accept a user-supplied artifact at any handoff once its version, scope, and fitness for
 the selected task have been checked.
 
@@ -147,6 +151,7 @@ the selected task have been checked.
 | 4a | Build a Glossary | Source text, a draft, or a term list | Cited term records and a readable glossary |
 | 4b | Build a Crosswalk | Claims and the available source, proof, code, data, or experiment targets | A mapping and a reader view that shows scope, gaps, and partial coverage |
 | 4c | Explain Visually | Reader tasks, examples, and any visual preferences | A justified selection of figures and formats, checked outputs, and static alternatives where needed |
+| 4d | Build an FAQ | Reader brief, draft, evidence, and first-read findings when available | Cited answers to fundamental and technical questions, with visible statuses for unresolved entries |
 | 5a | Review Technical Claims | The original or derivative under review and its available evidence | Material findings, independent checks where possible, and proposed fixes |
 | 5b | Review Structure | A draft, evidence records, and the reader brief | An outline and inference audit with located findings and prioritized structural changes |
 | 5c | Improve by Adversarial Review | A coherent draft, reader brief, evidence, and publication profile | Independent explanatory, correctness, presentation, and citation and cross-reference findings, with repairs and retests in scope |
@@ -155,8 +160,9 @@ the selected task have been checked.
 | Optional | Publish to GitHub Pages | A checked bundle, a destination, and authorization to publish it | A live URL and verification of the deployed files |
 | Return | Revise an Explainer | A prior edition plus revised sources, the current skill, or new editorial direction | A revision report and updated views with traceable rechecks |
 
-Schedule the three companion recipes in parallel when their inputs are ready.
-A review of the original can run alongside drafting.
+Schedule companion recipes in parallel when their inputs are ready.
+Gather FAQ candidates in the first-reader pass and finalize the FAQ in time for the
+final source audit. A review of the original can run alongside drafting.
 Run the structural and adversarial reviews before edition production.
 The loop can reuse a current, independently recorded technical or structural pass that
 covers the same draft and scope.
@@ -278,8 +284,9 @@ stabilize.
    uncertainty, and where an example stops.
 6. **Review and improve the draft.** Audit the outline and central inferences, then run
    explanatory and correctness passes over the complete draft.
-   Reconcile them, then have a dedicated reviewer audit citations, links, and crosswalks
-   against the revised snapshot.
+   Reconcile them and update the FAQ with material first-read questions when selected.
+   Then have a dedicated reviewer audit citations, links, and crosswalks against the
+   revised snapshot, including FAQ answers and their links.
    The expository presentation pass can run alongside that audit or after it.
    Bring what readers ask, what evidence supports, and how the edition presents it into
    a single repair and retest round.
@@ -327,6 +334,7 @@ Compiled-schema validation needs no executable source model.
 | Glossary term | ID, canonical label, defining sentence with Markdown emphasis, sources with locators, and optional displayed alternates, search aliases, notation, related terms, and example. |
 | Review finding and crosswalk link | Stable ID, claim and target IDs, pinned locators for both ends, relation and direction, abstraction levels, assumptions or scope differences, basis for the match, explicitness, coverage, and check status. Findings carry severity, consequence, repair and retest disposition. |
 | Clarification | ID, kind, state, source snapshot, affected claims or passages, evidence checked, one question, consequence, and any work it blocks. |
+| FAQ entry | Stable question ID, subject group, public question, status, supported answer or known portion, source and explainer locators, outstanding point when open, and checked revision. Keep any association with a private clarification in working records. |
 | Edition manifest | Source identities, edition and build identity, skill and guidance versions, selected recipes, artifact paths, dependency IDs and fingerprints, check results, and access or publication settings. |
 
 Check unique IDs, resolvable links, and registry membership across files.
@@ -469,9 +477,10 @@ Use the [Squares design system][squares-design] and [site tab styles][squares-ta
 the reference, with KPress owning generic rendering and the profile owning its
 paper-specific layout and tokens.
 
-- Give Explainer, Review, Glossary, and any Crosswalk or interactive view their own URLs
-  and shared shell. Use ordinary navigation links with `aria-current` for the visual
-  tabs. Put Markdown and PDF in a separate format row and anchor reader settings to the
+- Give Explainer, Review, Glossary, and any FAQ, Crosswalk, or interactive view their
+  own URLs and shared shell.
+  Use ordinary navigation links with `aria-current` for the visual tabs.
+  Put Markdown and PDF in a separate format row and anchor reader settings to the
   Squares contrast icon.
 - Keep the reading column centered with or without a contents rail.
   Let the rail grow where there is room and overlay the text on phones.
@@ -1028,6 +1037,7 @@ while shared features are still under review.
 | Clarification and release checks | Ask one targeted question for a blocking item, continue work on an optional review item, and resume without repeating the pending question. Record the answer and rechecks before retiring the note. Seed private text in the question and reply. Check HTML, PDF, Markdown, search data, and downloadable records for leaks, and verify the approved note beside the affected claim. A run with no public gap adds no assets or requests. |
 | Adversarial review | Seed three independent failures in one draft: an undefined term needed to follow the example, an incorrect computed result, and an unrelated section nested under speculation. Each pass records its finding at first use or evidence. Fix all three, run a comparable new case, and verify that a nearby correct claim holds. Include one optional background reference, with a locator and an explanation of its relevance at the point of use. A review-only run preserves the draft. |
 | Portable skill package | Install the exact tag or commit into clean Codex and Claude Code project locations without the source checkout. From each, discover the skill, follow all relative recipe links, and exercise a selected recipe without installing KPress. Missing edition tools leave the editorial recipe usable. |
+| FAQ selection, evidence, and status | A full request includes FAQ, an opt-out omits its route and downloads, and an FAQ-only request uses an existing draft. Seed a basic meaning question and a technical confusion. Verify a supported answer, a visible incomplete answer, an active check in progress, and a clarification gap in HTML and Markdown, and in PDF if selected. Private clarification text and IDs never reach any public output. Recheck an item after a source change and keep its anchor while correcting the answer or status. |
 | Reader and author tasks | A newcomer can explain the worked example and distinguish the result from its assumptions. An expert can jump straight to the exact result, verify an essential step, and find its evidence and scope. The author can act on a located substantive finding. |
 | Final citation and cross-reference audit | Given a corrected draft, detect a material uncited claim, a resolving citation that supports only a weaker statement, a stale internal target, and a link that wrongly treats a Lean import as a proof dependency. Include a software or data counterpart that exercises only part of the claimed behavior. Retain an accurately labeled partial match and mark unavailable external evidence. Recheck the selected HTML, Markdown, and PDF targets after editorial changes. |
 | Parallel citation validation | Batch a small set of records by pinned source revision. A validator can issue a located result per claim or navigation target without reading the whole draft. A link linter accepts a resolving URL, and a semantic reviewer still rejects the claim that its passage does not support. When one locator or revision changes, recheck only the affected records and preserve the rest. |
@@ -1086,7 +1096,7 @@ Scripts, schemas, build assets, and test fixtures are implementation work.
 ~~~markdown
 ---
 name: ultimate-explainer
-description: Explain, adversarially review, or revise a technical paper, codebase, or Lean project. Use the full workflow or select a recipe for reader, correctness, presentation, or citation and cross-reference review, source and prior work, a cited glossary, proofs and code crosswalks, visuals, or web and PDF editions.
+description: Explain, adversarially review, or revise a technical paper, codebase, or Lean project. Use the full workflow or select a recipe for reader, correctness, presentation, or citation and cross-reference review, source and prior work, an FAQ, a cited glossary, proofs and code crosswalks, visuals, or web and PDF editions.
 ---
 # Ultimate Explainer
 
@@ -1102,8 +1112,10 @@ exact technical content easy to find on first visit or return.
 ## Select Recipes
 
 Follow the user’s selection.
-For a full new explainer, recommend steps 1–6. Open only the recipe references needed
-for the run. Reuse existing outputs after checking their versions and relevance.
+For a full new explainer, recommend steps 1–6, including the FAQ unless the user opts
+out. An FAQ can also be requested on its own.
+Open only the recipe references needed for the run.
+Reuse existing outputs after checking their versions and relevance.
 When an essential input is missing, tell the user what the available evidence supports
 and which requested output is partial.
 
@@ -1115,6 +1127,7 @@ and which requested output is partial.
 | 4a | [Build a Glossary](references/build-a-glossary.md) | Define domain terms in context and link to their sources. |
 | 4b | [Build a Crosswalk](references/build-a-crosswalk.md) | Map claims to source passages, code, proofs, or experiments. |
 | 4c | [Explain Visually](references/explain-visually.md) | Compare graphic formats and choose how many the teaching tasks need. |
+| 4d | [Build an FAQ](references/build-an-faq.md) | Answer first-read and technical questions and mark gaps explicitly. |
 | 5a | [Review Technical Claims](references/review-technical-claims.md) | Check the original or draft and give the author actionable findings. |
 | 5b | [Review Structure](references/review-structure.md) | Check the outline, reader tasks, and ladder of inference before production. |
 | 5c | [Improve by Adversarial Review](references/improve-by-adversarial-review.md) | Review the draft as a newcomer, correctness auditor, presentation reviewer, or citation and cross-reference auditor. Repair and retest findings in scope. |
@@ -1129,7 +1142,8 @@ Use [Track Clarifications](references/track-clarifications.md) when an unresolve
 question could change the explanation.
 
 A technical review of the original can run alongside drafting.
-Develop the glossary, crosswalk, and visuals in parallel once their inputs are stable.
+Develop companion views in parallel once their inputs are stable.
+Use the first-reader findings to refine the FAQ before the final citation audit.
 Ask about involvement in visual choices at intake when preferences are missing.
 Run adversarial review on the first coherent draft before building editions.
 Reuse independent technical and structural review results when they cover the same
@@ -1460,6 +1474,65 @@ alternates. Read each defining sentence with its heading hidden.
 Check that it stands alone, that the cited source supports its scope and sense, and that
 the definition avoids explaining the term with itself.
 Record any deliberate editorial exception with the term ID and the reason.
+
+<!-- This document follows common-doc-guidelines.md.
+See github.com/jlevy/practical-prose and review guidelines before editing.
+-->
+~~~
+
+### `references/build-an-faq.md`
+
+~~~markdown
+# Build an FAQ
+
+Include an FAQ in a full explainer unless the user opts out.
+Run this recipe alone when asked.
+Start with the reader brief, a coherent draft or existing source, the available evidence
+records, and any questions from the explanatory and correctness passes.
+
+1. Read as an intelligent reader seeing the subject for the first time.
+   Collect the questions that affect their next step.
+   Ask what problem the work tackles, what it establishes, why it matters, what it
+   assumes, and where it stops.
+   Add specific technical questions that address likely confusions between terms, cases,
+   methods, or evidence.
+   Use reader questions, review findings, and observed misunderstandings when available.
+   Treat a model’s proposed questions as candidates.
+2. Keep the questions that a reader can recognize and look up.
+   Put foundations and scope first, then group technical questions by subject where a
+   group helps navigation.
+   Use plain question headings and stable IDs.
+   Combine duplicates. Leave prerequisites essential to the main argument in the main
+   text.
+3. Begin each entry with the supported answer or a plain statement of what remains open.
+   Explain the distinction and link to the exact explainer passage, glossary entry, or
+   cited evidence. Preserve required assumptions and claim boundaries.
+   Use the four statuses below.
+   Show a text status beside every open question.
+   Render the open labels as Incomplete, In progress, and Needs clarification.
+   Use ordinary Markdown and the shared publication styles.
+4. Send factual answers and technical distinctions through the correctness and citation
+   audit. Check that a first-time reader can find the answer and that an expert can
+   verify its scope. Move a central missing premise back to the main draft for repair.
+   Use [Track Clarifications](track-clarifications.md) for consequential questions the
+   available evidence cannot settle.
+   Keep author exchanges, private IDs, and working notes out of the public artifact.
+   Publish only approved reader-safe wording for an unresolved item.
+
+| Status | When to use it |
+| --- | --- |
+| `answered` | The evidence supports the scoped answer. Link it to the explanation or source. |
+| `incomplete` | Part of the question can be answered. Give that part and state what remains unanswered. |
+| `in-progress` | A named check or piece of work is underway. State its scope and what a result could settle. |
+| `needs-clarification` | The source or brief leaves a material issue ambiguous. State the ambiguity and what would clarify it. |
+
+Deliver a reader-facing FAQ in Markdown and include it as a separate view when building
+the selected editions.
+Use the same navigation and reading styles as the Review.
+An unresolved FAQ item does not establish a claim or satisfy a release gate for a
+central defect. When a revision changes an answer or its supporting evidence, recheck it
+and update the visible status while preserving the question’s link.
+[Evidence and Run Records](evidence-and-run-records.md)
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
@@ -1807,6 +1880,9 @@ Withhold earlier verdicts until first findings are recorded.
    between ideas or steps, examples without a takeaway, and unexplained assumptions or
    limits. Save each question before reading ahead.
    If it is answered later, record where and whether the reader needed it sooner.
+   Pass recurring or consequential questions to [Build an FAQ](build-an-faq.md) if
+   selected. Include first-visit questions and precise technical confusions.
+   Repair missing prerequisites in the main reading path first.
    Ask for answers to a worked example or a comparable new case where applying a rule is
    the reader task.
 
@@ -1858,6 +1934,8 @@ Withhold earlier verdicts until first findings are recorded.
    material mapping from informal idea to exact source or evidence and back as
    appropriate. Record where a connection is direct, inferred, partial, or missing.
    Check that citations and links survive in the built editions.
+   When an FAQ is selected, verify its answer scope, source targets, and open statuses
+   as part of the audit.
    Use the [citation and evidence records](evidence-and-run-records.md) and divide the
    work into independent checks so a later validator can reuse the inputs and recheck
    only what changed.
@@ -1979,6 +2057,9 @@ for the renderer’s shipped configuration and build procedures.
    Markdown and PDF downloads in their own format row.
    Keep the prose centered as the contents rail changes.
    Preserve useful captions, glossary links, and footnotes across views.
+   Give the selected FAQ its own URL and Markdown output in the Review’s shared shell.
+   Show open statuses in plain text and include the same wording in any selected print
+   edition. Omit the tab, output, and public records when the FAQ is disabled.
 2. Render the approved views and data downloads to a fresh output directory.
    Publish only approved reader notes from the
    [clarification workflow](track-clarifications.md).
@@ -2079,9 +2160,10 @@ Start with the last complete edition and its sources and manifest where availabl
    Reread the full explainer after broad changes to its teaching sequence.
    Revisit the visual shortlist when the teaching task or publication format changes.
    Check the revised source against each changed claim, define new terms, update or
-   withdraw superseded findings, and regenerate affected crosswalks, examples, and
-   rendered views. Record why any prior check can carry forward and what input comparison
-   supports that decision.
+   withdraw superseded findings, recheck affected FAQ answers and statuses, and
+   regenerate affected crosswalks, examples, and rendered views.
+   Record why any prior check can carry forward and what input comparison supports that
+   decision.
 4. Verify the replacement bundle before promotion.
    Run link and citation checks against the current revision.
    Check that all selected outputs name the same edition and current source revision,
@@ -2115,6 +2197,7 @@ Store observations about a cited passage or check at the revision where they wer
 | Claim | ID, scope, assumptions, evidence and locators, evidence status, and any unsupported inference or remaining check |
 | Glossary term | ID, label, defining sentence with Markdown emphasis, and cited source locators, with displayed alternates, search aliases, notation, or related terms as useful |
 | Crosswalk | Stable link ID, claim and target IDs, pinned locators, relation and direction, abstraction levels, assumptions, basis, explicitness, coverage, and verification status |
+| FAQ entry | Stable question ID, subject group, public question, status, supported answer or known portion, source and explainer locators, outstanding point if open, and checked revision |
 | Citation or link check | Stable check ID, citing artifact revision and locator, claim ID or navigation purpose, expected target and locator, source ID and revision, verdict, evidence or reason, and review method |
 | Review finding | ID, owning pass, affected records, revision and locator, question or failure, consequence, evidence, proposed repair, disposition, and retest result |
 | Clarification | Stable ID, kind, state, snapshot, question, consequence, checked evidence, affected IDs, blocking IDs, and the relevant request, resolution, or revisit condition |

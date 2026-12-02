@@ -164,9 +164,27 @@ Keep project-specific checker taxonomies and publishing machinery with their own
 These were editorial and source comparisons.
 The skill’s own forward tests remain implementation work.
 
+## Reader FAQ
+
+The FAQ makes common reader questions easy to find after the first reading.
+It draws its questions from the same reader and expert passes that test the main draft.
+Fundamental questions should help readers recover the problem or scope.
+Technical questions should resolve a specific confusion, such as whether a calculation
+establishes feasibility for one input or for all inputs.
+These uses apply Practical Prose P1 and P4. Exact claim and citation links apply G1 and
+R2.
+
+The FAQ is a default companion on a full run.
+The selection test also covers an opt-out and an FAQ-only request.
+Open entries use visible labels and publish only reader-safe wording.
+Keep the question’s link on revision and recheck its answer, status, and evidence.
+The private clarification register remains outside the published bundle.
+A missing premise that affects the central result still requires repair in the main
+explainer.
+
 ## Review of the Copy Intended to Ship
 
-Read the entry point and all eighteen reference blocks as an implementer receiving only
+Read the entry point and all nineteen reference blocks as an implementer receiving only
 the copied files. The specimen routes a glossary-only request directly to source
 definitions, accepts existing prose for rendering, and reserves live release for an
 authorized destination.
@@ -205,6 +223,10 @@ Practical Prose metrics served as a language check.
 For the adversarial revision, the exact 19-file package passed the skill validator and
 relative-link checks from isolated Codex and Claude Code directory layouts.
 Removing the adversarial recipe failed the completeness check.
+After adding the FAQ, both isolated copies matched the 20-file bundle.
+A copy missing the FAQ reference failed completeness validation.
+The recipe links and status vocabulary passed static checks.
+The FAQ output and its omission remain pilot tests.
 The weighted-mean correction and comparable new case were verified by calculation.
 The implementation pilots will exercise live host discovery, edition rendering, source
 refresh, and the three review passes.
