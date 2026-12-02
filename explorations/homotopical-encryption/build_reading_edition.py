@@ -57,7 +57,6 @@ CAPTION = re.compile(
 MARKDOWN_LINK = re.compile(rf'href="({EXPLAINER}|glossary|critical-review)\.md(?="|#)')
 COMPANIONS = {
     "lean-crosswalk": "Lean Crosswalk",
-    "recovery-demo": "One Ciphertext, Two Harmonic Lines",
 }
 BROWSER_HOST = """<script>
 if (location.protocol === 'file:') {
@@ -120,11 +119,19 @@ def web_links(html: str) -> str:
 
 def figure_captions(tree: DocumentTree) -> DocumentTree:
     """Keep the Markdown-readable captions attached to their images in both editions."""
-    html = CAPTION.sub(
-        r'\1<a class="edition-figure-link" href="\3" title="Open the full-size figure">\2</a>'
-        r'<figcaption class="kpress-figcaption"><strong>\4</strong>\5\6</figcaption></figure>',
-        tree.html,
-    )
+    def figure(match: re.Match[str]) -> str:
+        tag, image, path, number, caption, tail = match.groups()
+        demo = ""
+        if path == "figures/hidden-lines.svg":
+            tag = tag[:-1] + ' id="one-bit-example">'
+            demo = (SOURCE / "recovery-demo.html").read_text(encoding="utf-8")
+        return (
+            f'{tag}<a class="edition-figure-link" href="{path}" title="Open the full-size figure">'
+            f'{image}</a>{demo}<figcaption class="kpress-figcaption"><strong>{number}</strong>'
+            f'{caption}{tail}</figcaption></figure>'
+        )
+
+    html = CAPTION.sub(figure, tree.html)
     return replace(tree, html=web_links(html))
 
 
@@ -152,7 +159,6 @@ def reading_navigation(current: str, markdown_source: str) -> str:
         ("critical-review.html", "Review"),
         ("lean-crosswalk.html", "Lean crosswalk"),
         ("glossary.html", "Glossary"),
-        ("recovery-demo.html", "Example"),
     )
     tabs = []
     for url, label in sections:
@@ -270,6 +276,15 @@ def build_web(output: Path, *, previews: bool = False, write_glossary: bool = Fa
         raise ValueError("Rendered glossary headings do not match the authored term IDs")
     if missing := glossary_targets - glossary_headings:
         raise ValueError(f"Missing glossary entries: {', '.join(sorted(missing))}")
+
+    example_url = f"{EXPLAINER}.html#one-bit-example"
+    (output / "recovery-demo.html").write_text(
+        '<!doctype html><html lang="en"><meta charset="utf-8">'
+        f'<meta http-equiv="refresh" content="0; url={example_url}">'
+        '<title>One-bit recovery example</title>'
+        f'<p><a href="{example_url}">Open the one-bit recovery example in the explainer</a>.</p></html>\n',
+        encoding="utf-8",
+    )
 
     package = output / "_kpress"
     materialize_package_assets(assets, package)

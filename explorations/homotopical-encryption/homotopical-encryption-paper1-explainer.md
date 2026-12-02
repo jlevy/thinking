@@ -56,7 +56,7 @@ ciphertext and that public description.[^cite-intro]
 *Figure 1. The private sign selects a line.
 Dropping a perpendicular from the public dot recovers the message sign in the horizontal
 coordinate. The first coordinate of the paper’s three-coordinate ciphertext is zero and
-lies outside this drawing.* [Try the one-bit example](recovery-demo.html)
+lies outside this drawing.*
 
 The integer multiples of $(1,1)$ form a **[lattice](glossary.md#lattice)** on the rising
 line. The falling line has a lattice of its own.

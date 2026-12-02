@@ -45,6 +45,9 @@ async (licenses) => {
     }
   }
 
+  document.querySelector("#one-bit-example .recovery-demo")?.remove();
+  document.getElementById("one-bit-example")?.removeAttribute("data-recovery-active");
+
   const styles = [...document.querySelectorAll('link[rel="stylesheet"], style')];
   await Promise.all(styles.map(async node => {
     if (node.tagName === "STYLE") {

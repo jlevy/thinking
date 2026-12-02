@@ -288,10 +288,6 @@
   .kpress-doc:has(.lean-crosswalk) {
     --kpress-measure: 64rem;
   }
-
-  .kpress-doc:has(.recovery-demo) {
-    --kpress-measure: 51rem;
-  }
 }
 
 .edition-companion-source {
@@ -641,7 +637,25 @@
 }
 
 /* The solid and dashed lines keep the two mathematical roles distinct in either theme. */
+@media screen {
+  #one-bit-example[data-recovery-active] > .edition-figure-link {
+    display: none;
+  }
+}
+
+@media print {
+  #one-bit-example .recovery-demo {
+    display: none !important;
+  }
+}
+
+.recovery-demo[hidden] {
+  display: none !important;
+}
+
 .recovery-demo {
+  margin-block-end: 0.8rem;
+  text-align: start;
   --plot-axis: var(--companion-muted);
   --plot-minus: #963e24;
 }
@@ -657,7 +671,7 @@
   gap: 1rem;
 }
 
-.recovery-demo .workspace > :is(figure, aside) {
+.recovery-demo .workspace > :is(.plot, aside) {
   min-inline-size: 0;
   margin: 0;
   padding: clamp(0.65rem, 2vw, 1.15rem);
@@ -689,7 +703,7 @@
 .recovery-demo[data-key="plus"] svg .minus,
 .recovery-demo[data-key="minus"] svg .plus { opacity: 0.32; }
 
-.recovery-demo figcaption {
+.recovery-demo .plot-legend {
   margin: 0;
   padding: 0.75rem 0 0;
   border-block-start: 1px solid var(--companion-line);
@@ -748,8 +762,7 @@
 .recovery-demo .result p + p { margin-block-start: 0.45rem; }
 
 .recovery-demo .note {
-  max-inline-size: 72ch;
-  margin-block-start: 1.15rem;
+  margin-block: 0.7rem 0;
   color: var(--companion-muted);
 }
 
@@ -780,7 +793,7 @@
 }
 
 @media print {
-  .edition-companion :is(.companion-skip, .filters, #controls, .edition-source-nav) { display: none !important; }
+  .edition-companion :is(.companion-skip, .filters, .edition-source-nav) { display: none !important; }
   .edition-companion :is(.crosswalk-claim, .workspace) { break-inside: avoid; }
 }
 

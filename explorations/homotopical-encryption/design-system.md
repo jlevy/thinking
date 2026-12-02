@@ -1,7 +1,7 @@
 # Paper 1 Publication Design
 
-The explainer, glossary, critical review, Lean crosswalk, and interactive example share
-the KPress reader shell and the typography, accent, and caption roles from the
+The explainer, glossary, critical review, and Lean crosswalk share the KPress reader
+shell and the typography, accent, and caption roles from the
 [Squares paper design system][squares-design]. The local rules live in
 [reading-edition.css](reading-edition.css).
 The same build renders web and print.
@@ -10,8 +10,7 @@ The same build renders web and print.
 
 - Set sustained prose in the KPress reading face at 18 px on screen and 12 pt in print.
   The web reading column is 35 em.
-  Allow the crosswalk and interactive example to use a wider grid while their
-  introductions stay at reading width.
+  Allow the crosswalk to use a wider grid while its introduction stays at reading width.
 - Center the reading column in the viewport.
   At desktop widths the contents rail sits in one of two equal side tracks.
   The rail grows with its track up to 22 rem.
@@ -90,6 +89,9 @@ Place figure captions below their visuals, with the figure number in bold and th
 caption text in the shared sans role.
 Check the web edition in light and dark themes and at phone and desktop widths.
 Check the printed PDF for complete figures and captions.
+The one-bit example runs in Figure 1 of the web explainer.
+The same figure uses its static drawing in print, the offline attachment, and
+script-free browsers.
 
 ## Standalone HTML
 
