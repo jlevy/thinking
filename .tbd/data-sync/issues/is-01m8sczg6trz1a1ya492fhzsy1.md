@@ -5,14 +5,14 @@ title: Implement the Ultimate Explainer skill
 kind: feature
 status: in_progress
 priority: 2
-version: 7
+version: 9
 spec_path: docs/project/specs/active/plan-2026-12-01-ultimate-explainer-skill.md
 labels: []
 dependencies: []
 created_at: 2026-12-01T18:13:25.842Z
-updated_at: 2026-12-01T23:15:51.167Z
+updated_at: 2026-12-02T00:32:56.283Z
 ---
-Implement the reviewed linked plan. Package the exact SKILL.md, eleven recipes, and two shared references from the plan. Exercise full and partial use, new editorial guidance, revised-source invalidation, optional GitHub Pages staging, and the cross-host KPress acceptance checks. Run the Paper 1 and second-domain pilots before rollout. Upstream Practical Prose and KPress proposals follow their own acceptance and release paths.
+Implement the reviewed plan and exact skill copy. Exercise selected and full workflows, paired novice and expert audits, final structured cross-reference and citation checks, source revision, and optional publishing. Run the Paper 1 and second-domain pilots. Bring up the standalone skill repository and test the tagged package in clean agent installations. Upstream improvements follow their own review and release paths.
 
 ## Notes
 
@@ -21,3 +21,7 @@ Thinking #9 at cb76d6e remains the plan and review record. The local Phase 1 pac
 The plan and reviewed skill copy include software-only and Lean-only source routes, a private Softschema clarification register with approved reader notes, and the shared glossary sentence and emphasis rule. Astra 6.2 reviewed the repository, Lean, and clarification design. Two schema examples passed and five malformed cases were rejected. Both local 18-file copies match the plan and pass formatting and skill validation. The software-only and Lean-only pilots and future shared KPress definition tooling remain implementation work.
 
 Added a separate structural review phase using Practical Prose F1 and R1, plus visual intake and format selection. Both skill copies contain exact prose for the three levels of user involvement, automatic figure count, and choosing between static, interactive, 2D/3D, treemap, and video formats. The public references include a pinned MIT-licensed Manim skill source. The plan and maps passed mirror, link, skill, formatting, and clarification contract checks.
+
+Thinking #9 now specifies paired newcomer and expert audits, final granular citations and cross-reference validation, static-first visual checks, and an installer-free standalone release plan with KPress skill ownership. The exact 19-document package is staged locally at 69a2968. Clean copied layouts, skill validation, route references, formatting, and missing-recipe rejection passed. Live loader tests and end-to-end pilots remain implementation work.
+
+Thinking #9 at 73b6e5c compares all four published Squares Papers. Adopt the adaptable result-first opening and broader in-paper context by default, with approval before moving substantial background. The reviewed skill adds whole smaller teaching cases, stage-specific provenance, bounded proof replay, and resilient series navigation. The two local 19-file package copies match at 9af4f80. Source citations and package checks passed; forward pilots remain implementation work.
