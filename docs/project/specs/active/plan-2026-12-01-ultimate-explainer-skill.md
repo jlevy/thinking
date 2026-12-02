@@ -26,9 +26,10 @@ A full run produces a tabbed KPress site, readable Markdown, a linked PDF, and
 machine-readable records.
 The author of the original gets specific findings, suggested fixes, and any unresolved
 questions that could change the explanation.
-A reader gets an intelligible path through the work, with enough detail to check its
-central results. Existing single-purpose skills still serve a quick summary, an isolated
-copy edit, or a format conversion.
+A newcomer can build the prerequisites and follow the work’s reasoning.
+An expert can go directly to the precise statements, assumptions, derivations, and
+evidence. Existing single-purpose skills still serve a quick summary, an isolated copy
+edit, or a format conversion.
 
 The [recipe catalog](#recipe-catalog) describes what users can select.
 The [implementation plan](#implementation-plan) defines the build and pilot sequence.
@@ -38,14 +39,16 @@ The [skill copy](#implementation-ready-skill-copy) gives the text to package.
 
 - **Accessibility.** Assume an intelligent reader new to the immediate subject.
   Explain the motivating problem and a small worked example before relying on unfamiliar
-  terms or notation. Offer a short route to the result and a complete route through its
-  essential mechanics.
+  terms or notation. Respect what both readers can do.
+  A newcomer can work from first principles, and an expert can reach the exact argument
+  without taking the introductory route.
 - **Depth.** Recover the work’s definitions, prerequisites, mechanisms, assumptions, and
   important cases. Show how they connect in prose, figures, and cited records.
 - **Context.** Identify the prior work needed to understand the approach.
   Explain each key source’s motivating problem, rationale, and result, then show what
   the current work inherits, changes, or leaves open.
-- **Review.** Check explicit claims and implicit premises.
+- **Review.** Check explicit claims and implicit premises to the standard of a leading
+  expert in the subject.
   Surface consequential errors, omissions, ambiguous terms, credible objections, and
   tests that could settle open questions.
   Attribute the original’s claims and make the explainer’s judgments visible.
@@ -242,7 +245,8 @@ stabilize.
    Adapt that order to the subject.
    Keep major parts few, nest deeper topics, define terms before relying on them, and
    use appendices or companion views for material a first reading can skip.
-   Preserve essential derivations.
+   Preserve essential derivations and give experienced readers direct links to the exact
+   statements, premises, and detailed evidence.
    State what an analogy explains and where its correspondence ends.
 4. **Develop the glossary and crosswalk.** Inventory terms, symbols, aliases, and
    concepts that carry the argument.
@@ -592,6 +596,13 @@ available at each point.
 Record what they would ask, where, and what they cannot follow until it is answered.
 This tests the first reading before a score, summary or author explanation can supply
 missing context. [Common Doc Guidelines §4][pp-common]
+
+The correctness audit includes a leading expert’s reading standard.
+Check whether an informed specialist could scrutinize the treatment as a rigorous
+account of the work.
+Use an independent subject-matter expert when available and authorized.
+Identify a model’s expert-perspective read as such and retain gaps that still warrant
+specialist review.
 
 The editor fixes the prerequisite, explanation, definition, or presentation where the
 reader needs it. A citation can carry extended background if the nearby text gives the
@@ -955,7 +966,8 @@ while shared features are still under review.
 | Clarification and release checks | Ask one targeted question for a blocking item, continue work on an optional review item, and resume without repeating the pending question. Record the answer and rechecks before retiring the note. Seed private text in the question and reply. Check HTML, PDF, Markdown, search data, and downloadable records for leaks, and verify the approved note beside the affected claim. A run with no public gap adds no assets or requests. |
 | Adversarial review | Seed three independent failures in one draft: an undefined term needed to follow the example, an incorrect computed result, and an unrelated section nested under speculation. Each pass records its finding at first use or evidence. Fix all three, run a comparable new case, and verify that a nearby correct claim holds. Include one optional background reference, with a locator and an explanation of its relevance at the point of use. A review-only run preserves the draft. |
 | Portable skill package | Install the exact tag or commit into clean Codex and Claude Code project locations without the source checkout. From each, discover the skill, follow all relative recipe links, and exercise a selected recipe without installing KPress. Missing edition tools leave the editorial recipe usable. |
-| Reader and author tasks | A reader can state the problem, explain the worked example, distinguish the result from its assumptions, find a prior work, and trace a claim to its evidence. The author can locate and act on a substantive finding. |
+| Reader and author tasks | A newcomer can explain the worked example and distinguish the result from its assumptions. An expert can jump straight to the exact result, verify an essential step, and find its evidence and scope. The author can act on a located substantive finding. |
+| Expert read | Seed a correct worked example and an overbroad general claim that omits a necessary condition. The expert-perspective reviewer retains the example and flags the condition with a source locator or counterexample. Reporting preserves whether a model or an independent specialist did the review. |
 | Recipe selection | A paper-only run needs no repository or clarification records. Given adequate inputs, a glossary-only request produces the cited glossary and its records. A render-only request reuses the supplied prose. A full local run completes without creating an external release. |
 | Revision | New guidance at the same source revision updates only affected outputs and checks. In a new source revision, a moved citation, changed assumption, renamed term, and removed claim trigger the appropriate dependent rechecks. Publishable views have no stale support, and a failed rebuild leaves the prior bundle usable. |
 | Structure and reasoning | A reviewer reading the outline alone distinguishes factual context, construction, checks, and speculative implications. A seeded flat outline and an observation-to-implication leap each produce a located finding. Central claims have ordered rungs and specific support or stated assumptions. |
@@ -1015,7 +1027,9 @@ description: Explain, adversarially review, or revise a technical paper, codebas
 Help the reader understand the problem, follow the work’s main argument, and check what
 the evidence supports.
 Identify the intended reader, the source revision, and the requested outputs.
-Use the reader’s stated background and start with the prerequisites the argument needs.
+Give newcomers the prerequisites in time and give experts direct routes to the formal
+claims, assumptions, derivations, and evidence.
+Use the reader’s stated background when choosing what the main path develops.
 
 ## Select Recipes
 
@@ -1277,7 +1291,14 @@ Adapt this outline to the intended reader and the work’s argument.
    need evidence.
 
 Keep the main reading path self-contained.
-Put optional derivations and lookups in appendices or linked views.
+Give a newcomer enough context to follow a worked example and recover the argument.
+Give an expert named statements and direct links to precise assumptions, notation,
+derivations, counterexamples, and evidence.
+Use the same definitions and claim boundaries at both depths.
+Elaborate technical details can live in a linked appendix or companion view when the
+main path still explains their role and keeps enough reasoning to evaluate the result.
+Draw accurate analogies, state where they stop, and preserve the original’s technical
+conditions and terminology where they matter.
 Use direct links for named resources and claim-level citations for supporting evidence.
 Deliver the Markdown draft and list the claims that still need review.
 
@@ -1511,7 +1532,18 @@ State the scope of the review.
    Reproduce central calculations or checks when feasible.
    Inspect exact statements and premises when the work relies on a formal proof or test.
    Try the strongest plausible counterexample or alternative interpretation.
-3. Record findings with a locator, evidence, consequence, and suggested correction or
+3. Read as a leading expert in the subject would.
+   Ask whether the precise statements, derivations, evidence and placement in prior work
+   make a satisfactory technical account.
+   Check boundary cases, implicit assumptions, distinctions a simplified example may
+   hide, and the strongest substantive objections.
+   Check that an expert can reach the exact statement and its evidence directly.
+   When available and authorized, ask an independent domain expert to perform or recheck
+   this pass. Otherwise use a strong available model in a fresh context when possible,
+   identify it as an expert-perspective model review, and flag points that warrant a
+   qualified human reviewer.
+   Record the scope and basis of the reviewer’s expertise.
+4. Record findings with a locator, evidence, consequence, and suggested correction or
    test. Rank findings by consequence.
    Reconcile disagreements with the author or integration owner and retain credible
    unresolved objections.
@@ -1616,6 +1648,10 @@ Withhold earlier verdicts until first findings are recorded.
    Mark evidence as inspected, reproduced, formally checked within a stated scope, or
    unresolved as applicable.
    Report every material error with evidence and consequence.
+   Include the expert read specified by the technical recipe.
+   An expert must be able to evaluate the precise treatment and a newcomer must be able
+   to follow its reasoning.
+   Apply the same claim boundaries and level of factual care in both paths.
    Editorial preferences belong to the other passes.
 3. **Presentation.** Apply the
    [Common Doc Guidelines](https://github.com/jlevy/practical-prose/blob/main/docs/common-doc-guidelines.md)
@@ -1658,6 +1694,8 @@ Withhold earlier verdicts until first findings are recorded.
    Have a reviewer retrace a changed reading path from the relevant prerequisite, or
    reread the full draft after broad reordering.
    For an application task, use a comparable unfamiliar case without hints.
+   After a substantive technical correction, rerun the expert challenge or proof check
+   and confirm the expert’s route still reaches the updated support.
    Check an unchanged passage where a repair could cause collateral edits.
 4. Repeat only where a material finding remains, a change introduced a new one, or a
    dependency changed. Close a material finding only when the recheck demonstrates the

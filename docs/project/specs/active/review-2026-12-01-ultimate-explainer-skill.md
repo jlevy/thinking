@@ -65,7 +65,10 @@ The publication profile comes from the project’s needs.
 
 The three passes assign distinct questions to the same snapshot.
 The explanatory pass tests whether the intended newcomer can follow the complete reading
-path. The technical pass checks the truth and scope of what the explainer says.
+path. The technical pass checks truth and scope, including whether an expert could
+scrutinize the exact argument.
+An independent specialist can provide a domain review where available.
+A model’s expert-perspective read has its own stated limits.
 The presentation pass applies the applicable Practical Prose guidance and checks whether
 readers can use the selected editions.
 This separates P1 and P4 from R2, G1 and G2, and keeps presentation findings
@@ -77,6 +80,7 @@ The plan uses this editorial control case for the next implementation test.
 | --- | --- |
 | A first example assigns weights 1 and 3 to values 2 and 6 before explaining a weight. | The reader asks what the two weights do at first use. Define the term before the example, link the glossary when useful, and show how each weight affects its contribution. In a fresh case with values 1 and 5 and weights 3 and 1, a reader can justify 2. |
 | The worked answer is 10. | The correctness reviewer computes `(1 × 2 + 3 × 6) / (1 + 3) = 5`. Recheck the number and the denominator in prose, figures and any cited derivation. |
+| The repaired example is correct, but the general rule claims it works for any weights. | The expert-perspective reviewer retains the example and requires a nonzero sum of weights. For an ordinary weighted mean, also state the nonnegative-weight convention. Give the formal statement and boundary case a direct link from the main path. |
 | The worked example is nested under speculative applications. | The presentation reviewer moves it under the explanation of the method, before use elsewhere, and checks the resulting heading hierarchy and navigation. |
 
 A source link can answer an optional extension if the explanation states the source’s
