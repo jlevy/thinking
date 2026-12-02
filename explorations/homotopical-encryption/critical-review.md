@@ -7,9 +7,7 @@ last_updated: 2026-12-01
 # Critical Review of Homotopical Encryption Paper 1
 
 *Source review November 30, 2026. Verification and editorial revision December 1, 2026.
-Manuscript revision `eac922d4`.* [Paper 1][paper] ·
-[First-principles explainer](homotopical-encryption-paper1-explainer.md) ·
-[Lean crosswalk](lean-crosswalk.html)
+Manuscript revision `eac922d4`.* [Paper 1][paper]
 
 ## Observations and Verification
 

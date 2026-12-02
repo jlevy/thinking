@@ -85,7 +85,7 @@ def glossary_markdown(glossary: dict, explainer: str) -> str:
             "source locators, and related concepts. Entries marked *Paper usage* describe "
             "this construction or its conventions."
         ),
-        f"[Explainer]({explainer}.md) · [Paper 1, revision `{revision[:8]}`]({paper})",
+        f"[Paper 1, revision `{revision[:8]}`]({paper})",
         "## Start With the Decoding Problem",
         (
             "The ciphertext is a [cochain](#cochain). The sender’s model fixes a "
