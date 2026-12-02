@@ -141,15 +141,18 @@ the selected task have been checked.
 | 4c | Explain Visually | Reader tasks, examples, and any visual preferences | A justified selection of figures and formats, checked outputs, and static alternatives where needed |
 | 5a | Review Technical Claims | The original or derivative under review and its available evidence | Material findings, independent checks where possible, and proposed fixes |
 | 5b | Review Structure | A draft, evidence records, and the reader brief | An outline and inference audit with located findings and prioritized structural changes |
-| 5c | Edit and Evaluate | The prose, reader brief, and any findings to incorporate | A revised draft or review, with Practical Prose findings and a retest record as requested |
+| 5c | Improve by Adversarial Review | A coherent draft, reader brief, evidence, and publication profile | Independent explanatory, correctness, and presentation findings, with repairs and retests in scope |
+| 5d | Edit and Evaluate | The prose, reader brief, and any findings to incorporate | A revised draft or review, with Practical Prose findings and a retest record as requested |
 | 6 | Build Local Editions | Selected Markdown views, assets, and any data records | A verified KPress web bundle, Markdown, PDF, and the selected data downloads |
 | Optional | Publish to GitHub Pages | A checked bundle, a destination, and authorization to publish it | A live URL and verification of the deployed files |
 | Return | Revise an Explainer | A prior edition plus revised sources, the current skill, or new editorial direction | A revision report and updated views with traceable rechecks |
 
 Schedule the three companion recipes in parallel when their inputs are ready.
 A review of the original can run alongside drafting.
-Run Review Structure on the first coherent explainer draft before copy editing and
-edition production. A user can request a glossary directly from a paper, a technical
+Run the structural and adversarial reviews before edition production.
+The loop can reuse a current, independently recorded technical or structural pass that
+covers the same draft and scope.
+A user can request a single review pass, a glossary directly from a paper, a technical
 review with no rewrite, or local editions from existing Markdown.
 Build navigation from the outputs available.
 Record selected recipes, inputs reused, and checks completed in the run manifest so
@@ -260,13 +263,13 @@ stabilize.
    Use the host design system and give moving and interactive figures a static
    equivalent. Validate what the figure and caption imply, including edge types,
    uncertainty, and where an example stops.
-6. **Review structure and evidence.** Before building editions, audit the full draft’s
-   outline, reader tasks, and material inference chains.
-   Group related sections under named parts.
-   Verify that reader-facing context, reported results, review judgments, and
-   speculative implications have distinct places and support.
-   Follow the four rungs of Practical Prose R1 in sequence.
-   Resolve structural findings and rerun relevant technical checks before copy editing.
+6. **Review and improve the draft.** Audit the outline and central inferences, then run
+   explanatory, correctness, and presentation passes over the complete draft.
+   Bring what readers ask, what evidence supports, and how the edition presents it into
+   a single repair and retest round.
+   Reopen affected checks after each substantive fix.
+   Continue until material findings have verified dispositions or accurately stated
+   limits.
 7. **Build and verify the editions.** Use a pinned KPress build from the same source for
    web and print. Render the shared publication shell, format links, citations, and
    views. Check the generated site and PDF, including external URI annotations.
@@ -572,6 +575,31 @@ In the published version, keep the distinctions visible through headings, wordin
 evidence links. F1 checks the arrangement, R1 checks the sequence of reasoning, and R2
 correctness checks still examine whether the inferences hold.
 
+### Iterative Adversarial Review
+
+Use [Improve by Adversarial Review](#referencesimprove-by-adversarial-reviewmd) on the
+first complete reading draft, then revisit passages after substantive revisions.
+Run three independently framed passes on the same snapshot.
+The explanatory reviewer gets the reader brief and intended reading path.
+The correctness reviewer gets the original, evidence and current explainer.
+The presentation reviewer gets the publication profile and applicable editorial
+guidance. Keep the first findings separate until integration.
+
+Use a strong available model for the explanatory pass.
+The reviewer reads the document in order as someone “100% intelligent and 100% ignorant”
+of the subject, using only background declared in the reader brief and material
+available at each point.
+Record what they would ask, where, and what they cannot follow until it is answered.
+This tests the first reading before a score, summary or author explanation can supply
+missing context. [Common Doc Guidelines §4][pp-common]
+
+The editor fixes the prerequisite, explanation, definition, or presentation where the
+reader needs it. A citation can carry extended background if the nearby text gives the
+answer needed to proceed and explains what the cited passage adds.
+An essential derivation or premise stays available within the edition.
+Retest findings on the revised draft, including affected companion views.
+Preserve open questions with an accurate claim boundary.
+
 ### Visual Selection and Review
 
 Ask about the user’s role at intake unless their preferences already answer the
@@ -615,8 +643,13 @@ Expression, Form, Reasoning, Grounding, and Judgment.
 Start with the reader’s task, check evidence and reasoning distinctly from wording, then
 apply meaning-preserving changes.
 Record substantive revisions and keep unsupported changes to the original as review
-findings. Apply Common Doc Guidelines, the AI-prose corrections, and Flowmark during the
-copy and format pass.
+findings. Apply the [Common Doc Guidelines][pp-common] rigorously to every authored
+durable document, including skill copy, editorial reports, companion views, repository
+instructions, and release notes.
+Apply the relevant Practical Prose rules to each document’s purpose and reader, with
+AI-prose correction and the configured Flowmark pass.
+Review generated editions against their authored source and validate their format and
+navigation. Preserve source originals.
 
 Use the following crosswalk when reviewing a pilot.
 Rule numbers refer to the [dimension guidelines][pp-guidelines]. The
@@ -721,6 +754,150 @@ the fixed pin. Use the same pattern for proposals to generalize guidance or sche
 behavior. Ownership identifies where a fix belongs.
 Publication and repository mutations follow the authorization for the run.
 
+### Standalone Skill Repository
+
+Create `jlevy/ultimate-explainer-skill` after accepting this plan.
+Use one portable Agent Skills bundle and a small maintainer area, following the
+[Agent Skills specification][agent-skills] and the tbd *Agent Skills and CLI Integration
+Patterns* guideline.
+Practical Prose is a distribution precedent for a discoverable `skills/` folder serving
+more than one agent.
+[Practical Prose skill installation][pp-skill-install]
+
+~~~text
+ultimate-explainer-skill/
+├── README.md
+├── LICENSE
+├── AGENTS.md
+├── skills/
+│   └── ultimate-explainer/
+│       ├── SKILL.md
+│       ├── references/
+│       └── assets/            # used templates and explainer-specific schemas
+└── tests/
+    ├── fixtures/
+    └── ...                    # validators and pilot checks run by maintainers
+~~~
+
+Copy the reviewed skill blocks into `skills/ultimate-explainer/` with the named relative
+paths. Keep one canonical copy.
+A project installs that directory into its native skill location.
+The separate local Phase 1 mirrors are staging.
+Keep `SKILL.md` an orientation map and put procedures behind direct recipe links.
+Keep package-essential material within the skill directory.
+Add packaged scripts only for a demonstrated deterministic check or transformation, with
+fixture coverage. Put integration-only checks and synthetic fixtures in the maintainer
+area. Keep public reference editions with their source hosts.
+
+#### Installation and Updates
+
+- **Baseline installation.** Use a reviewed release tag or exact commit.
+  Download the tag’s source archive or clone that revision.
+  Stage the whole `skills/ultimate-explainer/` directory with its resources, then place
+  it in the target skill location as a unit.
+  For project installation, use `.agents/skills/ultimate-explainer/` for Codex or
+  `.claude/skills/ultimate-explainer/` for Claude Code.
+  Open a fresh session to verify discovery and invoke the skill by name.
+  This path has no npm or Python installation prerequisite.
+  Project scope is the default.
+  Inspect any existing same-name installation first, keep a previous owned directory
+  recoverable during replacement, and preserve any user-modified copy.
+  Document user scope only when tested, including host precedence and collisions.
+- **Optional cross-agent installer.** Test the same tagged directory using the locally
+  installed, reviewed [skills CLI][skills-cli]. Publish the verified command for that
+  tag after its discovery smoke check passes.
+  If the README offers a one-shot installer runner, use the exact reviewed installer
+  version and immutable skill revision under the tbd acquisition guidance.
+  Keep manual installation as the reference path.
+  Add no custom installer or package registry to the first release.
+- **Dependencies by recipe.** Reading, writing, and review load from the portable
+  bundle. Read locally installed Practical Prose guidance when available and follow its
+  authoritative references for a deeper pass.
+  Prefer compatible project-installed commands for Softschema validation, Practical
+  Prose metrics and KPress builds.
+  Use a reviewed exact fallback only in a recipe that needs it.
+  Record tool versions and source pins in the run manifest.
+  KPress, browser and PDF tooling are prerequisites only for the edition checks that
+  need them. Report missing capabilities and deliver the remaining selected work.
+- **Release.** Record the selected license and provenance before distributing.
+  Tag the installed and tested commit as `v0.1.0` once v1 acceptance passes.
+  GitHub’s tagged source archive is adequate for the first release.
+  Publish a short release note with features, verified host paths, supported recipe/tool
+  combinations, and the exact tag.
+  Test an upgrade to the new pin and the route back to the prior tested pin once a prior
+  release exists.
+
+#### Repository Bring-up
+
+1. Create the repository under the chosen owner and initialize a minimal default branch
+   with the README, license and short contributor `AGENTS.md`. Keep maintainer workflow
+   instructions outside the installable directory.
+   Set up tbd for tracking because this is an owned repo.
+   Keep generated tbd and editorial tooling skills separate from the public package.
+2. Copy the exact reviewed skill to its canonical path, including the structured
+   contracts once implemented.
+   Verify the installed bundle from outside the repository.
+   Do not require sibling checkouts or maintainer tools for entry-point discovery or
+   recipe reading.
+3. Add deterministic checks for the package’s Agent Skills frontmatter and structure,
+   relative links and anchors, exact reviewed-copy parity at migration, package
+   boundaries, schema validation, and formatting.
+   Check the bundle’s complete file set, including acceptance of a fresh installation
+   and rejection of a partial bundle with a missing reference.
+   Exercise a full request, reader-only review, glossary-only, technical-review-only,
+   render-only, and rerun requests.
+   Exercise narrow requests that should use an existing smaller skill.
+   Report realistic positive and negative outcomes from clean Codex and Claude Code
+   profiles. Record unavailable hosts as unverified.
+4. Add one small self-contained paper workflow fixture and run the planned source,
+   review, and edition checks.
+   Use the existing Paper 1 and the second pilot as separate adoption validation.
+   Only promote the reviewed commit after confirming the clean install, source refresh,
+   working local editions, and the review loop.
+   Repository creation, public visibility, release, and optional GitHub Pages deployment
+   follow the user’s authorization.
+
+The README should lead with what the skill produces, the verified install path and a
+quick invocation. Use this invocation once the package is installed:
+
+> Use Ultimate Explainer on this paper.
+> Assume I know general mathematics but none of this field’s terminology.
+> Build the first-principles explainer and cited glossary, run all three review passes,
+> and give me local HTML, Markdown, and PDF. Keep publication local.
+
+Add a glossary-only invocation and a rerun example that identifies the prior edition and
+the new source. State which capabilities need optional tools, link the packaged entry
+point and the upstream owners, and show how to confirm the installed revision.
+Apply the Common Doc Guidelines to the README, contributor guide, and package
+references.
+
+### Guidance to Upstream Into KPress
+
+KPress already has a `using-kpress` skill for host integration.
+Use it as the place to route agents to shipped renderer and publishing procedures.
+Keep the entry point short.
+Link or package procedure-sized references where the installed skill needs them.
+Use existing runbooks and examples as the source of truth.
+If the KPress skill needs offline references, assemble the relevant reviewed subset from
+those sources during packaging and check it for drift.
+[Using KPress][kpress-skill] · [Static publish runbook][kpress-publish-runbook] ·
+[Host integration][kpress-host-integration]
+
+| Keep in the Ultimate Explainer skill | Candidate for the KPress skill |
+| --- | --- |
+| Choose the views, narrative hierarchy, evidence crosswalk, glossary content, and human-review policy. | Choose standalone versus host-wrapped rendering, configure the typed API and public design seams, and select the appropriate asset/output mode. |
+| Request edition features and state what makes the reader’s bundle correct. | Provide a recipe for emitting HTML and PDF from the same source, preserving links, checking subpath URLs and print output, and troubleshooting overflow or asset failures. |
+| Carry the adopter’s tested KPress pin, Squares-derived publication choices, and downstream acceptance checklist. | Provide generic clean-project upgrade and compatibility checks against a package release or exact source pin. Keep KPress CI on KPress-owned fixtures. |
+| Keep the glossary data, term and citation policy, authoring dialect, and adoption decisions. | Document structural blocks, definitions, and optional asset behavior as the corresponding features ship. Link [KPress #93][kpress-structural-plan] as design work until then. |
+
+First inventory the existing `using-kpress` skill and runbooks against the local-edition
+recipe. Send any missing host-neutral guidance to KPress in its own docs or skill PR.
+Smoke-test the packaged skill outside the KPress checkout with both a standalone publish
+job and an embedded host before replacing equivalent directions here with links.
+Keep host-specific implementation and downstream upgrade validation in the adopter.
+The first Ultimate Explainer release can use the current tested KPress public contracts
+while shared features are still under review.
+
 ## Implementation Plan
 
 ### Phase 1. Evidence and Editorial Workflow
@@ -737,9 +914,9 @@ Publication and repository mutations follow the authorization for the run.
 - [ ] Exercise the revision recipe first with changed editorial guidance and then with a
   changed source. Verify that stale checks are invalidated and that any reused result has
   recorded evidence of equivalence.
-- [ ] Write the first draft and independent review using the proposed outline.
-  Run the structural review before copy editing, and retain the outline and inference
-  audit. Track which handoffs need automation before adding scripts.
+- [ ] Write the first draft and run the structural and three-pass adversarial reviews.
+  Retain the outline, first findings, claim and source locators, and retest results.
+  Exercise the controls below before automating any handoff.
 
 ### Phase 2. Publishing and Companion Views
 
@@ -761,8 +938,10 @@ Publication and repository mutations follow the authorization for the run.
   adaptation.
 - [ ] Run independent forward tests where authorized and compare the Practical Prose
   assessments and reader outcomes against the acceptance criteria.
-- [ ] Validate the skill package, remove example-specific assumptions, and ship a
-  discoverable project skill with an example invocation and links to the owners.
+- [ ] Bring up the standalone repository and validate the same portable package in clean
+  project installations.
+  Remove example-specific assumptions, verify the pinned install instructions, and
+  prepare the tagged release after its gates pass.
 
 ## Testing Strategy
 
@@ -774,6 +953,8 @@ Publication and repository mutations follow the authorization for the run.
 | Repository inputs | A software-only fixture traces a public entry point to a caller-visible result. The source map distinguishes two same-named symbols, detects an out-of-date guide, and scopes test evidence to the case exercised. If execution is unavailable, the result remains source-inspected. |
 | Lean verification and correspondence | A Lean-only fixture locates a theorem outside the default target, records a transitive `sorryAx` and a custom axiom, and shows that a checked statement can be weaker than the proposed explanation. A separate native-evaluation case names the additional reliance on compiled evaluation. A revision changes a declaration and an assumption and triggers dependent rechecks. |
 | Clarification and release checks | Ask one targeted question for a blocking item, continue work on an optional review item, and resume without repeating the pending question. Record the answer and rechecks before retiring the note. Seed private text in the question and reply. Check HTML, PDF, Markdown, search data, and downloadable records for leaks, and verify the approved note beside the affected claim. A run with no public gap adds no assets or requests. |
+| Adversarial review | Seed three independent failures in one draft: an undefined term needed to follow the example, an incorrect computed result, and an unrelated section nested under speculation. Each pass records its finding at first use or evidence. Fix all three, run a comparable new case, and verify that a nearby correct claim holds. Include one optional background reference, with a locator and an explanation of its relevance at the point of use. A review-only run preserves the draft. |
+| Portable skill package | Install the exact tag or commit into clean Codex and Claude Code project locations without the source checkout. From each, discover the skill, follow all relative recipe links, and exercise a selected recipe without installing KPress. Missing edition tools leave the editorial recipe usable. |
 | Reader and author tasks | A reader can state the problem, explain the worked example, distinguish the result from its assumptions, find a prior work, and trace a claim to its evidence. The author can locate and act on a substantive finding. |
 | Recipe selection | A paper-only run needs no repository or clarification records. Given adequate inputs, a glossary-only request produces the cited glossary and its records. A render-only request reuses the supplied prose. A full local run completes without creating an external release. |
 | Revision | New guidance at the same source revision updates only affected outputs and checks. In a new source revision, a moved citation, changed assumption, renamed term, and removed claim trigger the appropriate dependent rechecks. Publishable views have no stale support, and a failed rebuild leaves the prior bundle usable. |
@@ -791,11 +972,10 @@ Publication and repository mutations follow the authorization for the run.
 2. Send justified reusable changes to their owning projects in separate PRs.
    Reuse KPress #89 for mobile footnote behavior and Practical Prose #41 for the reader
    test. The Ojoshe upgrade runs as a separate downstream adoption.
-3. Consolidate the reviewed skill, contracts, and tests in the planned
-   `jlevy/ultimate-explainer-skill` repository.
-   Maintain the skill there.
-   Validate the package with the two pilots and record which upstream revisions it
-   adopts.
+3. Bring up and release the [standalone skill repository](#standalone-skill-repository)
+   from the reviewed copy.
+   Validate the canonical package with the two pilots and record which upstream
+   revisions it adopts.
 
 Keep the default run local.
 When publication is authorized, stage the exact checked bundle, verify the live HTML and
@@ -828,7 +1008,7 @@ Scripts, schemas, build assets, and test fixtures are implementation work.
 ~~~markdown
 ---
 name: ultimate-explainer
-description: Explain, review, or revise a technical paper, codebase, or Lean project. Use the full workflow or select a recipe for source preparation, prior work, a cited glossary, a crosswalk, visuals, or web and PDF editions. Track consequential questions and limits.
+description: Explain, adversarially review, or revise a technical paper, codebase, or Lean project. Use the full workflow or select a recipe for reader, correctness, or presentation review, source and prior work, a cited glossary, proofs and code crosswalks, visuals, or web and PDF editions.
 ---
 # Ultimate Explainer
 
@@ -855,7 +1035,8 @@ and which requested output is partial.
 | 4c | [Explain Visually](references/explain-visually.md) | Compare graphic formats and choose how many the teaching tasks need. |
 | 5a | [Review Technical Claims](references/review-technical-claims.md) | Check the original or draft and give the author actionable findings. |
 | 5b | [Review Structure](references/review-structure.md) | Check the outline, reader tasks, and ladder of inference before production. |
-| 5c | [Edit and Evaluate](references/edit-and-evaluate.md) | Improve prose and check how well it serves the intended reader. |
+| 5c | [Improve by Adversarial Review](references/improve-by-adversarial-review.md) | Review the draft as a newcomer, correctness auditor, and presentation reviewer. Repair and retest findings in scope. |
+| 5d | [Edit and Evaluate](references/edit-and-evaluate.md) | Improve prose and check how well it serves the intended reader. |
 | 6 | [Build Local Editions](references/build-local-editions.md) | Package the selected views as HTML, PDF, Markdown, and data downloads. |
 | Optional | [Publish to GitHub Pages](references/publish-to-github-pages.md) | Stage or publish a checked bundle at an authorized destination. |
 | Return | [Revise an Explainer](references/revise-an-explainer.md) | Apply new guidance or a new source revision and reconcile earlier checks. |
@@ -868,8 +1049,10 @@ question could change the explanation.
 A technical review of the original can run alongside drafting.
 Develop the glossary, crosswalk, and visuals in parallel once their inputs are stable.
 Ask about involvement in visual choices at intake when preferences are missing.
-Review the structure of a coherent draft before copy editing and building the editions.
-Rerun affected checks after revisions.
+Run adversarial review on the first coherent draft before building editions.
+Reuse independent technical and structural review results when they cover the same
+snapshot and scope. If the user requests one review pass, run that pass and report its
+scope. Rerun affected checks after revisions.
 Keep editions local by default.
 A live release requires the user’s authorization for the destination and files.
 
@@ -887,6 +1070,13 @@ Give a reviewer the claim and evidence before disclosing the writer’s verdict.
 Name the actual review method in the result.
 
 ## Deliver the Requested Work
+
+Apply
+[Common Doc Guidelines](https://github.com/jlevy/practical-prose/blob/main/docs/common-doc-guidelines.md)
+to every durable document you author and the relevant
+[Practical Prose guidelines](https://github.com/jlevy/practical-prose/blob/main/docs/practical-prose-guidelines.md)
+according to its purpose and reader.
+Use the host’s formatter and check the selected editions against the authored source.
 
 Link the requested outputs, say what you verified, and identify material open findings
 or unavailable sources.
@@ -1385,6 +1575,106 @@ See github.com/jlevy/practical-prose and review guidelines before editing.
 -->
 ~~~
 
+### `references/improve-by-adversarial-review.md`
+
+~~~markdown
+# Improve by Adversarial Review
+
+Use this recipe for a full explainer or for any selected subset of its three review
+passes on an existing edition.
+Start with an identifiable reading draft, its reader brief, and the current source and
+evidence records. Respect review-only requests.
+Record findings without editing the manuscript when the user asks only for review.
+
+## Read the Same Draft Three Ways
+
+Give each reviewer the same version and a different task.
+When delegation is authorized, use independent reviewers and give the explanatory pass
+to a strong available model such as Astra or Fable.
+Otherwise, use separate contexts where available and record the actual method.
+Classify simulated reader evidence as a model observation.
+Withhold earlier verdicts until first findings are recorded.
+
+1. **Explanatory quality.** Read the main path from the first paragraph to the final
+   claim as a reader who is “100% intelligent and 100% ignorant” of the subject, with
+   only the background named in the brief.
+   Read figures, examples, and links when the text offers them.
+   At each point of friction, capture the exact question in the reader’s voice, the
+   first location where it arises, the prerequisite or connection missing there, and
+   what the reader cannot understand or do as a result.
+   Look for unexplained motivation, terms and notation first used without support, jumps
+   between ideas or steps, examples without a takeaway, and unexplained assumptions or
+   limits. Save each question before reading ahead.
+   If it is answered later, record where and whether the reader needed it sooner.
+   Ask for answers to a worked example or a comparable new case where applying a rule is
+   the reader task.
+2. **Correctness.** Follow [Review Technical Claims](review-technical-claims.md) against
+   the original and the current draft.
+   Independently check precise statements, assumptions, derivations, calculations,
+   empirical scope, implementation or proof correspondence, and what each citation
+   supports. Try plausible counterexamples.
+   Mark evidence as inspected, reproduced, formally checked within a stated scope, or
+   unresolved as applicable.
+   Report every material error with evidence and consequence.
+   Editorial preferences belong to the other passes.
+3. **Presentation.** Apply the
+   [Common Doc Guidelines](https://github.com/jlevy/practical-prose/blob/main/docs/common-doc-guidelines.md)
+   to every durable document written for the run.
+   Apply the relevant
+   [Practical Prose guidelines](https://github.com/jlevy/practical-prose/blob/main/docs/practical-prose-guidelines.md)
+   to each document’s audience and purpose.
+   Use [Review Structure](review-structure.md) for hierarchy and the ladder of
+   inference. Use [Edit and Evaluate](edit-and-evaluate.md) for the language and form
+   pass. Check headings, terminology, captions, meaningful link labels, citation
+   placement, navigation, typography and figure legibility against the intended editions
+   and the host design system.
+   Flag a wrong placement or misleading visual independently of the underlying claim’s
+   correctness. Verify rendered findings in the selected web, Markdown, and PDF outputs
+   when built.
+
+## Repair and Retest
+
+1. Record each finding with an ID, pass, artifact revision and locator, question or
+   failure, consequence, available evidence, and suggested repair.
+   Link affected glossary records, claims, figures, or editions where relevant.
+   Use `review-adversarial-<slug>.md` when writing a separate report.
+   Use [Track Clarifications](track-clarifications.md) for consequential questions the
+   available material cannot resolve.
+2. For each reader question, choose the smallest repair that gives the reader what they
+   need when they need it.
+   Reorder prerequisites or part boundaries, introduce the missing concept or notation,
+   add or correct a cited glossary entry and link its useful occurrence, or supply an
+   example, bridge or intermediate step in the text.
+   Put a lengthy optional derivation or tangent in a companion section or cite an
+   authoritative source you have read.
+   At the point of use, summarize what the cited material explains in one or two
+   sentences, why it matters here, and link the relevant page, section, theorem, or
+   example. Keep enough of any essential premise or reasoning in the explainer for the
+   reader to evaluate the main claim.
+3. On an edit request, apply the repairs in scope.
+   Give each material finding a disposition with a reason.
+   Ask the author a focused question or narrow the claim if the evidence cannot settle
+   it. Recheck revised claims, terminology, links, diagrams, and dependent outputs.
+   Have a reviewer retrace a changed reading path from the relevant prerequisite, or
+   reread the full draft after broad reordering.
+   For an application task, use a comparable unfamiliar case without hints.
+   Check an unchanged passage where a repair could cause collateral edits.
+4. Repeat only where a material finding remains, a change introduced a new one, or a
+   dependency changed. Close a material finding only when the recheck demonstrates the
+   fix, or record the remaining limitation or question and its effect.
+   A full release with an unresolved central defect stays in review.
+   When the requested scope or available evidence prevents further work, deliver the
+   located open findings and the checks still needed.
+
+Deliver the revised draft when authorized and a review record with evidence,
+dispositions and retest results.
+Report the review method, what remains unresolved, and which edition was checked.
+
+<!-- This document follows common-doc-guidelines.md.
+See github.com/jlevy/practical-prose and review guidelines before editing.
+-->
+~~~
+
 ### `references/edit-and-evaluate.md`
 
 ~~~markdown
@@ -1432,7 +1722,11 @@ See github.com/jlevy/practical-prose and review guidelines before editing.
 
 Use this recipe to turn existing manuscript and companion materials into reading
 editions. Start with the selected Markdown, assets, approved data records, and a tested
-KPress pin.
+KPress pin. Use
+[Using KPress](https://github.com/jlevy/kpress/blob/main/.agents/skills/using-kpress/SKILL.md)
+and KPress’s
+[static publish runbook](https://github.com/jlevy/kpress/blob/main/docs/kpress-static-publish.runbook.md)
+for the renderer’s shipped configuration and build procedures.
 
 1. Use one Markdown source per prose view.
    Use the project’s design system or adopt a profile suited to its readers.
@@ -1532,10 +1826,12 @@ Start with the last complete edition and its sources and manifest where availabl
    Treat new guidance and build changes as dependencies too.
    Follow dependencies until no further outputs or checks need updating.
 3. Rerun the recipes that own the affected content.
-   Repeat structural review when the outline, evidence spine, or inference claims
-   change. Revisit the visual shortlist when the teaching task or publication format
-   changes. Check the revised source against each changed claim, define new terms, update
-   or withdraw superseded findings, and regenerate affected crosswalks, examples, and
+   Repeat the affected adversarial passes when the reading path, claims or evidence, or
+   presentation guidance changes.
+   Reread the full explainer after broad changes to its teaching sequence.
+   Revisit the visual shortlist when the teaching task or publication format changes.
+   Check the revised source against each changed claim, define new terms, update or
+   withdraw superseded findings, and regenerate affected crosswalks, examples, and
    rendered views. Record why any prior check can carry forward and what input comparison
    supports that decision.
 4. Verify the replacement bundle before promotion.
@@ -1570,7 +1866,7 @@ Store observations about a cited passage or check at the revision where they wer
 | Source | ID, canonical URL or local pointer, revision or access date, locators, access and reading status, and relevance when considered |
 | Claim | ID, scope, assumptions, evidence and locators, evidence status, and any unsupported inference or remaining check |
 | Glossary term | ID, label, defining sentence with Markdown emphasis, and cited source locators, with displayed alternates, search aliases, notation, or related terms as useful |
-| Crosswalk or finding | Claim ID, target or finding ID, locator, scope or severity, evidence, and disposition |
+| Crosswalk or finding | Claim, target, or finding ID, pass where applicable, revision and locator, question or failure, consequence, evidence, proposed repair, disposition, and retest result |
 | Clarification | Stable ID, kind, state, snapshot, question, consequence, checked evidence, affected IDs, blocking IDs, and the relevant request, resolution, or revisit condition |
 | Run and edition | Selected recipes, inputs and versions, artifact paths, dependency links, checks with status, edition and build identities, and publication details when applicable |
 
@@ -1656,8 +1952,17 @@ See github.com/jlevy/practical-prose and review guidelines before editing.
 - [Practical Prose principles][pp-principles], [guidelines][pp-guidelines],
   [rubric][pp-rubric], and [full-edit shortcut][pp-full-edit].
 - tbd `new-plan-spec`, `new-research-brief`, and `suggest-upstream-improvements`
-  shortcuts, and the `plan-spec` template.
+  shortcuts, the `plan-spec` template, the `cli-agent-skill-patterns` guideline, and the
+  `agent-skill-distribution` and `agent-skill-bundle-publication` documents.
 
+[agent-skills]: https://agentskills.io/specification
+[skills-cli]: https://github.com/vercel-labs/skills
+[pp-skill-install]: https://github.com/jlevy/practical-prose#agent-skills
+[pp-common]: https://github.com/jlevy/practical-prose/blob/main/docs/common-doc-guidelines.md
+[kpress-skill]: https://github.com/jlevy/kpress/blob/main/.agents/skills/using-kpress/SKILL.md
+[kpress-publish-runbook]: https://github.com/jlevy/kpress/blob/main/docs/kpress-static-publish.runbook.md
+[kpress-host-integration]: https://github.com/jlevy/kpress/blob/main/docs/kpress-operations-and-host-integration.md
+[kpress-structural-plan]: https://github.com/jlevy/kpress/pull/93
 [pp-organization]: https://github.com/jlevy/practical-prose/blob/main/docs/practical-prose-guidelines.md#f1-organization
 [pp-discipline]: https://github.com/jlevy/practical-prose/blob/main/docs/practical-prose-guidelines.md#r1-discipline
 [paper1]: https://jlevy.github.io/thinking/explorations/homotopical-encryption-paper1-explainer.html

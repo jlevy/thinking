@@ -61,9 +61,43 @@ Extra interaction or motion needs a reader task and a usable fallback.
 Public examples show approaches.
 The publication profile comes from the project’s needs.
 
+## Adversarial Review and Skill Distribution
+
+The three passes assign distinct questions to the same snapshot.
+The explanatory pass tests whether the intended newcomer can follow the complete reading
+path. The technical pass checks the truth and scope of what the explainer says.
+The presentation pass applies the applicable Practical Prose guidance and checks whether
+readers can use the selected editions.
+This separates P1 and P4 from R2, G1 and G2, and keeps presentation findings
+attributable to the relevant E and F rules.
+
+The plan uses this editorial control case for the next implementation test.
+
+| Seeded passage or property | Expected finding and retest |
+| --- | --- |
+| A first example assigns weights 1 and 3 to values 2 and 6 before explaining a weight. | The reader asks what the two weights do at first use. Define the term before the example, link the glossary when useful, and show how each weight affects its contribution. In a fresh case with values 1 and 5 and weights 3 and 1, a reader can justify 2. |
+| The worked answer is 10. | The correctness reviewer computes `(1 × 2 + 3 × 6) / (1 + 3) = 5`. Recheck the number and the denominator in prose, figures and any cited derivation. |
+| The worked example is nested under speculative applications. | The presentation reviewer moves it under the explanation of the method, before use elsewhere, and checks the resulting heading hierarchy and navigation. |
+
+A source link can answer an optional extension if the explanation states the source’s
+result and relevance at the point of use.
+The weighted mean formula itself stays in the explainer because the reader needs it to
+check the example. This applies the Common Doc first-principles and layering rules along
+with Practical Prose G1 and G3. The control is an editorial walkthrough, and the forward
+test still needs to be run.
+
+The standalone layout keeps the entry point small and provides one portable folder for
+clean installs.
+There is a manual tagged-install route even when an adapter or dependency
+is unavailable. The plan separates KPress renderer procedures from Ultimate
+Explainer-specific publication choices, and requires smoke checks in two KPress contexts
+before removing equivalent in-skill guidance.
+Both plans use maintainer checks without imposing them on the person installing the
+skill.
+
 ## Review of the Copy Intended to Ship
 
-Read the entry point and all seventeen reference blocks as an implementer receiving only
+Read the entry point and all eighteen reference blocks as an implementer receiving only
 the copied files. The specimen routes a glossary-only request directly to source
 definitions, accepts existing prose for rendering, and reserves live release for an
 authorized destination.
@@ -99,7 +133,12 @@ and copy.
 The proposed package passed frontmatter, formatting, route-table, and internal-link
 checks after verbatim extraction.
 Practical Prose metrics served as a language check.
-The implementation pilots will exercise the renderer, source refresh, and reader tasks.
+For the adversarial revision, the exact 19-file package passed the skill validator and
+relative-link checks from isolated Codex and Claude Code directory layouts.
+Removing the adversarial recipe failed the completeness check.
+The weighted-mean correction and comparable new case were verified by calculation.
+The implementation pilots will exercise live host discovery, edition rendering, source
+refresh, and the three review passes.
 
 ## Practical Prose Proposal Review
 
