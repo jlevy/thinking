@@ -837,7 +837,7 @@ Publication and repository mutations follow the authorization for the run.
 
 ### Standalone Skill Repository
 
-Create `jlevy/ultimate-explainer-skill` after accepting this plan.
+Use `jlevy/ultimate-explainer-skill` once the owner creates it.
 Use one portable Agent Skills bundle and a small maintainer area, following the
 [Agent Skills specification][agent-skills] and the tbd *Agent Skills and CLI Integration
 Patterns* guideline.
@@ -850,6 +850,8 @@ ultimate-explainer-skill/
 ├── README.md
 ├── LICENSE
 ├── AGENTS.md
+├── docs/
+│   └── ultimate-explainer-skill-design.md
 ├── skills/
 │   └── ultimate-explainer/
 │       ├── SKILL.md
@@ -900,9 +902,9 @@ area. Keep public reference editions with their source hosts.
   Record tool versions and source pins in the run manifest.
   KPress, browser and PDF tooling are prerequisites only for the edition checks that
   need them. Report missing capabilities and deliver the remaining selected work.
-- **Release.** Record the selected license and provenance before distributing.
-  Tag the installed and tested commit as `v0.1.0` once v1 acceptance passes.
-  GitHub’s tagged source archive is adequate for the first release.
+- **Release.** Verify the Practical Prose license split and source provenance before
+  distributing. Tag the installed and tested commit as `v0.1.0` once v1 acceptance
+  passes. GitHub’s tagged source archive is adequate for the first release.
   Publish a short release note with features, verified host paths, supported recipe/tool
   combinations, and the exact tag.
   Test an upgrade to the new pin and the route back to the prior tested pin once a prior
@@ -910,9 +912,10 @@ area. Keep public reference editions with their source hosts.
 
 #### Repository Bring-up
 
-1. Create the repository under the chosen owner and initialize a minimal default branch
-   with the README, license and short contributor `AGENTS.md`. Keep maintainer workflow
-   instructions outside the installable directory.
+1. Start from the repository created by the owner.
+   Initialize a minimal default branch with the README, license, short contributor
+   `AGENTS.md`, and [durable design reference](#durable-design-reference).
+   Keep maintainer workflow instructions outside the installable directory.
    Set up tbd for tracking because this is an owned repo.
    Keep generated tbd and editorial tooling skills separate from the public package.
 2. Copy the exact reviewed skill to its canonical path, including the structured
@@ -951,6 +954,33 @@ the new source. State which capabilities need optional tools, link the packaged 
 point and the upstream owners, and show how to confirm the installed revision.
 Apply the Common Doc Guidelines to the README, contributor guide, and package
 references.
+
+#### Licensing
+
+Use the [Practical Prose license setup][pp-license]. Put both terms and their scope in
+the root LICENSE. Project-owned functional code, tooling, schemas, fixtures, and tests
+use MIT. Project-owned editorial content, including the prose in the skill and its
+recipes, uses CC BY 4.0. Use the same split for contributions.
+Keep source attribution and applicable notices for reused material, and tell users where
+to find the terms for the installed bundle.
+
+#### Durable Design Reference
+
+Write `docs/ultimate-explainer-skill-design.md` in the new repo and link it from the
+README. Condense the full plan into a design reference that can be updated as the skill
+evolves. Cover the reader and input model, default and selected recipes, editorial and
+verification gates, record contracts and revision invalidation, web and print
+publication, packaging and validation, and upstream ownership.
+Include an overview of the data flow and link directly to the package’s recipe files,
+implemented schemas, and test entry points for details.
+Keep the decisions about source trust, private records, open FAQ states, safe
+replacement of editions, and authorized publication visible.
+
+Use the [plan][thinking-plan-pr] and its editorial review for provenance.
+Describe shipped behavior, current limits, and reasons for enduring decisions.
+Leave dated work orders and progress in tbd, PRs, or release notes.
+Verify coverage against the full plan when bringing the repo up, then maintain this
+document with changes to the architecture or public behavior.
 
 ### Guidance to Upstream Into KPress
 
@@ -1004,7 +1034,7 @@ while shared features are still under review.
 
 - [ ] Adapt the Paper 1 reader and Squares profile to a reusable KPress build.
   Generate web, Markdown, PDF, and data from the same inputs.
-- [ ] Generate the glossary, review navigation, and evidence crosswalk.
+- [ ] Generate the glossary, FAQ, review navigation, and evidence crosswalk.
   Compare visual formats for the pilot’s teaching tasks.
   Record the chosen number, formats, and static equivalents.
   Respect the requested level of user involvement.
@@ -1062,6 +1092,8 @@ while shared features are still under review.
    test. The Ojoshe upgrade runs as a separate downstream adoption.
 3. Bring up and release the [standalone skill repository](#standalone-skill-repository)
    from the reviewed copy.
+   Use the [implementation handoff](handoff-2026-12-01-ultimate-explainer-skill.md) for
+   the first repository session.
    Validate the canonical package with the two pilots and record which upstream
    revisions it adopts.
 
@@ -2363,6 +2395,7 @@ See github.com/jlevy/practical-prose and review guidelines before editing.
 [pages-workflow]: https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
 [softschema-guide]: https://github.com/jlevy/softschema/blob/main/docs/softschema-guide.md
 [softschema-spec]: https://github.com/jlevy/softschema/blob/main/docs/softschema-spec.md
+[pp-license]: https://github.com/jlevy/practical-prose/blob/ec876e5deafea7c2171c58dc89400a12dca58c3a/LICENSE
 [pp-guides]: https://github.com/jlevy/practical-prose/blob/main/docs/writing-practical-guides.md
 [pp-checklist]: https://github.com/jlevy/practical-prose/blob/main/shortcuts/practical-prose-quick-checklist.md
 [pp-principles]: https://github.com/jlevy/practical-prose/blob/main/docs/practical-prose-principles.md
