@@ -5,12 +5,12 @@ title: Implement the Ultimate Explainer skill
 kind: feature
 status: in_progress
 priority: 2
-version: 10
+version: 11
 spec_path: docs/project/specs/active/plan-2026-12-01-ultimate-explainer-skill.md
 labels: []
 dependencies: []
 created_at: 2026-12-01T18:13:25.842Z
-updated_at: 2026-12-02T01:18:31.823Z
+updated_at: 2026-12-02T01:22:01.153Z
 ---
 Implement the reviewed plan and exact skill copy. Exercise selected and full workflows, paired novice and expert audits, final structured cross-reference and citation checks, source revision, and optional publishing. Run the Paper 1 and second-domain pilots. Bring up the standalone skill repository and test the tagged package in clean agent installations. Upstream improvements follow their own review and release paths.
 
@@ -27,3 +27,5 @@ Thinking #9 now specifies paired newcomer and expert audits, final granular cita
 Thinking #9 at 73b6e5c compares all four published Squares Papers. Adopt the adaptable result-first opening and broader in-paper context by default, with approval before moving substantial background. The reviewed skill adds whole smaller teaching cases, stage-specific provenance, bounded proof replay, and resilient series navigation. The two local 19-file package copies match at 9af4f80. Source citations and package checks passed; forward pilots remain implementation work.
 
 The public KPress v0.4.0 implementation handoff is linked from the Thinking review at 3c07f0d. It gives a separate receiving agent the baseline, feature stack, using-kpress and tool maintenance boundaries, release gates, and adopter evidence. KPress implementation, authorized merge, and release remain future work in jlevy/kpress.
+
+Thinking #9 at 72f1747 adds the FAQ companion, default-on for full explainers and independently selectable. It records first-read questions and technical confusions, routes answers to the final evidence audit, and exposes unresolved status with approved public wording. Both local 20-file copies match at e9d656a. FAQ edition behavior remains an implementation pilot check.
