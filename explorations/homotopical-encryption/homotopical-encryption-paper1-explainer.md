@@ -177,8 +177,9 @@ Taking the difference of the numbers at $w$ and $v$ assigns a number to the edge
 A **1-cochain** assigns an edge value directly, whether or not it arose from vertex
 differences. On a triangle, the oriented sum of differences around its edges is zero
 because each vertex value enters once with each sign.
-A nonzero sum for a given edge assignment certifies that the assignment could not have
-come from vertex differences.
+For vertex values $0,2,5$ in order, the edge differences are $2,3,-5$. A nonzero sum for
+a given edge assignment certifies that the assignment could not have come from vertex
+differences.
 
 A **cellular sheaf** allows the values at different cells to have different meanings and
 even different dimensions.
@@ -215,6 +216,19 @@ First **[cohomology](glossary.md#cohomology)**
 $H^1=\ker\delta_1/\operatorname{im}\delta_0$ identifies closed assignments differing by
 an exact one. Thus a cohomology class can have many edge vectors as
 representatives.[^cite-primitives-2]
+
+Keep the three oriented edges and their values fixed.
+What changes if we remove the face?
+The circulation is still $2+3-4=1$ around the loop.
+Removing the face takes away the equation that would require this sum to vanish.
+The assignment now represents a nonzero class in $H^1$. The circulation still rules out
+its coming from vertex differences.
+
+![The same arrows carry +2, +3, and −4 on a filled triangle and a bare loop. The filled triangle fails closedness because the face sum is +1. The bare loop is closed because there is no face to check.](figures/face-and-circulation.svg)
+
+*Figure 2. The same edge values can be closed on one complex and fail closedness on
+another. Neither assignment is exact.
+They have the same nonzero circulation.*
 
 The paper also fixes inner products.
 They let us choose one particular representative by orthogonality.
@@ -316,6 +330,19 @@ nearest point in the continuous plane $W_B$. For Figure 1, restore the exact coo
 to get $b=(0,0,2)$. Taking $B=[1]$ gives $v=1$. Taking $B=[-1]$ gives $v=-1$. In both
 cases the coexact opening is $u=1$.[^cite-bytes]
 
+Figure 3 works through the paper’s example with two information coordinates and one
+parity coordinate. Take $B=(1\ \ 1)$, $z=(2,-1)$, $a=3$, and $u=4$. In the sum, the
+coexact row changes both information coordinates and the parity coordinate.
+Each $5$ that $B^\mathsf{T}y$ adds back contains a $4$ from $u$. That $4$ cancels the
+coexact $-4$ in the corresponding information coordinate.
+The equations are $2v_1+v_2=3$ and $v_1+2v_2=0$, giving $v=(2,-1)$.[^cite-hodge-figure]
+
+![Four aligned coordinate columns show exact (3, 0, 0, 0), harmonic (0, 2, −1, 1), and coexact (0, −4, −4, 4) adding to ciphertext (3, −2, −5, 5). Recovery computes (−2, −5) plus (5, 5), giving (3, 0) on the right-hand side of the normal equations.](figures/hodge-coordinates.svg)
+
+*Figure 3. Read down a column to add the three Hodge components.
+The calculation at the bottom shows how a receiver with $B$ cancels the coexact
+contribution before solving for the message.*
+
 ### What the Public Class Remembers
 
 A **[presentation](glossary.md#presentation)** specifies the maps, metric, and integer
@@ -389,7 +416,7 @@ A party able to transport to $C=0$ obtains $(a,z,u)$ directly.[^cite-transport-2
 
 ![Commuting diagram carrying a ciphertext between two presentations and projecting onto their harmonic graphs.](figures/cochain-transport.svg)
 
-*Figure 2. The horizontal map for ciphertexts preserves $(a,z,u)$. The horizontal map on
+*Figure 4. The horizontal map for ciphertexts preserves $(a,z,u)$. The horizontal map on
 projected points preserves $z$. Equality of the two routes is the recovery statement.*
 
 For the same $b=(0,0,2)$, take $B=[1]$ and $C=[-1]$. The shear leaves $b$ fixed because
@@ -418,10 +445,9 @@ both successful decoding of every generated sample and rejection of every byte s
 outside that language.
 It gives a membership test for a recipient who holds $B$.[^cite-byte-lean]
 
-For a worked example with interacting coordinates take $B=(1\ \ 1)$, $z=(2,-1)$, $a=3$,
-and $u=4$. The resulting cochain is $(3,-2,-5,5)$. Its two normal equations are
-$2v_1+v_2=3$ and $v_1+2v_2=0$, so $v=(2,-1)$. They also show why a valid integer
-*format* alone cannot guarantee membership.
+Figure 3 shows a generated integer sample.
+A valid integer format alone leaves open whether the sample belongs to the encryption
+language for a given matrix.
 For $B=[1]$, the integer cochain $(0,0,1)$ projects to coefficient $1/2$, so the integer
 decoder rejects its canonical bytes.
 With $B=[0]$, those same bytes decode to $z=0$ with coexact opening $u=1$. Membership
@@ -606,7 +632,7 @@ used.[^cite-chordal]
 
 ![Rows show recovery success for the ciphertext and class, for all candidate closest points added, and for the generating basis supplied.](figures/recovery-views.svg)
 
-*Figure 3. The first two rows give the same success probability, $2^{-n}$. Listing every
+*Figure 5. The first two rows give the same success probability, $2^{-n}$. Listing every
 nearest point still leaves the generating key unknown.
 In the last row the basis identifies which point to read, so recovery succeeds with
 probability one. These three views precede release of the operator commitment.*
@@ -637,13 +663,17 @@ If a deterministic disclosure $L(k)$ takes $M$ distinct values, the best guess c
 right for one key in each bucket, giving success $M/2^n$. Revealing $r$ distinct key
 signs gives exactly $2^{r-n}$ and determines those $r$ message signs.
 
-For two bits, compare revealing the first key sign with revealing whether the key is
-$(+1,+1)$. Both disclosures give average success $1/2$. The first divides the four keys
-into two equally likely pairs, so either answer leaves a best guess of $1/2$. The second
-divides them into a singleton and a group of three.
-The rare answer gives certainty, and the common answer leaves a best guess of $1/3$. The
-same average can describe quite different outcomes for a reader who already knows which
-disclosure occurred.
+For two bits, Figure 6 compares revealing the first key sign with revealing whether the
+key is $(+1,+1)$. Each disclosure leaves two possible answers, so both give average
+success $1/2$. After a particular answer arrives, the probability depends on the size of
+its bucket. The two buckets need not be equally likely.
+
+![Four sign keys appear in the same order in both rows. Revealing the first sign groups them two and two, with a guessing probability of one half in either group. Asking whether both signs are positive groups them three and one, with guessing probabilities of one third and one. Both averages are one half.](figures/disclosure-partitions.svg)
+
+*Figure 6. Averaging over the possible answers gives the same guessing probability for
+both disclosures.
+The singleton occurs one quarter of the time and identifies the message
+with certainty.*
 
 The last column reveals the number of positive key signs.
 
@@ -1055,6 +1085,8 @@ guidelines. [KPress][kpress] typesets the Markdown source for the web and PDF ed
 [^cite-transport]: [Theorem 3.3](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex#L123-L252).
 
 [^cite-transport-2]: [Propositions 3.4–3.5](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex#L123-L252).
+
+[^cite-hodge-figure]: [Worked example for the canonical formats](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex#L331-L344).
 
 [^cite-bytes-2]: [Canonical encodings and Proposition 3.6](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex#L253-L345).
 

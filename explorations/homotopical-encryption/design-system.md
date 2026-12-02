@@ -87,11 +87,38 @@ format chips and input controls.
 
 Place figure captions below their visuals, with the figure number in bold and the
 caption text in the shared sans role.
-Check the web edition in light and dark themes and at phone and desktop widths.
-Check the printed PDF for complete figures and captions.
-The one-bit example runs in Figure 1 of the web explainer.
-The same figure uses its static drawing in print, the offline attachment, and
-script-free browsers.
+
+### Visual Selection and Static Equivalents
+
+Give each figure one question the reader can answer by looking.
+Put the first figure where its answer can orient the reader for what follows.
+Try holding the inputs fixed across a surprising contrast, aligning a calculation so
+changes are traceable, or showing the outcomes that an average hides.
+Keep the surrounding prose focused on the setup and what follows from the observed
+result.
+
+Start with a static reference that an offline reader can reason through.
+Keep its inputs, comparison, conclusion, labels, caption, and sources aligned with the
+web version. Add interaction when changing a value or checking a prediction pays off.
+A static equivalent can use side-by-side panels, labeled snapshots of important states,
+or a short table to expose the relationships that the controls reveal.
+Render the static version in the PDF, the standalone attachment, and script-free
+browsers.
+
+In Figure 1, the web controls let readers move the mask or select a private sign.
+Its static drawing shows both projections for one observed point, so readers can still
+compare what the two signs recover.
+Figure 2 holds the oriented edge values fixed and changes the face.
+Figure 3 aligns Hodge components by coordinate, and Figure 6 aligns the same four keys
+under two disclosures.
+These comparisons use the same art in every edition.
+
+Check complete figures and captions at the actual PDF reading width.
+Check the web edition at phone and desktop widths, in light and dark themes, and with
+scripts disabled. Keep labels inside their panels and readable at the smallest supported
+width. Use text, position, or shape as well as color to distinguish the cases.
+If a figure is interactive, check that the reported result and its static equivalent
+agree.
 
 ## Standalone HTML
 
