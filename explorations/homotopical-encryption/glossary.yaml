@@ -103,6 +103,12 @@ glossary:
     pair-metric:
       label: 'Paper 3'
       url: 'https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper3/sections/07-application-interface.tex#L1-L20'
+    artifact-context:
+      label: 'Lean formalization'
+      url: 'https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Storage/Context.lean#L40-L47'
+    intent-fields:
+      label: 'Lean formalization'
+      url: 'https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Evidence/TransferTranscript.lean#L159-L179'
   terms:
     signed-incidence:
       term: 'Signed Incidence'
@@ -1242,14 +1248,15 @@ glossary:
       group: protocol
       scope: paper-specific
       definition: >-
-        An **exact artifact** is the encoded exact component of a cochain together with
-        the context needed to interpret it.
+        An **exact artifact** is the record of the exact cochain payload and its digest.
       detail: >-
-        Its name can stay fixed when the harmonic message or coexact opening changes the
-        full ciphertext.
+        The storage context separately supplies the interpretation and snapshot binding.
+        The exact artifact can stay fixed when a change in the harmonic message or
+        coexact opening produces a different full ciphertext.
       see_in_paper2: one-exact-component-three-ciphertexts
       citations:
         protocol-artifacts: 'Encryption interface and artifact binding'
+        artifact-context: 'Storage context fields'
       related: [exact-and-coexact, two-slot-manifest]
     content-addressed-record:
       term: 'Content-Addressed Record'
@@ -1287,11 +1294,12 @@ glossary:
         A **signed intent** is the structured message by which the owner authorizes one
         named action under a specific public context and manifest root.
       detail: >-
-        Its metadata also binds the pre-proof draft and prior evidence. The proof and
-        signature are appended to form the checked packet.
+        The intent includes the pre-proof draft and the previous evidence root. The proof
+        and signature are appended to form the checked packet.
       see_in_paper2: what-the-owner-authorizes
       citations:
         protocol-transfer: 'From the packet to the computed state'
+        intent-fields: 'Intent structure'
       related: [two-slot-manifest, authentication, checked-transfer]
     checked-transfer:
       term: 'Checked Transfer'
@@ -1326,8 +1334,9 @@ glossary:
       group: protocol
       scope: paper-specific
       definition: >-
-        A **scoped delivery token** is a checked authorization for recipient recovery in a
-        specified source and target context.
+        A **scoped delivery token** carries the transport map between two private
+        presentations and names the recipient, epochs, and storage contexts for which it
+        was issued.
       detail: >-
         In Paper 2, canonical token execution takes the named bytes through the recipient’s
         checked recovery or transport interface under the declared scope.

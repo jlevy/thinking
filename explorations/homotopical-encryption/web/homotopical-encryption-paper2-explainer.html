@@ -1,0 +1,1798 @@
+<!doctype html>
+<html lang="en" data-kpress-theme="system" data-kpress-resolved-theme="light" data-kpress-palette="neutral" data-kpress-prose-font="serif" data-kpress-math-text="prose" data-kpress-mono-font="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="generator" content="kpress">
+  <style>/* KPress standalone page-shell reset. render_page owns html/body so `.kpress-page-main`
+   is the single scroll context (no nested window scrollbar). Inlined render-blocking in
+   <head> by render_page only; the embeddable fragment never carries it, so an embedding
+   host's own global styles stay untouched. See kpress-design.md "Standalone scroll model"
+   / Conscious Departures #14/#15. Lives here, in a real CSS file -- not as a Python string. */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+</style>
+  <meta property="og:title" content="How a Ledger Transfer Stays Bound to Its Ciphertext">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How a Ledger Transfer Stays Bound to Its Ciphertext">
+  <meta property="og:description" content="A seven-unit transfer through Chloe van der Vlugt’s protocol, from the owner’s signed intent to recovery of the encrypted message">
+  <meta name="twitter:description" content="A seven-unit transfer through Chloe van der Vlugt’s protocol, from the owner’s signed intent to recovery of the encrypted message">
+  <title>How a Ledger Transfer Stays Bound to Its Ciphertext</title>
+  <script>// KPress pre-paint bootstrap. Inlined render-blocking into <head> by render_page so
+// persisted reader preferences are applied before first paint (no flash of the wrong
+// theme or fonts). It is a classic IIFE (not an ES module) and reads the server-set
+// `data-kpress-theme` attribute, so the renderer never interpolates anything into this
+// source -- it lives here, in a real JS file.
+//
+// It runs before the module runtime exists, so it reads raw localStorage: hosts that
+// swap the kpress.storage adapter (e.g. cookies) re-sync at runtime init; embedded
+// hosts never load this bootstrap at all (fragment path).
+(() => {
+  const root = document.documentElement;
+  // Native MathML uses the browser's math face. Reserve its space until the
+  // enhanced result is ready, with recovery if scripts or font loads fail.
+  root.dataset.kpressMathPending = "true";
+  const mathState = /** @type {typeof globalThis & {kpressMathPendingTimer?: number}} */ (
+    globalThis
+  );
+  mathState.kpressMathPendingTimer = setTimeout(() => {
+    delete root.dataset.kpressMathPending;
+  }, 3000);
+  /** @param {string} key */
+  const stored = (key) => {
+    try {
+      return localStorage.getItem(key);
+    } catch {
+      // localStorage can throw in private/sandboxed contexts; keep defaults.
+      return null;
+    }
+  };
+
+  // Theme: resolve `system` via the OS preference; always stamped.
+  const mode = stored("kpress.theme") || root.dataset.kpressTheme || "system";
+  const resolved =
+    mode === "light" || mode === "dark"
+      ? mode
+      : globalThis.matchMedia?.("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+  root.dataset.kpressTheme = mode;
+  root.dataset.kpressResolvedTheme = resolved;
+
+  // Other persisted reader preferences: stamped only when a choice exists
+  // (CSS defaults apply otherwise).
+  const proseFont = stored("kpress.proseFont");
+  if (proseFont) {
+    root.dataset.kpressProseFont = proseFont;
+  }
+  const fontSet = stored("kpress.fontSet");
+  if (fontSet) {
+    root.dataset.kpressFontSet = fontSet;
+  }
+})();
+</script>
+  <script type="importmap">{"imports": {"./_kpress/js/history.js": "./_kpress/js/history.58f961c5427473a0.js", "./_kpress/js/icons.js": "./_kpress/js/icons.0240229bae537638.js", "./_kpress/js/menu.js": "./_kpress/js/menu.25be240a6ae709b9.js", "./_kpress/js/overlay.js": "./_kpress/js/overlay.319f55d3699ca5f1.js", "./_kpress/js/runtime.js": "./_kpress/js/runtime.17fe05340c4c6480.js", "./_kpress/js/settings-widget.js": "./_kpress/js/settings-widget.c90a7454d24aae69.js", "./_kpress/js/theme-controls.js": "./_kpress/js/theme-controls.9e4a1c0b3df97b9b.js", "./_kpress/js/theme.js": "./_kpress/js/theme.eef4b6281e1a2cdd.js", "./_kpress/js/toc.js": "./_kpress/js/toc.e1f77d46623f0032.js", "./_kpress/js/tooltips.js": "./_kpress/js/tooltips.f339466e30f029e3.js", "./_kpress/js/viewport.js": "./_kpress/js/viewport.acab9e9c3e7e92ce.js"}}</script>
+<link rel="stylesheet" href="./_kpress/css/style-tokens.8efb2fa07a0a0370.css">
+<link rel="stylesheet" href="./_kpress/css/syntax.807cf5be35b5a8dd.css">
+<link rel="stylesheet" href="./_kpress/css/document.bc14c4d38a7a4d65.css">
+<link rel="stylesheet" href="./_kpress/css/components.db16f868a121740b.css">
+<link rel="stylesheet" href="./_kpress/css/print.8a8f7b928ad6be2f.css">
+<link rel="stylesheet" href="./_kpress/css/print-fonts.f4a0751b8416f372.css">
+<link rel="stylesheet" href="./_kpress/katex/katex.min.css">
+<link rel="stylesheet" href="./_kpress/katex/katex-text-face.css">
+<script type="module" src="./_kpress/js/theme.eef4b6281e1a2cdd.js"></script>
+<script type="module" src="./_kpress/js/settings-widget.c90a7454d24aae69.js"></script>
+<script type="module" src="./_kpress/js/toc.e1f77d46623f0032.js"></script>
+<script type="module" src="./_kpress/js/tooltips.f339466e30f029e3.js"></script>
+<script type="module" src="./_kpress/js/history.58f961c5427473a0.js"></script>
+<script defer src="./_kpress/katex/katex.min.js"></script>
+<script defer src="./_kpress/katex/auto-render.min.js"></script>
+<script defer src="./_kpress/katex/katex-text-metrics.js"></script>
+<script defer src="./_kpress/katex/katex-math-runtime.js"></script>
+<script defer src="./_kpress/katex/katex-init.js"></script>
+<style>/* Publication roles and geometry are documented in design-system.md. */
+:root {
+  --kpress-print-footer: "Homotopical Encryption · Paper 1 Explainer";
+  --edition-infographic-radius: 0;
+  --edition-teal: oklch(51.09% 0.0861 186.4);
+}
+
+/* Publication roles adapted from Squares' paper-type and paper-publication styles. */
+:root,
+.kpress,
+.kpress-page-main {
+  --edition-sans-base: calc(var(--kpress-font-size-base, 18px) * 19 / 18);
+  --edition-control-size: calc(var(--edition-sans-base) * 0.95);
+  --edition-caption-size: calc(var(--edition-sans-base) * 0.92);
+}
+
+@media screen {
+  :root {
+    --kpress-host-font-size-base: 18px;
+    --edition-reading-measure: calc(var(--kpress-host-font-size-base) * 35);
+  }
+
+  :root,
+  .kpress,
+  .kpress-page-main {
+    --kpress-measure: var(--edition-reading-measure);
+  }
+
+  :root,
+  :is(.kpress, .kpress-page-main, .kpress-tooltip),
+  :is(.kpress, .kpress-page-main, .kpress-tooltip)[data-kpress-palette][data-kpress-resolved-theme] {
+    --kpress-doc-accent: var(--edition-teal);
+    --kpress-doc-link: var(--kpress-doc-accent);
+    --color-primary-light: var(--kpress-doc-accent);
+  }
+
+  :root[data-kpress-resolved-theme="dark"],
+  :where([data-kpress-resolved-theme="dark"]) :is(.kpress, .kpress-page-main, .kpress-tooltip),
+  :is(.kpress, .kpress-page-main, .kpress-tooltip)[data-kpress-palette][data-kpress-resolved-theme="dark"] {
+    --kpress-doc-accent: oklch(76.68% 0.0861 186.4);
+  }
+}
+
+.edition-toolbar,
+.edition-formats {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+.edition-formats {
+  flex-wrap: wrap;
+  min-inline-size: 0;
+  margin: 0;
+  font-family: var(--kpress-font-sans, system-ui);
+}
+
+.edition-toolbar .kpress-settings {
+  flex: none;
+  inset: auto;
+  position: relative;
+}
+
+.edition-toolbar .kpress-settings-btn {
+  display: flex;
+}
+
+.edition-toolbar .kpress-settings-btn svg {
+  display: none;
+}
+
+.edition-toolbar .kpress-settings-btn::before {
+  content: "";
+  inline-size: 0.95rem;
+  block-size: 0.95rem;
+  background: currentColor;
+  mask: url("./contrast-icon.svg") center / contain no-repeat;
+  forced-color-adjust: none;
+}
+
+.edition-formats a {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 1.75rem;
+  padding: 0.11rem 0.5rem;
+  border: 1px solid var(--kpress-doc-border);
+  border-radius: var(--kpress-radius-sm);
+  color: var(--kpress-doc-muted);
+  font-size: calc(var(--edition-sans-base) * 0.85);
+  font-weight: 550;
+  letter-spacing: 0.021em;
+  line-height: normal;
+  text-decoration: none;
+  text-transform: uppercase;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.kpress-page-main > .kpress-site-header {
+  border-bottom: 0;
+}
+
+.kpress .kpress-prose {
+  min-inline-size: 0;
+}
+
+.edition-formats a:hover {
+  background: color-mix(in srgb, var(--kpress-doc-accent) 12%, var(--kpress-doc-bg));
+  border-color: var(--kpress-doc-accent);
+  color: var(--kpress-doc-accent);
+  text-decoration: none;
+}
+
+.edition-formats a:focus-visible,
+.edition-tabs a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+
+.edition-papers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 0.85rem;
+  margin: 0.35rem auto 0;
+  color: var(--kpress-doc-muted);
+  font: 550 calc(var(--edition-caption-size) * 0.9)/1.35 var(--kpress-font-sans, system-ui);
+}
+
+.kpress-page-main .edition-papers a {
+  color: var(--kpress-doc-accent);
+  text-decoration: none;
+}
+
+.kpress-page-main .edition-papers a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+
+.edition-papers [aria-current] {
+  color: var(--kpress-doc-text);
+}
+
+/* Squares section tabs are real page links in a joined, centered strip. */
+.edition-tabs {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  margin: 0.7rem auto 0;
+  border: 1px solid var(--kpress-doc-border);
+  background: var(--kpress-doc-border);
+  font: 550 calc(var(--edition-caption-size) * 0.9)/1.3 var(--kpress-font-sans, system-ui);
+}
+
+.edition-tabs a {
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding: 0.35rem clamp(0.52rem, 1.6vw, 1.1rem);
+  background: var(--kpress-doc-bg);
+  color: var(--kpress-doc-muted);
+  letter-spacing: 0.021em;
+  overflow-wrap: anywhere;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+@media (max-width: 420px) {
+  .edition-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    inline-size: min(100%, 19rem);
+  }
+}
+
+.edition-tabs a:is(:hover, :focus-visible) {
+  color: var(--kpress-doc-accent);
+}
+
+.edition-tabs a[aria-current="page"] {
+  background: color-mix(in srgb, var(--kpress-doc-accent) 16%, var(--kpress-doc-bg));
+  color: var(--kpress-doc-text);
+}
+
+.kpress h1,
+.kpress h2,
+.kpress h3,
+.kpress h4 {
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.kpress-prose > h1:first-child,
+.edition-companion .companion-intro h1 {
+  font-family: var(--kpress-font-sans, system-ui);
+  font-size: calc(var(--edition-sans-base) * 1.5);
+  font-weight: 550;
+  letter-spacing: 0.03em;
+  line-height: 1.05;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.kpress-prose > .edition-front {
+  color: var(--kpress-doc-text);
+  font-family: var(--kpress-font-sans);
+  font-size: var(--edition-sans-base);
+  font-weight: 410;
+  line-height: 1.45;
+  margin-block: 2.25rem 2.2rem;
+}
+
+.kpress-prose > .edition-front p {
+  margin-block: 0;
+  text-align: center;
+}
+
+.kpress-prose > .edition-front p + p {
+  margin-block-start: clamp(0.75rem, 2vw, 1.6rem);
+}
+
+.kpress-prose > .edition-front strong {
+  font-weight: 680;
+}
+
+.kpress-prose > .edition-front a {
+  display: inline-block;
+  max-inline-size: 100%;
+  hyphens: none;
+}
+
+.kpress .kpress-footnote-ref a,
+.kpress a.kpress-footnote-backref,
+.kpress-tooltip .kpress-footnote-nav-link {
+  font-family: var(--kpress-font-sans);
+  font-feature-settings: var(--kpress-font-features-sans);
+  font-variant-caps: normal;
+  font-weight: var(--kpress-font-weight-sans-medium);
+}
+
+.kpress :is(figcaption, .kpress-footnotes) a:not(.kpress-footnote-backref) {
+  color: inherit;
+}
+
+@media screen {
+  .kpress-prose a:focus-visible,
+  .kpress-tooltip a:hover,
+  .kpress-tooltip a:focus-visible {
+    text-decoration: underline;
+  }
+
+  .kpress-tooltip a,
+  .edition-definition-preview > a {
+    text-decoration: none;
+  }
+
+  .edition-definition-preview > a:is(:hover, :focus-visible) {
+    text-decoration: underline;
+  }
+
+  .kpress .kpress-prose a[data-edition-definition][aria-controls] {
+    text-decoration: underline dotted;
+    text-decoration-color: color-mix(in srgb, currentColor 65%, transparent);
+    text-underline-offset: 0.15em;
+  }
+}
+
+.kpress-prose h2 {
+  font-family: var(--kpress-font-prose);
+  font-size: calc(var(--kpress-font-size-base) * 1.2);
+  font-style: italic;
+  font-weight: var(--_kpress-font-weight-prose);
+  text-align: center;
+}
+
+.kpress-prose > h4 {
+  font-family: var(--kpress-font-sans);
+  font-size: var(--edition-caption-size);
+  font-variant-caps: normal;
+  font-weight: 680;
+  letter-spacing: normal;
+  line-height: 1.2;
+  text-transform: none;
+}
+
+.kpress-prose > h3 + h4 {
+  margin-block-start: 0;
+}
+
+.kpress figure.kpress-figure {
+  margin-inline: 0;
+}
+
+.kpress .kpress-figure,
+.kpress .kpress-figure .edition-figure-link,
+.kpress .kpress-figure img,
+.edition-infographic,
+.edition-infographic :is(.infographic-panel, .infographic-label) {
+  border-radius: var(--edition-infographic-radius);
+}
+
+.edition-infographic rect {
+  rx: var(--edition-infographic-radius);
+  ry: var(--edition-infographic-radius);
+}
+
+.edition-figure-link {
+  display: block;
+}
+
+.kpress figure.kpress-figure img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.kpress figure.kpress-figure > figcaption {
+  border-block-start: 0;
+  color: var(--kpress-doc-muted);
+  font-family: var(--kpress-font-sans);
+  font-size: var(--edition-caption-size);
+  font-style: normal;
+  font-weight: var(--kpress-font-weight-sans-regular);
+  margin: 0;
+  padding-block: 0.85rem 1rem;
+  padding-inline: clamp(0.35rem, 2.6vw, 1.4rem);
+  line-height: 1.4;
+  text-align: start;
+}
+
+.kpress .kpress-code-scroll,
+.kpress .kpress-math-block {
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+.kpress table :is(td, th) {
+  overflow-wrap: anywhere;
+}
+
+@media screen {
+  .kpress-doc:has(.lean-crosswalk) {
+    --kpress-measure: 64rem;
+  }
+}
+
+.edition-companion-source {
+  margin: 1rem auto;
+  width: min(70rem, calc(100% - 2rem));
+}
+
+.edition-companion {
+  --companion-ground: var(--kpress-doc-bg, white);
+  --companion-ink: var(--kpress-doc-text, #25282d);
+  --companion-muted: var(--kpress-doc-muted, #555d67);
+  --companion-line: var(--kpress-doc-border, #d8dce0);
+  --companion-accent: var(--kpress-doc-accent, #166560);
+  --companion-tint: color-mix(in oklch, var(--companion-accent) 9%, var(--companion-ground));
+  --companion-neutral: color-mix(in oklch, var(--companion-muted) 8%, var(--companion-ground));
+  color: var(--companion-ink);
+  font: 410 var(--edition-control-size)/1.5 var(--kpress-font-sans, system-ui);
+  overflow-wrap: anywhere;
+}
+
+.edition-companion *,
+.edition-companion *::before {
+  box-sizing: border-box;
+}
+
+.edition-companion [hidden],
+.kpress .edition-companion .edition-source-nav {
+  display: none !important;
+}
+
+.edition-companion p {
+  margin-block: 0 0.75rem;
+}
+
+.edition-companion :focus-visible {
+  outline: 2px solid var(--companion-accent);
+  outline-offset: 3px;
+}
+
+.edition-companion .companion-intro {
+  margin: 0 auto 1.5rem;
+  max-inline-size: var(--edition-reading-measure, 35rem);
+  text-align: center;
+}
+
+.edition-companion .companion-intro h1 {
+  margin: 0 0 0.8rem;
+}
+
+.edition-companion .companion-intro p {
+  color: var(--companion-muted);
+  line-height: 1.4;
+}
+
+.edition-companion .companion-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.2rem 1.1rem;
+  font-size: var(--edition-caption-size);
+  margin-block: 0.7rem;
+}
+
+.edition-companion .companion-skip {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 2;
+  padding: 0.5rem;
+  background: var(--companion-ground);
+  white-space: nowrap;
+}
+
+.edition-companion .companion-skip:not(:focus) {
+  clip-path: inset(100%);
+}
+
+.edition-companion .companion-footer {
+  border-block-start: 1px solid var(--companion-line);
+  padding-block: 0.9rem 1.3rem;
+  color: var(--companion-muted);
+  font-size: var(--edition-caption-size);
+}
+
+/* The crosswalk uses wide grids for the section map and declarations. */
+.lean-crosswalk .section-map,
+.lean-crosswalk .recovery-paths,
+.lean-crosswalk .coverage,
+.lean-crosswalk .filter-grid {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.lean-crosswalk .section-map {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-block: 1.5rem 1rem;
+}
+
+.lean-crosswalk .section-map a,
+.lean-crosswalk .recovery-path {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--companion-line);
+  color: var(--companion-ink);
+}
+
+.lean-crosswalk .section-map a {
+  border-block-start: 2px solid var(--companion-accent);
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.lean-crosswalk .section-map a:hover,
+.lean-crosswalk .crosswalk-claim summary:hover,
+.lean-crosswalk button:hover {
+  background: var(--companion-tint);
+}
+
+.lean-crosswalk :is(.section-number, .arrow) {
+  color: var(--companion-accent);
+  font-weight: 680;
+}
+
+.lean-crosswalk .map-label,
+.lean-crosswalk .claim-title {
+  font-weight: 680;
+}
+
+.lean-crosswalk :is(small, .map-count) {
+  display: block;
+  margin-block-start: 0.22rem;
+  font-weight: 410;
+}
+
+.lean-crosswalk :is(small, .map-count, .recovery-path span:first-child, .group-lead p, #results, .locators, .declarations span, .related) {
+  color: var(--companion-muted);
+  font-size: 0.875em;
+}
+
+.lean-crosswalk .recovery-map {
+  margin-block: 1.3rem;
+}
+
+.edition-companion :is(.recovery-map, .history, .group-lead) h2 {
+  margin-block: 0 0.6rem;
+}
+
+.lean-crosswalk .recovery-paths {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.lean-crosswalk .recovery-path {
+  grid-template-columns: 1rem minmax(0, 1fr);
+  gap: 0.15rem 0.4rem;
+  background: var(--companion-tint);
+}
+
+.lean-crosswalk .recovery-path span:first-child {
+  grid-column: 1 / -1;
+}
+
+.lean-crosswalk .coverage {
+  margin-block: 1.25rem 1.5rem;
+}
+
+.lean-crosswalk .coverage > div {
+  display: grid;
+  grid-template-columns: minmax(10rem, 12rem) minmax(0, 1fr);
+  gap: 0.5rem;
+  align-items: baseline;
+}
+
+.lean-crosswalk .coverage dd {
+  margin: 0;
+  color: var(--companion-muted);
+}
+
+.lean-crosswalk .badge {
+  display: inline-block;
+  max-inline-size: 100%;
+  inline-size: fit-content;
+  padding: 0.22rem 0.45rem;
+  background: color-mix(in srgb, var(--badge-hue) 19%, var(--companion-ground));
+  color: var(--companion-ink);
+  font-size: 0.82em;
+  font-weight: 680;
+  line-height: 1.3;
+}
+
+.lean-crosswalk .math { --badge-hue: #26926b; }
+.lean-crosswalk .game { --badge-hue: #377cad; }
+.lean-crosswalk .premise { --badge-hue: #ba801f; }
+
+.lean-crosswalk .filters {
+  margin-block-end: 1rem;
+  padding: 0.85rem;
+  border: 1px solid var(--companion-line);
+  background: var(--companion-neutral);
+}
+
+.lean-crosswalk .filter-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr) auto;
+  align-items: end;
+}
+
+.lean-crosswalk .field {
+  display: grid;
+  gap: 0.25rem;
+  min-inline-size: 0;
+  font-size: 0.875em;
+  font-weight: 550;
+}
+
+.lean-crosswalk :is(input, select, button) {
+  min-block-size: 2.6rem;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--companion-line);
+  border-radius: var(--kpress-radius-sm, 0.2rem);
+  background: var(--companion-ground);
+  color: var(--companion-ink);
+  font: inherit;
+}
+
+.lean-crosswalk button {
+  cursor: pointer;
+  font-weight: 550;
+  font-size: 0.875em;
+  letter-spacing: 0.021em;
+  text-transform: uppercase;
+}
+
+.lean-crosswalk #results {
+  margin: 0.55rem 0 0;
+}
+
+.lean-crosswalk #empty {
+  padding: 1rem;
+  border: 1px dashed var(--companion-line);
+}
+
+.lean-crosswalk .group {
+  display: grid;
+  grid-template-columns: minmax(10rem, 1fr) minmax(0, 3fr);
+  gap: 1.35rem;
+  padding-block: 1.25rem;
+  border-block-start: 1px solid var(--companion-line);
+}
+
+.lean-crosswalk :is(.group, .crosswalk-claim) {
+  scroll-margin-block-start: 1rem;
+}
+
+.lean-crosswalk .group-lead {
+  display: flex;
+  align-items: start;
+  gap: 0.65rem;
+}
+
+.lean-crosswalk .group-lead .section-number {
+  flex: none;
+  white-space: nowrap;
+}
+
+.lean-crosswalk .group-lead h2,
+.lean-crosswalk .history h2 {
+  text-align: start;
+}
+
+.lean-crosswalk .crosswalk-claim {
+  margin-block-end: 0.5rem;
+  border: 1px solid var(--companion-line);
+}
+
+.lean-crosswalk .crosswalk-claim:last-child {
+  margin-block-end: 0;
+}
+
+.lean-crosswalk .crosswalk-claim summary {
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr) fit-content(38%);
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.72rem 0.8rem;
+  cursor: pointer;
+  list-style: none;
+  line-height: 1.3;
+}
+
+.lean-crosswalk .crosswalk-claim summary::-webkit-details-marker { display: none; }
+.edition-companion-source .crosswalk-claim summary::before {
+  content: "+";
+  color: var(--companion-accent);
+}
+
+.edition-companion-source .crosswalk-claim[open] summary::before { content: "−"; }
+
+.lean-crosswalk .claim-body {
+  padding: 0 1rem 0.8rem 2.35rem;
+}
+
+.lean-crosswalk .scope {
+  padding: 0.55rem 0.7rem;
+  border-inline-start: 2px solid var(--companion-accent);
+  background: var(--companion-tint);
+  margin-block: 0.6rem 0.85rem;
+}
+
+.lean-crosswalk .scope p,
+.lean-crosswalk .related {
+  margin: 0;
+}
+
+.lean-crosswalk :is(.scope, .claim-body) > h3 {
+  margin: 0 0 0.4rem;
+  font: 680 0.95em/1.3 var(--kpress-font-sans, system-ui);
+}
+
+.lean-crosswalk .declarations {
+  padding: 0;
+  margin: 0 0 0.75rem;
+  list-style: none;
+}
+
+.lean-crosswalk .declarations li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.12rem 0.65rem;
+  margin: 0;
+  padding-block: 0.3rem;
+  border-block-end: 1px solid var(--companion-line);
+}
+
+.lean-crosswalk .declarations :is(a, code) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.lean-crosswalk .history {
+  max-inline-size: 74ch;
+  padding-block: 1.5rem;
+  border-block-start: 1px solid var(--companion-line);
+}
+
+/* The solid and dashed lines keep the two mathematical roles distinct in either theme. */
+@media screen {
+  #one-bit-example[data-recovery-active] > .edition-figure-link {
+    display: none;
+  }
+}
+
+@media print {
+  #one-bit-example .recovery-demo {
+    display: none !important;
+  }
+}
+
+.recovery-demo[hidden] {
+  display: none !important;
+}
+
+.recovery-demo {
+  margin-block-end: 0.8rem;
+  text-align: start;
+  --plot-axis: var(--companion-muted);
+  --plot-minus: #963e24;
+}
+
+[data-kpress-resolved-theme="dark"] .recovery-demo {
+  --plot-minus: #f19a7d;
+}
+
+.recovery-demo .workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+
+.recovery-demo .workspace > :is(.plot, aside) {
+  min-inline-size: 0;
+  margin: 0;
+  padding: clamp(0.65rem, 2vw, 1.15rem);
+  border: 1px solid var(--companion-line);
+}
+
+.recovery-demo svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1;
+}
+
+.recovery-demo svg text {
+  fill: var(--companion-ink);
+  font-size: 20px;
+}
+
+.recovery-demo svg .name {
+  font-weight: 680;
+  paint-order: stroke;
+  stroke: var(--companion-ground);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.recovery-demo svg .plus text { fill: var(--companion-accent); }
+.recovery-demo svg .minus text { fill: var(--plot-minus); }
+.recovery-demo[data-key="plus"] svg .minus,
+.recovery-demo[data-key="minus"] svg .plus { opacity: 0.32; }
+
+.recovery-demo .plot-legend {
+  margin: 0;
+  padding: 0.75rem 0 0;
+  border-block-start: 1px solid var(--companion-line);
+  color: var(--companion-muted);
+  font: 410 var(--edition-caption-size)/1.4 var(--kpress-font-sans, system-ui);
+  text-align: start;
+}
+
+.recovery-demo fieldset {
+  min-inline-size: 0;
+  padding: 0;
+  margin: 0 0 1rem;
+  border: 0;
+}
+
+.recovery-demo legend {
+  margin-block-end: 0.35rem;
+  padding: 0;
+  font-weight: 680;
+}
+
+.recovery-demo .choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.recovery-demo label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  max-inline-size: 100%;
+  padding: 0.28rem 0.52rem;
+  border: 1px solid var(--companion-line);
+  border-radius: var(--kpress-radius-sm, 0.2rem);
+  cursor: pointer;
+}
+
+.recovery-demo label:has(input:checked) {
+  border-color: var(--companion-accent);
+  background: var(--companion-tint);
+}
+
+.recovery-demo input {
+  flex: none;
+  margin: 0;
+  accent-color: var(--companion-accent);
+}
+
+.recovery-demo .result {
+  padding: 0.7rem;
+  background: var(--companion-neutral);
+}
+
+.recovery-demo .result p { margin: 0; }
+.recovery-demo .result p + p { margin-block-start: 0.45rem; }
+
+.recovery-demo .note {
+  margin-block: 0.7rem 0;
+  color: var(--companion-muted);
+}
+
+@media (max-width: 52rem) {
+  .lean-crosswalk :is(.section-map, .filter-grid) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lean-crosswalk .group { grid-template-columns: minmax(0, 1fr); gap: 0.45rem; }
+}
+
+@media (max-width: 46rem) {
+  .recovery-demo .workspace { grid-template-columns: minmax(0, 1fr); }
+  .recovery-demo .workspace > aside { grid-row: 1; }
+}
+
+@media (max-width: 32rem) {
+  .lean-crosswalk :is(.coverage > div, .recovery-paths) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
+
+  .lean-crosswalk .crosswalk-claim summary { grid-template-columns: 1rem minmax(0, 1fr); }
+  .lean-crosswalk .crosswalk-claim summary .badge { grid-column: 2; }
+  .lean-crosswalk .claim-body { padding-inline-start: 0.8rem; }
+  .lean-crosswalk .section-map a { padding: 0.5rem; }
+  .lean-crosswalk .field:nth-child(3) { grid-column: 1 / -1; }
+}
+
+@media print {
+  .edition-companion :is(.companion-skip, .filters, .edition-source-nav) { display: none !important; }
+  .edition-companion :is(.crosswalk-claim, .workspace) { break-inside: avoid; }
+}
+
+@container kpress-doc (max-width: 74.99rem) {
+  .kpress-toc-toggle {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  [data-edition-file] .kpress-toc-toggle {
+    display: none;
+  }
+
+  [data-edition-file] .kpress-toc {
+    position: static;
+    width: auto;
+    max-height: none;
+    margin-inline: 1rem;
+    margin-block-end: 1rem;
+    padding-block-end: 0.5rem;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+    visibility: visible;
+  }
+}
+
+@container kpress-doc (max-width: 47.99rem) {
+  .kpress-long-text {
+    max-inline-size: min(100%, calc(var(--kpress-measure) + 2 * var(--kpress-prose-gutter)));
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .kpress-page-main > .kpress-site-header {
+    padding-block: 0.35rem;
+  }
+}
+
+@media screen {
+  @container kpress-doc (min-width: 75rem) {
+    .kpress-doc-layout.kpress-content-with-toc:has(> .kpress-toc) {
+      grid-template-columns:
+        minmax(0, 1fr)
+        min(100%, calc(var(--kpress-measure) + 2 * var(--kpress-column-inset)))
+        minmax(0, 1fr);
+      column-gap: 0;
+    }
+
+    .kpress-doc-layout.kpress-content-with-toc > .kpress-toc {
+      justify-self: end;
+      inline-size: min(22rem, calc(100% - 0.75rem));
+      min-inline-size: 0;
+      margin-inline-end: 0.75rem;
+    }
+  }
+
+  .kpress-page-main > .kpress-site-header:has(> .edition-tabs) {
+    margin-inline: auto;
+    max-inline-size: none;
+    padding-inline: 2.7rem;
+  }
+
+  .kpress-doc {
+    padding-block-start: 0.65rem;
+  }
+
+  .kpress-prose > h1:first-child {
+    margin-block-start: 0;
+  }
+
+  .kpress-prose > h3 {
+    line-height: 1.15;
+  }
+
+  .kpress-prose h2 {
+    line-height: 1.15;
+    margin-block: calc(var(--kpress-font-size-base) * 2.7) 1.7rem;
+  }
+}
+
+@media print {
+  :root {
+    --kpress-print-page-margin: 0.76in 1.25in 0.75in;
+  }
+
+  :root,
+  .kpress {
+    --kpress-print-font-size: 12pt;
+  }
+
+  /* Let the standalone KPress shell fragment across printed pages. */
+  html,
+  body {
+    height: auto;
+    overflow: visible;
+  }
+
+  .kpress-doc {
+    padding-block-end: 0;
+  }
+
+  .kpress-long-text > :last-child {
+    margin-block-end: 0;
+  }
+
+  .kpress-prose > h1:first-child {
+    margin-block: 0 0.4rem;
+  }
+
+  .kpress-prose h2 {
+    font-size: 16.2pt;
+    line-height: 1.15;
+    margin-block: calc(var(--kpress-font-size-base) * 2.8) 1.3rem;
+  }
+
+  .kpress figure.kpress-figure > figcaption {
+    color: var(--kpress-doc-text);
+    line-height: 1.32;
+  }
+
+  .kpress-prose > .edition-front {
+    margin-block-start: 2rem;
+  }
+
+  .kpress-prose > .edition-front p + p {
+    margin-block-start: 0.85rem;
+  }
+
+  .kpress .kpress-prose a {
+    text-decoration: none;
+  }
+
+  .kpress .kpress-prose a:is([href^="https://"], [href^="http://"]) {
+    color: var(--edition-teal);
+  }
+
+  .kpress .kpress-prose :is(figcaption, .kpress-footnotes) a:not(.kpress-footnote-backref) {
+    color: inherit;
+  }
+
+  .kpress figure.kpress-figure {
+    break-inside: avoid;
+    margin-block: 0.7rem 0.9rem;
+  }
+
+  .kpress figure.kpress-figure img {
+    max-block-size: 3.15in;
+    object-fit: contain;
+  }
+
+  .kpress-table-wrap {
+    break-inside: avoid;
+    margin-block: 0.8rem;
+  }
+
+  .kpress .kpress-math-block {
+    overflow: visible;
+  }
+}
+</style><script>
+if (location.protocol === 'file:') {
+  document.documentElement.dataset.editionFile = 'true';
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const viewport = document.querySelector('[data-kpress-viewport]');
+  const toolbar = viewport?.querySelector('.edition-toolbar');
+  const settings = document.querySelector('[data-kpress-widget="settings"]');
+  if (toolbar && settings) toolbar.append(settings);
+
+  const toggle = viewport?.querySelector('[data-kpress-toc-toggle]');
+  const toc = viewport?.querySelector('[data-kpress-toc]');
+  if (location.protocol === 'file:' || !toggle || !toc) return;
+
+  // Use KPress's own toggle so its backdrop, ARIA state, and scroll lock agree.
+  const drawerOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || event.defaultPrevented || !drawerOpen()) return;
+    event.preventDefault();
+    toggle.click();
+    toggle.focus({preventScroll: true});
+  });
+  document.addEventListener('focusin', event => {
+    if (drawerOpen() && !toggle.contains(event.target) && !toc.contains(event.target)) {
+      toggle.click();
+    }
+  });
+  new ResizeObserver(() => {
+    if (drawerOpen() && !toggle.getClientRects().length) toggle.click();
+  }).observe(viewport);
+});
+</script><style>:root { --kpress-print-footer: "Homotopical Encryption · Paper 2 Explainer"; }</style><link rel="stylesheet" href="./definition-previews.css">
+<script type="module" src="./definition-previews.js"></script>
+</head>
+<body class="kpress-frame" data-kpress-frame>
+  <main class="kpress-page-main kpress-viewport" data-kpress-viewport>
+<header class="kpress-site-header"><div class="edition-toolbar"><nav class="edition-formats" aria-label="Publication formats"><a href="homotopical-encryption-paper2-explainer.pdf" aria-label="Explainer PDF">PDF</a><a href="homotopical-encryption-paper2-explainer.md">Markdown</a></nav></div><nav class="edition-papers" aria-label="Papers"><a href="homotopical-encryption-paper1-explainer.html">Paper 1</a><span aria-current="location">Paper 2</span></nav><nav class="edition-tabs" aria-label="Reading views"><a href="homotopical-encryption-paper2-explainer.html" aria-current="page">Explainer</a><a href="paper2-critical-review.html">Review</a><a href="paper2-lean-crosswalk.html">Lean crosswalk</a><a href="glossary.html">Glossary</a></nav></header>    <div class="kpress-widget kpress-settings kpress-no-print" id="kpress-settings" data-kpress-widget="settings"></div>
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
+  <!-- KPress icon set. Lucide Icons v1.17.0 (ISC, https://lucide.dev): stroke icons on a
+       24x24 grid. This sprite is the single source of truth for KPress chrome glyphs. The
+       server inlines it once per document; server-render and client JS then reference a
+       symbol via <svg><use href="#kpress-icon-<name>"></svg> (fragment-only -- external
+       file refs render blank in headless Chromium and some CSP/sandbox setups). Color comes
+       from CSS `color` (stroke="currentColor"); size comes from the referencing <svg>. To
+       add or swap a glyph, edit this file -- no SVG lives in Python or JS. See
+       kpress-icons.md. -->
+  <symbol id="kpress-icon-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/>
+    <circle cx="12" cy="12" r="3"/>
+  </symbol>
+  <symbol id="kpress-icon-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect width="20" height="14" x="2" y="3" rx="2"/>
+    <line x1="8" x2="16" y1="21" y2="21"/>
+    <line x1="12" x2="12" y1="17" y2="21"/>
+  </symbol>
+  <symbol id="kpress-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="4"/>
+    <path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/>
+    <path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/>
+    <path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+  </symbol>
+  <symbol id="kpress-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/>
+  </symbol>
+  <symbol id="kpress-icon-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+  </symbol>
+  <symbol id="kpress-icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+  </symbol>
+  <symbol id="kpress-icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 6 9 17l-5-5"/>
+  </symbol>
+  <symbol id="kpress-icon-maximize" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/>
+    <path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/>
+  </symbol>
+  <symbol id="kpress-icon-external-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M15 3h6v6"/><path d="M10 14 21 3"/>
+    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6"/>
+  </symbol>
+  <symbol id="kpress-icon-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/>
+    <path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/>
+  </symbol>
+  <symbol id="kpress-icon-triangle-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/>
+    <path d="M12 9v4"/><path d="M12 17h.01"/>
+  </symbol>
+  <symbol id="kpress-icon-serif" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 20 12 5l5 15"/>
+    <path d="M8.7 15h6.6"/>
+    <path d="M5 20h4"/><path d="M15 20h4"/><path d="M10.5 5h3"/>
+  </symbol>
+  <symbol id="kpress-icon-sans" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 20 12 4l6 16"/>
+    <path d="M8.2 14h7.6"/>
+  </symbol>
+  <symbol id="kpress-icon-chevrons-up-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/>
+  </symbol>
+  <symbol id="kpress-icon-chevrons-down-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/>
+  </symbol>
+</svg>
+<article class="kpress kpress-doc kpress-print-surface" data-kpress-profile="document" data-kpress-fonts="custom" data-kpress-card="off" data-kpress-table-wide-min-columns="6" data-kpress-table-wide-min-row-chars="100" aria-label="How a Ledger Transfer Stays Bound to Its Ciphertext"><div class="kpress-doc-layout kpress-content-with-toc"><button class="kpress-toc-toggle" type="button" data-kpress-toc-toggle aria-expanded="false" aria-label="Table of contents" title="Table of contents"><svg class="kpress-toc-toggle-icon" width="20" height="20" aria-hidden="true"><use href="#kpress-icon-list"></use></svg></button><div class="kpress-toc-backdrop" data-kpress-toc-backdrop aria-hidden="true"></div><nav class="kpress-toc kpress-no-print" aria-label="Table of contents" data-kpress-toc data-kpress-toc-collapse-depth="1"><div class="kpress-toc-header"><a href="#" class="kpress-toc-title toc-link toc-title" data-kpress-toc-top>Contents</a><button class="kpress-toc-expand-all" type="button" data-kpress-toc-expand-all aria-expanded="false" aria-label="Expand TOC" title="Expand TOC"><svg class="kpress-toc-expand-all-icon" width="12" height="12" aria-hidden="true"><use href="#kpress-icon-chevrons-up-down"></use></svg><svg class="kpress-toc-expand-all-icon" width="12" height="12" aria-hidden="true"><use href="#kpress-icon-chevrons-down-up"></use></svg></button></div><ol class="toc-list"><li class="kpress-toc-level-1 toc-h1"><a class="toc-link" href="#one-exact-component-three-ciphertexts">One Exact Component, Three Ciphertexts</a></li><li class="kpress-toc-level-2 toc-h2"><a class="toc-link" href="#two-slots-give-the-owner-something-precise-to-sign">Two Slots Give the Owner Something Precise to Sign</a></li><li class="kpress-toc-level-1 toc-h1"><a class="toc-link" href="#the-owner-the-packet-and-the-new-state">The Owner, the Packet, and the New State</a></li><li class="kpress-toc-level-2 toc-h2"><a class="toc-link" href="#what-the-owner-authorizes">What the Owner Authorizes</a></li><li class="kpress-toc-level-2 toc-h2"><a class="toc-link" href="#why-a-fresh-packet-still-cannot-spend-resource-0">Why a Fresh Packet Still Cannot Spend Resource 0</a></li><li class="kpress-toc-level-1 toc-h1"><a class="toc-link" href="#what-the-recipient-needs-after-a-restart">What the Recipient Needs After a Restart</a></li><li class="kpress-toc-level-2 toc-h2"><a class="toc-link" href="#which-bytes-the-recipient-can-read">Which Bytes the Recipient Can Read</a></li><li class="kpress-toc-level-2 toc-h2"><a class="toc-link" href="#how-a-replica-verifies-the-history">How a Replica Verifies the History</a></li><li class="kpress-toc-level-1 toc-h1"><a class="toc-link" href="#what-the-proof-verifier-checks">What the Proof Verifier Checks</a></li><li class="kpress-toc-level-2 toc-h2"><a class="toc-link" href="#the-optional-paper-3-challenge">The Optional Paper 3 Challenge</a></li><li class="kpress-toc-level-1 toc-h1"><a class="toc-link" href="#what-the-security-bounds-measure">What the Security Bounds Measure</a></li><li class="kpress-toc-level-2 toc-h2"><a class="toc-link" href="#a-forgery-bound-for-the-raw-matrix-hash">A Forgery Bound for the Raw Matrix Hash</a></li><li class="kpress-toc-level-2 toc-h2"><a class="toc-link" href="#can-an-observer-recover-the-whole-message">Can an Observer Recover the Whole Message?</a></li><li class="kpress-toc-level-1 toc-h1"><a class="toc-link" href="#what-an-implementation-still-needs">What an Implementation Still Needs</a></li><li class="kpress-toc-level-2 toc-h2"><a class="toc-link" href="#how-field-arithmetic-represents-an-integer-ciphertext">How Field Arithmetic Represents an Integer Ciphertext</a></li><li class="kpress-toc-level-1 toc-h1"><a class="toc-link" href="#source-notes">Source Notes</a></li></ol></nav><div class="kpress-prose kpress-long-text"><h1 id="how-a-ledger-transfer-stays-bound-to-its-ciphertext">How a Ledger Transfer Stays Bound to Its Ciphertext</h1>
+<div class="edition-front">
+<p>Human oversight by <strong><a href="https://github.com/jlevy" target="_blank" rel="noopener noreferrer">Joshua Levy</a></strong><br>
+Written by <strong>Astra 6.2</strong> and edited by <strong>Sol 6.2</strong><br>
+Explainer v0.1.0</p>
+<p>Paper 2 by <strong>Chloe van der Vlugt</strong> · Source revision <strong>eac922d4</strong><br>
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/construction.pdf" target="_blank" rel="noopener noreferrer">Original paper (PDF)</a>
+·
+<a href="https://github.com/what-social-construct/homotopical-encrypt" target="_blank" rel="noopener noreferrer">Author’s GitHub repository</a></p>
+</div>
+<p>A ledger lists one live resource worth seven units.
+Its owner submits a 3,524-byte packet.
+The checker consumes the resource, creates a new one worth seven units for a different
+owner, and records the old identifier as spent.
+Even a freshly prepared packet for the same action fails against the new state.
+Those are the outcomes of the finite example in Chloe van der Vlugt’s <em>Proof-Carrying
+Transactions for Homotopical Encryption</em>.<sup class="kpress-footnote-ref"><a href="#fn-1" id="fnref-1" data-kpress-footnote-ref="1">1</a></sup></p>
+<p>Suppose the new owner also wants to read the encrypted record associated with the
+transfer. Which bytes should they download?
+How can they tell that those bytes encode the message produced in the original
+encryption? Both questions survive a perfectly balanced ledger.
+In the example, the catalogue supplies the number seven, the checked mathematical
+payload represents zero, and the ciphertext slot holds the three bytes <code>[3, 8, 13]</code>.
+Recovering a message from a genuine ciphertext requires more evidence than this example
+exercises.<sup class="kpress-footnote-ref"><a href="#fn-2" id="fnref-2" data-kpress-footnote-ref="2">2</a></sup></p>
+<p><a href="homotopical-encryption-paper1-explainer.html#one-bit-example">Paper 1</a> explains how a
+private projection recovers a message.
+Paper 2 follows the encrypted record through a signed transfer and into the recipient’s
+hands.
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper3/sections/07-application-interface.tex#L1-L20" target="_blank" rel="noopener noreferrer">Paper 3</a>
+supplies an estimate for one optional check.
+The owner signs a reference to two objects, one for the mathematical check and one for
+the whole ciphertext.
+The accepted state transition retains that reference in its history.
+A separate certificate relates the ciphertext to the original encryption.
+When the named bytes are available, a recipient with the prescribed private material can
+recover the original message coefficients, subject to an explicit alternative in which
+the reader accepted different bytes with the same hash.<sup class="kpress-footnote-ref"><a href="#fn-3" id="fnref-3" data-kpress-footnote-ref="3">3</a></sup></p>
+<p>The <a href="#one-exact-component-three-ciphertexts">three-ciphertext example</a> gives the
+geometry from scratch.
+The <a href="#why-a-fresh-packet-still-cannot-spend-resource-0">accepted-update argument</a> gives
+the ledger theorem. The <a href="#what-the-security-bounds-measure">two security experiments</a>
+specify the additional assumptions needed for claims about forgery and privacy.</p>
+<p>Content-addressed stores already use hashes to name byte records.
+Proof-carrying data gives an earlier example of attaching evidence of compliance to data
+as it moves between parties.
+Paper 2 uses those ideas to connect an authorized state transition to the original
+encrypted object and to the private relation that opens it.<sup class="kpress-footnote-ref"><a href="#fn-4" id="fnref-4" data-kpress-footnote-ref="4">4</a></sup></p>
+<h2 id="one-exact-component-three-ciphertexts">One Exact Component, Three Ciphertexts</h2>
+<p>A <strong><a href="glossary.html#cochain">cochain</a></strong> assigns a number or vector to each oriented cell,
+for example a signed measurement to each edge of a network.
+In the finite family used here, one list of coordinates records those measurements.
+The sender chooses a geometry, puts the message along a chosen subspace, and adds two
+contributions perpendicular to that subspace.
+The recipient uses the private geometry to project the result back onto the message
+subspace. Paper 1 calls the component that survives projection <em>harmonic</em>. The two
+contributions that projection discards are called <em>exact</em> and <em>coexact</em>. They have
+different jobs in the transaction.<sup class="kpress-footnote-ref"><a href="#fn-5" id="fnref-5" data-kpress-footnote-ref="5">5</a></sup></p>
+<p>Take the smallest case with one coordinate in each of the three blocks.
+Set the private matrix <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(C\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math></span></span> to the single number <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(1\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn></mrow></math></span></span>. The message direction is <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\((0,1,1)\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>.
+A message coefficient <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(z\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>z</mi></mrow></math></span></span> contributes <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\((0,z,z)\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mi>z</mi><mo>&#x0002C;</mo><mi>z</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>. The exact opening <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(a\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span></span> contributes
+<span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\((a,0,0)\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x0002C;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>, and the coexact opening <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(u\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi></mrow></math></span></span> contributes <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\((0,-u,u)\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mi>u</mi><mo>&#x0002C;</mo><mi>u</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>. Adding the three vectors
+gives the full ciphertext</p>
+<div class="kpress-math kpress-math-display" data-kpress-math="display" data-kpress-math-renderer="katex"><div class="kpress-math-render" aria-hidden="true">\[b=(a,\; z-u,\; z+u).\]</div><div class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>b</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x0002C;</mo><mspace width="0.278em" /><mi>z</mi><mo>&#x02212;</mo><mi>u</mi><mo>&#x0002C;</mo><mspace width="0.278em" /><mi>z</mi><mo>&#x0002B;</mo><mi>u</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mrow></math></div></div>
+<p>Fix <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(a=1\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span></span>. Here are three encryptions computed from that formula.
+The recipient can recover <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(z\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>z</mi></mrow></math></span></span> by averaging the last two coordinates because <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(-u\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mi>u</mi></mrow></math></span></span> and
+<span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(+u\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x0002B;</mo><mi>u</mi></mrow></math></span></span> cancel.</p>
+<figure class="kpress-figure" data-kpress-figure="image"><a class="edition-figure-link" href="figures/paper2-exact-and-ciphertext.svg" title="Open the full-size figure"><img src="figures/paper2-exact-and-ciphertext.svg" alt="Three rows fix the exact component at (1,0,0). Changing the message gives a new ciphertext, and changing only the coexact opening also gives a new ciphertext." class="kpress-image" data-kpress-image="true" loading="lazy"></a><figcaption class="kpress-figcaption"><strong>Figure 1.</strong> All three records have the same exact component.
+The first two differ in their message, and the first and third differ only in their
+coexact opening. The original full ciphertext therefore needs a name of its own.</figcaption></figure>
+<p>Holding the rest of the exact artifact fixed gives identical input to any hash of that
+artifact. No hash collision is needed to explain the common digest.
+The full ciphertexts have different coordinates, so their canonical encodings
+differ.<sup class="kpress-footnote-ref"><a href="#fn-5" id="fnref-5-2" data-kpress-footnote-ref="5">5</a></sup></p>
+<h3 id="two-slots-give-the-owner-something-precise-to-sign">Two Slots Give the Owner Something Precise to Sign</h3>
+<p>A <strong>digest</strong> is a fixed-length value computed from data by a hash function.
+A reader who already trusts the digest of an object can check downloaded bytes by
+hashing them. If different bytes pass that check, the two byte strings give a <strong>hash
+collision</strong>, meaning that they differ but have the same digest.
+This conclusion needs no assumption about how often collisions occur.
+Treating deliberate substitution as infeasible requires a suitable hash function and a
+security assumption.
+SHA-256 is the function chosen for the paper’s concrete encrypted-cell store.<sup class="kpress-footnote-ref"><a href="#fn-6" id="fnref-6" data-kpress-footnote-ref="6">6</a></sup></p>
+<p>A manifest records what belongs to a bundle.
+Paper 2’s <strong><a data-edition-definition="A **two-slot manifest** is a record that separately names the exact artifact and the complete ciphertext for one transaction." data-edition-term="Two-Slot Manifest" href="glossary.html#two-slot-manifest">two-slot manifest</a></strong> separately names the
+exact artifact and full ciphertext for one transfer.
+The first contains the digest of the original
+<a href="glossary.html#exact-artifact">exact artifact</a>.
+The second contains the digest of the chosen full ciphertext bytes.
+The protocol hashes a public base record together with these ordered, labelled entries
+to obtain the <em>manifest root</em>. The base includes the exact payload and a context key
+covering the run, schema version, snapshot root, cochain digest, topology tag, and
+parameter set. Changing any field of this public base changes the input to the manifest
+hash, even when the directory entries agree.
+The slot labels distinguish the two objects even if a particular hash gives equal digest
+values.<sup class="kpress-footnote-ref"><a href="#fn-7" id="fnref-7" data-kpress-footnote-ref="7">7</a></sup></p>
+<p>The parties use a <strong><a href="glossary.html#canonical-encoding">canonical encoding</a></strong>, a single
+prescribed byte representation for each encodable object.
+The verifier can re-encode an incoming packet and check its exact public fields against
+the expected values.
+The raw manifest permits arbitrary bytes in its ciphertext slot, including bytes a
+ciphertext decoder would reject.
+The <a href="glossary.html#original-observation-certificate">original-observation certificate</a>
+supplies the missing interpretation.
+It identifies the manifest’s context with the context of the original encryption and
+establishes that decoding the full ciphertext yields the observed cochain of the
+original encryption.
+For the general target matrix <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(C\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math></span></span>, the harmonic part of that observation is <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\((0,z,Cz)\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mi>z</mi><mo>&#x0002C;</mo><mi>C</mi><mi>z</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>.
+A verifier for the exact component has a narrower claim to establish.<sup class="kpress-footnote-ref"><a href="#fn-3" id="fnref-3-2" data-kpress-footnote-ref="3">3</a></sup></p>
+<h2 id="the-owner-the-packet-and-the-new-state">The Owner, the Packet, and the New State</h2>
+<p>The ledger has a fixed <strong>resource catalogue</strong> that gives each identifier an owner, an
+asset type, and a positive amount.
+A separate <em>marking</em> <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(M\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi></mrow></math></span></span> counts the active copies of each identifier.
+A set <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(U\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi></mrow></math></span></span> records which identifiers have already been spent.
+The catalogue entry for resource 0 still says “seven units” after the transfer.
+Its marking has fallen to zero, so it contributes nothing to the remaining inventory.
+The newly active resource 1 contributes the seven units instead.<sup class="kpress-footnote-ref"><a href="#fn-8" id="fnref-8" data-kpress-footnote-ref="8">8</a></sup></p>
+<p>For a move <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(i\to j\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi><mo>&#x02192;</mo><mi>j</mi></mrow></math></span></span>, the checker requires that the signer match the catalogue owner of
+<span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(i\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span></span>, that the identifiers differ, and that both catalogue entries specify the same asset
+and amount. It requires <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(M(i)=1\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span></span>, <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(M(j)=0\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi><mo stretchy="false">&#x00028;</mo><mi>j</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span></span>, and neither identifier in <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(U\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi></mrow></math></span></span>. The action
+itself determines that the only identifier to mark spent is <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(i\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span></span>. On the mathematical
+side, the checker compares the configured snapshot root with the source state and
+recomputes the exact payload’s digest.
+The configuration supplies the binding between the state’s topology and the snapshot
+used to interpret that payload.<sup class="kpress-footnote-ref"><a href="#fn-8" id="fnref-8-2" data-kpress-footnote-ref="8">8</a></sup></p>
+<h3 id="what-the-owner-authorizes">What the Owner Authorizes</h3>
+<p>The pre-proof draft fixes a parent and the roots of the before-state content and
+computed successor content.
+The <a href="glossary.html#signed-intent">signed intent</a> records the action the owner authorizes.
+It includes that draft, the transfer, the original public base, the source evidence
+root, and the two-slot manifest root.
+The packet carries metadata identifying the statement and verification policy, the
+intent, the owner’s signature, and the payload proof.
+The protocol can now compute the evidence digest and complete the proposal.
+The bytes used to compute a digest exclude the digest field itself.<sup class="kpress-footnote-ref"><a href="#fn-9" id="fnref-9" data-kpress-footnote-ref="9">9</a></sup></p>
+<p>The verifier reconstructs the expected intent from its own configuration and source
+state. It parses the submitted bytes, checks their canonical re-encoding, compares the
+metadata and intent with the expected values, and invokes the configured signature and
+payload verifiers on this packet.
+In the demonstration, changing the manifest root fails even when the altered intent
+carries its matching fixture signature.
+Its signed root differs from the expected root.<sup class="kpress-footnote-ref"><a href="#fn-9" id="fnref-9-2" data-kpress-footnote-ref="9">9</a></sup></p>
+<h3 id="why-a-fresh-packet-still-cannot-spend-resource-0">Why a Fresh Packet Still Cannot Spend Resource 0</h3>
+<p>Assume the authorization check justifies the signer’s authority for the intent it
+accepted. Assume the payload check justifies acceptance of the exact payload in the
+original interpretation.
+Proposition 4 then derives a valid candidate from the checked packet and yields its
+<em>computed</em> successor.
+Only two marking entries change.
+Removing one copy of <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(i\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span></span> and inserting one of <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(j\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span></span> preserves the total of every asset
+because the catalogue values match.
+The spent set becomes <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(U\cup\{i\}\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi><mo>&#x0222A;</mo><mo stretchy="false">&#x0007B;</mo><mi>i</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></span></span>. If the initial state had at most one copy per
+identifier and no spent identifier was active, the successor has those properties
+too.<sup class="kpress-footnote-ref"><a href="#fn-10" id="fnref-10" data-kpress-footnote-ref="10">10</a></sup></p>
+<figure class="kpress-figure" data-kpress-figure="image"><a class="edition-figure-link" href="figures/paper2-transfer-checks.svg" title="Open the full-size figure"><img src="figures/paper2-transfer-checks.svg" alt="A three-stage flow checks the expected intent and manifest, spends R0, and creates R1 with the same seven units. A changed manifest fails intent matching. A new attempt to use R0 fails against the successor." class="kpress-image" data-kpress-image="true" loading="lazy"></a><figcaption class="kpress-figcaption"><strong>Figure 2.</strong> The fixture catches a changed manifest during the packet check.
+Once the transfer succeeds, the computed state catches both a replay and a newly
+prepared attempt to spend the same resource.</figcaption></figure>
+<p>Replaying the original packet against the successor fails.
+Preparing a new draft using the successor’s parent and evidence root still leaves
+<span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(M(0)=0\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span></span> and <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(0\in U\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x02208;</mo><mi>U</mi></mrow></math></span></span>. No choice of proposal restores the missing input.
+This is a statement about a transition from a specified state.
+A network with competing histories needs its own mechanism for agreeing which state to
+extend.<sup class="kpress-footnote-ref"><a href="#fn-10" id="fnref-10-2" data-kpress-footnote-ref="10">10</a></sup></p>
+<p>The byte-owner fixture uses deterministic authorization bytes and accepts its fixed
+proof byte for the canonical zero payload.
+It exercises parsing, exact intent matching, checking, and the computed state change.
+Lean also proves that executable acceptance agrees with the specified check and that the
+state returned is the specified successor.
+Those proofs connect the byte-level example to Proposition 4.<sup class="kpress-footnote-ref"><a href="#fn-2" id="fnref-2-2" data-kpress-footnote-ref="2">2</a></sup></p>
+<h2 id="what-the-recipient-needs-after-a-restart">What the Recipient Needs After a Restart</h2>
+<p>A <strong><a href="glossary.html#content-addressed-record">content-addressed record</a></strong> is named by a
+digest of its complete bytes.
+The store indexes the entire encrypted cell under its SHA-256 digest.
+A reader fetches at that address and hashes the <em>whole response</em>, including all the
+bytes that will go to the decoder.
+A separate ordered cell directory maps cell identifiers to content addresses.
+Its trusted root covers the context and the complete directory.
+The reader rejects duplicate identifiers.
+Two verified fragments of one directory then agree on each identifier they share and
+have a unique combined lookup.
+For separately verified directories under the same context and root, conflicting entries
+would give a collision on the directory encodings.<sup class="kpress-footnote-ref"><a href="#fn-11" id="fnref-11" data-kpress-footnote-ref="11">11</a></sup></p>
+<p>For the storage and recovery path, consider a transfer carrying a certified native
+ciphertext. After the transfer, the recipient closes the client and opens it on a new
+machine. A disk file bearing the name “latest checkpoint” cannot by itself tell them
+whose history it describes.
+The paper’s local writer checks the directory and all named objects before atomically
+publishing the checkpoint.
+On restart, the reader obtains an independent <em>pin</em>, the expected context and directory
+root. It checks the checkpoint against the pin, verifies the directory, then hashes the
+requested object. Atomic publication lets a reader reopen a complete checkpoint after a
+process restart.
+The filesystem backend still has to perform the synchronization required
+for durability through power loss.<sup class="kpress-footnote-ref"><a href="#fn-12" id="fnref-12" data-kpress-footnote-ref="12">12</a></sup></p>
+<h3 id="which-bytes-the-recipient-can-read">Which Bytes the Recipient Can Read</h3>
+<p>For native recovery, call the source presentation <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(B\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math></span></span> and the target presentation <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(C\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math></span></span>. A
+<strong><a data-edition-definition="A **scoped delivery token** carries the transport map between two private presentations and names the recipient, epochs, and storage contexts for which it was issued." data-edition-term="Scoped Delivery Token" href="glossary.html#scoped-delivery-token">scoped delivery token</a></strong> carries the rational
+transport map derived from the two private presentations.
+It names the recipient, source and target epochs, and the context keys at both ends.
+On a genuine source sample, the issued token lets migration produce the canonical target
+bytes for the same coefficients and openings.
+To read target bytes using retained source material, the recipient also needs the
+private source presentation <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(B\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math></span></span>. The Lean reference model checks the scope, token
+encoding and digest, and ciphertext digest before applying the rational map.<sup class="kpress-footnote-ref"><a href="#fn-13" id="fnref-13" data-kpress-footnote-ref="13">13</a></sup></p>
+<p>Proposition 1 puts these pieces together.
+Start with a checked transfer, the native certificate for its original observation, the
+canonical issued token for this scope, a well-formed runtime, and the original target
+bytes among the available downloads.
+The intent and the computed history name the same manifest.
+Recovery returns the original <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(z\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>z</mi></mrow></math></span></span>, or the content check accepted different ciphertext
+bytes with the original digest.
+Token substitution has a separate result.
+A party must still authenticate the recipient and deliver the token confidentially.
+The scope check can reject a wrongly labelled request.
+A recipient who already has the matrix material can copy it.
+The catalogue’s designation of an output owner and the application’s authorization to
+receive this private material are separate decisions.<sup class="kpress-footnote-ref"><a href="#fn-3" id="fnref-3-3" data-kpress-footnote-ref="3">3</a></sup></p>
+<h3 id="how-a-replica-verifies-the-history">How a Replica Verifies the History</h3>
+<p>The paper also specifies how to replay the ledger on a fresh replica.
+A public stack manifest binds the cell directory to the public snapshot descriptor,
+original cochain, and accepted proposal and verdict.
+The proof-packet archive supplies the checked bytes and the ciphertext’s cell ID.
+Starting from a trusted historical before-state and verifier configuration, the replica
+reconstructs the signed manifest, checks the packet, and compares the recomputed vote
+target. The successor becomes the input to the next archived transfer.
+Objects already present and verified can be reused.
+The replica activates the new history after every step passes.
+A separately authenticated ledger checkpoint can shorten this process.
+The replica verifies that the old ordered list of archive roots is an exact prefix of
+the new list, then checks only the suffix from the checkpoint state.<sup class="kpress-footnote-ref"><a href="#fn-14" id="fnref-14" data-kpress-footnote-ref="14">14</a></sup></p>
+<p>Retrieval and recovery use different information.
+A direct remote lookup reveals the requested digest to the store.
+A reader can instead fetch a whole public bucket and select the record locally, at the
+bandwidth cost of the bucket.
+Either reader still checks the digest of the complete selected object.
+For a fixed setup and transfer, the released view is a function of the public base,
+ciphertext digest, owner signature bytes, and payload-proof bytes.
+Different public input IDs distinguish releases, and repeated digests can link records.
+A privacy claim depends on what the observer is allowed to see.<sup class="kpress-footnote-ref"><a href="#fn-11" id="fnref-11-2" data-kpress-footnote-ref="11">11</a></sup></p>
+<h2 id="what-the-proof-verifier-checks">What the Proof Verifier Checks</h2>
+<p>The owner’s signature covers an intent.
+The verifier also needs to know <em>which proposition</em> a proof concerns.
+A <strong><a data-edition-definition="A **certificate subject (or proof subject)** is the statement a certificate is checked against, including the intended action, metadata, ciphertext digest, and verification profile." data-edition-term="Certificate Subject" href="glossary.html#proof-subject">certificate subject</a></strong> is the canonical public record
+that identifies the claim being checked.
+It includes the full pre-proof intent, proof metadata, the computed ciphertext digest,
+the selected verification profile, a claim tag, and any required calibration.
+Here a <em>profile</em> selects the interpretation and checks to run.
+The subject’s encoding leaves out the evidence root that will later name its proof.
+A particular proof can thus be submitted and hashed without putting its digest inside
+itself.<sup class="kpress-footnote-ref"><a href="#fn-15" id="fnref-15" data-kpress-footnote-ref="15">15</a></sup></p>
+<p>One optional profile follows a projection from committed data through a geometric
+representation to an error-correcting code.
+It asks whether data far from validity at the start remain far at the end.
+Each <strong>evidence leaf</strong> encodes one public subject together with its submitted proof
+bytes. Seven leaves form a single ordered bundle.
+The <em>hard</em> level checks the first five claims.
+These concern the projection stage, its source metric, the metric of an intermediate
+geometric representation, whether the downstream quantities respect equivalence in the
+public representation, and agreement with the intended interpretation.
+<em>Naturality</em> adds the sixth claim, which checks two ways of following the projection.
+Restricting to a piece before projecting must agree with restricting the projected
+result. Computing the residual that tests the code’s constraints must likewise agree
+along both routes.
+The <em>final</em> level adds the seventh claim about data far from validity.
+Its finite rational calibration has to realize the actual four near and far thresholds
+of the mathematical certificate.<sup class="kpress-footnote-ref"><a href="#fn-15" id="fnref-15-2" data-kpress-footnote-ref="15">15</a></sup></p>
+<p>A <a href="glossary.html#predecessor-gate">predecessor gate</a> requires earlier checks on the same
+bundle. Reaching the final level means passing all seven checks on <em>this bundle</em>. The
+checker rejects a sixth entry carrying a different intent, and it requires the fifth
+check to pass. For each entry it checks the submitted proof bytes against the expected
+subject. Whether proof bytes can pass for multiple subjects depends on the configured
+verifier.
+The guarded transfer also compares all seven computed leaf digests and the root
+with the actual evidence database retained by the selected record.
+A formal statement relates the decoded subject to a mathematical certificate for the
+original objects. Proposition 2 says that successful checking supplies that certificate
+or identifies a false acceptance by the configured backend on the actual submitted
+proof.
+It preserves the distinction between executing the right checks and trusting their
+cryptographic soundness.<sup class="kpress-footnote-ref"><a href="#fn-16" id="fnref-16" data-kpress-footnote-ref="16">16</a></sup></p>
+<h3 id="the-optional-paper-3-challenge">The Optional Paper 3 Challenge</h3>
+<p>A different optional check concerns a pair of columns derived from the retained cochain
+payload. Paper 3 studies how well such columns agree with a <strong>Reed–Solomon code</strong>, whose
+words list the values of low-degree polynomials at a fixed set of points.
+The verifier keeps the two columns fixed before choosing a random multiplier.
+The <a href="glossary.html#scalar-fold">scalar fold</a> combines the columns <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(v,w\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi><mo>&#x0002C;</mo><mi>w</mi></mrow></math></span></span> into the single
+word <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(v+\gamma w\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi><mo>&#x0002B;</mo><mi>&#x003B3;</mi><mi>w</mi></mrow></math></span></span>.<sup class="kpress-footnote-ref"><a href="#fn-17" id="fnref-17" data-kpress-footnote-ref="17">17</a></sup></p>
+<p>A four-site example makes the strict test visible.
+Work modulo <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(5\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>5</mn></mrow></math></span></span> at the points <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(1,2,3,4\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>4</mn></mrow></math></span></span> and use affine polynomials <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(p(X)=a+bX\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>a</mi><mo>&#x0002B;</mo><mi>b</mi><mi>X</mi></mrow></math></span></span> as the
+valid words. Let both columns be the values of <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(X^2\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>X</mi><mn>2</mn></msup></mrow></math></span></span>, namely <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\((1,4,4,1)\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>4</mn><mo>&#x0002C;</mo><mn>4</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>. For challenges
+<span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(0,1,2,3\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>3</mn></mrow></math></span></span>, the fold is a nonzero multiple of <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(X^2\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>X</mi><mn>2</mn></msup></mrow></math></span></span>. An affine polynomial can agree at
+any selected two points by interpolation, and agreement at three would give a nonzero
+quadratic three roots.
+The minimum disagreement is therefore two.
+At challenge <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(4=-1\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4</mn><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>1</mn></mrow></math></span></span> the fold is zero, giving zero disagreements.
+With the strict threshold of two, only one of the five challenges passes this scalar
+check.</p>
+<figure class="kpress-figure" data-kpress-figure="image"><a class="edition-figure-link" href="figures/paper2-one-scalar-challenge.svg" title="Open the full-size figure"><img src="figures/paper2-one-scalar-challenge.svg" alt="Two identical quadratic columns over the integers modulo five produce five folds. Their minimum edit counts to an affine word are 2, 2, 2, 2, and 0. Only multiplier −1 cancels both columns." class="kpress-image" data-kpress-image="true" loading="lazy"></a><figcaption class="kpress-figcaption"><strong>Figure 3.</strong> The original pair stays fixed.
+A single multiplier cancels both columns, so a reader who sees only that fold sees a
+valid word. The verifier also checks the original packet in the manuscript’s protocol.</figcaption></figure>
+<p>The manuscript uses 4,096 positions in the field of integers modulo 12,289 and allows
+polynomials of degree below 1,024. The verifier fixes an integer disagreement threshold
+<span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(r\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math></span></span> before drawing a uniform challenge <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(\gamma\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B3;</mi></mrow></math></span></span>. In the systematic layout, validity
+means that both columns are Reed–Solomon codewords.
+Counting whole-site changes charges one edit wherever either column changes.
+The minimum fraction of whole sites requiring an edit is at least the normalized count
+of scalar entries requiring change.<sup class="kpress-footnote-ref"><a href="#fn-18" id="fnref-18" data-kpress-footnote-ref="18">18</a></sup></p>
+<p>The response echoes <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(\gamma\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B3;</mi></mrow></math></span></span>, supplies a polynomial and a packet, and must pass the
+original packet check.
+The verifier reads the entire folded word and requires <strong>fewer than</strong> <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(r\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math></span></span> disagreements
+with the proposed polynomial.
+A challenge is <em>bad</em> for this pair if some set of at least <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(4096-r\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4096</mn><mo>&#x02212;</mo><mi>r</mi></mrow></math></span></span> positions admits
+agreement with a scalar codeword, yet no pair of codewords agrees with both columns on
+those same positions.
+Paper 3 calls the corresponding same-set property <em>mutual correlated agreement</em>. When
+the original <a href="glossary.html#modular-cochain-distance">modular cochain distance</a> is at
+least <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(r/4096\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi><mo>&#x0002F;</mo><mn>4096</mn></mrow></math></span></span>, Proposition 3 bounds the probability that any response succeeds by the
+fraction of bad challenges.
+The response may depend on <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(\gamma\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B3;</mi></mrow></math></span></span>.<sup class="kpress-footnote-ref"><a href="#fn-17" id="fnref-17-2" data-kpress-footnote-ref="17">17</a></sup></p>
+<p>The same calculation gives an exact probability for one pair in the paper’s 4,096-site
+profile. Let both columns evaluate <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(X^{1024}\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>X</mi><mrow><mn>1024</mn></mrow></msup></mrow></math></span></span>. For <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(\gamma\ne-1\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B3;</mi><mo>&#x02260;</mo><mo>&#x02212;</mo><mn>1</mn></mrow></math></span></span>, the fold evaluates
+<span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\((1+\gamma)X^{1024}\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>&#x003B3;</mi><mo stretchy="false">&#x00029;</mo><msup><mi>X</mi><mrow><mn>1024</mn></mrow></msup></mrow></math></span></span>. Subtract any polynomial of degree below 1,024. The nonzero
+difference has degree 1,024, hence at most 1,024 roots.
+At least 3,072 positions disagree, which fails the strict test whenever <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(1\le r\le3072\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x02264;</mo><mi>r</mi><mo>&#x02264;</mo><mn>3072</mn></mrow></math></span></span>.
+At <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(\gamma=-1\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B3;</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>1</mn></mrow></math></span></span> the columns cancel and the zero polynomial agrees everywhere.
+<strong>If a packet passes the original checker</strong>, the probability that some response passes
+in this example is exactly <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(1/12289\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>12289</mn></mrow></math></span></span>. That number applies to this fixed pair and this
+range of radii. Running the protocol requires an authenticated challenge, a source of
+randomness and persistent session state to enforce one draw per retained attempt.<sup class="kpress-footnote-ref"><a href="#fn-17" id="fnref-17-3" data-kpress-footnote-ref="17">17</a></sup></p>
+<h2 id="what-the-security-bounds-measure">What the Security Bounds Measure</h2>
+<p>A checked transfer can still depend on a weak signature algorithm or disclose enough
+information to read the message.
+The paper studies these questions in two different experiments.
+Each uses a <strong>witness</strong>, private data that satisfy a specified public relation.
+In this case the witness contains source and target matrices <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(B,C\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi><mo>&#x0002C;</mo><mi>C</mi></mrow></math></span></span>, the message
+coefficients <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(z\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>z</mi></mrow></math></span></span>, the openings <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(a,u\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0002C;</mo><mi>u</mi></mrow></math></span></span>, and a salt <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(s\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span></span>. A finite program fixes the matrix
+dimensions, an absolute integer-coordinate bound <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(K\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math></span></span>, and the salt’s byte length.
+It checks canonical encodings, those bounds, and the public names derived from the
+witness.<sup class="kpress-footnote-ref"><a href="#fn-19" id="fnref-19" data-kpress-footnote-ref="19">19</a></sup></p>
+<h3 id="a-forgery-bound-for-the-raw-matrix-hash">A Forgery Bound for the Raw Matrix Hash</h3>
+<p>The first profile publishes three names.
+One hashes the salted source credential, one hashes the target matrix’s canonical
+encoding, and one hashes the full target ciphertext bytes.
+The credential relation checks all three.
+The same witness satisfies the geometric relation no matter which transfer it is used to
+authorize. Binding a signature to a particular intent therefore requires a proof
+primitive that binds the credential <em>and</em> the complete signing message.
+This is the purpose of a <strong>signature of knowledge</strong>. A holder signs a message using a
+witness for a public statement.
+Chase and Lysyanskaya’s security game is the precedent the paper follows.<sup class="kpress-footnote-ref"><a href="#fn-20" id="fnref-20" data-kpress-footnote-ref="20">20</a></sup></p>
+<p>In the experiment, an adversary can request up to <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(q\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span></span> signatures and choose each request
+after seeing earlier answers.
+It wins by producing an accepted signature on a credential-and-message input that was
+never queried. One version of the experiment explicitly gives the adversary the full
+ciphertext as well as its digest.
+A <strong><a href="glossary.html#common-reference-string">common reference string (CRS)</a></strong> supplies
+shared parameters for the proof system.
+The analysis compares real signatures with ones generated using a simulated setup, then
+uses an <em>extractor</em> to try to recover a valid private witness from a fresh forgery.<sup class="kpress-footnote-ref"><a href="#fn-20" id="fnref-20-2" data-kpress-footnote-ref="20">20</a></sup></p>
+<p>Theorem 6 bounds the probability of a fresh real forgery by the sum of five quantities.
+The first caps how much the real fresh-forgery probability can exceed the simulated one.
+The second counts fresh, verified simulated forgeries for which extraction fails to
+return a valid witness.
+If extraction succeeds, the resulting witness has to match the public target-matrix hash
+and ciphertext digest.
+Matching the original bytes in both places recovers the original coefficients by Paper
+1’s decoder. Otherwise there is a collision in one of the two byte hashes.
+These three possibilities supply the remaining terms.
+The sum needs no independence assumption.
+The paper leaves the numerical size of its terms to the selected primitive and
+distribution, including how hard it is to recover the original coefficients from the
+<em>raw-root signing transcript</em>.<sup class="kpress-footnote-ref"><a href="#fn-21" id="fnref-21" data-kpress-footnote-ref="21">21</a></sup></p>
+<p>An approval from an authenticated quorum of committee members fixes which verifier
+configuration may run.
+The approval covers the proposal containing a digest of the registration descriptor.
+That descriptor names the exact program, verification key, CRS, proof metadata,
+parameters and applicable scope.
+The checker compares the expected program, parses the approved key and CRS, and checks
+applicability in the current epoch.
+For the paper’s single-credential application adapter, the submitted signer must have
+the challenged key. Given the original-object and approved-setup equations, a freshly
+accepted completion of the adversary’s returned target is a forgery in that same
+experiment.
+A consensus finality proof and evidence that the approved code implements the
+intended relation are separate requirements.<sup class="kpress-footnote-ref"><a href="#fn-22" id="fnref-22" data-kpress-footnote-ref="22">22</a></sup></p>
+<h3 id="can-an-observer-recover-the-whole-message">Can an Observer Recover the Whole Message?</h3>
+<p>The second profile adds a private 32-byte <strong>nonce</strong>, a value sampled for the
+target-operator commitment.
+The snapshot root is now a commitment to the target matrix and nonce together.
+The source credential and ciphertext digest keep their roles.
+Distinct versioned encodings select this relation and its owner checker.
+Substituting this commitment for the raw matrix hash changes the adversary’s public
+input. Theorem 6 was derived for the earlier input.<sup class="kpress-footnote-ref"><a href="#fn-23" id="fnref-23" data-kpress-footnote-ref="23">23</a></sup></p>
+<p>The new experiment asks how often a decoder recovers an entire uniform <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(n\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span></span>-bit message
+from Paper 1’s one-use fresh-sign family.
+The decoder is allowed a declared disclosure <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(L(k)\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></span> about the private sign key.
+It can see the native instance, ciphertext and the transfer release.
+In the <a data-edition-definition="A **release simulation** is a model of the public release whose evidence and accompanying state can be compared with the output of the actual release." data-edition-term="Release Simulation" href="glossary.html#release-simulation">release simulation</a>, a simulator attempts to
+produce the signature and payload-proof bytes that would accompany the public data.
+A public template fixed for each value of the disclosure supplies the exact artifact and
+other public fields.
+The intended release requires an exact artifact independent of the message.
+The simulator and decoder share the ideal byte-hash oracle, whose cache retains prior
+answers.
+Suppose their query budgets are <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(S\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math></span></span> and <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(Q\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi></mrow></math></span></span>. The experiment counts all attempts,
+including failed releases.
+Proposition 5 assumes the actual and simulated prefixes are within total variation
+distance <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(\varepsilon\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B5;</mi></mrow></math></span></span> jointly on the hidden message, disclosure, public instance and
+ciphertext, optional release, and live oracle cache.
+It bounds the recovery probability <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(p\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span></span> by the following expression.<sup class="kpress-footnote-ref"><a href="#fn-23" id="fnref-23-2" data-kpress-footnote-ref="23">23</a></sup></p>
+<div class="kpress-math kpress-math-display" data-kpress-math="display" data-kpress-math-renderer="katex"><div class="kpress-math-render" aria-hidden="true">\[p \le \frac{|\operatorname{im} L|}{2^n}+\frac{S+Q+2}{256^{32}}+\varepsilon.\]</div><div class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>p</mi><mo>&#x02264;</mo><mfrac><mrow><mo stretchy="false">&#x0007C;</mo><mo>im</mo><mi>L</mi><mo stretchy="false">&#x0007C;</mo></mrow><mrow><msup><mn>2</mn><mi>n</mi></msup></mrow></mfrac><mo>&#x0002B;</mo><mfrac><mrow><mi>S</mi><mo>&#x0002B;</mo><mi>Q</mi><mo>&#x0002B;</mo><mn>2</mn></mrow><mrow><msup><mn>256</mn><mrow><mn>32</mn></mrow></msup></mrow></mfrac><mo>&#x0002B;</mo><mi>&#x003B5;</mi><mo>&#x0002E;</mo></mrow></math></div></div>
+<p>The numerator of the first term counts the distinct values the key disclosure can
+reveal. With one disclosure value, the first term is <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(2^{-n}\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mrow><mo>&#x02212;</mo><mi>n</mi></mrow></msup></mrow></math></span></span>. The second accounts for
+oracle queries, including two honest digest calls, at the scale of the 32-byte nonce
+space.
+The last term bounds the change in the probability of any event, including correct
+recovery. Two transcripts can look alike in isolation and still have different
+correlations with the hidden message.
+Proving a small <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(\varepsilon\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B5;</mi></mrow></math></span></span> for actual proof generation is unfinished work.
+So are enforcing fresh geometry at issuance and protecting or retiring the corresponding
+private material.<sup class="kpress-footnote-ref"><a href="#fn-23" id="fnref-23-3" data-kpress-footnote-ref="23">23</a></sup></p>
+<h2 id="what-an-implementation-still-needs">What an Implementation Still Needs</h2>
+<h3 id="how-field-arithmetic-represents-an-integer-ciphertext">How Field Arithmetic Represents an Integer Ciphertext</h3>
+<p>The native relation asks about bounded integers, while many proof engines check
+equations in a finite field.
+In arithmetic modulo <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(17\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>17</mn></mrow></math></span></span>, for example, the integers <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(1\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn></mrow></math></span></span> and <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(18\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>18</mn></mrow></math></span></span> represent the same
+field element. A field equation alone cannot enforce the requirement that a decoded
+integer lie between <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(-3\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>3</mn></mrow></math></span></span> and <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(3\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn></mrow></math></span></span>.<sup class="kpress-footnote-ref"><a href="#fn-24" id="fnref-24" data-kpress-footnote-ref="24">24</a></sup></p>
+<p>In the general construction the ciphertext is <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\((a,z-C^{\mathsf T}u,Cz+u)\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x0002C;</mo><mi>z</mi><mo>&#x02212;</mo><msup><mi>C</mi><mrow><mi mathvariant="sans-serif">T</mi></mrow></msup><mi>u</mi><mo>&#x0002C;</mo><mi>C</mi><mi>z</mi><mo>&#x0002B;</mo><mi>u</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>. For a matrix
+<span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(C\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math></span></span> with <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(m\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span></span> rows and <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(n\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span></span> columns, these equations use <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(2mn\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>m</mi><mi>n</mi></mrow></math></span></span> products and <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(n+m+1\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x0002B;</mo><mi>m</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></math></span></span> linear
+equations. Each wire has an integer bound <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(K_w\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>K</mi><mi>w</mi></msub></mrow></math></span></span>. To check a wire <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(x\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span></span>, the circuit
+supplies the binary digits of two nonnegative numbers, <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(x+K_w\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0002B;</mo><msub><mi>K</mi><mi>w</mi></msub></mrow></math></span></span> and <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(K_w-x\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>K</mi><mi>w</mi></msub><mo>&#x02212;</mo><mi>x</mi></mrow></math></span></span>, and requires
+their sum to be <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(2K_w\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><msub><mi>K</mi><mi>w</mi></msub></mrow></math></span></span>. Each digit <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(e\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>e</mi></mrow></math></span></span> satisfies <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(e(e-1)=0\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>e</mi><mo stretchy="false">&#x00028;</mo><mi>e</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span></span>. With the paper’s lower
+bounds on the prime modulus, the digit sums and equation errors are too small to wrap
+around modulo the prime.
+Every satisfying assignment to the field wires then lifts to a unique bounded assignment
+to the integer wires, and its coordinates satisfy the original encryption equations.
+The uniqueness applies to that whole assignment, including its private inputs.<sup class="kpress-footnote-ref"><a href="#fn-24" id="fnref-24-2" data-kpress-footnote-ref="24">24</a></sup></p>
+<p>A proof engine for the transaction still has to bind these same integers to the witness
+bytes, enforce the salt or nonce and hash computations, and connect the resulting public
+names to the approved verifier.
+A deployment promising an encrypted seven-unit payment has one further obligation.
+It must define how the recovered coefficients encode the amount and check their
+agreement with the catalogue value of the resource the ledger consumes.
+The reference transfer and the native recovery theorem give that application precise
+objects on each side of the comparison.<sup class="kpress-footnote-ref"><a href="#fn-24" id="fnref-24-3" data-kpress-footnote-ref="24">24</a></sup></p>
+<h2 id="source-notes">Source Notes</h2>
+<!-- This document follows common-doc-guidelines.md.
+See github.com/jlevy/practical-prose and review guidelines before editing.
+-->
+<section class="kpress-footnotes">
+<ol>
+<li id="fn-1" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/construction.pdf" target="_blank" rel="noopener noreferrer">Van der Vlugt, <em>Proof-Carrying Transactions for Homotopical Encryption</em></a>
+(source revision <code>eac922d4</code>).
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/owned-transfer.tex#L73-L89" target="_blank" rel="noopener noreferrer">Section 4, the reference execution</a>. <a href="#fnref-1" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-2" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/Owned/DemoFixture.lean#L90-L125" target="_blank" rel="noopener noreferrer">Byte-owner fixture, authorization and zero-payload verifier</a>
+and
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/Owned/DemoFixture.lean#L132-L185" target="_blank" rel="noopener noreferrer">raw bytes, changed manifest, and replay attempts</a>. <a href="#fnref-2" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a> <a href="#fnref-2-2" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-3" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L176-L226" target="_blank" rel="noopener noreferrer">Paper 2, Proposition 1 and proof</a>.
+The Lean statement
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/Native.lean#L76-L113" target="_blank" rel="noopener noreferrer"><code>CheckedTransfer.native_history_recovery</code></a>
+makes the context, availability and issued-token hypotheses explicit. <a href="#fnref-3" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a> <a href="#fnref-3-2" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a> <a href="#fnref-3-3" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-4" class="kpress-footnote-item"><p><a href="https://arxiv.org/abs/1407.3561" target="_blank" rel="noopener noreferrer">Benet’s IPFS paper</a> and
+<a href="https://cs-people.bu.edu/tromer/papers/pcd.pdf" target="_blank" rel="noopener noreferrer">Chiesa and Tromer’s proof-carrying data paper</a>. <a href="#fnref-4" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-5" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex#L265-L306" target="_blank" rel="noopener noreferrer">Paper 1, the integral ciphertext map and exact byte recovery</a>.
+The three scalar cases above specialize that formula.
+<a href="https://jlevy.github.io/thinking/explorations/homotopical-encryption-paper1-explainer.html#the-construction" target="_blank" rel="noopener noreferrer">Paper 1 companion, “The Construction”</a>. <a href="#fnref-5" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a> <a href="#fnref-5-2" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-6" class="kpress-footnote-item"><p><a href="https://csrc.nist.gov/pubs/fips/180-4/upd1/final" target="_blank" rel="noopener noreferrer">NIST, <em>Secure Hash Standard</em></a>
+and
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Storage/EncryptedCell.lean#L37-L85" target="_blank" rel="noopener noreferrer">the store’s SHA-256 read and collision alternative</a>. <a href="#fnref-6" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-7" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/DRAFT.md#L63-L111" target="_blank" rel="noopener noreferrer">Paper 2, base view and public disclosures</a>,
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Storage/Context.lean#L30-L64" target="_blank" rel="noopener noreferrer">context key fields</a>,
+and
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L176-L191" target="_blank" rel="noopener noreferrer">the ordered manifest and its root preimage</a>. <a href="#fnref-7" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-8" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Ledger/OwnedResource.lean#L28-L96" target="_blank" rel="noopener noreferrer"><code>OwnedResource.Catalog</code>, the marking and transfer checks</a>,
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Ledger/OwnedResource.lean#L218-L232" target="_blank" rel="noopener noreferrer">the seven-unit catalogue</a>,
+and
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/Owned/Executable.lean#L120-L146" target="_blank" rel="noopener noreferrer">the executable prechecks</a>. <a href="#fnref-8" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a> <a href="#fnref-8-2" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-9" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/owned-transfer.tex#L17-L33" target="_blank" rel="noopener noreferrer">Paper 2, packet assembly and verification</a>,
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/Owned/Executable.lean#L83-L116" target="_blank" rel="noopener noreferrer">the executable draft and intent</a>,
+and
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/Owned/Executable.lean#L171-L191" target="_blank" rel="noopener noreferrer">packet verification</a>. <a href="#fnref-9" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a> <a href="#fnref-9-2" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-10" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/owned-transfer.tex#L35-L59" target="_blank" rel="noopener noreferrer">Paper 2, Proposition 4 and proof</a>,
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/Owned.lean#L207-L252" target="_blank" rel="noopener noreferrer">the accepted-update and replay theorems</a>,
+and
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/Owned/Executable.lean#L229-L259" target="_blank" rel="noopener noreferrer"><code>Executable.successor_eq</code> and <code>run</code></a>. <a href="#fnref-10" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a> <a href="#fnref-10-2" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-11" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L83-L100" target="_blank" rel="noopener noreferrer">Paper 2, cell lookup and verified directory fragments</a>,
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L145-L148" target="_blank" rel="noopener noreferrer">disclosure in a direct or whole-bucket read</a>,
+and
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L228-L237" target="_blank" rel="noopener noreferrer">four varying inputs to the released transfer</a>.
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PublicAssembly.lean#L155-L164" target="_blank" rel="noopener noreferrer">The fixed-transfer view</a>
+and
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/Confidentiality.lean#L117-L141" target="_blank" rel="noopener noreferrer">public input ID distinction</a>. <a href="#fnref-11" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a> <a href="#fnref-11-2" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-12" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L102-L108" target="_blank" rel="noopener noreferrer">Paper 2, restart and independent checkpoint pin</a>
+and
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Storage/CellDirectory/Persistence.lean#L31-L66" target="_blank" rel="noopener noreferrer">reference checkpoint publication and read operations</a>. <a href="#fnref-12" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-13" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L150-L174" target="_blank" rel="noopener noreferrer">Paper 2, scoped token delivery</a>,
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Ephemeral/NativeDelivery.lean#L92-L138" target="_blank" rel="noopener noreferrer">the scoped migration and retained-source recovery operations</a>,
+and
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Storage/Retrieval/Native.lean#L86-L116" target="_blank" rel="noopener noreferrer">whole-object recovery or an accepted collision</a>. <a href="#fnref-13" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-14" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L110-L143" target="_blank" rel="noopener noreferrer">Paper 2, public stack, historical replay and authenticated continuation</a>
+and
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Storage/PublicStack/Continuation.lean#L36-L64" target="_blank" rel="noopener noreferrer">the checkpoint continuation procedure</a>. <a href="#fnref-14" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-15" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L239-L288" target="_blank" rel="noopener noreferrer">Paper 2, the public subject, calibration and evidence levels</a>,
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/Certificates/Evidence.lean#L155-L202" target="_blank" rel="noopener noreferrer">all seven claim tags</a>,
+and
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Proximity/Concrete/Gates.lean#L415-L467" target="_blank" rel="noopener noreferrer">the restriction and residual equalities</a>. <a href="#fnref-15" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a> <a href="#fnref-15-2" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-16" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L290-L319" target="_blank" rel="noopener noreferrer">Paper 2, Proposition 2 and the guarded database</a>
+and
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/Certificates/Projection.lean#L359-L387" target="_blank" rel="noopener noreferrer">the theorem identifying the actual terminal proof</a>.
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/Certificates/Bundle.lean#L159-L177" target="_blank" rel="noopener noreferrer">Bundle entry verification</a>. <a href="#fnref-16" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-17" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L321-L373" target="_blank" rel="noopener noreferrer">Paper 2, Proposition 3 and its example</a>,
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/Certificates/SampledMCA.lean#L166-L205" target="_blank" rel="noopener noreferrer">the exact diagonal acceptance theorem</a>,
+and
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper3/sections/01-introduction.tex#L36-L55" target="_blank" rel="noopener noreferrer">Paper 3’s two-column agreement condition</a>. <a href="#fnref-17" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a> <a href="#fnref-17-2" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a> <a href="#fnref-17-3" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-18" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper3/sections/07-application-interface.tex#L1-L20" target="_blank" rel="noopener noreferrer">Paper 3’s systematic distance comparison</a>. <a href="#fnref-18" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-19" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L379-L412" target="_blank" rel="noopener noreferrer">Paper 2, the bounded witness, program and three public hashes</a>. <a href="#fnref-19" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-20" class="kpress-footnote-item"><p><a href="https://cs.brown.edu/people/alysyans/papers/cl06.pdf" target="_blank" rel="noopener noreferrer">Chase and Lysyanskaya, <em>On Signatures of Knowledge</em>, §2.2</a>
+and
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L509-L551" target="_blank" rel="noopener noreferrer">Paper 2, complete signing input and bounded adaptive experiment</a>. <a href="#fnref-20" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a> <a href="#fnref-20-2" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-21" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L554-L595" target="_blank" rel="noopener noreferrer">Paper 2, Theorem 6, proof and remaining premises</a>
+and
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeSecurity.lean#L334-L391" target="_blank" rel="noopener noreferrer">the raw-root bounds including the full-ciphertext view</a>.
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/CRS.lean#L316-L379" target="_blank" rel="noopener noreferrer">The one-sided hybrid comparison and extraction event</a>. <a href="#fnref-21" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-22" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L597-L675" target="_blank" rel="noopener noreferrer">Paper 2, approved execution and the single-credential adapter</a>
+and
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeApplication.lean#L293-L335" target="_blank" rel="noopener noreferrer">the application event inclusion and native bound</a>. <a href="#fnref-22" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-23" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L415-L444" target="_blank" rel="noopener noreferrer">Paper 2, the private-nonce public instance and owner checker</a>,
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L446-L507" target="_blank" rel="noopener noreferrer">Proposition 5 and the fresh-geometry lifecycle</a>,
+and
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCommittedRelease/Simulation.lean#L148-L177" target="_blank" rel="noopener noreferrer">the joint-prefix recovery theorem</a>. <a href="#fnref-23" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a> <a href="#fnref-23-2" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a> <a href="#fnref-23-3" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-24" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex#L346-L402" target="_blank" rel="noopener noreferrer">Paper 1, Proposition 3.7, wire bounds and the inequalities on the prime</a>
+and
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCircuitRanges.lean#L270-L306" target="_blank" rel="noopener noreferrer">the unique integer assignment theorem</a>.
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L677-L712" target="_blank" rel="noopener noreferrer">Paper 2, field-circuit and deployment obligations</a>
+and
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/owned-transfer.tex#L62-L71" target="_blank" rel="noopener noreferrer">the distinct catalogue-to-coefficient obligation</a>. <a href="#fnref-24" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a> <a href="#fnref-24-2" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a> <a href="#fnref-24-3" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+</ol>
+</section></div></div></article>
+  </main>
+  <div class="kpress-video-backdrop" aria-hidden="true"></div>
+  <section id="kpress-video-popover" class="kpress-video-popover kpress-no-print" hidden aria-hidden="true">
+    <header class="kpress-video-header">
+      <strong id="kpress-video-title">Video</strong>
+      <button type="button" data-kpress-video-close aria-label="Close video"><svg aria-hidden="true"><use href="#kpress-icon-x"></use></svg></button>
+    </header>
+    <iframe id="kpress-video-frame" title="Embedded video" allowfullscreen></iframe>
+  </section>
+  <script type="application/json" id="kpress-page-model">{"headings": [{"href": "#one-exact-component-three-ciphertexts", "level": 1, "title": "One Exact Component, Three Ciphertexts"}, {"href": "#two-slots-give-the-owner-something-precise-to-sign", "level": 2, "title": "Two Slots Give the Owner Something Precise to Sign"}, {"href": "#the-owner-the-packet-and-the-new-state", "level": 1, "title": "The Owner, the Packet, and the New State"}, {"href": "#what-the-owner-authorizes", "level": 2, "title": "What the Owner Authorizes"}, {"href": "#why-a-fresh-packet-still-cannot-spend-resource-0", "level": 2, "title": "Why a Fresh Packet Still Cannot Spend Resource 0"}, {"href": "#what-the-recipient-needs-after-a-restart", "level": 1, "title": "What the Recipient Needs After a Restart"}, {"href": "#which-bytes-the-recipient-can-read", "level": 2, "title": "Which Bytes the Recipient Can Read"}, {"href": "#how-a-replica-verifies-the-history", "level": 2, "title": "How a Replica Verifies the History"}, {"href": "#what-the-proof-verifier-checks", "level": 1, "title": "What the Proof Verifier Checks"}, {"href": "#the-optional-paper-3-challenge", "level": 2, "title": "The Optional Paper 3 Challenge"}, {"href": "#what-the-security-bounds-measure", "level": 1, "title": "What the Security Bounds Measure"}, {"href": "#a-forgery-bound-for-the-raw-matrix-hash", "level": 2, "title": "A Forgery Bound for the Raw Matrix Hash"}, {"href": "#can-an-observer-recover-the-whole-message", "level": 2, "title": "Can an Observer Recover the Whole Message?"}, {"href": "#what-an-implementation-still-needs", "level": 1, "title": "What an Implementation Still Needs"}, {"href": "#how-field-arithmetic-represents-an-integer-ciphertext", "level": 2, "title": "How Field Arithmetic Represents an Integer Ciphertext"}, {"href": "#source-notes", "level": 1, "title": "Source Notes"}], "profile": "document", "route": "homotopical-encryption-paper2-explainer.html", "title": "How a Ledger Transfer Stays Bound to Its Ciphertext", "version": 1, "widgets": {"settings": {"choosers": ["theme", "reading-font"]}}}</script>
+  <script type="application/json" id="kpress-diagnostics">[]</script>
+</body>
+</html>

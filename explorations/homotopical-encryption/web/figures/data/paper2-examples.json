@@ -1,0 +1,98 @@
+{
+  "exact_artifact": {
+    "coupling": 1,
+    "exact_component": [
+      1,
+      0,
+      0
+    ],
+    "inputs": [
+      {
+        "message": 2,
+        "coexact_opening": 1
+      },
+      {
+        "message": 3,
+        "coexact_opening": 1
+      },
+      {
+        "message": 2,
+        "coexact_opening": 0
+      }
+    ],
+    "ciphertexts": [
+      [
+        1,
+        1,
+        3
+      ],
+      [
+        1,
+        2,
+        4
+      ],
+      [
+        1,
+        2,
+        2
+      ]
+    ]
+  },
+  "scalar_fold": {
+    "prime": 5,
+    "sites": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "both_columns": [
+      1,
+      4,
+      4,
+      1
+    ],
+    "allowed_polynomial_degree": 1,
+    "strict_edit_cutoff": 2,
+    "folds": [
+      [
+        1,
+        4,
+        4,
+        1
+      ],
+      [
+        2,
+        3,
+        3,
+        2
+      ],
+      [
+        3,
+        2,
+        2,
+        3
+      ],
+      [
+        4,
+        1,
+        1,
+        4
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "fold_distances": [
+      2,
+      2,
+      2,
+      2,
+      0
+    ],
+    "nearest_pair_count": 6
+  }
+}

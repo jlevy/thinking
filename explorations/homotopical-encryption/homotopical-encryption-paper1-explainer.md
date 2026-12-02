@@ -29,7 +29,10 @@ Each operation raises a question about what structure the system can expose and 
 recipient must still know to read the message.
 Van der Vlugt’s first paper studies that separation in a finite algebraic model.
 Her second uses encrypted cell records in a protocol for proof-carrying transactions and
-storage.[^cite-conclusion]
+storage. The
+[Paper 2 explainer](homotopical-encryption-paper2-explainer.md#the-owner-the-packet-and-the-new-state)
+follows one of those transactions from the owner’s signed intent to a checked state
+update.[^cite-conclusion]
 
 Paper 1 keeps a coarse description of the encryption model public and uses a private
 witness to select the geometry of decryption.

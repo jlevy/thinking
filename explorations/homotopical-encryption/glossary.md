@@ -1097,18 +1097,19 @@ See [Canonical Encoding](#canonical-encoding),
 
 <h3 id="exact-artifact">Exact Artifact</h3>
 
-An **exact artifact** is the encoded exact component of a cochain together with the
-context needed to interpret it.
+An **exact artifact** is the record of the exact cochain payload and its digest.
 
-Its name can stay fixed when the harmonic message or coexact opening changes the full
-ciphertext.
+The storage context separately supplies the interpretation and snapshot binding.
+The exact artifact can stay fixed when a change in the harmonic message or coexact
+opening produces a different full ciphertext.
 
 See [Exact and Coexact](#exact-and-coexact), [Two-Slot Manifest](#two-slot-manifest).
 
 [See this in Paper 2’s explainer](homotopical-encryption-paper2-explainer.md#one-exact-component-three-ciphertexts).
 
 *Paper usage.*
-[Paper 2, Encryption interface and artifact binding](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L57-L149).
+[Paper 2, Encryption interface and artifact binding](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/coupled-construction.tex#L57-L149),
+[Lean formalization, Storage context fields](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Storage/Context.lean#L40-L47).
 
 <h3 id="content-addressed-record">Content-Addressed Record</h3>
 
@@ -1146,7 +1147,7 @@ See [Exact Artifact](#exact-artifact),
 A **signed intent** is the structured message by which the owner authorizes one named
 action under a specific public context and manifest root.
 
-Its metadata also binds the pre-proof draft and prior evidence.
+The intent includes the pre-proof draft and the previous evidence root.
 The proof and signature are appended to form the checked packet.
 
 See [Two-Slot Manifest](#two-slot-manifest), [Authentication](#authentication),
@@ -1155,7 +1156,8 @@ See [Two-Slot Manifest](#two-slot-manifest), [Authentication](#authentication),
 [See this in Paper 2’s explainer](homotopical-encryption-paper2-explainer.md#what-the-owner-authorizes).
 
 *Paper usage.*
-[Paper 2, From the packet to the computed state](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/owned-transfer.tex#L1-L71).
+[Paper 2, From the packet to the computed state](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/owned-transfer.tex#L1-L71),
+[Lean formalization, Intent structure](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Evidence/TransferTranscript.lean#L159-L179).
 
 <h3 id="checked-transfer">Checked Transfer</h3>
 
@@ -1192,8 +1194,8 @@ See [Two-Slot Manifest](#two-slot-manifest),
 
 <h3 id="scoped-delivery-token">Scoped Delivery Token</h3>
 
-A **scoped delivery token** is a checked authorization for recipient recovery in a
-specified source and target context.
+A **scoped delivery token** carries the transport map between two private presentations
+and names the recipient, epochs, and storage contexts for which it was issued.
 
 In Paper 2, canonical token execution takes the named bytes through the recipient’s
 checked recovery or transport interface under the declared scope.

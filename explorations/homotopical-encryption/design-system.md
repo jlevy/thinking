@@ -8,9 +8,9 @@ The same build renders web and print.
 
 ## Reading and Navigation
 
-The series overview links to each paper’s explainer or original manuscript.
-Use a quiet series row to move between papers and a separate strip to change views
-within a paper. A paper’s PDF chip opens that edition.
+The paper switcher links directly between the two explainers.
+The strip below it changes views within the selected paper.
+A paper’s PDF chip opens that edition.
 The shared glossary labels backlinks with the paper they lead to.
 
 - Set sustained prose in the KPress reading face at 18 px on screen and 12 pt in print.

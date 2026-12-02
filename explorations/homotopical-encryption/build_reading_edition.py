@@ -38,7 +38,6 @@ KPRESS = SOURCE.parents[1] / "vendor" / "kpress"
 STYLE = SOURCE / "reading-edition.css"
 EXPLAINER = "homotopical-encryption-paper1-explainer"
 PAPER2 = "homotopical-encryption-paper2-explainer"
-SERIES = "homotopical-encryption-series"
 PAPERS = (EXPLAINER, PAPER2)
 READING_VIEWS = {
     EXPLAINER: ("critical-review", "lean-crosswalk"),
@@ -62,7 +61,7 @@ CAPTION = re.compile(
     re.S,
 )
 READING_SOURCES = (
-    *PAPERS, SERIES, "glossary", *READING_VIEWS[EXPLAINER], *READING_VIEWS[PAPER2]
+    *PAPERS, "glossary", *READING_VIEWS[EXPLAINER], *READING_VIEWS[PAPER2]
 )
 MARKDOWN_LINK = re.compile(
     rf'href="({"|".join(map(re.escape, READING_SOURCES))})\.md(?="|#)'
@@ -171,20 +170,17 @@ def add_definition_previews(tree: DocumentTree, definitions: dict) -> DocumentTr
 
 def reading_navigation(stem: str, markdown_source: str) -> str:
     paper = PAPER2 if stem in (PAPER2, *READING_VIEWS[PAPER2]) else EXPLAINER
-    pdf = f'<a href="{paper}.pdf" aria-label="Explainer PDF">PDF</a>' if stem != SERIES else ""
+    pdf = f'<a href="{paper}.pdf" aria-label="Explainer PDF">PDF</a>'
     toolbar = (
         '<div class="edition-toolbar"><nav class="edition-formats" aria-label="Publication formats">'
         f'{pdf}<a href="{escape(markdown_source)}">Markdown</a></nav></div>'
     )
-    if stem == SERIES:
-        return toolbar
-
-    series_links = [f'<a href="{SERIES}.html">Series</a>']
+    paper_links = []
     for index, destination in enumerate(PAPERS, 1):
         if destination == paper and stem != "glossary":
-            series_links.append(f'<span aria-current="location">Paper {index}</span>')
+            paper_links.append(f'<span aria-current="location">Paper {index}</span>')
         else:
-            series_links.append(f'<a href="{destination}.html">Paper {index}</a>')
+            paper_links.append(f'<a href="{destination}.html">Paper {index}</a>')
     review, crosswalk = READING_VIEWS[paper]
     sections = (
         (paper, "Explainer"),
@@ -198,7 +194,7 @@ def reading_navigation(stem: str, markdown_source: str) -> str:
         tabs.append(f'<a href="{destination}.html"{flags}>{label}</a>')
     return (
         toolbar
-        + '<nav class="edition-series" aria-label="Research series">' + "".join(series_links) + "</nav>"
+        + '<nav class="edition-papers" aria-label="Papers">' + "".join(paper_links) + "</nav>"
         + '<nav class="edition-tabs" aria-label="Reading views">' + "".join(tabs) + "</nav>"
     )
 
@@ -232,7 +228,6 @@ def build_web(output: Path, *, previews: bool = False, write_glossary: bool = Fa
     for stem, default_title in (
         (EXPLAINER, "How Homotopical Encryption Hides a Hodge Projection"),
         (PAPER2, "How a Ledger Transfer Stays Bound to Its Ciphertext"),
-        (SERIES, "Homotopical Encryption"),
         ("paper2-critical-review", "Critical Review of Homotopical Encryption Paper 2"),
         ("paper2-lean-crosswalk", "Paper 2 Lean Crosswalk"),
         ("glossary", "Glossary for Homotopical Encryption"),
@@ -277,7 +272,7 @@ def build_web(output: Path, *, previews: bool = False, write_glossary: bool = Fa
                 asset_mode="hashed",
                 asset_url_prefix="./_kpress/",
                 mono_font="system",
-                include_toc="off" if is_companion or stem == SERIES else "on",
+                include_toc="off" if is_companion else "on",
                 toc_collapse_depth=1,
                 show_frontmatter=False,
                 content_card=False,
@@ -428,7 +423,8 @@ def build_standalone(output: Path, channel: str | None, stem: str = EXPLAINER) -
             )
             page.evaluate(PORTABLE_EDITION_LINKS, PRINT_READERS)
             page.evaluate(export, licenses)
-            (output / f"{stem}-standalone.html").write_text(page.content(), encoding="utf-8")
+            markup = re.sub(r"(?m)^[ \t]+$", "", page.content())
+            (output / f"{stem}-standalone.html").write_text(markup, encoding="utf-8")
         finally:
             browser.close()
 

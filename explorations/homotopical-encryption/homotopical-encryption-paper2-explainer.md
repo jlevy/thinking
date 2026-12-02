@@ -37,11 +37,12 @@ payload represents zero, and the ciphertext slot holds the three bytes `[3, 8, 1
 Recovering a message from a genuine ciphertext requires more evidence than this example
 exercises.[^2]
 
-[Paper 1](homotopical-encryption-paper1-explainer.md) explains how a private projection
-recovers a message. Paper 2 follows the encrypted record through a signed transfer and
-into the recipient’s hands.
-[Paper 3](homotopical-encryption-series.md#paper-3--testing-the-coded-payload) supplies
-an estimate for one optional check.
+[Paper 1](homotopical-encryption-paper1-explainer.md#one-bit-example) explains how a
+private projection recovers a message.
+Paper 2 follows the encrypted record through a signed transfer and into the recipient’s
+hands.
+[Paper 3](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper3/sections/07-application-interface.tex#L1-L20)
+supplies an estimate for one optional check.
 The owner signs a reference to two objects, one for the mathematical check and one for
 the whole ciphertext.
 The accepted state transition retains that reference in its history.
@@ -242,10 +243,9 @@ for durability through power loss.[^11]
 ### Which Bytes the Recipient Can Read
 
 For native recovery, call the source presentation $B$ and the target presentation $C$. A
-**[scoped delivery token](glossary.md#scoped-delivery-token)** authorizes a particular
-recovery. The token also contains the rational transport map derived from the two
-presentations. The scope includes the recipient, source and target epochs, and the
-context keys at both ends.
+**[scoped delivery token](glossary.md#scoped-delivery-token)** carries the rational
+transport map derived from the two private presentations.
+It names the recipient, source and target epochs, and the context keys at both ends.
 On a genuine source sample, the issued token lets migration produce the canonical target
 bytes for the same coefficients and openings.
 To read target bytes using retained source material, the recipient also needs the

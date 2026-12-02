@@ -120,7 +120,7 @@
   outline-offset: -3px;
 }
 
-.edition-series {
+.edition-papers {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -130,16 +130,16 @@
   font: 550 calc(var(--edition-caption-size) * 0.9)/1.35 var(--kpress-font-sans, system-ui);
 }
 
-.kpress-page-main .edition-series a {
+.kpress-page-main .edition-papers a {
   color: var(--kpress-doc-accent);
   text-decoration: none;
 }
 
-.kpress-page-main .edition-series a:is(:hover, :focus-visible) {
+.kpress-page-main .edition-papers a:is(:hover, :focus-visible) {
   text-decoration: underline;
 }
 
-.edition-series [aria-current] {
+.edition-papers [aria-current] {
   color: var(--kpress-doc-text);
 }
 
