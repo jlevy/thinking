@@ -5651,6 +5651,109 @@ body {
   font-family: KaTeX_Main, serif;
 }
 </style>
+<style>/* KPress definitions module (alpha): glossary entries, term links, and previews.
+
+   Loaded only on a document that renders an entry or a term link (kpress.definitions).
+   Every rule is scoped below `.kpress` and reads the document's theme tokens. Entries
+   and term links are static HTML with native anchors; the preview panel
+   exists only after modules/definitions/preview.js runs, and never print. */
+
+/* --- Entries ------------------------------------------------------------------------ */
+
+.kpress .kpress-term {
+  /* A transparent rule in the gutter, so marking the target entry moves nothing. */
+  border-inline-start: 2px solid transparent;
+  margin-block: 1.4rem;
+  margin-inline-start: -0.85rem;
+  padding-inline-start: calc(0.85rem - 2px);
+  scroll-margin-block-start: 1.5rem;
+}
+
+.kpress .kpress-term > :first-child {
+  margin-block-start: 0;
+}
+
+/* A reader who followed a term link lands on the entry: mark it without moving it. */
+.kpress .kpress-term:has(> :target) {
+  border-inline-start-color: var(--kpress-doc-accent);
+}
+
+.kpress :is(.kpress-term-related, .kpress-term-sources, .kpress-term-teaching) {
+  color: var(--kpress-doc-muted);
+  font-family: var(--kpress-font-sans);
+  font-feature-settings: var(--kpress-font-features-sans);
+  font-size: var(--kpress-font-size-small);
+  margin-block: 0.35rem;
+}
+
+/* --- Term links ------------------------------------------------------------------------
+   A term link keeps the document's link color and reads as a glossary term through a
+   dotted underline, with or without previews. Hosts restyle `.kpress-term-link`. */
+
+.kpress .kpress-term-link {
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.kpress .kpress-term-link:is(:hover, :focus-visible) {
+  text-decoration-style: solid;
+}
+
+/* The preview panel's positioning box, placed right after its term link. */
+.kpress .kpress-term-preview-anchor {
+  display: inline;
+  position: relative;
+}
+
+/* --- The preview panel ------------------------------------------------------------------ */
+
+.kpress .kpress-term-preview {
+  background: var(--kpress-doc-bg);
+  border: 1px solid var(--kpress-doc-border);
+  box-shadow: var(--kpress-card-shadow, 0 6px 24px rgb(0 0 0 / 0.16));
+  color: var(--kpress-doc-text);
+  display: block;
+  font-family: var(--kpress-font-prose);
+  font-size: var(--kpress-font-size-normal);
+  inline-size: min(26rem, 80vw);
+  inset-block-start: calc(100% + 0.35rem);
+  inset-inline-start: 0;
+  line-height: 1.5;
+  padding: 0.75rem 0.9rem;
+  position: absolute;
+  text-align: start;
+  white-space: normal;
+  z-index: 40;
+}
+
+.kpress .kpress-term-preview[hidden] {
+  display: none;
+}
+
+.kpress .kpress-term-preview-text {
+  display: block;
+  margin: 0;
+}
+
+.kpress .kpress-term-preview-actions {
+  align-items: center;
+  display: flex;
+  font-family: var(--kpress-font-sans);
+  font-size: var(--kpress-font-size-small);
+  gap: 0.75rem;
+  justify-content: space-between;
+  margin-block-start: 0.5rem;
+}
+
+@media print {
+  .kpress :is(.kpress-term-preview-anchor, .kpress-term-preview) {
+    display: none;
+  }
+}
+</style>
+
 
 
 
@@ -5919,20 +6022,28 @@ body {
     text-decoration: underline;
   }
 
-  .kpress-tooltip a,
-  .edition-definition-preview > a {
+  .kpress-tooltip a {
     text-decoration: none;
   }
+}
 
-  .edition-definition-preview > a:is(:hover, :focus-visible) {
-    text-decoration: underline;
-  }
+/* Workarounds for the alpha KPress modules. Remove each once KPress makes the fix. */
 
-  .kpress .kpress-prose a[data-edition-definition][aria-controls] {
-    text-decoration: underline dotted;
-    text-decoration-color: color-mix(in srgb, currentColor 65%, transparent);
-    text-underline-offset: 0.15em;
-  }
+/* A term preview follows its link, so it would inherit the bold of a defining link. */
+.kpress .kpress-term-preview {
+  font-style: normal;
+  font-weight: var(--_kpress-font-weight-prose);
+}
+
+/* A glossary link targets the entry heading, so give the heading the scroll margin. */
+.kpress .kpress-term > h3 {
+  scroll-margin-block-start: 1.5rem;
+}
+
+/* Keep the icon of a wrapped device title on its first line. */
+.kpress .kpress-device[data-kpress-device-icon] > .kpress-device-label::before {
+  align-self: flex-start;
+  margin-block-start: calc((1lh - var(--kpress-device-icon-size)) / 2);
 }
 
 .kpress-prose h2 {
@@ -6589,7 +6700,8 @@ body {
     margin-block-start: 0;
   }
 
-  .kpress-prose > h3 {
+  .kpress-prose > h3,
+  .kpress-term > h3 {
     line-height: 1.15;
   }
 
@@ -6678,9 +6790,7 @@ body {
     overflow: visible;
   }
 }
-</style><style>:root { --kpress-print-footer: "Homotopical Encryption · Paper 2 Explainer"; }</style>
-
-<style>html, body, .kpress-viewport { height: auto; overflow: visible; }
+</style><style>:root { --kpress-print-footer: "Homotopical Encryption · Paper 2 Explainer"; }</style><style>html, body, .kpress-viewport { height: auto; overflow: visible; }
 body.kpress-frame { transform: none; }
 .kpress-viewport { block-size: auto; }
 .portable-contents { margin-block: 1rem 1.5rem; }
@@ -6806,7 +6916,7 @@ as it moves between parties.
 Paper 2 uses those ideas to connect an authorized state transition to the original
 encrypted object and to the private relation that opens it.<sup class="kpress-footnote-ref"><a href="#fn-4" id="fnref-4" data-kpress-footnote-ref="4">4</a></sup></p>
 <h2 id="one-exact-component-three-ciphertexts">One Exact Component, Three Ciphertexts</h2>
-<p>A <strong><a href="https://jlevy.github.io/thinking/explorations/glossary.html#cochain">cochain</a></strong> assigns a number or vector to each oriented cell,
+<p>A <strong><a href="https://jlevy.github.io/thinking/explorations/glossary.html#cochain" class="kpress-term-link" data-kpress-term="cochain">cochain</a></strong> assigns a number or vector to each oriented cell,
 for example a signed measurement to each edge of a network.
 In the finite family used here, one list of coordinates records those measurements.
 The sender chooses a geometry, puts the message along a chosen subspace, and adds two
@@ -6841,10 +6951,10 @@ Treating deliberate substitution as infeasible requires a suitable hash function
 security assumption.
 SHA-256 is the function chosen for the paper’s concrete encrypted-cell store.<sup class="kpress-footnote-ref"><a href="#fn-6" id="fnref-6" data-kpress-footnote-ref="6">6</a></sup></p>
 <p>A manifest records what belongs to a bundle.
-Paper 2’s <strong><a href="https://jlevy.github.io/thinking/explorations/glossary.html#two-slot-manifest">two-slot manifest</a></strong> separately names the
+Paper 2’s <strong><a href="https://jlevy.github.io/thinking/explorations/glossary.html#two-slot-manifest" class="kpress-term-link" data-kpress-term="two-slot-manifest" data-kpress-no-tooltip="">two-slot manifest</a></strong> separately names the
 exact artifact and full ciphertext for one transfer.
 The first contains the digest of the original
-<a href="https://jlevy.github.io/thinking/explorations/glossary.html#exact-artifact">exact artifact</a>.
+<a href="https://jlevy.github.io/thinking/explorations/glossary.html#exact-artifact" class="kpress-term-link" data-kpress-term="exact-artifact">exact artifact</a>.
 The second contains the digest of the chosen full ciphertext bytes.
 The protocol hashes a public base record together with these ordered, labelled entries
 to obtain the <em>manifest root</em>. The base includes the exact payload and a context key
@@ -6853,13 +6963,13 @@ parameter set. Changing any field of this public base changes the input to the m
 hash, even when the directory entries agree.
 The slot labels distinguish the two objects even if a particular hash gives equal digest
 values.<sup class="kpress-footnote-ref"><a href="#fn-7" id="fnref-7" data-kpress-footnote-ref="7">7</a></sup></p>
-<p>The parties use a <strong><a href="https://jlevy.github.io/thinking/explorations/glossary.html#canonical-encoding">canonical encoding</a></strong>, a single
+<p>The parties use a <strong><a href="https://jlevy.github.io/thinking/explorations/glossary.html#canonical-encoding" class="kpress-term-link" data-kpress-term="canonical-encoding">canonical encoding</a></strong>, a single
 prescribed byte representation for each encodable object.
 The verifier can re-encode an incoming packet and check its exact public fields against
 the expected values.
 The raw manifest permits arbitrary bytes in its ciphertext slot, including bytes a
 ciphertext decoder would reject.
-The <a href="https://jlevy.github.io/thinking/explorations/glossary.html#original-observation-certificate">original-observation certificate</a>
+The <a href="https://jlevy.github.io/thinking/explorations/glossary.html#original-observation-certificate" class="kpress-term-link" data-kpress-term="original-observation-certificate">original-observation certificate</a>
 supplies the missing interpretation.
 It identifies the manifest’s context with the context of the original encryption and
 establishes that decoding the full ciphertext yields the observed cochain of the
@@ -6885,7 +6995,7 @@ used to interpret that payload.<sup class="kpress-footnote-ref"><a href="#fn-8" 
 <h3 id="what-the-owner-authorizes">What the Owner Authorizes</h3>
 <p>The pre-proof draft fixes a parent and the roots of the before-state content and
 computed successor content.
-The <a href="https://jlevy.github.io/thinking/explorations/glossary.html#signed-intent">signed intent</a> records the action the owner authorizes.
+The <a href="https://jlevy.github.io/thinking/explorations/glossary.html#signed-intent" class="kpress-term-link" data-kpress-term="signed-intent">signed intent</a> records the action the owner authorizes.
 It includes that draft, the transfer, the original public base, the source evidence
 root, and the two-slot manifest root.
 The packet carries metadata identifying the statement and verification policy, the
@@ -6927,7 +7037,7 @@ Lean also proves that executable acceptance agrees with the specified check and 
 state returned is the specified successor.
 Those proofs connect the byte-level example to Proposition 4.<sup class="kpress-footnote-ref"><a href="#fn-2" id="fnref-2-2" data-kpress-footnote-ref="2">2</a></sup></p>
 <h2 id="what-the-recipient-needs-after-a-restart">What the Recipient Needs After a Restart</h2>
-<p>A <strong><a href="https://jlevy.github.io/thinking/explorations/glossary.html#content-addressed-record">content-addressed record</a></strong> is named by a
+<p>A <strong><a href="https://jlevy.github.io/thinking/explorations/glossary.html#content-addressed-record" class="kpress-term-link" data-kpress-term="content-addressed-record">content-addressed record</a></strong> is named by a
 digest of its complete bytes.
 The store indexes the entire encrypted cell under its SHA-256 digest.
 A reader fetches at that address and hashes the <em>whole response</em>, including all the
@@ -6953,7 +7063,7 @@ The filesystem backend still has to perform the synchronization required
 for durability through power loss.<sup class="kpress-footnote-ref"><a href="#fn-12" id="fnref-12" data-kpress-footnote-ref="12">12</a></sup></p>
 <h3 id="which-bytes-the-recipient-can-read">Which Bytes the Recipient Can Read</h3>
 <p>For native recovery, call the source presentation <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex" data-kpress-math-rendered="true"><span class="kpress-math-render" aria-hidden="true" style=""><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.712em; vertical-align: -0.006em;"></span><span class="mord mathnormal">B</span></span></span></span></span></span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math></span></span> and the target presentation <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex" data-kpress-math-rendered="true"><span class="kpress-math-render" aria-hidden="true" style=""><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.724em; vertical-align: -0.012em;"></span><span class="mord mathnormal" style="margin-right: 0.034em;">C</span></span></span></span></span></span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math></span></span>. A
-<strong><a href="https://jlevy.github.io/thinking/explorations/glossary.html#scoped-delivery-token">scoped delivery token</a></strong> carries the rational
+<strong><a href="https://jlevy.github.io/thinking/explorations/glossary.html#scoped-delivery-token" class="kpress-term-link" data-kpress-term="scoped-delivery-token" data-kpress-no-tooltip="">scoped delivery token</a></strong> carries the rational
 transport map derived from the two private presentations.
 It names the recipient, source and target epochs, and the context keys at both ends.
 On a genuine source sample, the issued token lets migration produce the canonical target
@@ -6999,7 +7109,7 @@ A privacy claim depends on what the observer is allowed to see.<sup class="kpres
 <h2 id="what-the-proof-verifier-checks">What the Proof Verifier Checks</h2>
 <p>The owner’s signature covers an intent.
 The verifier also needs to know <em>which proposition</em> a proof concerns.
-A <strong><a href="https://jlevy.github.io/thinking/explorations/glossary.html#proof-subject">certificate subject</a></strong> is the canonical public record
+A <strong><a href="https://jlevy.github.io/thinking/explorations/glossary.html#proof-subject" class="kpress-term-link" data-kpress-term="proof-subject" data-kpress-no-tooltip="">certificate subject</a></strong> is the canonical public record
 that identifies the claim being checked.
 It includes the full pre-proof intent, proof metadata, the computed ciphertext digest,
 the selected verification profile, a claim tag, and any required calibration.
@@ -7023,7 +7133,7 @@ along both routes.
 The <em>final</em> level adds the seventh claim about data far from validity.
 Its finite rational calibration has to realize the actual four near and far thresholds
 of the mathematical certificate.<sup class="kpress-footnote-ref"><a href="#fn-15" id="fnref-15-2" data-kpress-footnote-ref="15">15</a></sup></p>
-<p>A <a href="https://jlevy.github.io/thinking/explorations/glossary.html#predecessor-gate">predecessor gate</a> requires earlier checks on the same
+<p>A <a href="https://jlevy.github.io/thinking/explorations/glossary.html#predecessor-gate" class="kpress-term-link" data-kpress-term="predecessor-gate">predecessor gate</a> requires earlier checks on the same
 bundle. Reaching the final level means passing all seven checks on <em>this bundle</em>. The
 checker rejects a sixth entry carrying a different intent, and it requires the fifth
 check to pass. For each entry it checks the submitted proof bytes against the expected
@@ -7042,7 +7152,7 @@ cryptographic soundness.<sup class="kpress-footnote-ref"><a href="#fn-16" id="fn
 payload. Paper 3 studies how well such columns agree with a <strong>Reed–Solomon code</strong>, whose
 words list the values of low-degree polynomials at a fixed set of points.
 The verifier keeps the two columns fixed before choosing a random multiplier.
-The <a href="https://jlevy.github.io/thinking/explorations/glossary.html#scalar-fold">scalar fold</a> combines the columns <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex" data-kpress-math-rendered="true"><span class="kpress-math-render" aria-hidden="true" style=""><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo separator="true">,</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">v,w</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.707em; vertical-align: -0.1944em;"></span><span class="mord mathnormal" style="margin-right: 0.009em;">v</span><span class="mpunct">,</span><span class="mspace" style="margin-right: 0.1667em;"></span><span class="mord mathnormal" style="margin-right: 0.01em;">w</span></span></span></span></span></span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi><mo>,</mo><mi>w</mi></mrow></math></span></span> into the single
+The <a href="https://jlevy.github.io/thinking/explorations/glossary.html#scalar-fold" class="kpress-term-link" data-kpress-term="scalar-fold">scalar fold</a> combines the columns <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex" data-kpress-math-rendered="true"><span class="kpress-math-render" aria-hidden="true" style=""><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo separator="true">,</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">v,w</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.707em; vertical-align: -0.1944em;"></span><span class="mord mathnormal" style="margin-right: 0.009em;">v</span><span class="mpunct">,</span><span class="mspace" style="margin-right: 0.1667em;"></span><span class="mord mathnormal" style="margin-right: 0.01em;">w</span></span></span></span></span></span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi><mo>,</mo><mi>w</mi></mrow></math></span></span> into the single
 word <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex" data-kpress-math-rendered="true"><span class="kpress-math-render" aria-hidden="true" style=""><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>+</mo><mi>γ</mi><mi>w</mi></mrow><annotation encoding="application/x-tex">v+\gamma w</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6667em; vertical-align: -0.0833em;"></span><span class="mord mathnormal" style="margin-right: 0.009em;">v</span><span class="mspace" style="margin-right: 0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right: 0.2222em;"></span></span><span class="base"><span class="strut" style="height: 0.7356em; vertical-align: -0.2236em;"></span><span class="mord mathnormal" style="margin-right: 0.0639em;">γ</span><span class="mord mathnormal" style="margin-right: 0.01em;">w</span></span></span></span></span></span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi><mo>+</mo><mi>γ</mi><mi>w</mi></mrow></math></span></span>.<sup class="kpress-footnote-ref"><a href="#fn-17" id="fnref-17" data-kpress-footnote-ref="17">17</a></sup></p>
 <p>A four-site example makes the strict test visible.
 Work modulo <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex" data-kpress-math-rendered="true"><span class="kpress-math-render" aria-hidden="true" style=""><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn></mrow><annotation encoding="application/x-tex">5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.767em; vertical-align: -0.012em;"></span><span class="mord">5</span></span></span></span></span></span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>5</mn></mrow></math></span></span> at the points <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex" data-kpress-math-rendered="true"><span class="kpress-math-render" aria-hidden="true" style=""><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo separator="true">,</mo><mn>3</mn><mo separator="true">,</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">1,2,3,4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.9064em; vertical-align: -0.1944em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right: 0.1667em;"></span><span class="mord">2</span><span class="mpunct">,</span><span class="mspace" style="margin-right: 0.1667em;"></span><span class="mord">3</span><span class="mpunct">,</span><span class="mspace" style="margin-right: 0.1667em;"></span><span class="mord">4</span></span></span></span></span></span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn></mrow></math></span></span> and use affine polynomials <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex" data-kpress-math-rendered="true"><span class="kpress-math-render" aria-hidden="true" style=""><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>X</mi><mo stretchy="false">)</mo><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>X</mi></mrow><annotation encoding="application/x-tex">p(X)=a+bX</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 1em; vertical-align: -0.25em;"></span><span class="mord mathnormal">p</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right: 0.068em;">X</span><span class="mclose">)</span><span class="mspace" style="margin-right: 0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right: 0.2778em;"></span></span><span class="base"><span class="strut" style="height: 0.6667em; vertical-align: -0.0833em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right: 0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right: 0.2222em;"></span></span><span class="base"><span class="strut" style="height: 0.764em; vertical-align: -0.012em;"></span><span class="mord mathnormal">b</span><span class="mord mathnormal" style="margin-right: 0.068em;">X</span></span></span></span></span></span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>X</mi><mo stretchy="false">)</mo><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>X</mi></mrow></math></span></span> as the
@@ -7072,7 +7182,7 @@ A challenge is <em>bad</em> for this pair if some set of at least <span class="k
 agreement with a scalar codeword, yet no pair of codewords agrees with both columns on
 those same positions.
 Paper 3 calls the corresponding same-set property <em>mutual correlated agreement</em>. When
-the original <a href="https://jlevy.github.io/thinking/explorations/glossary.html#modular-cochain-distance">modular cochain distance</a> is at
+the original <a href="https://jlevy.github.io/thinking/explorations/glossary.html#modular-cochain-distance" class="kpress-term-link" data-kpress-term="modular-cochain-distance">modular cochain distance</a> is at
 least <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex" data-kpress-math-rendered="true"><span class="kpress-math-render" aria-hidden="true" style=""><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mi mathvariant="normal">/</mi><mn>4096</mn></mrow><annotation encoding="application/x-tex">r/4096</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 1em; vertical-align: -0.25em;"></span><span class="mord mathnormal" style="margin-right: 0.036em;">r</span><span class="mord">/4096</span></span></span></span></span></span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi><mo>/</mo><mn>4096</mn></mrow></math></span></span>, Proposition 3 bounds the probability that any response succeeds by the
 fraction of bad challenges.
 The response may depend on <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex" data-kpress-math-rendered="true"><span class="kpress-math-render" aria-hidden="true" style=""><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi></mrow><annotation encoding="application/x-tex">\gamma</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.7188em; vertical-align: -0.2236em;"></span><span class="mord mathnormal" style="margin-right: 0.0639em;">γ</span></span></span></span></span></span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>γ</mi></mrow></math></span></span>.<sup class="kpress-footnote-ref"><a href="#fn-17" id="fnref-17-2" data-kpress-footnote-ref="17">17</a></sup></p>
@@ -7112,7 +7222,7 @@ after seeing earlier answers.
 It wins by producing an accepted signature on a credential-and-message input that was
 never queried. One version of the experiment explicitly gives the adversary the full
 ciphertext as well as its digest.
-A <strong><a href="https://jlevy.github.io/thinking/explorations/glossary.html#common-reference-string">common reference string (CRS)</a></strong> supplies
+A <strong><a href="https://jlevy.github.io/thinking/explorations/glossary.html#common-reference-string" class="kpress-term-link" data-kpress-term="common-reference-string">common reference string (CRS)</a></strong> supplies
 shared parameters for the proof system.
 The analysis compares real signatures with ones generated using a simulated setup, then
 uses an <em>extractor</em> to try to recover a valid private witness from a fresh forgery.<sup class="kpress-footnote-ref"><a href="#fn-20" id="fnref-20-2" data-kpress-footnote-ref="20">20</a></sup></p>
@@ -7154,7 +7264,7 @@ input. Theorem 6 was derived for the earlier input.<sup class="kpress-footnote-r
 from Paper 1’s one-use fresh-sign family.
 The decoder is allowed a declared disclosure <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex" data-kpress-math-rendered="true"><span class="kpress-math-render" aria-hidden="true" style=""><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">L(k)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 1.002em; vertical-align: -0.25em;"></span><span class="mord mathnormal">L</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right: 0.001em;">k</span><span class="mclose">)</span></span></span></span></span></span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo></mrow></math></span></span> about the private sign key.
 It can see the native instance, ciphertext and the transfer release.
-In the <a href="https://jlevy.github.io/thinking/explorations/glossary.html#release-simulation">release simulation</a>, a simulator attempts to
+In the <a href="https://jlevy.github.io/thinking/explorations/glossary.html#release-simulation" class="kpress-term-link" data-kpress-term="release-simulation" data-kpress-no-tooltip="">release simulation</a>, a simulator attempts to
 produce the signature and payload-proof bytes that would accompany the public data.
 A public template fixed for each value of the disclosure supplies the exact artifact and
 other public fields.
@@ -7319,7 +7429,9 @@ and
 <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/owned-transfer.tex#L62-L71" target="_blank" rel="noopener noreferrer">the distinct catalogue-to-coefficient obligation</a>. <a href="#fnref-24" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a> <a href="#fnref-24-2" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a> <a href="#fnref-24-3" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
 </li>
 </ol>
-</section></div></div></article>
+</section>
+
+</div></div></article>
   </main>
   <div class="kpress-video-backdrop" aria-hidden="true"></div>
   <section id="kpress-video-popover" class="kpress-video-popover kpress-no-print" hidden="" aria-hidden="true">
@@ -7585,7 +7697,11 @@ independent of KPress’s license.
 - **Lucide Icons** v1.17.0
   ([ISC and Feather MIT license](src/kpress/licenses/lucide.txt),
   [lucide.dev](https://lucide.dev)). Glyph geometry vendored as an SVG sprite in
-  `src/kpress/format/static/icons/icons.svg`.
+  `src/kpress/format/static/icons/icons.svg`. The opt-in devices module vendors 28
+  Lucide glyphs as individual SVGs under
+  `src/kpress/format/static/modules/devices/icons/` (from Lucide commit
+  `b442632ee6fe6250bf24fef026e44244a33812c9`, under the same license) and ships them as
+  CSS masks in `modules/devices/device-icons.css`.
 - **KaTeX** v0.16.45 ([MIT License](src/kpress/licenses/katex.txt),
   [katex.org](https://katex.org)). JS bundles, stylesheet, and woff2 math fonts vendored
   under `src/kpress/format/static/katex/`.
@@ -8058,6 +8174,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 source.txt
 
-KPress 0.3.13.dev2+5db8a00 browser assets
-Corresponding source: https://github.com/jlevy/kpress/tree/5db8a0002f3d358b7d2d9637c7fa5ad7ff53becc
+KPress 0.3.14.dev17+d1bd274 browser assets
+Corresponding source: https://github.com/jlevy/kpress/tree/d1bd27497f28844f6f2857c2620e6078eacccb9f
 </pre></template></body></html>

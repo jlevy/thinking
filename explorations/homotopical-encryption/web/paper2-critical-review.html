@@ -78,7 +78,7 @@ body {
   }
 })();
 </script>
-  <script type="importmap">{"imports": {"./_kpress/js/history.js": "./_kpress/js/history.58f961c5427473a0.js", "./_kpress/js/icons.js": "./_kpress/js/icons.0240229bae537638.js", "./_kpress/js/menu.js": "./_kpress/js/menu.25be240a6ae709b9.js", "./_kpress/js/overlay.js": "./_kpress/js/overlay.319f55d3699ca5f1.js", "./_kpress/js/runtime.js": "./_kpress/js/runtime.17fe05340c4c6480.js", "./_kpress/js/settings-widget.js": "./_kpress/js/settings-widget.c90a7454d24aae69.js", "./_kpress/js/theme-controls.js": "./_kpress/js/theme-controls.9e4a1c0b3df97b9b.js", "./_kpress/js/theme.js": "./_kpress/js/theme.eef4b6281e1a2cdd.js", "./_kpress/js/toc.js": "./_kpress/js/toc.e1f77d46623f0032.js", "./_kpress/js/tooltips.js": "./_kpress/js/tooltips.f339466e30f029e3.js", "./_kpress/js/viewport.js": "./_kpress/js/viewport.acab9e9c3e7e92ce.js"}}</script>
+  <script type="importmap">{"imports": {"./_kpress/js/history.js": "./_kpress/js/history.58f961c5427473a0.js", "./_kpress/js/icons.js": "./_kpress/js/icons.0240229bae537638.js", "./_kpress/js/menu.js": "./_kpress/js/menu.25be240a6ae709b9.js", "./_kpress/js/overlay.js": "./_kpress/js/overlay.319f55d3699ca5f1.js", "./_kpress/js/runtime.js": "./_kpress/js/runtime.17fe05340c4c6480.js", "./_kpress/js/settings-widget.js": "./_kpress/js/settings-widget.c90a7454d24aae69.js", "./_kpress/js/theme-controls.js": "./_kpress/js/theme-controls.9e4a1c0b3df97b9b.js", "./_kpress/js/theme.js": "./_kpress/js/theme.eef4b6281e1a2cdd.js", "./_kpress/js/toc.js": "./_kpress/js/toc.e1f77d46623f0032.js", "./_kpress/js/tooltips.js": "./_kpress/js/tooltips.12ac10fe63d39eee.js", "./_kpress/js/viewport.js": "./_kpress/js/viewport.acab9e9c3e7e92ce.js"}}</script>
 <link rel="stylesheet" href="./_kpress/css/style-tokens.8efb2fa07a0a0370.css">
 <link rel="stylesheet" href="./_kpress/css/syntax.807cf5be35b5a8dd.css">
 <link rel="stylesheet" href="./_kpress/css/document.bc14c4d38a7a4d65.css">
@@ -88,7 +88,7 @@ body {
 <script type="module" src="./_kpress/js/theme.eef4b6281e1a2cdd.js"></script>
 <script type="module" src="./_kpress/js/settings-widget.c90a7454d24aae69.js"></script>
 <script type="module" src="./_kpress/js/toc.e1f77d46623f0032.js"></script>
-<script type="module" src="./_kpress/js/tooltips.f339466e30f029e3.js"></script>
+<script type="module" src="./_kpress/js/tooltips.12ac10fe63d39eee.js"></script>
 <script type="module" src="./_kpress/js/history.58f961c5427473a0.js"></script>
 <style>/* Publication roles and geometry are documented in design-system.md. */
 :root {
@@ -348,20 +348,28 @@ body {
     text-decoration: underline;
   }
 
-  .kpress-tooltip a,
-  .edition-definition-preview > a {
+  .kpress-tooltip a {
     text-decoration: none;
   }
+}
 
-  .edition-definition-preview > a:is(:hover, :focus-visible) {
-    text-decoration: underline;
-  }
+/* Workarounds for the alpha KPress modules. Remove each once KPress makes the fix. */
 
-  .kpress .kpress-prose a[data-edition-definition][aria-controls] {
-    text-decoration: underline dotted;
-    text-decoration-color: color-mix(in srgb, currentColor 65%, transparent);
-    text-underline-offset: 0.15em;
-  }
+/* A term preview follows its link, so it would inherit the bold of a defining link. */
+.kpress .kpress-term-preview {
+  font-style: normal;
+  font-weight: var(--_kpress-font-weight-prose);
+}
+
+/* A glossary link targets the entry heading, so give the heading the scroll margin. */
+.kpress .kpress-term > h3 {
+  scroll-margin-block-start: 1.5rem;
+}
+
+/* Keep the icon of a wrapped device title on its first line. */
+.kpress .kpress-device[data-kpress-device-icon] > .kpress-device-label::before {
+  align-self: flex-start;
+  margin-block-start: calc((1lh - var(--kpress-device-icon-size)) / 2);
 }
 
 .kpress-prose h2 {
@@ -1018,7 +1026,8 @@ body {
     margin-block-start: 0;
   }
 
-  .kpress-prose > h3 {
+  .kpress-prose > h3,
+  .kpress-term > h3 {
     line-height: 1.15;
   }
 

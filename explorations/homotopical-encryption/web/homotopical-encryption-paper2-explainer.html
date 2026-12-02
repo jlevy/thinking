@@ -78,7 +78,7 @@ body {
   }
 })();
 </script>
-  <script type="importmap">{"imports": {"./_kpress/js/history.js": "./_kpress/js/history.58f961c5427473a0.js", "./_kpress/js/icons.js": "./_kpress/js/icons.0240229bae537638.js", "./_kpress/js/menu.js": "./_kpress/js/menu.25be240a6ae709b9.js", "./_kpress/js/overlay.js": "./_kpress/js/overlay.319f55d3699ca5f1.js", "./_kpress/js/runtime.js": "./_kpress/js/runtime.17fe05340c4c6480.js", "./_kpress/js/settings-widget.js": "./_kpress/js/settings-widget.c90a7454d24aae69.js", "./_kpress/js/theme-controls.js": "./_kpress/js/theme-controls.9e4a1c0b3df97b9b.js", "./_kpress/js/theme.js": "./_kpress/js/theme.eef4b6281e1a2cdd.js", "./_kpress/js/toc.js": "./_kpress/js/toc.e1f77d46623f0032.js", "./_kpress/js/tooltips.js": "./_kpress/js/tooltips.f339466e30f029e3.js", "./_kpress/js/viewport.js": "./_kpress/js/viewport.acab9e9c3e7e92ce.js"}}</script>
+  <script type="importmap">{"imports": {"./_kpress/js/history.js": "./_kpress/js/history.58f961c5427473a0.js", "./_kpress/js/icons.js": "./_kpress/js/icons.0240229bae537638.js", "./_kpress/js/menu.js": "./_kpress/js/menu.25be240a6ae709b9.js", "./_kpress/js/overlay.js": "./_kpress/js/overlay.319f55d3699ca5f1.js", "./_kpress/js/runtime.js": "./_kpress/js/runtime.17fe05340c4c6480.js", "./_kpress/js/settings-widget.js": "./_kpress/js/settings-widget.c90a7454d24aae69.js", "./_kpress/js/theme-controls.js": "./_kpress/js/theme-controls.9e4a1c0b3df97b9b.js", "./_kpress/js/theme.js": "./_kpress/js/theme.eef4b6281e1a2cdd.js", "./_kpress/js/toc.js": "./_kpress/js/toc.e1f77d46623f0032.js", "./_kpress/js/tooltips.js": "./_kpress/js/tooltips.12ac10fe63d39eee.js", "./_kpress/js/viewport.js": "./_kpress/js/viewport.acab9e9c3e7e92ce.js", "./_kpress/modules/definitions/preview.js": "./_kpress/modules/definitions/preview.dfd0229cb9efb2a8.js"}}</script>
 <link rel="stylesheet" href="./_kpress/css/style-tokens.8efb2fa07a0a0370.css">
 <link rel="stylesheet" href="./_kpress/css/syntax.807cf5be35b5a8dd.css">
 <link rel="stylesheet" href="./_kpress/css/document.bc14c4d38a7a4d65.css">
@@ -87,16 +87,18 @@ body {
 <link rel="stylesheet" href="./_kpress/css/print-fonts.f4a0751b8416f372.css">
 <link rel="stylesheet" href="./_kpress/katex/katex.min.css">
 <link rel="stylesheet" href="./_kpress/katex/katex-text-face.css">
+<link rel="stylesheet" href="./_kpress/modules/definitions/definitions.3bf8ad94d48d55dd.css">
 <script type="module" src="./_kpress/js/theme.eef4b6281e1a2cdd.js"></script>
 <script type="module" src="./_kpress/js/settings-widget.c90a7454d24aae69.js"></script>
 <script type="module" src="./_kpress/js/toc.e1f77d46623f0032.js"></script>
-<script type="module" src="./_kpress/js/tooltips.f339466e30f029e3.js"></script>
+<script type="module" src="./_kpress/js/tooltips.12ac10fe63d39eee.js"></script>
 <script type="module" src="./_kpress/js/history.58f961c5427473a0.js"></script>
 <script defer src="./_kpress/katex/katex.min.js"></script>
 <script defer src="./_kpress/katex/auto-render.min.js"></script>
 <script defer src="./_kpress/katex/katex-text-metrics.js"></script>
 <script defer src="./_kpress/katex/katex-math-runtime.js"></script>
 <script defer src="./_kpress/katex/katex-init.js"></script>
+<script type="module" src="./_kpress/modules/definitions/preview.dfd0229cb9efb2a8.js"></script>
 <style>/* Publication roles and geometry are documented in design-system.md. */
 :root {
   --kpress-print-footer: "Homotopical Encryption · Paper 1 Explainer";
@@ -355,20 +357,28 @@ body {
     text-decoration: underline;
   }
 
-  .kpress-tooltip a,
-  .edition-definition-preview > a {
+  .kpress-tooltip a {
     text-decoration: none;
   }
+}
 
-  .edition-definition-preview > a:is(:hover, :focus-visible) {
-    text-decoration: underline;
-  }
+/* Workarounds for the alpha KPress modules. Remove each once KPress makes the fix. */
 
-  .kpress .kpress-prose a[data-edition-definition][aria-controls] {
-    text-decoration: underline dotted;
-    text-decoration-color: color-mix(in srgb, currentColor 65%, transparent);
-    text-underline-offset: 0.15em;
-  }
+/* A term preview follows its link, so it would inherit the bold of a defining link. */
+.kpress .kpress-term-preview {
+  font-style: normal;
+  font-weight: var(--_kpress-font-weight-prose);
+}
+
+/* A glossary link targets the entry heading, so give the heading the scroll margin. */
+.kpress .kpress-term > h3 {
+  scroll-margin-block-start: 1.5rem;
+}
+
+/* Keep the icon of a wrapped device title on its first line. */
+.kpress .kpress-device[data-kpress-device-icon] > .kpress-device-label::before {
+  align-self: flex-start;
+  margin-block-start: calc((1lh - var(--kpress-device-icon-size)) / 2);
 }
 
 .kpress-prose h2 {
@@ -1025,7 +1035,8 @@ body {
     margin-block-start: 0;
   }
 
-  .kpress-prose > h3 {
+  .kpress-prose > h3,
+  .kpress-term > h3 {
     line-height: 1.15;
   }
 
@@ -1145,9 +1156,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (drawerOpen() && !toggle.getClientRects().length) toggle.click();
   }).observe(viewport);
 });
-</script><style>:root { --kpress-print-footer: "Homotopical Encryption · Paper 2 Explainer"; }</style><link rel="stylesheet" href="./definition-previews.css">
-<script type="module" src="./definition-previews.js"></script>
-</head>
+</script><style>:root { --kpress-print-footer: "Homotopical Encryption · Paper 2 Explainer"; }</style></head>
 <body class="kpress-frame" data-kpress-frame>
   <main class="kpress-page-main kpress-viewport" data-kpress-viewport>
 <header class="kpress-site-header"><div class="edition-toolbar"><nav class="edition-formats" aria-label="Publication formats"><a href="homotopical-encryption-paper2-explainer.pdf" aria-label="Explainer PDF">PDF</a><a href="homotopical-encryption-paper2-explainer.md">Markdown</a></nav></div><nav class="edition-papers" aria-label="Papers"><a href="homotopical-encryption-paper1-explainer.html">Paper 1</a><span aria-current="location">Paper 2</span></nav><nav class="edition-tabs" aria-label="Reading views"><a href="homotopical-encryption-paper2-explainer.html" aria-current="page">Explainer</a><a href="paper2-critical-review.html">Review</a><a href="paper2-lean-crosswalk.html">Lean crosswalk</a><a href="glossary.html">Glossary</a></nav></header>    <div class="kpress-widget kpress-settings kpress-no-print" id="kpress-settings" data-kpress-widget="settings"></div>
@@ -1269,7 +1278,7 @@ as it moves between parties.
 Paper 2 uses those ideas to connect an authorized state transition to the original
 encrypted object and to the private relation that opens it.<sup class="kpress-footnote-ref"><a href="#fn-4" id="fnref-4" data-kpress-footnote-ref="4">4</a></sup></p>
 <h2 id="one-exact-component-three-ciphertexts">One Exact Component, Three Ciphertexts</h2>
-<p>A <strong><a href="glossary.html#cochain">cochain</a></strong> assigns a number or vector to each oriented cell,
+<p>A <strong><a href="glossary.html#cochain" class="kpress-term-link" data-kpress-term="cochain">cochain</a></strong> assigns a number or vector to each oriented cell,
 for example a signed measurement to each edge of a network.
 In the finite family used here, one list of coordinates records those measurements.
 The sender chooses a geometry, puts the message along a chosen subspace, and adds two
@@ -1304,10 +1313,10 @@ Treating deliberate substitution as infeasible requires a suitable hash function
 security assumption.
 SHA-256 is the function chosen for the paper’s concrete encrypted-cell store.<sup class="kpress-footnote-ref"><a href="#fn-6" id="fnref-6" data-kpress-footnote-ref="6">6</a></sup></p>
 <p>A manifest records what belongs to a bundle.
-Paper 2’s <strong><a data-edition-definition="A **two-slot manifest** is a record that separately names the exact artifact and the complete ciphertext for one transaction." data-edition-term="Two-Slot Manifest" href="glossary.html#two-slot-manifest">two-slot manifest</a></strong> separately names the
+Paper 2’s <strong><a href="glossary.html#two-slot-manifest" class="kpress-term-link" data-kpress-term="two-slot-manifest" data-kpress-no-tooltip="">two-slot manifest</a></strong> separately names the
 exact artifact and full ciphertext for one transfer.
 The first contains the digest of the original
-<a href="glossary.html#exact-artifact">exact artifact</a>.
+<a href="glossary.html#exact-artifact" class="kpress-term-link" data-kpress-term="exact-artifact">exact artifact</a>.
 The second contains the digest of the chosen full ciphertext bytes.
 The protocol hashes a public base record together with these ordered, labelled entries
 to obtain the <em>manifest root</em>. The base includes the exact payload and a context key
@@ -1316,13 +1325,13 @@ parameter set. Changing any field of this public base changes the input to the m
 hash, even when the directory entries agree.
 The slot labels distinguish the two objects even if a particular hash gives equal digest
 values.<sup class="kpress-footnote-ref"><a href="#fn-7" id="fnref-7" data-kpress-footnote-ref="7">7</a></sup></p>
-<p>The parties use a <strong><a href="glossary.html#canonical-encoding">canonical encoding</a></strong>, a single
+<p>The parties use a <strong><a href="glossary.html#canonical-encoding" class="kpress-term-link" data-kpress-term="canonical-encoding">canonical encoding</a></strong>, a single
 prescribed byte representation for each encodable object.
 The verifier can re-encode an incoming packet and check its exact public fields against
 the expected values.
 The raw manifest permits arbitrary bytes in its ciphertext slot, including bytes a
 ciphertext decoder would reject.
-The <a href="glossary.html#original-observation-certificate">original-observation certificate</a>
+The <a href="glossary.html#original-observation-certificate" class="kpress-term-link" data-kpress-term="original-observation-certificate">original-observation certificate</a>
 supplies the missing interpretation.
 It identifies the manifest’s context with the context of the original encryption and
 establishes that decoding the full ciphertext yields the observed cochain of the
@@ -1348,7 +1357,7 @@ used to interpret that payload.<sup class="kpress-footnote-ref"><a href="#fn-8" 
 <h3 id="what-the-owner-authorizes">What the Owner Authorizes</h3>
 <p>The pre-proof draft fixes a parent and the roots of the before-state content and
 computed successor content.
-The <a href="glossary.html#signed-intent">signed intent</a> records the action the owner authorizes.
+The <a href="glossary.html#signed-intent" class="kpress-term-link" data-kpress-term="signed-intent">signed intent</a> records the action the owner authorizes.
 It includes that draft, the transfer, the original public base, the source evidence
 root, and the two-slot manifest root.
 The packet carries metadata identifying the statement and verification policy, the
@@ -1390,7 +1399,7 @@ Lean also proves that executable acceptance agrees with the specified check and 
 state returned is the specified successor.
 Those proofs connect the byte-level example to Proposition 4.<sup class="kpress-footnote-ref"><a href="#fn-2" id="fnref-2-2" data-kpress-footnote-ref="2">2</a></sup></p>
 <h2 id="what-the-recipient-needs-after-a-restart">What the Recipient Needs After a Restart</h2>
-<p>A <strong><a href="glossary.html#content-addressed-record">content-addressed record</a></strong> is named by a
+<p>A <strong><a href="glossary.html#content-addressed-record" class="kpress-term-link" data-kpress-term="content-addressed-record">content-addressed record</a></strong> is named by a
 digest of its complete bytes.
 The store indexes the entire encrypted cell under its SHA-256 digest.
 A reader fetches at that address and hashes the <em>whole response</em>, including all the
@@ -1416,7 +1425,7 @@ The filesystem backend still has to perform the synchronization required
 for durability through power loss.<sup class="kpress-footnote-ref"><a href="#fn-12" id="fnref-12" data-kpress-footnote-ref="12">12</a></sup></p>
 <h3 id="which-bytes-the-recipient-can-read">Which Bytes the Recipient Can Read</h3>
 <p>For native recovery, call the source presentation <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(B\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math></span></span> and the target presentation <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(C\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math></span></span>. A
-<strong><a data-edition-definition="A **scoped delivery token** carries the transport map between two private presentations and names the recipient, epochs, and storage contexts for which it was issued." data-edition-term="Scoped Delivery Token" href="glossary.html#scoped-delivery-token">scoped delivery token</a></strong> carries the rational
+<strong><a href="glossary.html#scoped-delivery-token" class="kpress-term-link" data-kpress-term="scoped-delivery-token" data-kpress-no-tooltip="">scoped delivery token</a></strong> carries the rational
 transport map derived from the two private presentations.
 It names the recipient, source and target epochs, and the context keys at both ends.
 On a genuine source sample, the issued token lets migration produce the canonical target
@@ -1462,7 +1471,7 @@ A privacy claim depends on what the observer is allowed to see.<sup class="kpres
 <h2 id="what-the-proof-verifier-checks">What the Proof Verifier Checks</h2>
 <p>The owner’s signature covers an intent.
 The verifier also needs to know <em>which proposition</em> a proof concerns.
-A <strong><a data-edition-definition="A **certificate subject (or proof subject)** is the statement a certificate is checked against, including the intended action, metadata, ciphertext digest, and verification profile." data-edition-term="Certificate Subject" href="glossary.html#proof-subject">certificate subject</a></strong> is the canonical public record
+A <strong><a href="glossary.html#proof-subject" class="kpress-term-link" data-kpress-term="proof-subject" data-kpress-no-tooltip="">certificate subject</a></strong> is the canonical public record
 that identifies the claim being checked.
 It includes the full pre-proof intent, proof metadata, the computed ciphertext digest,
 the selected verification profile, a claim tag, and any required calibration.
@@ -1486,7 +1495,7 @@ along both routes.
 The <em>final</em> level adds the seventh claim about data far from validity.
 Its finite rational calibration has to realize the actual four near and far thresholds
 of the mathematical certificate.<sup class="kpress-footnote-ref"><a href="#fn-15" id="fnref-15-2" data-kpress-footnote-ref="15">15</a></sup></p>
-<p>A <a href="glossary.html#predecessor-gate">predecessor gate</a> requires earlier checks on the same
+<p>A <a href="glossary.html#predecessor-gate" class="kpress-term-link" data-kpress-term="predecessor-gate">predecessor gate</a> requires earlier checks on the same
 bundle. Reaching the final level means passing all seven checks on <em>this bundle</em>. The
 checker rejects a sixth entry carrying a different intent, and it requires the fifth
 check to pass. For each entry it checks the submitted proof bytes against the expected
@@ -1505,7 +1514,7 @@ cryptographic soundness.<sup class="kpress-footnote-ref"><a href="#fn-16" id="fn
 payload. Paper 3 studies how well such columns agree with a <strong>Reed–Solomon code</strong>, whose
 words list the values of low-degree polynomials at a fixed set of points.
 The verifier keeps the two columns fixed before choosing a random multiplier.
-The <a href="glossary.html#scalar-fold">scalar fold</a> combines the columns <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(v,w\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi><mo>&#x0002C;</mo><mi>w</mi></mrow></math></span></span> into the single
+The <a href="glossary.html#scalar-fold" class="kpress-term-link" data-kpress-term="scalar-fold">scalar fold</a> combines the columns <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(v,w\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi><mo>&#x0002C;</mo><mi>w</mi></mrow></math></span></span> into the single
 word <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(v+\gamma w\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi><mo>&#x0002B;</mo><mi>&#x003B3;</mi><mi>w</mi></mrow></math></span></span>.<sup class="kpress-footnote-ref"><a href="#fn-17" id="fnref-17" data-kpress-footnote-ref="17">17</a></sup></p>
 <p>A four-site example makes the strict test visible.
 Work modulo <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(5\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>5</mn></mrow></math></span></span> at the points <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(1,2,3,4\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>4</mn></mrow></math></span></span> and use affine polynomials <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(p(X)=a+bX\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>a</mi><mo>&#x0002B;</mo><mi>b</mi><mi>X</mi></mrow></math></span></span> as the
@@ -1535,7 +1544,7 @@ A challenge is <em>bad</em> for this pair if some set of at least <span class="k
 agreement with a scalar codeword, yet no pair of codewords agrees with both columns on
 those same positions.
 Paper 3 calls the corresponding same-set property <em>mutual correlated agreement</em>. When
-the original <a href="glossary.html#modular-cochain-distance">modular cochain distance</a> is at
+the original <a href="glossary.html#modular-cochain-distance" class="kpress-term-link" data-kpress-term="modular-cochain-distance">modular cochain distance</a> is at
 least <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(r/4096\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi><mo>&#x0002F;</mo><mn>4096</mn></mrow></math></span></span>, Proposition 3 bounds the probability that any response succeeds by the
 fraction of bad challenges.
 The response may depend on <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(\gamma\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B3;</mi></mrow></math></span></span>.<sup class="kpress-footnote-ref"><a href="#fn-17" id="fnref-17-2" data-kpress-footnote-ref="17">17</a></sup></p>
@@ -1575,7 +1584,7 @@ after seeing earlier answers.
 It wins by producing an accepted signature on a credential-and-message input that was
 never queried. One version of the experiment explicitly gives the adversary the full
 ciphertext as well as its digest.
-A <strong><a href="glossary.html#common-reference-string">common reference string (CRS)</a></strong> supplies
+A <strong><a href="glossary.html#common-reference-string" class="kpress-term-link" data-kpress-term="common-reference-string">common reference string (CRS)</a></strong> supplies
 shared parameters for the proof system.
 The analysis compares real signatures with ones generated using a simulated setup, then
 uses an <em>extractor</em> to try to recover a valid private witness from a fresh forgery.<sup class="kpress-footnote-ref"><a href="#fn-20" id="fnref-20-2" data-kpress-footnote-ref="20">20</a></sup></p>
@@ -1617,7 +1626,7 @@ input. Theorem 6 was derived for the earlier input.<sup class="kpress-footnote-r
 from Paper 1’s one-use fresh-sign family.
 The decoder is allowed a declared disclosure <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(L(k)\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></span> about the private sign key.
 It can see the native instance, ciphertext and the transfer release.
-In the <a data-edition-definition="A **release simulation** is a model of the public release whose evidence and accompanying state can be compared with the output of the actual release." data-edition-term="Release Simulation" href="glossary.html#release-simulation">release simulation</a>, a simulator attempts to
+In the <a href="glossary.html#release-simulation" class="kpress-term-link" data-kpress-term="release-simulation" data-kpress-no-tooltip="">release simulation</a>, a simulator attempts to
 produce the signature and payload-proof bytes that would accompany the public data.
 A public template fixed for each value of the disclosure supplies the exact artifact and
 other public fields.
@@ -1782,7 +1791,9 @@ and
 <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/sections/owned-transfer.tex#L62-L71" target="_blank" rel="noopener noreferrer">the distinct catalogue-to-coefficient obligation</a>. <a href="#fnref-24" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a> <a href="#fnref-24-2" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a> <a href="#fnref-24-3" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
 </li>
 </ol>
-</section></div></div></article>
+</section>
+
+<template class="kpress-term-previews" data-kpress-term-previews><div data-kpress-term-preview="proof-subject" data-kpress-term-href="glossary.html#proof-subject" data-kpress-term-label="Certificate Subject">A <strong>certificate subject (or proof subject)</strong> is the statement a certificate is checked against, including the intended action, metadata, ciphertext digest, and verification profile.</div><div data-kpress-term-preview="release-simulation" data-kpress-term-href="glossary.html#release-simulation" data-kpress-term-label="Release Simulation">A <strong>release simulation</strong> is a model of the public release whose evidence and accompanying state can be compared with the output of the actual release.</div><div data-kpress-term-preview="scoped-delivery-token" data-kpress-term-href="glossary.html#scoped-delivery-token" data-kpress-term-label="Scoped Delivery Token">A <strong>scoped delivery token</strong> carries the transport map between two private presentations and names the recipient, epochs, and storage contexts for which it was issued.</div><div data-kpress-term-preview="two-slot-manifest" data-kpress-term-href="glossary.html#two-slot-manifest" data-kpress-term-label="Two-Slot Manifest">A <strong>two-slot manifest</strong> is a record that separately names the exact artifact and the complete ciphertext for one transaction.</div></template></div></div></article>
   </main>
   <div class="kpress-video-backdrop" aria-hidden="true"></div>
   <section id="kpress-video-popover" class="kpress-video-popover kpress-no-print" hidden aria-hidden="true">
