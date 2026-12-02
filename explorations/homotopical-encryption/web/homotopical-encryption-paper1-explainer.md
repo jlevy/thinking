@@ -3,7 +3,7 @@ title: How Homotopical Encryption Hides a Hodge Projection
 description: Why hide the geometry used to decrypt a message? A first-principles guide to Chloe van der Vlugt’s construction, its cryptographic precedents, and the guarantees it proves
 author: Astra 6.2 and Sol 6.2
 research_date: 2026-11-30
-last_updated: 2026-11-30
+last_updated: 2026-12-01
 ---
 # How Homotopical Encryption Hides a Hodge Projection
 
@@ -11,11 +11,11 @@ last_updated: 2026-11-30
 
 Human oversight by **[Joshua Levy][oversight]**\
 Written entirely by **Astra 6.2** and **Sol 6.2**\
-Explainer v0.1.2
+Explainer v0.1.4
 
 First published November 30, 2026
 
-Paper 1 by Chloe van der Vlugt · Source revision **eac922d4**\
+Paper 1 by **Chloe van der Vlugt** · Source revision **eac922d4**\
 [Original paper (PDF)][paper] · [Author’s GitHub repository][author-repo] ·
 [Glossary](glossary.md)
 
@@ -36,27 +36,27 @@ Paper 1 keeps a coarse description of the encryption model public and uses a pri
 witness to select the geometry of decryption.
 The sender writes a message along directions from that geometry and adds an opening in
 perpendicular directions.
-The recipient projects the ciphertext onto the message directions.
+The recipient uses a **[Hodge projection](glossary.md#hodge-projection)** to keep the
+part of the ciphertext along those directions.
 Projection removes the opening exactly, regardless of its size in the real-valued
 construction. An observer given the public description can face several geometries and
 several plausible answers for the same ciphertext.
-The **[Harmonic Cochain Problem](glossary.md#harmonic-cochain-problem)** asks for the
-projection in the generating model from the ciphertext and that public
-description.[^cite-intro]
+The **[Harmonic Cochain Problem (HCP)](glossary.md#harmonic-cochain-problem)** asks for
+the result of projecting the ciphertext in the generating model, given only the
+ciphertext and that public description.[^cite-intro]
 
-Put a dot at $(0,2)$ and draw the lines $y=x$ and $y=-x$. The nearest point to the dot
-on the first line is $(1,1)$. On the second it is $(-1,1)$. Both are integer points,
-both are at distance $\sqrt{2}$, and their horizontal coordinates have opposite signs.
-A recipient who knows which line the sender used can read one bit.
-A recipient who knows both lines and both answers still needs to know *which answer was
-intended*.
+> **Worked example. One ciphertext, two possible messages.** Put a dot at $(0,2)$ and
+> draw the lines $y=x$ and $y=-x$. The nearest point on the first line is $(1,1)$. On
+> the second it is $(-1,1)$. Both are at distance $\sqrt{2}$, and their horizontal
+> coordinates have opposite signs.
+> The line used by the sender identifies the message bit.
 
 ![Two diagonal lines through the origin with the two perpendicular projections of the same ciphertext point.](figures/hidden-lines.svg)
 
 *Figure 1. The private sign selects a line.
 Dropping a perpendicular from the public dot recovers the message sign in the horizontal
 coordinate. The first coordinate of the paper’s three-coordinate ciphertext is zero and
-lies outside this drawing.* [Try the one-bit example](recovery-demo.html)
+lies outside this drawing.*
 
 The integer multiples of $(1,1)$ form a **[lattice](glossary.md#lattice)** on the rising
 line. The falling line has a lattice of its own.
@@ -113,8 +113,9 @@ Even a solver that returns the exact closest point for each supplied basis leave
 observer with the question of which basis generated the ciphertext.[^cite-ggh]
 
 Ajtai and Dwork tied security of a public-key construction to a worst-case lattice
-problem. Regev’s [Learning with Errors](glossary.md#learning-with-errors) gives an
-observer modular equations with small sampled errors and asks them to learn a hidden
+problem.
+Regev’s **[Learning with Errors (LWE)](glossary.md#learning-with-errors)** gives
+an observer modular equations with small sampled errors and asks them to learn a hidden
 vector. An efficient solver for the specified sample distribution would give a quantum
 algorithm for certain worst-case lattice problems.
 Regev also built a classical public-key encryption scheme on LWE. The reduction matters
@@ -176,8 +177,9 @@ Taking the difference of the numbers at $w$ and $v$ assigns a number to the edge
 A **1-cochain** assigns an edge value directly, whether or not it arose from vertex
 differences. On a triangle, the oriented sum of differences around its edges is zero
 because each vertex value enters once with each sign.
-A nonzero sum for a given edge assignment certifies that the assignment could not have
-come from vertex differences.
+For vertex values $0,2,5$ in order, the edge differences are $2,3,-5$. A nonzero sum for
+a given edge assignment certifies that the assignment could not have come from vertex
+differences.
 
 A **cellular sheaf** allows the values at different cells to have different meanings and
 even different dimensions.
@@ -192,16 +194,20 @@ The paper works algebraically with finite signed incidences and compatible maps.
 A geometric realization by polygons or simplices would require additional
 hypotheses.[^cite-primitives]
 
-Collect all the vertex, edge, and face stalks in three spaces $C^0,C^1,C^2$. Summing the
-signed maps gives two **[coboundaries](glossary.md#coboundary)**,
+Collect all the vertex, edge, and face stalks in three spaces.
+Summing the signed maps gives two **[coboundaries](glossary.md#coboundary)**.
 
-$$
+> **Notation. From vertices to edges to faces.** $C^0$, $C^1$, and $C^2$ hold vertex,
+> edge, and face values.
+> The map $\delta_0$ takes vertex values to edge differences.
+> The map $\delta_1$ takes edge values to face sums.
+> The chain is $C^0 \xrightarrow{\delta_0} C^1 \xrightarrow{\delta_1} C^2$. The identity
+> $\delta_1\delta_0=0$ says that face sums vanish for edge differences produced from
+> vertices.
 
-C^0 \xrightarrow{\delta_0} C^1 \xrightarrow{\delta_1} C^2, \qquad \delta_1\delta_0=0.
-
-$$
-
-The zero composite generalizes the cancellation around a triangle.
+These spaces and maps form a **[cochain complex](glossary.md#cochain-complex)**. Its
+defining rule is that two successive maps compose to zero.
+The rule generalizes the cancellation around a triangle.
 The edge assignments in $\ker\delta_1$ are **[closed](glossary.md#closed-cochain)**,
 meaning all their face sums vanish.
 Those in $\operatorname{im}\delta_0$ are **exact**, meaning they came from vertex data.
@@ -211,9 +217,22 @@ $H^1=\ker\delta_1/\operatorname{im}\delta_0$ identifies closed assignments diffe
 an exact one. Thus a cohomology class can have many edge vectors as
 representatives.[^cite-primitives-2]
 
+Keep the three oriented edges and their values fixed.
+What changes if we remove the face?
+The circulation is still $2+3-4=1$ around the loop.
+Removing the face takes away the equation that would require this sum to vanish.
+The assignment now represents a nonzero class in $H^1$. The circulation still rules out
+its coming from vertex differences.
+
+![The same arrows carry +2, +3, and −4 on a filled triangle and a bare loop. The filled triangle fails closedness because the face sum is +1. The bare loop is closed because there is no face to check.](figures/face-and-circulation.svg)
+
+*Figure 2. The same edge values can be closed on one complex and fail closedness on
+another. Neither assignment is exact.
+They have the same nonzero circulation.*
+
 The paper also fixes inner products.
 They let us choose one particular representative by orthogonality.
-Write $D^*$ for the [adjoint](glossary.md#adjoint), defined by
+Write $D^*$ for the **[adjoint](glossary.md#adjoint)**, defined by
 $\langle Dv,w\rangle=\langle v,D^*w\rangle$ and given by the transpose in standard
 Euclidean coordinates.
 The degree-one **[Hodge Laplacian](glossary.md#hodge-laplacian)** satisfies
@@ -302,19 +321,35 @@ $$
 
 $$
 
-The matrix is invertible because its quadratic form is $\|v\|^2+\|Bv\|^2$, positive for
-every nonzero $v$. On a generated sample the solution is $v=z$ and $u=y-Bz$. On any real
-input it gives the nearest point in the continuous plane $W_B$. For Figure 1, restore
-the exact coordinate to get $b=(0,0,2)$. Taking $B=[1]$ gives $v=1$. Taking $B=[-1]$
-gives $v=-1$. In both cases the coexact opening is $u=1$.[^cite-bytes]
+The normal-equation matrix is
+**[positive definite](glossary.md#positive-definite-matrix)**. Its quadratic form
+$\|v\|^2+\|Bv\|^2$ is strictly positive for every nonzero $v$, so the matrix has zero
+kernel and is invertible.
+On a generated sample the solution is $v=z$ and $u=y-Bz$. On any real input it gives the
+nearest point in the continuous plane $W_B$. For Figure 1, restore the exact coordinate
+to get $b=(0,0,2)$. Taking $B=[1]$ gives $v=1$. Taking $B=[-1]$ gives $v=-1$. In both
+cases the coexact opening is $u=1$.[^cite-bytes]
+
+Figure 3 works through the paper’s example with two information coordinates and one
+parity coordinate. Take $B=(1\ \ 1)$, $z=(2,-1)$, $a=3$, and $u=4$. In the sum, the
+coexact row changes both information coordinates and the parity coordinate.
+Each $5$ that $B^\mathsf{T}y$ adds back contains a $4$ from $u$. That $4$ cancels the
+coexact $-4$ in the corresponding information coordinate.
+The equations are $2v_1+v_2=3$ and $v_1+2v_2=0$, giving $v=(2,-1)$.[^cite-hodge-figure]
+
+![Four aligned coordinate columns show exact (3, 0, 0, 0), harmonic (0, 2, −1, 1), and coexact (0, −4, −4, 4) adding to ciphertext (3, −2, −5, 5). Recovery computes (−2, −5) plus (5, 5), giving (3, 0) on the right-hand side of the normal equations.](figures/hodge-coordinates.svg)
+
+*Figure 3. Read down a column to add the three Hodge components.
+The calculation at the bottom shows how a receiver with $B$ cancels the coexact
+contribution before solving for the message.*
 
 ### What the Public Class Remembers
 
 A **[presentation](glossary.md#presentation)** specifies the maps, metric, and integer
 coordinates that make this calculation possible.
 The sender’s presentation is the hidden **[witness](glossary.md#hidden-hodge-witness)**.
-The public classifier $\pi$ assigns it a label $\alpha$ from the answers to a declared
-collection of tests.
+The **[public classifier](glossary.md#public-classifier)** $\pi$ assigns it a label
+$\alpha$ from the answers to a declared collection of tests.
 Here a test asks whether cohomology in a given degree is nonzero.
 For this family $\delta_0$ is injective, $\delta_1$ is surjective, and $H^1$ has
 dimension $n$. At fixed dimensions every $B$ therefore passes exactly the same tests.
@@ -325,20 +360,31 @@ logical statements are invariant under homotopy equivalence.
 In this application the meaning of *homotopical* is quite specific.
 The objects being compared are cochain complexes, and an isomorphism commuting with
 their differentials already induces isomorphisms on their cohomology.
-The paper constructs such an isomorphism.
+A **[quasi-isomorphism](glossary.md#quasi-isomorphism)** needs to induce an isomorphism
+on cohomology in every degree.
+Its maps on the individual cochain spaces need no inverses.
+The concrete paper constructs the stronger cochain isomorphism, so its agreement on the
+declared tests follows directly.
 It can thereby use the declared homological tests even though the two presentations
 assign different harmonic projections to a *fixed* public vector.
 Adding a public test that asks whether that particular vector is harmonic would require
 a different invariance argument and could distinguish the two.[^cite-helfer]
 
-The **Harmonic Cochain Problem** (HCP) gives the observer $(\alpha,b)$ and asks for
-$P_Bb$ for the witness actually used.
+The **[public observation](glossary.md#public-observation)** pairs the label $\alpha$
+with a cochain $b$ in shared coordinates.
+In the concrete coupled family the observer must recover $P_Bb$ for the witness actually
+used. A decoder is **[uniformly exact](glossary.md#uniformly-exact-recovery)** if it
+returns the required answer for every admitted witness and public input.
 Different operators can give identical answers.
 For instance, $\Delta$ and $2\Delta$ have the same kernel and projector.
 The two lines in Figure 1 have different kernels and different projections of this very
 $b$. The same public input therefore requires incompatible answers under these two
-witnesses. A probability of recovering the intended output requires one more ingredient,
-a probability law for the generating choices.[^cite-public-2]
+witnesses. A different public input can be unambiguous even for those same witnesses.
+Both projections of the zero vector are zero.[^cite-public-2]
+
+> **What this shows.** The public input can leave the intended projection ambiguous.
+> A quantitative recovery bound also needs a distribution on the key and message.
+> The fresh-sign example supplies that distribution.
 
 ### Two Ways to Change Presentation
 
@@ -370,7 +416,7 @@ A party able to transport to $C=0$ obtains $(a,z,u)$ directly.[^cite-transport-2
 
 ![Commuting diagram carrying a ciphertext between two presentations and projecting onto their harmonic graphs.](figures/cochain-transport.svg)
 
-*Figure 2. The horizontal map for ciphertexts preserves $(a,z,u)$. The horizontal map on
+*Figure 4. The horizontal map for ciphertexts preserves $(a,z,u)$. The horizontal map on
 projected points preserves $z$. Equality of the two routes is the recovery statement.*
 
 For the same $b=(0,0,2)$, take $B=[1]$ and $C=[-1]$. The shear leaves $b$ fixed because
@@ -399,19 +445,24 @@ both successful decoding of every generated sample and rejection of every byte s
 outside that language.
 It gives a membership test for a recipient who holds $B$.[^cite-byte-lean]
 
-For a worked example with interacting coordinates take $B=(1\ \ 1)$, $z=(2,-1)$, $a=3$,
-and $u=4$. The resulting cochain is $(3,-2,-5,5)$. Its two normal equations are
-$2v_1+v_2=3$ and $v_1+2v_2=0$, so $v=(2,-1)$. They also show why a valid integer
-*format* alone cannot guarantee membership.
-For the one-bit $B=[1]$, the integer cochain $(0,0,1)$ projects to coefficient $1/2$,
-and the integer decoder rejects it.
-[Executable byte examples][demo]
+Figure 3 shows a generated integer sample.
+A valid integer format alone leaves open whether the sample belongs to the encryption
+language for a given matrix.
+For $B=[1]$, the integer cochain $(0,0,1)$ projects to coefficient $1/2$, so the integer
+decoder rejects its canonical bytes.
+With $B=[0]$, those same bytes decode to $z=0$ with coexact opening $u=1$. Membership
+depends on the matrix.
+For a fixed matrix, an accepted ciphertext determines the entire tuple $(z,a,u)$. This
+gives the recipient a way to check whether a ciphertext belongs to the integer language
+for that matrix. Authenticating the sender requires an additional guarantee.
+[Executable byte examples][demo][^cite-byte-lean]
 
 A later verifier may need to check the same integer equations inside a
 **[prime field](glossary.md#prime-field)**, where equality holds modulo $p$. Products of
 private entries $B_{ij}$ with $u_i$ and $z_j$ require $2mn$ multiplication gates.
 Another $n+m+1$ affine equations assemble the observed coordinates.
-To rule out modular wraparound, fix $K$ as an absolute input bound.
+To rule out **[modular wraparound](glossary.md#modular-wraparound)**, where nonzero
+integer differences disappear modulo $p$, fix $K$ as an absolute input bound.
 The product bound is $K^2$, and the information and parity bounds are $K+mK^2$ and
 $K+nK^2$. For each wire of bound $R$, Boolean digits certify the two nonnegative
 integers $R+v$ and $R-v$ with sum $2R$. If the digits have width
@@ -425,6 +476,13 @@ Different witnesses can still yield the same public ciphertext.
 These gates cover the ciphertext arithmetic in the companion proof
 protocol.[^cite-field]
 
+> **Worked example. Why the digit bound matters.** For a wire of bound $2$, the range
+> gadget uses three digits for each sum.
+> At $p=7$, the field equations accept $x=3$, $S^+=5$, and $S^-=6$ because $3+2=5$ and
+> $5+6\equiv4\pmod 7$. The residue $3$ has no integer representative in $[-2,2]$. The
+> stronger digit bound in the theorem makes congruent sums equal as integers.
+> A separate bound does the same job for the lifted arithmetic gates.
+
 ## Recovery, Secrecy, and Hardness
 
 ### The Fresh-Sign Family Is a One-Time Pad
@@ -436,6 +494,15 @@ In the paper’s scalar example with entries in $\{-1,0,1\}$, a predictor given 
 ciphertext recovers $z$ on 21 of the 27 equally likely triples $(B,z,u)$. The
 **[fresh-sign](glossary.md#fresh-sign-profile)** family chooses the matrix and the
 openings together to obtain a different law.[^cite-box]
+
+The scalar case also shows why the number of possible answers can mislead.
+For the observed information and parity pair $(1,1)$, two compatible triples give
+message coefficient $1$ and one gives $0$. The
+**[posterior distribution](glossary.md#posterior-distribution)** gives these answers
+probabilities $2/3$ and $1/3$ after seeing that pair.
+Counting two possibilities would miss the asymmetry.
+Choosing the most frequent message separately at each observation gives the exact
+optimum $21/27$ in this example.[^cite-box-optimum]
 
 Fix a public integer matrix $A$ with orthogonal columns of equal squared length $d>0$,
 so $A^{\mathsf T}A=dI$. Also fix the exact coordinate $a$. Encode an $n$-bit message as
@@ -468,6 +535,11 @@ $$
 At fixed public parameters, knowing the ciphertext bytes is equivalent to knowing
 $\tau$. The receiver obtains $s=k\odot\tau$. The checked sign decoder also re-encodes
 the candidate mask and requires an exact match to the bytes.
+The public ciphertext already reveals the openings $a$ and $u=y/(d+1)$ in this profile.
+They are the same for every compatible key.
+The hidden information is which message goes with that mask, even though the recipient
+removes the opening by projection.[^cite-public-opening]
+
 For Figure 1 take $A=[1]$, $d=1$, $a=0$, and $\tau=+1$. Either $k=s=+1$ or $k=s=-1$
 gives $y=2$. A transport that keeps $u$ fixed can preserve a message while leaving this
 special profile. Encrypting under a *fresh target key* $k'$ in the profile calls for the
@@ -486,7 +558,7 @@ signs.[^cite-reuse]
 
 ### The Closest Point Depends on Which Lattice You Supply
 
-The **[closest vector problem](glossary.md#closest-vector-problem)** (CVP) asks for a
+The **[closest vector problem (CVP)](glossary.md#closest-vector-problem)** asks for a
 nearest point of a specified discrete lattice to a given target.
 An oracle for CVP takes a lattice basis *and* a target as inputs.
 For any real $b$, let $g_B(v)=P_Bb$. The residual $b-P_Bb$ is perpendicular to the
@@ -560,7 +632,7 @@ used.[^cite-chordal]
 
 ![Rows show recovery success for the ciphertext and class, for all candidate closest points added, and for the generating basis supplied.](figures/recovery-views.svg)
 
-*Figure 3. The first two rows give the same success probability, $2^{-n}$. Listing every
+*Figure 5. The first two rows give the same success probability, $2^{-n}$. Listing every
 nearest point still leaves the generating key unknown.
 In the last row the basis identifies which point to read, so recovery succeeds with
 probability one. These three views precede release of the operator commitment.*
@@ -573,18 +645,56 @@ signs of the unique answer.
 The $2^n$ factor is a ratio of **recovery probabilities**. Both parties can do
 arbitrarily much computation in this comparison.[^cite-native-cvp-2]
 
-Disclosure admits an exact count.
-Let $L(k)$ be a deterministic piece of additional key information with $M$ distinct
-possible values.
-At a fixed mask, every nonempty bucket of keys having the same disclosed
-value contains distinct possible messages.
-One guess can be right for at most one key in that bucket.
-Guessing any representative achieves one success per bucket, or $M/2^n$ overall.
-Disclosing $r$ distinct key signs gives exactly $2^{r-n}$ whole-message success and
-immediately determines those $r$ message signs.
-The common minimum squared distance discloses nothing extra.
-The *full residual* discloses the entire message through its information block
-$-ds$.[^cite-disclosure]
+### What a Disclosure Reveals
+
+The **[finite disclosure](glossary.md#finite-disclosure)** result lets us measure what
+an additional observation does.
+Partition the compatible states by the disclosed value, choose the most probable target
+in each bucket, and add the joint probability of those choices.
+For equally likely states this is a count of the most frequent target in each bucket,
+divided by the total number of states.
+Geoffrey Smith uses the same one-guess criterion in quantitative information flow.
+The connection is a way to read the paper’s result, alongside the geometry that
+determines which disclosures are available.[^cite-disclosure][^cite-smith]
+
+Fix a fresh-sign mask.
+Each key in a bucket corresponds to a different message.
+If a deterministic disclosure $L(k)$ takes $M$ distinct values, the best guess can be
+right for one key in each bucket, giving success $M/2^n$. Revealing $r$ distinct key
+signs gives exactly $2^{r-n}$ and determines those $r$ message signs.
+
+For two bits, Figure 6 compares revealing the first key sign with revealing whether the
+key is $(+1,+1)$. Each disclosure leaves two possible answers, so both give average
+success $1/2$. After a particular answer arrives, the probability depends on the size of
+its bucket. The two buckets need not be equally likely.
+
+![Four sign keys appear in the same order in both rows. Revealing the first sign groups them two and two, with a guessing probability of one half in either group. Asking whether both signs are positive groups them three and one, with guessing probabilities of one third and one. Both averages are one half.](figures/disclosure-partitions.svg)
+
+*Figure 6. Averaging over the possible answers gives the same guessing probability for
+both disclosures.
+The singleton occurs one quarter of the time and identifies the message
+with certainty.*
+
+The last column reveals the number of positive key signs.
+
+| Bits | Mask only | Sign tally |
+| ---: | ---: | ---: |
+| 1 | $1/2$ | $1$ |
+| 2 | $1/4$ | $3/4$ |
+| 3 | $1/8$ | $1/2$ |
+| 4 | $1/16$ | $5/16$ |
+
+These are exact local counts under the declared uniform independent key and message law.
+The formula gives the general result.
+The count of positive signs takes $n+1$ distinct values, so its whole-message success
+rate is $(n+1)/2^n$ in this experiment.
+The local verification record lists the inputs and links to the data.
+[Verification record](critical-review.md#exact-arithmetic-replay)
+
+For the actual geometry, the common minimum squared distance discloses nothing extra.
+The full residual discloses the entire message through its information block $-ds$. What
+the transcript exposes matters as much as how many values it could
+return.[^cite-disclosure]
 
 ### What Changes When a Commitment Is Public
 
@@ -611,7 +721,9 @@ For **hiding** with a fixed hash $H$, the paper compares a commitment to the rea
 with a commitment to a fixed reference matrix.
 In the reference experiment the whole-message guessing rate is $2^{-n}$. An improvement
 in the real experiment gives a test distinguishing the two commitments with at least
-that improvement in probability.
+that improvement in acceptance probability.
+This is a **[distinguishing advantage](glossary.md#distinguishing-advantage)** between
+the two named experiments.
 A numerical bound for a particular hash therefore requires a bound on that
 test.[^cite-commit-2]
 
@@ -639,10 +751,12 @@ randomness. It has the same distribution for every message.
 To compare this with the real experiment, the proof accounts for a query reaching the
 hidden commitment preimage.
 Canonical framing means any one address can match at most one nonce seed.
-The hidden-seed comparison charges at most $2^{-256}$ per public query, including the
-constructor’s **two** public calls for the credential and ciphertext digests.
-The private derivation is the operation whose sharing of the table the proof analyzes.
-The baseline $2^{-n}$ concerns the message length.
+The bad event is hitting that hidden input address.
+A chance equality between two returned digests at different addresses does not count as
+that hit. The hidden-seed comparison charges at most $2^{-256}$ per public query,
+including the constructor’s **two** public calls for the credential and ciphertext
+digests. The private derivation is the operation whose sharing of the table the proof
+analyzes. The baseline $2^{-n}$ concerns the message length.
 The correction term concerns the nonce length.[^cite-oracle]
 
 The same bound holds for returning all integer coefficients $ds$, allowing the decoder
@@ -703,6 +817,10 @@ In the coupled family, supply $B=MG$ and target $(0,0,Mt)$. The new cost is
 $M^2\|t-Gz\|^2+\|z\|^2$. Choose $M$ large enough that the coefficient penalty at an
 original minimizer is below $M^2$. It can then break an original tie, but cannot turn a
 nonminimum into a minimum.
+For example, in the one-dimensional lattice with basis $[1]$, the target $1/2$ ties
+coefficients $0$ and $1$. Clear denominators to basis $[2]$ and target $1$. In this
+small example $M=2$ gives $B=[4]$, parity target $2$, and squared costs $4$ and $5$. The
+lifted solver finds coefficient $0$, one of the two original minimizers.
 The manuscript bounds minimizers using full rank and Cramer’s rule.
 The required power of two has an exponent polynomial in the input bit length, so writing
 $M$ and the query takes polynomial bit time.
@@ -724,8 +842,7 @@ selection of weights adds to a target.
 Micciancio encodes the binary choices and the sum constraint in a squared-distance
 threshold. Paper 1 adapts that reduction to its full family of graph lattices.
 Supplying that lattice in the fresh-sign family gives easy coordinate rounding even for
-arbitrary targets. [Karp, problem 18][karp] · [Micciancio, §3][micciancio] ·
-[Paper 1, §4.4][cvp-reduction]
+arbitrary targets.[^cite-cvp-precedents]
 
 **Random oracles make a hash assumption explicit.** Bellare and Rogaway proposed
 analyzing protocols by replacing a real hash with a publicly queryable random function.
@@ -736,10 +853,7 @@ Paper 1 uses the model to analyze the extra information introduced by a publishe
 operator commitment.
 Its fixed-hash reduction and its numerical oracle bound make different claims.
 The numerical result concerns one release, a private nonce, a fresh cache and classical
-post-release queries.
-[Bellare and Rogaway, 1993](https://www.cs.ucdavis.edu/~rogaway/papers/ro-abstract.html)
-· [Canetti, Goldreich, and Halevi][ro-method] · [Paper 1, Theorems 3.12–3.14][commit] ·
-[Oracle experiment][oracle]
+post-release queries.[^cite-oracle-precedents]
 
 #### Judgment on the Contribution
 
@@ -811,10 +925,9 @@ add to the public view.[^cite-paper2]
 
 #### Observations From Standards and Published Research
 
-NIST’s [ML-KEM standard][mlkem] specifies a key-encapsulation mechanism so parties can
-establish a shared secret over a public channel.
-[ML-DSA][mldsa] specifies digital signatures.
-Both use structured lattices.
+NIST’s ML-KEM standard specifies a key-encapsulation mechanism so parties can establish
+a shared secret over a public channel.[^cite-ml-kem] ML-DSA specifies digital
+signatures.[^cite-ml-dsa] Both use structured lattices.
 In 2025 NIST selected HQC, based on a problem from error-correcting codes, as an
 additional key-encapsulation design for standardization.
 NIST identified mathematical diversity from ML-KEM as a reason for that
@@ -902,11 +1015,18 @@ At that exact revision, upstream CI compiled the Lean development, checked the C
 reductions, and ran the byte-recovery examples.
 The separate Palomar preflight passed its comparator and challenge-provenance checks on
 the 16 selected mechanism statements.
-This review inspected the source and the upstream records.
-[Appendix A][appendix] maps the paper’s numbered statements to Lean declarations.
+This review inspected the source and those upstream records.
+The local verification record reports the rerun of the finite checks.
+The Lean crosswalk traces 20 groups of claims.
+For the complexity theorem, an
+**[encoded machine realization](glossary.md#encoded-machine-realization)** means an
+implementation of the reduction or verifier on a specified machine acting on binary
+inputs. The theorem in Lean takes polynomial-time realizations as premises.
+Appendix A maps the paper’s numbered statements to Lean
+declarations.[^cite-lean-sources]
+
 [Interactive Lean crosswalk](lean-crosswalk.html) ·
-[Critical review](critical-review.md) · [Exact-revision Lean CI][proof-ci] ·
-[Palomar report][proof-report] · [Challenge and solution guide][palomar]
+[Critical review](critical-review.md)
 
 | Claim | What to inspect |
 | --- | --- |
@@ -922,6 +1042,26 @@ This explainer follows the [Practical Prose][practical-prose] writing and editin
 guidelines. [KPress][kpress] typesets the Markdown source for the web and PDF editions.
 
 ## Source Notes
+
+[^cite-cvp-precedents]: [Karp, problem 18](https://doi.org/10.1007/978-1-4684-2001-2_9),
+    [Micciancio, §3](https://cseweb.ucsd.edu/~daniele/papers/CVPP.pdf), and
+    [Paper 1, §4.4](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex#L142-L250).
+
+[^cite-oracle-precedents]: [Bellare and Rogaway, 1993](https://www.cs.ucdavis.edu/~rogaway/papers/ro-abstract.html),
+    [Canetti, Goldreich, and Halevi](https://eprint.iacr.org/1998/011),
+    [Paper 1, Theorems 3.12–3.14](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-commitment.tex),
+    and
+    [the oracle experiment](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-random-oracle.tex).
+
+[^cite-ml-kem]: [NIST FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism](https://csrc.nist.gov/pubs/fips/203/final).
+
+[^cite-ml-dsa]: [NIST FIPS 204, Module-Lattice-Based Digital Signature Algorithm](https://csrc.nist.gov/pubs/fips/204/final).
+
+[^cite-lean-sources]: [Paper 1, Appendix A](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/appendices.tex),
+    [Lean CI at the reviewed revision](https://github.com/what-social-construct/homotopical-encrypt/actions/runs/46356695423/job/141642364171),
+    [the Palomar report](https://github.com/what-social-construct/homotopical-encrypt/actions/runs/46356722861/artifacts/15348871861),
+    and
+    [the challenge and solution guide](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Palomar/PaperOne/Mechanism/README.md).
 
 [^cite-intro]: [Van der Vlugt’s introduction](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/01-introduction.tex)
     and
@@ -962,6 +1102,8 @@ guidelines. [KPress][kpress] typesets the Markdown source for the web and PDF ed
 
 [^cite-transport-2]: [Propositions 3.4–3.5](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex#L123-L252).
 
+[^cite-hodge-figure]: [Worked example for the canonical formats](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex#L331-L344).
+
 [^cite-bytes-2]: [Canonical encodings and Proposition 3.6](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex#L253-L345).
 
 [^cite-byte-lean]: [All-input decoder correspondence](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Storage/CoupledRecovery.lean).
@@ -983,6 +1125,19 @@ guidelines. [KPress][kpress] typesets the Markdown source for the web and PDF ed
 [^cite-residual]: [Propositions 4.2–4.3](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex#L62-L140).
 
 [^cite-axis-family]: [Proposition 4.8 and Corollary 4.9](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex#L338-L437).
+
+[^cite-box-optimum]: [Paper 1, scalar sampler and predictor](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex#L435-L454).
+    The optimum follows by counting each target at each observation and choosing a most
+    frequent target. See the
+    [local verification record](critical-review.md#exact-arithmetic-replay).
+
+[^cite-public-opening]: [Paper 1, public ciphertext and key reuse](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex#L580-L608).
+
+[^cite-smith]: [Geoffrey Smith, *On the Foundations of Quantitative Information Flow*, §4, Definition 3](https://cs.au.dk/~askarov/lbs-course/2017/reading/fossacs09.pdf#page=10),
+    defines conditional vulnerability as the expected best one-guess success over
+    observations. See
+    [§5, the single-value test](https://cs.au.dk/~askarov/lbs-course/2017/reading/fossacs09.pdf#page=12)
+    for a related skewed partition.
 
 [^cite-native-cvp]: [Proposition 4.11](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex#L438-L557)
     and
@@ -1093,14 +1248,6 @@ guidelines. [KPress][kpress] typesets the Markdown source for the web and PDF ed
 [primitives]: https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-primitives.tex
 [byte-lean]: https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Storage/CoupledRecovery.lean
 [demo]: https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Storage/CoupledRecovery/Demo.lean
-[commit]: https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-commitment.tex
-[oracle]: https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-random-oracle.tex
-[cvp-reduction]: https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex#L142-L250
-[karp]: https://doi.org/10.1007/978-1-4684-2001-2_9
-[micciancio]: https://cseweb.ucsd.edu/~daniele/papers/CVPP.pdf
-[mlkem]: https://csrc.nist.gov/pubs/fips/203/final
-[ro-method]: https://eprint.iacr.org/1998/011
-[appendix]: https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/appendices.tex
 [semantic-lean]: https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledSemantics.lean
 [geometry-lean]: https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledGeometry.lean
 [field-lean]: https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCircuitRanges.lean
@@ -1109,10 +1256,6 @@ guidelines. [KPress][kpress] typesets the Markdown source for the web and PDF ed
 [oracle-lean]: https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCommittedRandomOracle.lean
 [subset-lean]: https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledCVPDecision.lean
 [complexity-lean]: https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledCVPComplexity.lean
-[mldsa]: https://csrc.nist.gov/pubs/fips/204/final
-[palomar]: https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Palomar/PaperOne/Mechanism/README.md
-[proof-ci]: https://github.com/what-social-construct/homotopical-encrypt/actions/runs/46356695423/job/141642364171
-[proof-report]: https://github.com/what-social-construct/homotopical-encrypt/actions/runs/46356722861/artifacts/15348871861
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

@@ -38,7 +38,7 @@ KPRESS = SOURCE.parents[1] / "vendor" / "kpress"
 STYLE = SOURCE / "reading-edition.css"
 EXPLAINER = "homotopical-encryption-paper1-explainer"
 ORIGIN = "http://reading-edition.test"
-PUBLISHED_GLOSSARY = "https://jlevy.github.io/thinking/explorations/glossary.html"
+PUBLISHED_EDITION = "https://jlevy.github.io/thinking/explorations/"
 PREVIEW_TERMS = frozenset(
     {
         "cochain",
@@ -90,11 +90,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }).observe(viewport);
 });
 </script>"""
-REMOVE_WEB_LINKS = r"""(publishedGlossary) => {
+PORTABLE_EDITION_LINKS = r"""(publishedEdition) => {
   for (const link of document.querySelectorAll('article a[href]')) {
     if (link.origin !== location.origin || link.pathname === location.pathname) continue;
-    if (link.pathname === '/glossary.html') {
-      link.href = publishedGlossary + link.hash;
+    if (['/glossary.html', '/critical-review.html', '/lean-crosswalk.html'].includes(link.pathname)) {
+      link.href = new URL(link.pathname.slice(1) + link.search + link.hash, publishedEdition).href;
       continue;
     }
     if (link.matches('.edition-figure-link')) {
@@ -345,7 +345,7 @@ def build_pdf(output: Path, channel: str | None) -> None:
                   await Promise.all(figures.map(image => image.decode()));
                 }"""
             )
-            page.evaluate(REMOVE_WEB_LINKS, PUBLISHED_GLOSSARY)
+            page.evaluate(PORTABLE_EDITION_LINKS, PUBLISHED_EDITION)
             page.pdf(
                 path=output / f"{EXPLAINER}.pdf",
                 format="Letter",
@@ -377,7 +377,7 @@ def build_standalone(output: Path, channel: str | None) -> None:
                   return math.length && math.every(node => node.querySelector('.katex'));
                 }"""
             )
-            page.evaluate(REMOVE_WEB_LINKS, PUBLISHED_GLOSSARY)
+            page.evaluate(PORTABLE_EDITION_LINKS, PUBLISHED_EDITION)
             page.evaluate(export, licenses)
             (output / f"{EXPLAINER}-standalone.html").write_text(page.content(), encoding="utf-8")
         finally:

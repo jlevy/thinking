@@ -28,7 +28,6 @@
 
 .edition-definition-preview > a {
   color: var(--kpress-doc-accent);
-  text-decoration: underline;
 }
 
 .edition-definition-preview > button {

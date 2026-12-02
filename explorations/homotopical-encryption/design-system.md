@@ -75,6 +75,23 @@ Keep equation and theorem references addressable with ordinary links.
 Use [Ojoshe’s device gallery](https://ojoshe.com/devices/) for presentation examples and
 Squares for the paper’s typography and spacing.
 
+## Links and Source Notes
+
+Use the Squares teal accent for links in the main prose in web and print.
+Captions and end notes keep the surrounding text color.
+Ordinary links gain an underline on web hover or keyboard focus.
+A subtle dotted underline marks a term with a working definition preview.
+On desktop the preview opens on hover or keyboard focus.
+On a phone it opens on tap.
+Every preview links to the full glossary entry.
+
+Cite claim evidence with a numbered note at the sentence it supports.
+Keep links that take the reader to a named destination, such as the original paper or a
+glossary entry, in the reading flow.
+Check that references and source URLs work in both formats.
+Set citation superscripts in the publication sans face at its medium weight in web and
+print. Leave math superscripts to the math typesetter.
+
 ## Infographic Geometry
 
 Use square corners for infographic frames, panels, and rectangular labels.

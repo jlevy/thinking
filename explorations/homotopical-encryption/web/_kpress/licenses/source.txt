@@ -1,2 +1,2 @@
-KPress 0.3.13.dev1+5bb73ca browser assets
+KPress 0.3.13.dev2+5db8a00 browser assets
 Corresponding source: https://github.com/jlevy/kpress/tree/5db8a0002f3d358b7d2d9637c7fa5ad7ff53becc

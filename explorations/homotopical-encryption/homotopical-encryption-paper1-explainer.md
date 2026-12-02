@@ -15,7 +15,7 @@ Explainer v0.1.4
 
 First published November 30, 2026
 
-Paper 1 by Chloe van der Vlugt · Source revision **eac922d4**\
+Paper 1 by **Chloe van der Vlugt** · Source revision **eac922d4**\
 [Original paper (PDF)][paper] · [Author’s GitHub repository][author-repo] ·
 [Glossary](glossary.md)
 
@@ -842,8 +842,7 @@ selection of weights adds to a target.
 Micciancio encodes the binary choices and the sum constraint in a squared-distance
 threshold. Paper 1 adapts that reduction to its full family of graph lattices.
 Supplying that lattice in the fresh-sign family gives easy coordinate rounding even for
-arbitrary targets. [Karp, problem 18][karp] · [Micciancio, §3][micciancio] ·
-[Paper 1, §4.4][cvp-reduction]
+arbitrary targets.[^cite-cvp-precedents]
 
 **Random oracles make a hash assumption explicit.** Bellare and Rogaway proposed
 analyzing protocols by replacing a real hash with a publicly queryable random function.
@@ -854,10 +853,7 @@ Paper 1 uses the model to analyze the extra information introduced by a publishe
 operator commitment.
 Its fixed-hash reduction and its numerical oracle bound make different claims.
 The numerical result concerns one release, a private nonce, a fresh cache and classical
-post-release queries.
-[Bellare and Rogaway, 1993](https://www.cs.ucdavis.edu/~rogaway/papers/ro-abstract.html)
-· [Canetti, Goldreich, and Halevi][ro-method] · [Paper 1, Theorems 3.12–3.14][commit] ·
-[Oracle experiment][oracle]
+post-release queries.[^cite-oracle-precedents]
 
 #### Judgment on the Contribution
 
@@ -929,10 +925,9 @@ add to the public view.[^cite-paper2]
 
 #### Observations From Standards and Published Research
 
-NIST’s [ML-KEM standard][mlkem] specifies a key-encapsulation mechanism so parties can
-establish a shared secret over a public channel.
-[ML-DSA][mldsa] specifies digital signatures.
-Both use structured lattices.
+NIST’s ML-KEM standard specifies a key-encapsulation mechanism so parties can establish
+a shared secret over a public channel.[^cite-ml-kem] ML-DSA specifies digital
+signatures.[^cite-ml-dsa] Both use structured lattices.
 In 2025 NIST selected HQC, based on a problem from error-correcting codes, as an
 additional key-encapsulation design for standardization.
 NIST identified mathematical diversity from ML-KEM as a reason for that
@@ -1027,10 +1022,11 @@ For the complexity theorem, an
 **[encoded machine realization](glossary.md#encoded-machine-realization)** means an
 implementation of the reduction or verifier on a specified machine acting on binary
 inputs. The theorem in Lean takes polynomial-time realizations as premises.
-[Appendix A][appendix] maps the paper’s numbered statements to Lean declarations.
+Appendix A maps the paper’s numbered statements to Lean
+declarations.[^cite-lean-sources]
+
 [Interactive Lean crosswalk](lean-crosswalk.html) ·
-[Critical review](critical-review.md) · [Exact-revision Lean CI][proof-ci] ·
-[Palomar report][proof-report] · [Challenge and solution guide][palomar]
+[Critical review](critical-review.md)
 
 | Claim | What to inspect |
 | --- | --- |
@@ -1046,6 +1042,26 @@ This explainer follows the [Practical Prose][practical-prose] writing and editin
 guidelines. [KPress][kpress] typesets the Markdown source for the web and PDF editions.
 
 ## Source Notes
+
+[^cite-cvp-precedents]: [Karp, problem 18](https://doi.org/10.1007/978-1-4684-2001-2_9),
+    [Micciancio, §3](https://cseweb.ucsd.edu/~daniele/papers/CVPP.pdf), and
+    [Paper 1, §4.4](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex#L142-L250).
+
+[^cite-oracle-precedents]: [Bellare and Rogaway, 1993](https://www.cs.ucdavis.edu/~rogaway/papers/ro-abstract.html),
+    [Canetti, Goldreich, and Halevi](https://eprint.iacr.org/1998/011),
+    [Paper 1, Theorems 3.12–3.14](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-commitment.tex),
+    and
+    [the oracle experiment](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-random-oracle.tex).
+
+[^cite-ml-kem]: [NIST FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism](https://csrc.nist.gov/pubs/fips/203/final).
+
+[^cite-ml-dsa]: [NIST FIPS 204, Module-Lattice-Based Digital Signature Algorithm](https://csrc.nist.gov/pubs/fips/204/final).
+
+[^cite-lean-sources]: [Paper 1, Appendix A](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/appendices.tex),
+    [Lean CI at the reviewed revision](https://github.com/what-social-construct/homotopical-encrypt/actions/runs/46356695423/job/141642364171),
+    [the Palomar report](https://github.com/what-social-construct/homotopical-encrypt/actions/runs/46356722861/artifacts/15348871861),
+    and
+    [the challenge and solution guide](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Palomar/PaperOne/Mechanism/README.md).
 
 [^cite-intro]: [Van der Vlugt’s introduction](https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/01-introduction.tex)
     and
@@ -1232,14 +1248,6 @@ guidelines. [KPress][kpress] typesets the Markdown source for the web and PDF ed
 [primitives]: https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-primitives.tex
 [byte-lean]: https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Storage/CoupledRecovery.lean
 [demo]: https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Storage/CoupledRecovery/Demo.lean
-[commit]: https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-commitment.tex
-[oracle]: https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-random-oracle.tex
-[cvp-reduction]: https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex#L142-L250
-[karp]: https://doi.org/10.1007/978-1-4684-2001-2_9
-[micciancio]: https://cseweb.ucsd.edu/~daniele/papers/CVPP.pdf
-[mlkem]: https://csrc.nist.gov/pubs/fips/203/final
-[ro-method]: https://eprint.iacr.org/1998/011
-[appendix]: https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/appendices.tex
 [semantic-lean]: https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledSemantics.lean
 [geometry-lean]: https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledGeometry.lean
 [field-lean]: https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCircuitRanges.lean
@@ -1248,10 +1256,6 @@ guidelines. [KPress][kpress] typesets the Markdown source for the web and PDF ed
 [oracle-lean]: https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Protocol/Transfer/PathSignature/NativeCommittedRandomOracle.lean
 [subset-lean]: https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledCVPDecision.lean
 [complexity-lean]: https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledCVPComplexity.lean
-[mldsa]: https://csrc.nist.gov/pubs/fips/204/final
-[palomar]: https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Palomar/PaperOne/Mechanism/README.md
-[proof-ci]: https://github.com/what-social-construct/homotopical-encrypt/actions/runs/46356695423/job/141642364171
-[proof-report]: https://github.com/what-social-construct/homotopical-encrypt/actions/runs/46356722861/artifacts/15348871861
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

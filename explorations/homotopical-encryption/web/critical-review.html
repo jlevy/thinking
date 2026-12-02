@@ -78,7 +78,7 @@ body {
   }
 })();
 </script>
-  <script type="importmap">{"imports": {"./_kpress/js/history.js": "./_kpress/js/history.58f961c5427473a0.js", "./_kpress/js/icons.js": "./_kpress/js/icons.0240229bae537638.js", "./_kpress/js/menu.js": "./_kpress/js/menu.25be240a6ae709b9.js", "./_kpress/js/overlay.js": "./_kpress/js/overlay.319f55d3699ca5f1.js", "./_kpress/js/runtime.js": "./_kpress/js/runtime.17fe05340c4c6480.js", "./_kpress/js/settings-widget.js": "./_kpress/js/settings-widget.c90a7454d24aae69.js", "./_kpress/js/tables.js": "./_kpress/js/tables.09956e709b20df60.js", "./_kpress/js/theme-controls.js": "./_kpress/js/theme-controls.9e4a1c0b3df97b9b.js", "./_kpress/js/theme.js": "./_kpress/js/theme.eef4b6281e1a2cdd.js", "./_kpress/js/toc.js": "./_kpress/js/toc.e1f77d46623f0032.js", "./_kpress/js/viewport.js": "./_kpress/js/viewport.acab9e9c3e7e92ce.js"}}</script>
+  <script type="importmap">{"imports": {"./_kpress/js/history.js": "./_kpress/js/history.58f961c5427473a0.js", "./_kpress/js/icons.js": "./_kpress/js/icons.0240229bae537638.js", "./_kpress/js/menu.js": "./_kpress/js/menu.25be240a6ae709b9.js", "./_kpress/js/overlay.js": "./_kpress/js/overlay.319f55d3699ca5f1.js", "./_kpress/js/runtime.js": "./_kpress/js/runtime.17fe05340c4c6480.js", "./_kpress/js/settings-widget.js": "./_kpress/js/settings-widget.c90a7454d24aae69.js", "./_kpress/js/tables.js": "./_kpress/js/tables.09956e709b20df60.js", "./_kpress/js/theme-controls.js": "./_kpress/js/theme-controls.9e4a1c0b3df97b9b.js", "./_kpress/js/theme.js": "./_kpress/js/theme.eef4b6281e1a2cdd.js", "./_kpress/js/toc.js": "./_kpress/js/toc.e1f77d46623f0032.js", "./_kpress/js/tooltips.js": "./_kpress/js/tooltips.f339466e30f029e3.js", "./_kpress/js/viewport.js": "./_kpress/js/viewport.acab9e9c3e7e92ce.js"}}</script>
 <link rel="stylesheet" href="./_kpress/css/style-tokens.8efb2fa07a0a0370.css">
 <link rel="stylesheet" href="./_kpress/css/syntax.807cf5be35b5a8dd.css">
 <link rel="stylesheet" href="./_kpress/css/document.bc14c4d38a7a4d65.css">
@@ -90,6 +90,7 @@ body {
 <script type="module" src="./_kpress/js/theme.eef4b6281e1a2cdd.js"></script>
 <script type="module" src="./_kpress/js/settings-widget.c90a7454d24aae69.js"></script>
 <script type="module" src="./_kpress/js/toc.e1f77d46623f0032.js"></script>
+<script type="module" src="./_kpress/js/tooltips.f339466e30f029e3.js"></script>
 <script type="module" src="./_kpress/js/history.58f961c5427473a0.js"></script>
 <script type="module" src="./_kpress/js/tables.09956e709b20df60.js"></script>
 <script defer src="./_kpress/katex/katex.min.js"></script>
@@ -101,6 +102,7 @@ body {
 :root {
   --kpress-print-footer: "Homotopical Encryption · Paper 1 Explainer";
   --edition-infographic-radius: 0;
+  --edition-teal: oklch(51.09% 0.0861 186.4);
 }
 
 /* Publication roles adapted from Squares' paper-type and paper-publication styles. */
@@ -127,7 +129,7 @@ body {
   :root,
   :is(.kpress, .kpress-page-main, .kpress-tooltip),
   :is(.kpress, .kpress-page-main, .kpress-tooltip)[data-kpress-palette][data-kpress-resolved-theme] {
-    --kpress-doc-accent: oklch(51.09% 0.0861 186.4);
+    --kpress-doc-accent: var(--edition-teal);
     --kpress-doc-link: var(--kpress-doc-accent);
     --color-primary-light: var(--kpress-doc-accent);
   }
@@ -303,9 +305,38 @@ body {
   hyphens: none;
 }
 
+.kpress .kpress-footnote-ref a,
+.kpress a.kpress-footnote-backref,
+.kpress-tooltip .kpress-footnote-nav-link {
+  font-family: var(--kpress-font-sans);
+  font-feature-settings: var(--kpress-font-features-sans);
+  font-variant-caps: normal;
+  font-weight: var(--kpress-font-weight-sans-medium);
+}
+
+.kpress :is(figcaption, .kpress-footnotes) a:not(.kpress-footnote-backref) {
+  color: inherit;
+}
+
 @media screen {
-  .kpress .kpress-prose a[href^="glossary.html#"] {
+  .kpress-prose a:focus-visible,
+  .kpress-tooltip a:hover,
+  .kpress-tooltip a:focus-visible {
+    text-decoration: underline;
+  }
+
+  .kpress-tooltip a,
+  .edition-definition-preview > a {
+    text-decoration: none;
+  }
+
+  .edition-definition-preview > a:is(:hover, :focus-visible) {
+    text-decoration: underline;
+  }
+
+  .kpress .kpress-prose a[data-edition-definition][aria-controls] {
     text-decoration: underline dotted;
+    text-decoration-color: color-mix(in srgb, currentColor 65%, transparent);
     text-underline-offset: 0.15em;
   }
 }
@@ -386,10 +417,6 @@ body {
 @media screen {
   .kpress-doc:has(.lean-crosswalk) {
     --kpress-measure: 64rem;
-  }
-
-  .kpress-doc:has(.recovery-demo) {
-    --kpress-measure: 51rem;
   }
 }
 
@@ -740,7 +767,25 @@ body {
 }
 
 /* The solid and dashed lines keep the two mathematical roles distinct in either theme. */
+@media screen {
+  #one-bit-example[data-recovery-active] > .edition-figure-link {
+    display: none;
+  }
+}
+
+@media print {
+  #one-bit-example .recovery-demo {
+    display: none !important;
+  }
+}
+
+.recovery-demo[hidden] {
+  display: none !important;
+}
+
 .recovery-demo {
+  margin-block-end: 0.8rem;
+  text-align: start;
   --plot-axis: var(--companion-muted);
   --plot-minus: #963e24;
 }
@@ -756,7 +801,7 @@ body {
   gap: 1rem;
 }
 
-.recovery-demo .workspace > :is(figure, aside) {
+.recovery-demo .workspace > :is(.plot, aside) {
   min-inline-size: 0;
   margin: 0;
   padding: clamp(0.65rem, 2vw, 1.15rem);
@@ -788,7 +833,7 @@ body {
 .recovery-demo[data-key="plus"] svg .minus,
 .recovery-demo[data-key="minus"] svg .plus { opacity: 0.32; }
 
-.recovery-demo figcaption {
+.recovery-demo .plot-legend {
   margin: 0;
   padding: 0.75rem 0 0;
   border-block-start: 1px solid var(--companion-line);
@@ -847,8 +892,7 @@ body {
 .recovery-demo .result p + p { margin-block-start: 0.45rem; }
 
 .recovery-demo .note {
-  max-inline-size: 72ch;
-  margin-block-start: 1.15rem;
+  margin-block: 0.7rem 0;
   color: var(--companion-muted);
 }
 
@@ -879,7 +923,7 @@ body {
 }
 
 @media print {
-  .edition-companion :is(.companion-skip, .filters, #controls, .edition-source-nav) { display: none !important; }
+  .edition-companion :is(.companion-skip, .filters, .edition-source-nav) { display: none !important; }
   .edition-companion :is(.crosswalk-claim, .workspace) { break-inside: avoid; }
 }
 
@@ -1009,11 +1053,16 @@ body {
     margin-block-start: 0.85rem;
   }
 
+  .kpress .kpress-prose a {
+    text-decoration: none;
+  }
+
   .kpress .kpress-prose a:is([href^="https://"], [href^="http://"]) {
-    color: var(--kpress-doc-text);
-    text-decoration: underline;
-    text-decoration-thickness: 0.065em;
-    text-underline-offset: 0.15em;
+    color: var(--edition-teal);
+  }
+
+  .kpress .kpress-prose :is(figcaption, .kpress-footnotes) a:not(.kpress-footnote-backref) {
+    color: inherit;
   }
 
   .kpress figure.kpress-figure {
@@ -1069,7 +1118,7 @@ document.addEventListener('DOMContentLoaded', () => {
 </script></head>
 <body class="kpress-frame" data-kpress-frame>
   <main class="kpress-page-main kpress-viewport" data-kpress-viewport>
-<header class="kpress-site-header"><div class="edition-toolbar"><nav class="edition-formats" aria-label="Publication formats"><a href="homotopical-encryption-paper1-explainer.pdf" aria-label="Explainer PDF">PDF</a><a href="critical-review.md">Markdown</a></nav></div><nav class="edition-tabs" aria-label="Reading views"><a href="homotopical-encryption-paper1-explainer.html">Explainer</a><a href="critical-review.html" aria-current="page">Review</a><a href="lean-crosswalk.html">Lean crosswalk</a><a href="glossary.html">Glossary</a><a href="recovery-demo.html">Example</a></nav></header>    <div class="kpress-widget kpress-settings kpress-no-print" id="kpress-settings" data-kpress-widget="settings"></div>
+<header class="kpress-site-header"><div class="edition-toolbar"><nav class="edition-formats" aria-label="Publication formats"><a href="homotopical-encryption-paper1-explainer.pdf" aria-label="Explainer PDF">PDF</a><a href="critical-review.md">Markdown</a></nav></div><nav class="edition-tabs" aria-label="Reading views"><a href="homotopical-encryption-paper1-explainer.html">Explainer</a><a href="critical-review.html" aria-current="page">Review</a><a href="lean-crosswalk.html">Lean crosswalk</a><a href="glossary.html">Glossary</a></nav></header>    <div class="kpress-widget kpress-settings kpress-no-print" id="kpress-settings" data-kpress-widget="settings"></div>
     <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
   <!-- KPress icon set. Lucide Icons v1.17.0 (ISC, https://lucide.dev): stroke icons on a
        24x24 grid. This sprite is the single source of truth for KPress chrome glyphs. The
@@ -1139,9 +1188,9 @@ document.addEventListener('DOMContentLoaded', () => {
     <path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/>
   </symbol>
 </svg>
-<article class="kpress kpress-doc kpress-print-surface" data-kpress-profile="document" data-kpress-fonts="custom" data-kpress-card="off" data-kpress-table-wide-min-columns="6" data-kpress-table-wide-min-row-chars="100" aria-label="Critical Review of Homotopical Encryption Paper 1"><div class="kpress-doc-layout kpress-content-with-toc"><button class="kpress-toc-toggle" type="button" data-kpress-toc-toggle aria-expanded="false" aria-label="Table of contents" title="Table of contents"><svg class="kpress-toc-toggle-icon" width="20" height="20" aria-hidden="true"><use href="#kpress-icon-list"></use></svg></button><div class="kpress-toc-backdrop" data-kpress-toc-backdrop aria-hidden="true"></div><nav class="kpress-toc kpress-no-print" aria-label="Table of contents" data-kpress-toc><a href="#" class="kpress-toc-title toc-link toc-title" data-kpress-toc-top>Contents</a><ol class="toc-list"><li class="kpress-toc-level-1 toc-h1"><a class="toc-link" href="#observations-and-verification">Observations and Verification</a></li><li class="kpress-toc-level-1 toc-h1"><a class="toc-link" href="#judgment-on-the-claims">Judgment on the Claims</a></li><li class="kpress-toc-level-1 toc-h1"><a class="toc-link" href="#interpretation-of-the-geometry-and-prior-work">Interpretation of the Geometry and Prior Work</a></li><li class="kpress-toc-level-1 toc-h1"><a class="toc-link" href="#implications-and-tests-for-future-work">Implications and Tests for Future Work</a></li></ol></nav><div class="kpress-prose kpress-long-text"><h1 id="critical-review-of-homotopical-encryption-paper-1">Critical Review of Homotopical Encryption Paper 1</h1>
-<p><em>Reviewed November 30, 2026, against Chloe van der Vlugt’s manuscript at revision
-<code>eac922d4</code>.</em> <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf" target="_blank" rel="noopener noreferrer">Paper 1</a> ·
+<article class="kpress kpress-doc kpress-print-surface" data-kpress-profile="document" data-kpress-fonts="custom" data-kpress-card="off" data-kpress-table-wide-min-columns="6" data-kpress-table-wide-min-row-chars="100" aria-label="Critical Review of Homotopical Encryption Paper 1"><div class="kpress-doc-layout kpress-content-with-toc"><button class="kpress-toc-toggle" type="button" data-kpress-toc-toggle aria-expanded="false" aria-label="Table of contents" title="Table of contents"><svg class="kpress-toc-toggle-icon" width="20" height="20" aria-hidden="true"><use href="#kpress-icon-list"></use></svg></button><div class="kpress-toc-backdrop" data-kpress-toc-backdrop aria-hidden="true"></div><nav class="kpress-toc kpress-no-print" aria-label="Table of contents" data-kpress-toc data-kpress-toc-collapse-depth="1"><div class="kpress-toc-header"><a href="#" class="kpress-toc-title toc-link toc-title" data-kpress-toc-top>Contents</a><button class="kpress-toc-expand-all" type="button" data-kpress-toc-expand-all aria-expanded="false" aria-label="Expand TOC" title="Expand TOC"><svg class="kpress-toc-expand-all-icon" width="12" height="12" aria-hidden="true"><use href="#kpress-icon-chevrons-up-down"></use></svg><svg class="kpress-toc-expand-all-icon" width="12" height="12" aria-hidden="true"><use href="#kpress-icon-chevrons-down-up"></use></svg></button></div><ol class="toc-list"><li class="kpress-toc-level-1 toc-h1"><a class="toc-link" href="#observations-and-verification">Observations and Verification</a></li><li class="kpress-toc-level-2 toc-h2"><a class="toc-link" href="#exact-arithmetic-replay">Exact-Arithmetic Replay</a></li><li class="kpress-toc-level-2 toc-h2"><a class="toc-link" href="#crosswalk-coverage">Crosswalk Coverage</a></li><li class="kpress-toc-level-1 toc-h1"><a class="toc-link" href="#judgment-on-the-claims">Judgment on the Claims</a></li><li class="kpress-toc-level-1 toc-h1"><a class="toc-link" href="#interpretation-of-the-geometry-and-prior-work">Interpretation of the Geometry and Prior Work</a></li><li class="kpress-toc-level-1 toc-h1"><a class="toc-link" href="#implications-and-tests-for-future-work">Implications and Tests for Future Work</a></li><li class="kpress-toc-level-1 toc-h1"><a class="toc-link" href="#source-notes">Source Notes</a></li></ol></nav><div class="kpress-prose kpress-long-text"><h1 id="critical-review-of-homotopical-encryption-paper-1">Critical Review of Homotopical Encryption Paper 1</h1>
+<p><em>Source review November 30, 2026. Verification and editorial revision December 1, 2026.
+Manuscript revision <code>eac922d4</code>.</em> <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/main.pdf" target="_blank" rel="noopener noreferrer">Paper 1</a> ·
 <a href="homotopical-encryption-paper1-explainer.html">First-principles explainer</a> ·
 <a href="lean-crosswalk.html">Lean crosswalk</a></p>
 <h2 id="observations-and-verification">Observations and Verification</h2>
@@ -1152,9 +1201,7 @@ challenge-provenance checks for the 16-statement <strong>Mechanism</strong> sele
 The mechanical report identifies the exact commit and its selected challenge and
 solution modules. This review inspected source and those public records, and checked the
 finite examples below independently.
-The Lean execution evidence comes from the upstream runs.
-<a href="https://github.com/what-social-construct/homotopical-encrypt/actions/runs/46356695423/job/141642364171" target="_blank" rel="noopener noreferrer">CI build and execution</a> · <a href="https://github.com/what-social-construct/homotopical-encrypt/actions/runs/46356695423/job/141642363940" target="_blank" rel="noopener noreferrer">Manuscript build</a> ·
-<a href="https://github.com/what-social-construct/homotopical-encrypt/actions/runs/46356722861/job/141642510967" target="_blank" rel="noopener noreferrer">Palomar verification job and report</a></p>
+The Lean execution evidence comes from the upstream runs.<sup class="kpress-footnote-ref"><a href="#fn-1" id="fnref-1" data-kpress-footnote-ref="1">1</a></sup></p>
 <p>The checked proposition families answer distinct questions.
 The compiler and comparator can verify that a solution proves a formal statement.
 A reader still has to ask whether that statement represents the intended observation,
@@ -1166,10 +1213,7 @@ review. For example, the selected public-class statement exhibits a strict cocha
 isomorphism and equal nonzero-degree tests.
 The typed Helfer statement is separately present in the canonical development.
 The comparator’s finite adaptive query tree and the canonical VCVio program are also
-separate formulations.
-<a href="https://github.com/what-social-construct/homotopical-encrypt/actions/runs/46356722861/artifacts/15348871861" target="_blank" rel="noopener noreferrer">Mechanical report artifact</a> ·
-<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Palomar/PaperOne/Mechanism/Challenge.lean#L129-L140" target="_blank" rel="noopener noreferrer">Selected public-class statement</a> · <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledSemantics.lean#L262-L294" target="_blank" rel="noopener noreferrer">Canonical class proof</a>
-· <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Palomar/PaperOne/Mechanism/formalization.yaml#L68-L78" target="_blank" rel="noopener noreferrer">Formalization scope</a></p>
+separate formulations.<sup class="kpress-footnote-ref"><a href="#fn-2" id="fnref-2" data-kpress-footnote-ref="2">2</a></sup></p>
 <div class="kpress-table-wrap"><table class="kpress-table">
 <thead>
 <tr>
@@ -1182,30 +1226,37 @@ separate formulations.
 <tr>
 <td data-col="Claim" data-col-index="1">Projection recovers the encoded integer message</td>
 <td data-col="Direct evidence" data-col-index="2">The orthogonal decomposition and exact rational decoder agree on canonical samples.</td>
-<td data-col="Boundary" data-col-index="3">The recipient has the operative matrix, metric, and encoding.</td>
+<td data-col="Boundary" data-col-index="3">The recipient has the operative matrix, metric, and encoding.<sup class="kpress-footnote-ref"><a href="#fn-3" id="fnref-3" data-kpress-footnote-ref="3">3</a></sup></td>
 </tr>
 <tr>
 <td data-col="Claim" data-col-index="1">One bare ciphertext leaves all messages equally likely</td>
 <td data-col="Direct evidence" data-col-index="2">The fresh-sign formula is a reversible encoding of a uniform one-time mask.</td>
-<td data-col="Boundary" data-col-index="3">This requires a fresh independent uniform key. An exact guessing rate of <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(2^{-n}\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mrow><mo>&#x02212;</mo><mi>n</mi></mrow></msup></mrow></math></span></span> also uses a uniform <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(n\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span></span>-bit message.</td>
+<td data-col="Boundary" data-col-index="3">This requires a fresh independent uniform key. An exact guessing rate of <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(2^{-n}\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mrow><mo>&#x02212;</mo><mi>n</mi></mrow></msup></mrow></math></span></span> also uses a uniform <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(n\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span></span>-bit message.<sup class="kpress-footnote-ref"><a href="#fn-4" id="fnref-4" data-kpress-footnote-ref="4">4</a></sup></td>
 </tr>
 <tr>
 <td data-col="Claim" data-col-index="1">Releasing the operator commitment preserves the stated one-use bound</td>
 <td data-col="Direct evidence" data-col-index="2">The shared-random-oracle proof accounts for adaptive post-release queries and the two honest digest calls.</td>
-<td data-col="Boundary" data-col-index="3">It is a classical random-oracle experiment with an empty cache. The concrete-hash argument has a separate hiding premise.</td>
+<td data-col="Boundary" data-col-index="3">It is a classical random-oracle experiment with an empty cache. The concrete-hash argument has a separate hiding premise.<sup class="kpress-footnote-ref"><a href="#fn-5" id="fnref-5" data-kpress-footnote-ref="5">5</a></sup></td>
 </tr>
 <tr>
 <td data-col="Claim" data-col-index="1">The unrestricted supplied-lattice decision problem is NP-complete</td>
 <td data-col="Direct evidence" data-col-index="2">The manuscript reduces binary SUBSET SUM to a squared-distance threshold. Lean checks instance equivalence and bounded certificate facts.</td>
-<td data-col="Boundary" data-col-index="3">The class-level Lean statement takes SUBSET SUM hardness and polynomial-time machines for the encoded reduction and verifier as premises. It concerns arbitrary supplied integer couplings.</td>
+<td data-col="Boundary" data-col-index="3">The class-level Lean statement takes SUBSET SUM hardness and polynomial-time machines for the encoded reduction and verifier as premises. It concerns arbitrary supplied integer couplings.<sup class="kpress-footnote-ref"><a href="#fn-6" id="fnref-6" data-kpress-footnote-ref="6">6</a></sup></td>
 </tr>
 </tbody>
 </table></div>
-<p>Sources for the table.
-<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex#L253-L345" target="_blank" rel="noopener noreferrer">Exact byte recovery</a> · <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex#L438-L554" target="_blank" rel="noopener noreferrer">Fresh-sign recovery</a> ·
-<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-commitment.tex" target="_blank" rel="noopener noreferrer">Fixed-hash and oracle models</a> · <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-random-oracle.tex#L4-L75" target="_blank" rel="noopener noreferrer">Oracle theorem</a> ·
-<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledCVPComplexity.lean#L124-L142" target="_blank" rel="noopener noreferrer">Complexity theorem in Lean</a></p>
-<p>Four exact-arithmetic checks reproduced the key small examples and clarified one claim.</p>
+<h3 id="exact-arithmetic-replay">Exact-Arithmetic Replay</h3>
+<p>The local replay uses integer and rational arithmetic.
+Run <code>python3 replay-paper1-checks.py</code> to print the data.
+Its inputs are the finite ranges described below.
+It checks the formulas and examples for those inputs.
+The pinned theorem statements cover their own general cases.
+Byte parsing, the Lean builds, and the random-oracle results have separate upstream
+evidence.</p>
+<p><a href="figures/data/replay-paper1-checks.py">Replay source</a> ·
+<a href="figures/data/paper1-checks.json">Exact data</a> ·
+<a href="figures/data/claim-audit.yaml">Structured claim audit</a> ·
+<a href="figures/data/claim-audit.schema.json">Audit schema</a></p>
 <ul>
 <li>All 27 triples in the scalar integer-box sampler produce 13 distinct information and
 parity pairs. In six fibers more than one coefficient is possible.
@@ -1213,27 +1264,54 @@ Summing the largest coefficient multiplicity in each fiber gives 21 correct gues
 out of 27. This independently reproduces the printed predictor’s score and shows that
 it is optimal for the bare cochain in that scalar experiment.
 Independent exact-opening coordinates do not change the posterior.
-<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex#L435-L457" target="_blank" rel="noopener noreferrer">Paper 1, scalar sampling diagnostic</a></li>
+At <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\((1,1)\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span></span> the compatible targets have multiplicities two and one, so the posterior of
+the more likely target is <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(2/3\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo>&#x0002F;</mo><mn>3</mn></mrow></math></span></span>.<sup class="kpress-footnote-ref"><a href="#fn-7" id="fnref-7" data-kpress-footnote-ref="7">7</a></sup></li>
+<li>For one through four fresh-sign bits, enumeration checked all 340 key–message pairs.
+For every public mask it grouped the compatible targets by a prefix of the key, the
+number of positive key signs, and a test for one specified key.
+The optimum is the sum of the maximum target multiplicity in each observation bucket,
+divided by the total pair count.
+At two bits a one-sign disclosure and a single-key test both give <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(1/2\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span></span> average
+success despite bucket sizes <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\((2,2)\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span></span> and <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\((1,3)\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>.<sup class="kpress-footnote-ref"><a href="#fn-8" id="fnref-8" data-kpress-footnote-ref="8">8</a></sup></li>
 <li>All 16 key–message pairs for the two-bit example with <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(A\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi></mrow></math></span></span> having rows <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\((1,1)\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span></span> and
 <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\((1,-1)\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span></span> give four ciphertexts.
 Each has four distinct harmonic targets.
-With the paper’s exact opening <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(a=3\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0003D;</mo><mn>3</mn></mrow></math></span></span>, the minimum squared CVP cost is 21 for every
-compatible basis, with a next cost of 24. The test exhausts each candidate coefficient
-in <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\([-3,3]^2\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mo>&#x02212;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>3</mn><msup><mo stretchy="false">]</mo><mn>2</mn></msup></mrow></math></span></span>. The paper’s Gram identity establishes the gap over the full lattice.
-<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex#L438-L554" target="_blank" rel="noopener noreferrer">Paper 1, Propositions 4.10–4.11</a></li>
+The replay also checks the manuscript’s concrete ciphertext with exact opening <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(a=3\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0003D;</mo><mn>3</mn></mrow></math></span></span>.
+The minimum squared CVP cost is 21 for every compatible basis, with a next cost of 24.
+The test exhausts each candidate coefficient in <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\([-3,3]^2\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mo>&#x02212;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>3</mn><msup><mo stretchy="false">]</mo><mn>2</mn></msup></mrow></math></span></span>. The paper’s Gram identity
+establishes the gap over the full lattice.<sup class="kpress-footnote-ref"><a href="#fn-9" id="fnref-9" data-kpress-footnote-ref="9">9</a></sup></li>
+<li>The integer cochain <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\((0,0,1)\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span></span> projects to coefficient <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(0\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn></mrow></math></span></span> for <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(B=[0]\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi><mo>&#x0003D;</mo><mo stretchy="false">[</mo><mn>0</mn><mo stretchy="false">]</mo></mrow></math></span></span> and <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(1/2\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span></span> for
+<span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(B=[1]\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi><mo>&#x0003D;</mo><mo stretchy="false">[</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></math></span></span>. The canonical bytes therefore belong to the first private language but fail
+the membership check in the second.
+The replay checks the coefficient condition with rational arithmetic.
+The pinned Lean executable exercises the codecs.<sup class="kpress-footnote-ref"><a href="#fn-10" id="fnref-10" data-kpress-footnote-ref="10">10</a></sup></li>
+<li>The range gate with bound <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(2\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn></mrow></math></span></span> and three digits per side accepts two pairs without a
+bounded integer lift at <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(p=7\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x0003D;</mo><mn>7</mn></mrow></math></span></span>, including <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\((S^+,S^-)=(5,6)\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><msup><mi>S</mi><mo>&#x0002B;</mo></msup><mo>&#x0002C;</mo><msup><mi>S</mi><mo>&#x02212;</mo></msup><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>5</mn><mo>&#x0002C;</mo><mn>6</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>. At <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(p=17\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x0003D;</mo><mn>17</mn></mrow></math></span></span>, which satisfies
+the theorem’s digit bound for this wire, enumeration finds no such pair.
+This checks only the one-wire range equations.<sup class="kpress-footnote-ref"><a href="#fn-11" id="fnref-11" data-kpress-footnote-ref="11">11</a></sup></li>
 <li>For each scalar <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(B,a,z,u\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi><mo>&#x0002C;</mo><mi>a</mi><mo>&#x0002C;</mo><mi>z</mi><mo>&#x0002C;</mo><mi>u</mi></mrow></math></span></span> between <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(-2\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>2</mn></mrow></math></span></span> and <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(2\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn></mrow></math></span></span>, exact rational elimination recovered
 the original coordinates.
 Reassembly at each scalar <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(C\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math></span></span> between <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(-2\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>2</mn></mrow></math></span></span> and <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(2\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn></mrow></math></span></span> and another projection preserved
 <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(z\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>z</mi></mrow></math></span></span> in all 3,125 transports.
 These are finite checks of the coordinate identities.
-The general proofs use the positive-definite matrix <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(I+B^{\mathsf T}B\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi><mo>&#x0002B;</mo><msup><mi>B</mi><mrow><mi mathvariant="sans-serif">T</mi></mrow></msup><mi>B</mi></mrow></math></span></span>.
-<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex#L183-L312" target="_blank" rel="noopener noreferrer">Paper 1, Propositions 3.4–3.6</a></li>
+The general proofs use the positive-definite matrix
+<span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(I+B^{\mathsf T}B\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi><mo>&#x0002B;</mo><msup><mi>B</mi><mrow><mi mathvariant="sans-serif">T</mi></mrow></msup><mi>B</mi></mrow></math></span></span>.<sup class="kpress-footnote-ref"><a href="#fn-12" id="fnref-12" data-kpress-footnote-ref="12">12</a></sup></li>
 <li>The parity-target reduction agreed with SUBSET SUM on 416 instances with three weights
 from 0 through 3 and targets from 0 through one beyond their sum.
 The distance formula gives a stronger explanation than the sample count.
 Any integer coefficient outside <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(\{0,1\}\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007B;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x0007D;</mo></mrow></math></span></span> already pushes its term above the allowed
-baseline. <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex#L207-L241" target="_blank" rel="noopener noreferrer">Paper 1, Corollary 4.5</a></li>
+baseline.<sup class="kpress-footnote-ref"><a href="#fn-13" id="fnref-13" data-kpress-footnote-ref="13">13</a></sup></li>
 </ul>
+<h3 id="crosswalk-coverage">Crosswalk Coverage</h3>
+<p>The <a href="lean-crosswalk.html">Lean crosswalk</a> indexes 20 claim groups from the four numbered
+sections.
+Each group points to the manuscript and named Lean declarations, identifies its
+scope, and links back to the relevant teaching passage.
+The structured record retains those pointers for review.
+A source link locates a statement, and an upstream run records acceptance at the pinned
+revision. The local arithmetic replay covers only the named finite checks.
+The class-level machine premises, the fixed-hash hiding premise, and hypothetical uses
+in a deployed protocol are visible gaps between those kinds of evidence.</p>
 <h2 id="judgment-on-the-claims">Judgment on the Claims</h2>
 <p><strong>The operative annotation is part of the problem.</strong> On a generated fresh-sign
 ciphertext, every admissible sign key has a legitimate compatible message and harmonic
@@ -1245,8 +1323,7 @@ computation and all candidate nearest points.
 This is why the statement about recovery cannot be repurposed as an ordinary worst-case
 hardness claim.
 Compare the witness parameter of <code>IsOperativeSolution</code> with the universal
-quantification of <code>SolverExactOnOperativeTarget</code>.
-<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP.lean#L519-L572" target="_blank" rel="noopener noreferrer">Lean operative-solution contract</a> · <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex#L438-L554" target="_blank" rel="noopener noreferrer">Paper 1, recovery comparison</a></p>
+quantification of <code>SolverExactOnOperativeTarget</code>.<sup class="kpress-footnote-ref"><a href="#fn-14" id="fnref-14" data-kpress-footnote-ref="14">14</a></sup></p>
 <p><strong>The semantic data have an independent compatibility requirement.</strong> The interface
 assumes that the public classifier can be read as a function of the Hodge operator.
 This is a separate condition from homotopy invariance of closed tests.
@@ -1256,7 +1333,7 @@ Laplacian <span class="kpress-math kpress-math-inline" data-kpress-math="inline"
 respectively. A single degree-one operator therefore cannot determine which of those
 tests is true. In the paper’s fixed-size coupled family, all admitted matrices give the
 same theory, and the formal construction proves the required compatibility for that
-family. <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-harmonic-cochain-problem.tex#L89-L154" target="_blank" rel="noopener noreferrer">Typed realization</a> · <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledSemantics.lean#L262-L294" target="_blank" rel="noopener noreferrer">Coupled classifier in Lean</a></p>
+family.<sup class="kpress-footnote-ref"><a href="#fn-15" id="fnref-15" data-kpress-footnote-ref="15">15</a></sup></p>
 <p>The admitted domain is important in reading the canonical Lean classifier.
 It maps arbitrary ambient matrices outside the constructed family to the empty set.
 When there are zero information columns, the sole admitted operator already has that
@@ -1266,8 +1343,7 @@ Raw matrix fibers can therefore look ambiguous where the realized representative
 has just one member.
 The paper’s recovery instance quantifies over realized witnesses.
 An interface exposing raw fibers could use an admitted operator subtype or a separate
-value for unrecognized matrices.
-<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledSemantics.lean#L262-L294" target="_blank" rel="noopener noreferrer">Ambient classifier</a> · <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP.lean#L519-L572" target="_blank" rel="noopener noreferrer">Realized witness</a></p>
+value for unrecognized matrices.<sup class="kpress-footnote-ref"><a href="#fn-16" id="fnref-16" data-kpress-footnote-ref="16">16</a></sup></p>
 <p><strong>The two extra queries are part of the analysis budget.</strong> The proofs count the honest
 credential and ciphertext digests along with the decoder’s <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(Q\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi></mrow></math></span></span> byte-oracle calls.
 The formats put these two digests in domains distinct from the operator commitment.
@@ -1277,14 +1353,13 @@ In that case the committed transcript has exactly the bare mask’s message inde
 This is a deduction from the experiment and its domain separation.
 The published theorem uses the more general <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\((Q+2)2^{-256}\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>Q</mi><mo>&#x0002B;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><msup><mn>2</mn><mrow><mo>&#x02212;</mo><mn>256</mn></mrow></msup></mrow></math></span></span> upper allowance.
 A tighter positive-query result would have to track the addresses the adaptive decoder
-actually asks for. <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-commitment.tex" target="_blank" rel="noopener noreferrer">Paper 1, canonical commitment</a> ·
-<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-random-oracle.tex#L4-L75" target="_blank" rel="noopener noreferrer">Shared-oracle proof</a> · <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Palomar/PaperOne/Mechanism/Challenge.lean#L489-L503" target="_blank" rel="noopener noreferrer">Comparator challenge’s byte domains</a></p>
+actually asks for.<sup class="kpress-footnote-ref"><a href="#fn-17" id="fnref-17" data-kpress-footnote-ref="17">17</a></sup></p>
 <p>The necessary query budget for certain recovery gives no guarantee of recovery at a
 particular budget.
 In the idealized hash experiment, two distinct compatible openings can
 receive the same finite digest.
 On such an event, even a complete table of oracle values can leave the actual opening
-ambiguous. <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Palomar/PaperOne/Mechanism/NativeOracle.lean#L22-L48" target="_blank" rel="noopener noreferrer">Certainty theorem</a></p>
+ambiguous.<sup class="kpress-footnote-ref"><a href="#fn-18" id="fnref-18" data-kpress-footnote-ref="18">18</a></sup></p>
 <h2 id="interpretation-of-the-geometry-and-prior-work">Interpretation of the Geometry and Prior Work</h2>
 <p>Homotopy gives a way to choose the structure the public parties agree on.
 Hodge theory gives a second choice, the representative selected by the operative metric.
@@ -1296,17 +1371,14 @@ matrix having diagonal entries 1 and off-diagonal entries <span class="kpress-ma
 horizontal axis requires <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(x+y/2=0\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0002B;</mo><mi>y</mi><mo>&#x0002F;</mo><mn>2</mn><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span></span>. The same cohomology class now has representative
 <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\((-y/2,y)\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mi>y</mi><mo>&#x0002F;</mo><mn>2</mn><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>. The source’s coupled construction fixes the Euclidean metric and varies the
 adjacent maps. Both examples show why agreement on the quotient and agreement on an
-embedded projection are different mathematical requirements.
-<a href="https://arxiv.org/pdf/1808.01513#page=10" target="_blank" rel="noopener noreferrer">Hansen and Ghrist, Theorem 3.1</a> ·
-<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex#L23-L122" target="_blank" rel="noopener noreferrer">Paper 1, fixed metric and graph lattice</a></p>
+embedded projection are different mathematical requirements.<sup class="kpress-footnote-ref"><a href="#fn-19" id="fnref-19" data-kpress-footnote-ref="19">19</a></sup></p>
 <p>The integral structure places an additional constraint on changing the metric.
 Give the same example a Gram matrix with diagonals 1 and 3 and off-diagonals <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(\sqrt{2}\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></math></span></span>.
 The determinant is 1, so this still defines a positive-definite inner product.
 Its harmonic line is <span class="kpress-math kpress-math-inline" data-kpress-math="inline" data-kpress-math-renderer="katex"><span class="kpress-math-render" aria-hidden="true">\(x+\sqrt{2}y=0\)</span><span class="kpress-math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0002B;</mo><msqrt><mrow><mn>2</mn></mrow></msqrt><mi>y</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span></span>. The only integer point on it is the origin, even
 though first cohomology remains one-dimensional.
 A richer family would therefore have to prove that its proposed metrics preserve enough
-integer points to encode messages.
-<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex#L23-L122" target="_blank" rel="noopener noreferrer">Paper 1, intrinsic lattice and adjoint integrality</a></p>
+integer points to encode messages.<sup class="kpress-footnote-ref"><a href="#fn-20" id="fnref-20" data-kpress-footnote-ref="20">20</a></sup></p>
 <p>The nearest cryptographic precedents move the public/private boundary in other ways.
 McEliece gave the sender an encoding matrix derived from a structured error-correcting
 code and kept the efficient decoding structure private.
@@ -1317,9 +1389,7 @@ of the resulting ciphertext distribution must be examined separately from the wo
 cost of general CVP. Van der Vlugt’s construction places the ambiguity in <em>which
 embedded lattice was used</em>. Its concrete one-use secrecy can be accounted for by the
 pad, so the relevant comparison with these predecessors is how the public interface
-treats private geometry.
-<a href="https://ntrs.nasa.gov/api/citations/19780016269/downloads/19780016269.pdf#page=123" target="_blank" rel="noopener noreferrer">McEliece’s original proposal</a> · <a href="https://people.csail.mit.edu/shaih/pubs/ggh97a.html" target="_blank" rel="noopener noreferrer">Goldreich, Goldwasser, and Halevi</a> ·
-<a href="https://www.di.ens.fr/~pnguyen/pub_Ng99.htm" target="_blank" rel="noopener noreferrer">Nguyen’s subsequent analysis</a> · <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex#L438-L554" target="_blank" rel="noopener noreferrer">Paper 1, §4</a></p>
+treats private geometry.<sup class="kpress-footnote-ref"><a href="#fn-21" id="fnref-21" data-kpress-footnote-ref="21">21</a></sup></p>
 <h2 id="implications-and-tests-for-future-work">Implications and Tests for Future Work</h2>
 <p>The next mathematical question is whether the equivalence can carry a public invariant
 that a protocol genuinely needs.
@@ -1327,15 +1397,14 @@ In the fixed-size family, the cohomology tests return the same label for every a
 matrix. A stronger example would state a public test with a concrete role, exhibit
 distinct admissible classes, and measure how the test changes recovery within each
 class. The existing one-time-pad construction gives a baseline where the answer is
-already known. <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-harmonic-cochain-problem.tex#L89-L154" target="_blank" rel="noopener noreferrer">Paper 1, typed classifier</a> · <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex#L438-L554" target="_blank" rel="noopener noreferrer">Finite disclosure</a></p>
+already known.<sup class="kpress-footnote-ref"><a href="#fn-22" id="fnref-22" data-kpress-footnote-ref="22">22</a></sup></p>
 <p>A practical comparison would assign the same authenticated storage or transfer task to
 the Hodge proposal and to an encrypted record with a conventional authenticated format
 and proof relation. The comparison would count fresh key bits, public bytes,
 key-distribution traffic, verification work, and any extra information from repeated
 transcripts. Which operation does the geometric transport make easier, and what is the
 evidence? The mathematical transport identity is an input to that test.
-It supplies no public switch key on its own.
-<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex#L183-L312" target="_blank" rel="noopener noreferrer">Paper 1, transport</a> · <a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/construction.pdf" target="_blank" rel="noopener noreferrer">Paper 2</a></p>
+It supplies no public switch key on its own.<sup class="kpress-footnote-ref"><a href="#fn-23" id="fnref-23" data-kpress-footnote-ref="23">23</a></sup></p>
 <p>A public-key or post-quantum claim would be a different research result.
 It would need an honest key-establishment interface, an efficiently samplable instance
 distribution, and a security argument under a named assumption or quantified adversary
@@ -1344,11 +1413,83 @@ hardness and concrete parameters particularly visible.
 CIRG found an asymptotic improvement for certain structured-lattice problems and a much
 higher cost than known methods at the standardized ML-KEM and ML-DSA parameters.
 An alternative design should explain which assumptions it actually replaces and why its
-performance and security estimates apply at its chosen settings.
-<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/README.md#next-mathematical-work" target="_blank" rel="noopener noreferrer">Paper 1, open problems</a> · <a href="https://cirg.org/statements/1/" target="_blank" rel="noopener noreferrer">CIRG assessment</a></p>
+performance and security estimates apply at its chosen settings.<sup class="kpress-footnote-ref"><a href="#fn-24" id="fnref-24" data-kpress-footnote-ref="24">24</a></sup></p>
+<h2 id="source-notes">Source Notes</h2>
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
---></div></div></article>
+-->
+<section class="kpress-footnotes">
+<ol>
+<li id="fn-1" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/actions/runs/46356695423/job/141642364171" target="_blank" rel="noopener noreferrer">CI build and execution</a>,
+<a href="https://github.com/what-social-construct/homotopical-encrypt/actions/runs/46356695423/job/141642363940" target="_blank" rel="noopener noreferrer">Manuscript build</a>,
+<a href="https://github.com/what-social-construct/homotopical-encrypt/actions/runs/46356722861/job/141642510967" target="_blank" rel="noopener noreferrer">Palomar verification job and report</a>. <a href="#fnref-1" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-2" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/actions/runs/46356722861/artifacts/15348871861" target="_blank" rel="noopener noreferrer">Mechanical report artifact</a>,
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Palomar/PaperOne/Mechanism/Challenge.lean#L129-L140" target="_blank" rel="noopener noreferrer">Selected public-class statement</a>,
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledSemantics.lean#L262-L294" target="_blank" rel="noopener noreferrer">Canonical class proof</a>,
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Palomar/PaperOne/Mechanism/formalization.yaml#L68-L78" target="_blank" rel="noopener noreferrer">Formalization scope</a>. <a href="#fnref-2" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-3" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex#L253-L345" target="_blank" rel="noopener noreferrer">Exact byte recovery</a>. <a href="#fnref-3" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-4" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex#L438-L554" target="_blank" rel="noopener noreferrer">Fresh-sign recovery</a>. <a href="#fnref-4" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-5" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-commitment.tex" target="_blank" rel="noopener noreferrer">Fixed-hash and oracle models</a>
+and
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-random-oracle.tex#L4-L75" target="_blank" rel="noopener noreferrer">the oracle theorem</a>. <a href="#fnref-5" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-6" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledCVPComplexity.lean#L124-L142" target="_blank" rel="noopener noreferrer">Complexity theorem in Lean</a>. <a href="#fnref-6" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-7" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex#L435-L457" target="_blank" rel="noopener noreferrer">Paper 1, scalar sampling diagnostic</a>. <a href="#fnref-7" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-8" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex#L501-L535" target="_blank" rel="noopener noreferrer">Finite disclosure</a>,
+<a href="https://cs.au.dk/~askarov/lbs-course/2017/reading/fossacs09.pdf#page=10" target="_blank" rel="noopener noreferrer">Smith, conditional vulnerability</a>. <a href="#fnref-8" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-9" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex#L438-L554" target="_blank" rel="noopener noreferrer">Paper 1, Propositions 4.10–4.11</a>. <a href="#fnref-9" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-10" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex#L253-L345" target="_blank" rel="noopener noreferrer">Paper 1, byte recovery</a>. <a href="#fnref-10" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-11" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex#L346-L402" target="_blank" rel="noopener noreferrer">Paper 1, finite-field refinement</a>. <a href="#fnref-11" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-12" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex#L183-L312" target="_blank" rel="noopener noreferrer">Paper 1, Propositions 3.4–3.6</a>. <a href="#fnref-12" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-13" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex#L207-L241" target="_blank" rel="noopener noreferrer">Paper 1, Corollary 4.5</a>. <a href="#fnref-13" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-14" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP.lean#L519-L572" target="_blank" rel="noopener noreferrer">Lean operative-solution contract</a>,
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex#L438-L554" target="_blank" rel="noopener noreferrer">Paper 1, recovery comparison</a>. <a href="#fnref-14" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-15" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-harmonic-cochain-problem.tex#L89-L154" target="_blank" rel="noopener noreferrer">Typed realization</a>,
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledSemantics.lean#L262-L294" target="_blank" rel="noopener noreferrer">Coupled classifier in Lean</a>. <a href="#fnref-15" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-16" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP/CoupledSemantics.lean#L262-L294" target="_blank" rel="noopener noreferrer">Ambient classifier</a>,
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/HCP.lean#L519-L572" target="_blank" rel="noopener noreferrer">Realized witness</a>. <a href="#fnref-16" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-17" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-commitment.tex" target="_blank" rel="noopener noreferrer">Paper 1, canonical commitment</a>,
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/operator-random-oracle.tex#L4-L75" target="_blank" rel="noopener noreferrer">Shared-oracle proof</a>,
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Palomar/PaperOne/Mechanism/Challenge.lean#L489-L503" target="_blank" rel="noopener noreferrer">Comparator challenge’s byte domains</a>. <a href="#fnref-17" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-18" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/lean/Palomar/PaperOne/Mechanism/NativeOracle.lean#L22-L48" target="_blank" rel="noopener noreferrer">Certainty theorem</a>. <a href="#fnref-18" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-19" class="kpress-footnote-item"><p><a href="https://arxiv.org/pdf/1808.01513#page=10" target="_blank" rel="noopener noreferrer">Hansen and Ghrist, Theorem 3.1</a>,
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex#L23-L122" target="_blank" rel="noopener noreferrer">Paper 1, fixed metric and graph lattice</a>. <a href="#fnref-19" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-20" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex#L23-L122" target="_blank" rel="noopener noreferrer">Paper 1, intrinsic lattice and adjoint integrality</a>. <a href="#fnref-20" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-21" class="kpress-footnote-item"><p><a href="https://ntrs.nasa.gov/api/citations/19780016269/downloads/19780016269.pdf#page=123" target="_blank" rel="noopener noreferrer">McEliece’s original proposal</a>,
+<a href="https://people.csail.mit.edu/shaih/pubs/ggh97a.html" target="_blank" rel="noopener noreferrer">Goldreich, Goldwasser, and Halevi</a>,
+<a href="https://www.di.ens.fr/~pnguyen/pub_Ng99.htm" target="_blank" rel="noopener noreferrer">Nguyen’s subsequent analysis</a>,
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex#L438-L554" target="_blank" rel="noopener noreferrer">Paper 1, §4</a>. <a href="#fnref-21" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-22" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/02-harmonic-cochain-problem.tex#L89-L154" target="_blank" rel="noopener noreferrer">Paper 1, typed classifier</a>,
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-cvp-comparison.tex#L438-L554" target="_blank" rel="noopener noreferrer">Finite disclosure</a>. <a href="#fnref-22" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-23" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper1/sections/03-coupled-encryption.tex#L183-L312" target="_blank" rel="noopener noreferrer">Paper 1, transport</a>,
+<a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/papers/paper2/construction.pdf" target="_blank" rel="noopener noreferrer">Paper 2</a>. <a href="#fnref-23" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+<li id="fn-24" class="kpress-footnote-item"><p><a href="https://github.com/what-social-construct/homotopical-encrypt/blob/eac922d4b54a6375f53bac0bb1522dec5c4dbd09/README.md#next-mathematical-work" target="_blank" rel="noopener noreferrer">Paper 1, open problems</a>,
+<a href="https://cirg.org/statements/1/" target="_blank" rel="noopener noreferrer">CIRG assessment</a>. <a href="#fnref-24" class="kpress-footnote-backref">&nbsp;↑&nbsp;</a></p>
+</li>
+</ol>
+</section></div></div></article>
   </main>
   <div class="kpress-video-backdrop" aria-hidden="true"></div>
   <section id="kpress-video-popover" class="kpress-video-popover kpress-no-print" hidden aria-hidden="true">
@@ -1358,7 +1499,7 @@ See github.com/jlevy/practical-prose and review guidelines before editing.
     </header>
     <iframe id="kpress-video-frame" title="Embedded video" allowfullscreen></iframe>
   </section>
-  <script type="application/json" id="kpress-page-model">{"headings": [{"href": "#observations-and-verification", "level": 1, "title": "Observations and Verification"}, {"href": "#judgment-on-the-claims", "level": 1, "title": "Judgment on the Claims"}, {"href": "#interpretation-of-the-geometry-and-prior-work", "level": 1, "title": "Interpretation of the Geometry and Prior Work"}, {"href": "#implications-and-tests-for-future-work", "level": 1, "title": "Implications and Tests for Future Work"}], "profile": "document", "route": "critical-review.html", "title": "Critical Review of Homotopical Encryption Paper 1", "version": 1, "widgets": {"settings": {"choosers": ["theme", "reading-font"]}}}</script>
+  <script type="application/json" id="kpress-page-model">{"headings": [{"href": "#observations-and-verification", "level": 1, "title": "Observations and Verification"}, {"href": "#exact-arithmetic-replay", "level": 2, "title": "Exact-Arithmetic Replay"}, {"href": "#crosswalk-coverage", "level": 2, "title": "Crosswalk Coverage"}, {"href": "#judgment-on-the-claims", "level": 1, "title": "Judgment on the Claims"}, {"href": "#interpretation-of-the-geometry-and-prior-work", "level": 1, "title": "Interpretation of the Geometry and Prior Work"}, {"href": "#implications-and-tests-for-future-work", "level": 1, "title": "Implications and Tests for Future Work"}, {"href": "#source-notes", "level": 1, "title": "Source Notes"}], "profile": "document", "route": "critical-review.html", "title": "Critical Review of Homotopical Encryption Paper 1", "version": 1, "widgets": {"settings": {"choosers": ["theme", "reading-font"]}}}</script>
   <script type="application/json" id="kpress-diagnostics">[]</script>
 </body>
 </html>

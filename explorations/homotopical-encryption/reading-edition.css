@@ -2,6 +2,7 @@
 :root {
   --kpress-print-footer: "Homotopical Encryption · Paper 1 Explainer";
   --edition-infographic-radius: 0;
+  --edition-teal: oklch(51.09% 0.0861 186.4);
 }
 
 /* Publication roles adapted from Squares' paper-type and paper-publication styles. */
@@ -28,7 +29,7 @@
   :root,
   :is(.kpress, .kpress-page-main, .kpress-tooltip),
   :is(.kpress, .kpress-page-main, .kpress-tooltip)[data-kpress-palette][data-kpress-resolved-theme] {
-    --kpress-doc-accent: oklch(51.09% 0.0861 186.4);
+    --kpress-doc-accent: var(--edition-teal);
     --kpress-doc-link: var(--kpress-doc-accent);
     --color-primary-light: var(--kpress-doc-accent);
   }
@@ -204,9 +205,38 @@
   hyphens: none;
 }
 
+.kpress .kpress-footnote-ref a,
+.kpress a.kpress-footnote-backref,
+.kpress-tooltip .kpress-footnote-nav-link {
+  font-family: var(--kpress-font-sans);
+  font-feature-settings: var(--kpress-font-features-sans);
+  font-variant-caps: normal;
+  font-weight: var(--kpress-font-weight-sans-medium);
+}
+
+.kpress :is(figcaption, .kpress-footnotes) a:not(.kpress-footnote-backref) {
+  color: inherit;
+}
+
 @media screen {
-  .kpress .kpress-prose a[href^="glossary.html#"] {
+  .kpress-prose a:focus-visible,
+  .kpress-tooltip a:hover,
+  .kpress-tooltip a:focus-visible {
+    text-decoration: underline;
+  }
+
+  .kpress-tooltip a,
+  .edition-definition-preview > a {
+    text-decoration: none;
+  }
+
+  .edition-definition-preview > a:is(:hover, :focus-visible) {
+    text-decoration: underline;
+  }
+
+  .kpress .kpress-prose a[data-edition-definition][aria-controls] {
     text-decoration: underline dotted;
+    text-decoration-color: color-mix(in srgb, currentColor 65%, transparent);
     text-underline-offset: 0.15em;
   }
 }
@@ -923,11 +953,16 @@
     margin-block-start: 0.85rem;
   }
 
+  .kpress .kpress-prose a {
+    text-decoration: none;
+  }
+
   .kpress .kpress-prose a:is([href^="https://"], [href^="http://"]) {
-    color: var(--kpress-doc-text);
-    text-decoration: underline;
-    text-decoration-thickness: 0.065em;
-    text-underline-offset: 0.15em;
+    color: var(--edition-teal);
+  }
+
+  .kpress .kpress-prose :is(figcaption, .kpress-footnotes) a:not(.kpress-footnote-backref) {
+    color: inherit;
   }
 
   .kpress figure.kpress-figure {
