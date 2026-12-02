@@ -256,19 +256,8 @@
     text-decoration: underline;
   }
 
-  .kpress-tooltip a,
-  .edition-definition-preview > a {
+  .kpress-tooltip a {
     text-decoration: none;
-  }
-
-  .edition-definition-preview > a:is(:hover, :focus-visible) {
-    text-decoration: underline;
-  }
-
-  .kpress .kpress-prose a[data-edition-definition][aria-controls] {
-    text-decoration: underline dotted;
-    text-decoration-color: color-mix(in srgb, currentColor 65%, transparent);
-    text-underline-offset: 0.15em;
   }
 }
 
@@ -926,7 +915,8 @@
     margin-block-start: 0;
   }
 
-  .kpress-prose > h3 {
+  .kpress-prose > h3,
+  .kpress-term > h3 {
     line-height: 1.15;
   }
 

@@ -11,6 +11,7 @@ import argparse
 import mimetypes
 import re
 import shutil
+from collections.abc import Mapping
 from dataclasses import replace
 from functools import partial
 from html import escape
@@ -22,6 +23,8 @@ from urllib.parse import unquote, urlsplit
 
 import kpress
 from frontmatter_format import fmf_read
+from kpress.definitions import DefinitionsModule, check_definitions
+from kpress.devices import DEFAULT_DEVICE_KINDS, DevicesModule, device_markdown
 from kpress.format import (
     DocumentInput,
     DocumentTree,
@@ -29,9 +32,17 @@ from kpress.format import (
     materialize_package_assets,
 )
 from kpress.format import render_page
+from markdown_it import MarkdownIt
 from playwright.sync_api import Route, sync_playwright
 
-from build_glossary import format_glossary_markdown, glossary_markdown, read_glossary
+from build_glossary import (
+    definition_set,
+    format_glossary_markdown,
+    glossary_markdown,
+    read_glossary,
+    term_lines,
+    twin_entries,
+)
 
 SOURCE = Path(__file__).resolve().parent
 KPRESS = SOURCE.parents[1] / "vendor" / "kpress"
@@ -45,16 +56,48 @@ READING_VIEWS = {
 }
 ORIGIN = "http://reading-edition.test"
 PUBLISHED_EDITION = "https://jlevy.github.io/thinking/explorations/"
-PREVIEW_TERMS = frozenset(
-    {
-        "cochain",
-        "cohomology",
-        "harmonic-cochain-problem",
-        "hodge-projection",
-        "public-classifier",
-    }
+# The glossary backlink fields, the explainers they lead to, and the backlink labels.
+TEACHING = {
+    "see_in_paper": (f"{EXPLAINER}.md", "See this in Paper 1’s explainer"),
+    "see_in_paper2": (f"{PAPER2}.md", "See this in Paper 2’s explainer"),
+}
+PREVIEW_TERMS = {
+    EXPLAINER: frozenset(
+        {
+            "cochain",
+            "cohomology",
+            "harmonic-cochain-problem",
+            "hodge-projection",
+            "public-classifier",
+        }
+    ),
+    PAPER2: frozenset(
+        {"two-slot-manifest", "scoped-delivery-token", "proof-subject", "release-simulation"}
+    ),
+}
+GLOSSARY_LINK = re.compile(r"\]\(glossary\.md#([a-z0-9-]+)\)")
+# A blockquote whose bold run-in label names its role: "> **Worked example. Title.** Body".
+LABELED_QUOTE = re.compile(
+    r"\*\*(Worked example|Notation|What this shows|Pitfall)\.(?:\s+([^*\n]+?))?\*\*\s+"
 )
-GLOSSARY_LINK = re.compile(r'<a href="glossary\.html#([a-z0-9-]+)"')
+DEVICE_ROLES = {
+    "Worked example": "worked-example",
+    "Notation": "notation",
+    "What this shows": "key-point",
+    "Pitfall": "pitfall",
+}
+# One restrained treatment for every role. The label carries the distinction.
+DEVICES = DevicesModule(
+    kinds=tuple(
+        replace(
+            kind,
+            tone="neutral",
+            label="What this shows" if kind.id == "key-point" else kind.label,
+        )
+        for kind in DEFAULT_DEVICE_KINDS
+        if kind.id in DEVICE_ROLES.values()
+    )
+)
 CAPTION = re.compile(
     r'(<figure\b[^>]*>)\s*(<img src="(figures/[^"<>]+)"[^>]*>)\s*</figure>\s*<p><em>'
     r"(Figure \d+\.)(?=\s)((?:(?!</em>).)+)</em>((?:(?!</p>).)*)</p>",
@@ -150,22 +193,53 @@ def figure_captions(tree: DocumentTree) -> DocumentTree:
     return replace(tree, html=web_links(html))
 
 
-def add_definition_previews(tree: DocumentTree, definitions: dict) -> DocumentTree:
-    tree = figure_captions(tree)
-    used = set()
-
-    def add_definition(match: re.Match[str]) -> str:
-        key = match[1]
-        if key not in definitions or key in used:
-            return match[0]
-        used.add(key)
-        term = definitions[key]
-        return (
-            f'<a data-edition-definition="{escape(term["definition"], quote=True)}" '
-            f'data-edition-term="{escape(term["term"], quote=True)}" ' + match[0][3:]
+def checked_glossary(source: Path) -> tuple[dict, DefinitionsModule]:
+    """Read the record and return it with a KPress module for its checked definitions."""
+    glossary = read_glossary(source)
+    definitions = definition_set(glossary, TEACHING, term_lines(source))
+    if diagnostics := check_definitions(definitions):
+        raise ValueError(
+            "\n".join(
+                f"{item.location}: {item.code} at {item.field}: {item.message}"
+                for item in diagnostics
+            )
         )
+    module = DefinitionsModule(
+        definitions,
+        glossary_href="glossary.html",
+        anchor_prefix="",
+        related_label="See also",
+    )
+    return glossary, module
 
-    return replace(tree, html=GLOSSARY_LINK.sub(add_definition, tree.html))
+
+def term_links(markdown: str, terms: Mapping) -> str:
+    """Point the explainers' GitHub-readable glossary links at KPress term records."""
+    def link(match: re.Match[str]) -> str:
+        if match[1] not in terms:
+            raise ValueError(f"Missing glossary entry: {match[1]}")
+        return f"](term:{match[1]})"
+
+    return GLOSSARY_LINK.sub(link, markdown)
+
+
+def labeled_devices(markdown: str) -> str:
+    """Render the labeled blockquotes of the tracked Markdown as KPress devices.
+
+    The run-in label names the device kind, and the sentence after it is the title.
+    """
+    lines = re.split(r"(?<=\n)", markdown)
+    quotes = [
+        token.map
+        for token in MarkdownIt("commonmark").parse(markdown)
+        if token.type == "blockquote_open" and token.level == 0 and token.map
+    ]
+    for start, end in reversed(quotes):
+        quote = "".join(re.sub(r"^ {0,3}> ?", "", line) for line in lines[start:end])
+        if match := LABELED_QUOTE.match(quote):
+            kind, title = DEVICE_ROLES[match[1]], match[2] and match[2].removesuffix(".")
+            lines[start:end] = [device_markdown(kind, quote[match.end():], title=title)]
+    return "".join(lines)
 
 
 def reading_navigation(stem: str, markdown_source: str) -> str:
@@ -211,19 +285,10 @@ def companion_tree(source_text: str, title: str, tree: DocumentTree) -> Document
 def build_web(output: Path, *, previews: bool = False, write_glossary: bool = False) -> None:
     output.mkdir(parents=True, exist_ok=True)
     head_html = f"<style>{STYLE.read_text(encoding='utf-8')}</style>{BROWSER_HOST}"
-    glossary = read_glossary(SOURCE / "glossary.yaml")
-    glossary_source = glossary_markdown(glossary, EXPLAINER, PAPER2)
+    glossary, definitions = checked_glossary(SOURCE / "glossary.yaml")
     if write_glossary:
-        glossary_path = SOURCE / "glossary.md"
-        glossary_path.write_text(format_glossary_markdown(glossary_source), encoding="utf-8")
-    preview_keys = {
-        EXPLAINER: PREVIEW_TERMS,
-        PAPER2: frozenset({
-            "two-slot-manifest", "scoped-delivery-token", "proof-subject", "release-simulation"
-        }),
-    }
-    if not previews:
-        preview_keys.clear()
+        twin = glossary_markdown(glossary, twin_entries(definitions))
+        (SOURCE / "glossary.md").write_text(format_glossary_markdown(twin), encoding="utf-8")
     assets = None
     for stem, default_title in (
         (EXPLAINER, "How Homotopical Encryption Hides a Hodge Projection"),
@@ -236,7 +301,7 @@ def build_web(output: Path, *, previews: bool = False, write_glossary: bool = Fa
     ):
         is_companion = stem in COMPANIONS
         source = SOURCE / f"{stem}.{'html' if is_companion else 'md'}"
-        source_text = glossary_source if stem == "glossary" else source.read_text(encoding="utf-8")
+        source_text = source.read_text(encoding="utf-8")
         if is_companion:
             markdown, frontmatter = f"# {default_title}", {}
             markdown_source = f"{EXPLAINER}.md"
@@ -244,16 +309,14 @@ def build_web(output: Path, *, previews: bool = False, write_glossary: bool = Fa
         else:
             (output / source.name).write_text(source_text, encoding="utf-8")
             if stem == "glossary":
-                markdown, frontmatter = glossary_source, {}
+                markdown, frontmatter = glossary_markdown(glossary, '<k-block kind="glossary">\n\n</k-block>'), {}
             else:
                 markdown, frontmatter = fmf_read(source)
+                markdown = labeled_devices(term_links(markdown, glossary["terms"]))
             markdown_source = source.name
             transform_tree = figure_captions
-            if keys := preview_keys.get(stem):
-                definitions = {key: glossary["terms"][key] for key in keys}
-                if any("$" in term["definition"] for term in definitions.values()):
-                    raise ValueError("Definition previews need plain text. Put notation in the full entry.")
-                transform_tree = partial(add_definition_previews, definitions=definitions)
+        preview_ids = PREVIEW_TERMS.get(stem) if previews else None
+        terms = replace(definitions, previews=bool(preview_ids), preview_ids=preview_ids)
         frontmatter = frontmatter or {}
         page_name = f"{stem}.html"
         page_head = head_html
@@ -280,24 +343,19 @@ def build_web(output: Path, *, previews: bool = False, write_glossary: bool = Fa
                 header_html=reading_navigation(stem, markdown_source),
                 head_extra_html=page_head,
                 transform_tree=transform_tree,
+                modules=(DEVICES, terms),
             ),
         )
         if page.diagnostics:
             raise RuntimeError(f"KPress diagnostics in {source.name}: {page.diagnostics}")
         html = page.html
-        extra_head = []
-        if re.search(r"</blockquote>\s*<figure\b", html):
-            extra_head.append(
-                '<style media="print">.kpress-prose > blockquote:has(+ figure) '
-                "{ break-after: avoid; }</style>"
+        if re.search(r"</(?:blockquote|div|aside)>\s*<figure\b", html):
+            html = html.replace(
+                "</head>",
+                '<style media="print">.kpress-prose > :is(blockquote, .kpress-device)'
+                ":has(+ figure) { break-after: avoid; }</style>\n</head>",
+                1,
             )
-        if "data-edition-definition=" in html:
-            extra_head.extend((
-                '<link rel="stylesheet" href="./definition-previews.css">',
-                '<script type="module" src="./definition-previews.js"></script>',
-            ))
-        if extra_head:
-            html = html.replace("</head>", "\n".join([*extra_head, "</head>"]), 1)
         (output / page_name).write_text(html, encoding="utf-8")
         assets = page.assets if assets is None else assets.merged(page.assets)
 
@@ -310,14 +368,13 @@ def build_web(output: Path, *, previews: bool = False, write_glossary: bool = Fa
         for term in glossary["terms"].values():
             if (section := term.get(field)) and section not in explainer_targets:
                 raise ValueError(f"Missing explainer section for {term['term']}: {section}")
-    if previews:
-        for name in ("definition-previews.css", "definition-previews.js"):
-            shutil.copyfile(SOURCE / name, output / name)
-    glossary_ids = re.findall(r'<h3\b[^>]*\bid="([^"]+)"', glossary_html)
-    glossary_headings = set(glossary_ids)
-    if glossary_headings != glossary["terms"].keys() or len(glossary_ids) != len(glossary_headings):
-        raise ValueError("Rendered glossary headings do not match the authored term IDs")
-    if missing := glossary_targets - glossary_headings:
+    entries = re.findall(
+        r'<section class="kpress-term" data-kpress-term="([^"]+)">\s*<h3\b[^>]*\bid="([^"]+)"',
+        glossary_html,
+    )
+    if sorted(anchor for key, anchor in entries if key == anchor) != sorted(glossary["terms"]):
+        raise ValueError("Rendered glossary entries do not carry the authored term IDs")
+    if missing := glossary_targets - glossary["terms"].keys():
         raise ValueError(f"Missing glossary entries: {', '.join(sorted(missing))}")
 
     example_url = f"{EXPLAINER}.html#one-bit-example"
@@ -452,7 +509,7 @@ def main() -> None:
     parser.add_argument(
         "--check-glossary",
         action="store_true",
-        help="check the Soft Schema, defining emphasis, and generated Markdown without rendering",
+        help="check the Soft Schema, KPress definitions, and generated Markdown without rendering",
     )
     args = parser.parse_args()
     if args.check_glossary:
@@ -464,7 +521,10 @@ def main() -> None:
                 capture_output=True,
                 check=True,
             )
-            expected = format_glossary_markdown(glossary_markdown(read_glossary(source), EXPLAINER, PAPER2))
+            glossary, definitions = checked_glossary(source)
+            expected = format_glossary_markdown(
+                glossary_markdown(glossary, twin_entries(definitions))
+            )
         except ValueError as error:
             parser.error(str(error))
         except CalledProcessError as error:
@@ -474,7 +534,7 @@ def main() -> None:
             parser.error(f"Install {error.filename} to check the glossary")
         if (SOURCE / "glossary.md").read_text(encoding="utf-8") != expected:
             parser.error("Glossary Markdown is stale. Rebuild with --write-glossary.")
-        print("Glossary schema, defining emphasis, and Markdown match.")
+        print("Glossary schema, KPress definition checks, and Markdown match.")
         return
     if not Path(kpress.__file__).resolve().is_relative_to(KPRESS / "src"):
         parser.error("Run the build with the editable KPress submodule. See design-system.md.")

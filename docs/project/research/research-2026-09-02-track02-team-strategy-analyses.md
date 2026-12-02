@@ -85,7 +85,7 @@ announce speakers and enrollment audio exists; by Strategy 3 if abstentions are 
 gently and inherited attribution is already above 90%.
 
 **Plan.** 09:30–10:00 the four questions (dossier Rec.
-2) and the raw output format.
+2\) and the raw output format.
 10:00–11:30 run the pipeline unchanged on one session, score with a fixed-label scorer:
 checkpoint “Baseline”.
 11:30–13:30 parser on the pipeline’s ASR output for chamber A; measure coverage and

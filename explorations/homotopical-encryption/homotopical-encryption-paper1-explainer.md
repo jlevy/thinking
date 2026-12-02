@@ -114,10 +114,10 @@ Paper 1’s compatible private witnesses can select different lattices.
 Even a solver that returns the exact closest point for each supplied basis leaves the
 observer with the question of which basis generated the ciphertext.[^cite-ggh]
 
-Ajtai and Dwork tied security of a public-key construction to a worst-case lattice
-problem.
-Regev’s **[Learning with Errors (LWE)](glossary.md#learning-with-errors)** gives
-an observer modular equations with small sampled errors and asks them to learn a hidden
+Ajtai and Dwork tied security of a public-key construction to a
+[worst-case](glossary.md#worst-case-and-average-case) lattice problem.
+Regev’s **[Learning with Errors (LWE)](glossary.md#learning-with-errors)** gives an
+observer modular equations with small sampled errors and asks them to learn a hidden
 vector. An efficient solver for the specified sample distribution would give a quantum
 algorithm for certain worst-case lattice problems.
 Regev also built a classical public-key encryption scheme on LWE. The reduction matters
@@ -365,8 +365,9 @@ their differentials already induces isomorphisms on their cohomology.
 A **[quasi-isomorphism](glossary.md#quasi-isomorphism)** needs to induce an isomorphism
 on cohomology in every degree.
 Its maps on the individual cochain spaces need no inverses.
-The concrete paper constructs the stronger cochain isomorphism, so its agreement on the
-declared tests follows directly.
+The concrete paper constructs the stronger
+[cochain isomorphism](glossary.md#cochain-isomorphism), so its agreement on the declared
+tests follows directly.
 It can thereby use the declared homological tests even though the two presentations
 assign different harmonic projections to a *fixed* public vector.
 Adding a public test that asks whether that particular vector is harmonic would require
@@ -718,7 +719,8 @@ ciphertext names. If an accepted witness at those names gives a different messag
 author shows that two distinct operator preimages or two distinct ciphertext byte
 strings have the same hash.
 With the same matrix and bytes, exact private recovery forces the same message.
-Authentication additionally requires a trusted origin for the reference names.
+[Authentication](glossary.md#authentication) additionally requires a trusted origin for
+the reference names.
 For **hiding** with a fixed hash $H$, the paper compares a commitment to the real key
 with a commitment to a fixed reference matrix.
 In the reference experiment the whole-message guessing rate is $2^{-n}$. An improvement
@@ -810,7 +812,8 @@ reduction copies the weights and adds $O(n^2)$ small entries.
 Conversely, a yes instance of the lattice problem has a certificate $z$ with
 $|z_i|\le\sqrt T$ because the cost includes $\|z\|^2$. A verifier checks its cost in
 polynomial bit time.
-This proves NP-completeness for the stated decision problem.[^cite-cvp-reduction-2]
+This proves [NP-completeness](glossary.md#np-completeness) for the stated decision
+problem.[^cite-cvp-reduction-2]
 
 A separate reduction handles **search** for a closest vector with any full-column-rank
 rational basis $G$ and rational target $t$. Clear denominators jointly.
@@ -830,6 +833,12 @@ One answer yields an original minimizer.
 In both reductions the solver **receives** the constructed lattice.
 A reduction to recovery given only the public HCP view remains an open
 problem.[^cite-cvp-reduction-3]
+
+> **Pitfall. NP-completeness here is not a security proof.** Both reductions hand the
+> solver the lattice and concern the hardest supplied instances.
+> An attacker sees only the public description and the ciphertext for a key the sender
+> sampled. Hardness for that [average-case](glossary.md#worst-case-and-average-case) view
+> needs its own argument, like the fresh-sign secrecy result for its family.
 
 ## Research Context and Open Questions
 
