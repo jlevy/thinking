@@ -131,6 +131,37 @@ before removing equivalent in-skill guidance.
 Both plans use maintainer checks without imposing them on the person installing the
 skill.
 
+## Squares Explainer Comparison
+
+The [Papers index](https://squaremath.org/papers.html#papers) lists four publications.
+We started with Part I, independently reviewed Parts II and III, and checked the methods
+paper and the publication sources.
+The
+[repository’s n=17 guide](https://github.com/jlevy/squares/blob/c5775bae40085f67f4c30f8916b0d6e998c304ab/docs/project/guides/n17-optimality-explainer.md#L8-L43)
+served as a separate control for historical updates.
+We compared each publication against the plan at `45731e9` for opening and depth, proof
+and evidence, and visual and publication use.
+The table retains practices that change what the skill does.
+Source links identify where the precedent was observed.
+
+| Practice | Observation and use in this skill |
+| --- | --- |
+| Scoped result, then the larger question | Part I opens with the exact bound, its stakes, and the proof route. A separate section then explains the general packing problem and what upper and lower bounds establish. The skill makes that alternation explicit as an adaptable default for advanced work. Keep the background needed for the argument in the paper by default. Move substantial background to an appendix or supplement only with the operator’s approval or prior direction. [Part I opening](https://squaremath.org/papers/n11-lower-bounds-explainer.html#the-result-and-proof-roadmap) · [The wider problem](https://squaremath.org/papers/n11-lower-bounds-explainer.html#the-square-packing-problem) |
+| Teach with a smaller real result | Part I shows the complete counting argument for the simpler point certificate and then identifies the different certificate and scaling work needed for the stronger result. Use this when the smaller result is authentic and makes a shared mechanism checkable. State whether it is a premise, a predecessor, or an illustration. [Part I proof roadmap](https://github.com/jlevy/squares/blob/c5775bae40085f67f4c30f8916b0d6e998c304ab/packing/devtools/templates/n11-lower-bounds-explainer-article.md#L51-L97) |
+| Decompose novelty and evidence by role | Part II distinguishes inherited ideas, recomputed inputs, and the new result. The methods paper separately accounts for contributions to seeding, searching, refining, and certifying, and distinguishes replay from adoption. Record these distinctions where the lineage or attribution warrants it. Bound priority claims and attribute gains to individual changes only where the evidence isolates them. [Part II lineage](https://squaremath.org/papers/n11-threshold-bound-review.html#what-is-new-and-what-it-inherits) · [Methods workflow](https://squaremath.org/papers/square-packing-methods-survey.html#from-a-seed-to-a-certified-bound) · [Replay and adoption](https://squaremath.org/papers/square-packing-methods-survey.html#replayed-certificates-and-house-adoption) |
+| Show how the evidence earns the result | Part I distinguishes discovery from verification and provides a small replay bundle. Part III distinguishes file and join checks, component replays, and a full rerun, and identifies shared geometry and arithmetic among consumers. It checks exact case identities and which exclusions depend on earlier conclusions. Use these distinctions for central computational claims. Make a reader-runnable check state the expected output and its scope. A same-count, wrong-case fixture tests an exhaustive inventory. [Part I verifier](https://squaremath.org/papers/n11-lower-bounds-explainer.html#generator-and-verifier) · [Part III verification](https://github.com/jlevy/squares/blob/c5775bae40085f67f4c30f8916b0d6e998c304ab/packing/devtools/templates/n11-optimality-review-article.md#L974-L1058) · [Case identities](https://github.com/jlevy/squares/blob/c5775bae40085f67f4c30f8916b0d6e998c304ab/packing/devtools/templates/n11-optimality-review-article.md#L584-L610) |
+| Keep the figures auditable | Part I uses a conspicuously coarse example to teach the reduction and labels the case the proof actually uses. Part II binds recurring quantities to its data and labels the bound ladder’s spacing as order only. Part III captions identify what a proof transition preserves. Derive repeated exact quantities from one pinned record when practical. Label the distinction between teaching settings and verified cases. Reuse a data-backed orientation figure across parts only when it helps readers find the same landmarks. [Part I Figures 6–7](https://squaremath.org/papers/n11-lower-bounds-explainer.html#what-a-coarser-net-costs) · [Part II result and figure](https://squaremath.org/papers/n11-threshold-bound-review.html#the-result) · [Part II renderer](https://github.com/jlevy/squares/blob/c5775bae40085f67f4c30f8916b0d6e998c304ab/packing/devtools/render_n11_threshold_bound_review.py#L358-L409) · [Part III figure](https://github.com/jlevy/squares/blob/c5775bae40085f67f4c30f8916b0d6e998c304ab/packing/devtools/templates/n11-optimality-review-article.md#L902-L946) |
+| Give shared concepts and destinations stable homes | Each of Parts I–III stands alone, with one full treatment of each shared concept and recaps elsewhere. The series checks first use in the rendered reading order and resolves a sibling destination for each edition. Use concept ownership where several papers share notation and a publication registry where alternate URLs otherwise drift. [Series principles and owners](https://github.com/jlevy/squares/blob/c5775bae40085f67f4c30f8916b0d6e998c304ab/docs/project/specs/done/plan-2026-10-05-n11-explainer-series.md#L66-L117) · [Rendered term check](https://github.com/jlevy/squares/blob/c5775bae40085f67f4c30f8916b0d6e998c304ab/docs/project/specs/done/plan-2026-10-05-n11-explainer-series.md#L677-L704) · [Edition destinations](https://github.com/jlevy/squares/blob/c5775bae40085f67f4c30f8916b0d6e998c304ab/packing/devtools/paper_links.py#L1-L12) |
+| Put a dated update beside a superseded claim | Part I keeps its original lower-bound proof and places the subsequent optimality result beside the historical headline. The n=17 guide declares which dated account it owns and sends readers to the case record for current status. Carry that separation into revisions where the original result still teaches something. [Part I frontier update](https://squaremath.org/papers/n11-lower-bounds-explainer.html#the-result-and-proof-roadmap) |
+
+These practices exercise existing Practical Prose rules on opening and depth (P1, P4),
+hierarchy and navigation (F1), precise scope and reasoning (R2, R3), and source
+verifiability (G1). Pinned sources, accessible static equivalents, glossary links,
+format links, and credit by edition already had acceptance checks.
+Keep project-specific checker taxonomies and publishing machinery with their owners.
+These were editorial and source comparisons.
+The skill’s own forward tests remain implementation work.
+
 ## Review of the Copy Intended to Ship
 
 Read the entry point and all eighteen reference blocks as an implementer receiving only

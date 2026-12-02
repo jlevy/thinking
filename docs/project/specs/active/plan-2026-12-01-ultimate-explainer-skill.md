@@ -244,10 +244,14 @@ stabilize.
    Stop expansion when the motivating lineage, material alternatives, and serious
    counterevidence are covered for the declared scope.
 3. **Write the paper.** Use the strongest available writing model for the full draft.
-   Start with motivation, the problem, and the main result or mechanism with its
-   boundary. Give the reader a small example, then prerequisites and prior work, the
-   construction or argument, checks and limitations, and implications or open questions.
+   Open with the immediate problem, why it matters, and a scoped statement of the main
+   result. Give the reader a concrete example or object and a route to the exact
+   statement. Then step back to the larger problem and its history when those need room
+   of their own. Return to the mechanism, argument, verification, and implications.
    Adapt that order to the subject.
+   Keep needed background in the main paper by default.
+   Ask the operator before moving substantial background to an appendix or companion
+   document unless they have already chosen that approach.
    Keep major parts few, nest deeper topics, define terms before relying on them, and
    use appendices or companion views for material a first reading can skip.
    Preserve essential derivations and give experienced readers direct links to the exact
@@ -1027,6 +1031,7 @@ while shared features are still under review.
 | Reader and author tasks | A newcomer can explain the worked example and distinguish the result from its assumptions. An expert can jump straight to the exact result, verify an essential step, and find its evidence and scope. The author can act on a located substantive finding. |
 | Final citation and cross-reference audit | Given a corrected draft, detect a material uncited claim, a resolving citation that supports only a weaker statement, a stale internal target, and a link that wrongly treats a Lean import as a proof dependency. Include a software or data counterpart that exercises only part of the claimed behavior. Retain an accurately labeled partial match and mark unavailable external evidence. Recheck the selected HTML, Markdown, and PDF targets after editorial changes. |
 | Parallel citation validation | Batch a small set of records by pinned source revision. A validator can issue a located result per claim or navigation target without reading the whole draft. A link linter accepts a resolving URL, and a semantic reviewer still rejects the claim that its passage does not support. When one locator or revision changes, recheck only the affected records and preserve the rest. |
+| Transfer from the Squares cases | On first landing, a reader can state the scoped result and reach clearly named broader context in the main paper. Moving substantial background to a supplement requires the operator’s approval unless the brief already authorizes it. In a multipart fixture, a reader entering a later part can find a local recap and the full derivation. A caption that uses an unexplained symbol and a repeated figure value that drifts from its evidence are detected. A retained-output join cannot be reported as a fresh rerun. A finite check with the expected count but a missing case and a duplicate fails the coverage check. |
 | First visit and return navigation | From the opening, a first-time reader finds the teaching path and an expert finds the exact statement directly. From contents or a saved deep link, a returning reader recovers the intended definition, result, example, or check in context. Verify stable targets, descriptive labels, and the outline in the selected editions. |
 | Paired newcomer and expert reads | Seed a correct worked example and an overbroad general claim that omits a necessary condition. The newcomer can reach the prerequisite and explain the corrected example. The expert retains the example and flags the condition with a source locator or counterexample. Both trace the same claim to the same scoped statement and evidence. Reporting preserves whether a model or an independent specialist did the review. |
 | Recipe selection | A paper-only run needs no repository or clarification records. Given adequate inputs, a glossary-only request produces the cited glossary and its records. A render-only request reuses the supplied prose. A full local run completes without creating an external release. |
@@ -1316,10 +1321,20 @@ Start with the source, a research question, and a scope or cutoff that fits the 
    its result in plain language.
    State what the current work inherits, changes, or leaves unresolved.
    Cite the primary passage and record why the source matters.
+   For a material continuation, break down the differences by ingredient.
+   Distinguish inherited method, new inputs or parameters, new use in a stated domain,
+   and a new result. Give bounded priority claims the search scope and date.
+   Where several changes were made together, attribute a gain to one change only when
+   the evidence isolates it.
 3. Match each central claim to the strongest available evidence and note its limits.
    Ask a strong reviewer, when available, to identify missing relevant lines of work and
    challenge weak comparisons.
    Keep unresolved coverage or priority questions visible.
+   When credit or evidence differs along a workflow, map each stage to its input,
+   operation, and output.
+   Credit the seed, discovery, refinement, and verification at the stage supported by
+   the records. Record whether a result was reported, replayed, or adopted under a
+   project policy. Adoption describes a decision with its own criteria.
 
 Deliver a cited account of the relevant work and the source and claim records.
 A source’s relevance, a claim’s evidence status, and novelty judgments have separate
@@ -1339,21 +1354,44 @@ Use this recipe when a reader needs to understand a technical work in depth.
 Start with the source and evidence for its central claims.
 Adapt this outline to the intended reader and the work’s argument.
 
-1. **Motivation and result.** State the problem, why it matters, the main result or
-   mechanism, and the assumptions that bound it.
-   Give a short roadmap when it helps.
-2. **Foundations and prior work.** Define the necessary terms and notation before
-   relying on them. Explain the relevant precedents and their relationship to this
-   approach.
+1. **Motivation and result.** Open with the immediate problem and why it matters.
+   State the main result or mechanism, its scope, and the assumptions needed to read it
+   correctly. Show the object, a small example, or a roadmap when it helps.
+   Give an expert a direct path to the exact statement and evidence.
+2. **The larger problem.** For an advanced work, step back in distinct sections when
+   readers need the broader question, foundations, or history.
+   Explain what the wider field is trying to establish, where the work belongs, and the
+   relevant precedents.
+   Name those sections for the subject and introduce terms before the argument depends
+   on them. A brief introductory definition can lead to a full explanation here.
+   Then return to the result with the necessary tools in place.
 3. **Mechanism or argument.** Lead with a worked example, then develop the general case.
    Preserve the indispensable steps, identify simplifications in the example, and cite
    where the original establishes each central result.
+   If a smaller, genuine result exposes the mechanism, consider taking it through the
+   complete argument before the full result.
+   Name the shared step, the new work or evidence the full result needs, and whether the
+   teaching case is a premise, antecedent, or illustration.
 4. **Checks, limits, and implications.** Explain what has been proved, measured,
    reproduced, or reported.
    State credible objections, unresolved premises, and which proposed implications still
    need evidence.
 
+Use the result-first opening and the step back to wider context as a default for
+advanced documents. Change the order when the reader needs a minimal prerequisite to
+understand the result or the brief calls for a different reading path.
+The opening answers what this work did.
+Give the background sections the work of explaining the broader question.
+
 Keep the main reading path self-contained.
+Keep the needed background in the paper by default.
+If the background is unusually extensive, propose what would move, where it would live,
+and what a first-time reader would still get in the paper.
+Get the operator’s approval before moving it unless the brief already authorizes that
+layout.
+Keep the context and reasoning needed to follow the argument in the main path and
+link to the expanded treatment at the point of use.
+
 Give a newcomer enough context to follow a worked example and recover the argument.
 Give an expert named statements and direct links to precise assumptions, notation,
 derivations, counterexamples, and evidence.
@@ -1372,7 +1410,10 @@ Keep the main argument checkable from the edition.
 Offer a short route at the opening to foundations and a direct route to the exact result
 or method. Give sections specific headings and stable links so a returning reader can
 find definitions, examples, proofs, and evidence from the relevant heading or companion
-view. Deliver the Markdown draft and list the claims that still need review.
+view. In a multipart series, make each entry point usable on its own.
+Give each shared concept one home for the full derivation and recap only what the other
+parts need, with a link to the defining section.
+Deliver the Markdown draft and list the claims that still need review.
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
@@ -1404,7 +1445,12 @@ Start with the source, explainer, or term list and the relevant source locators.
 3. Generate the readable glossary from the records.
    Link useful mentions to their entries and check that the links resolve.
    Use the same defining sentence and emphasis in the full entry, print, and any
-   preview. Keep definitions in the prose where readers need them to understand the next
+   preview. In a series, record the owner and anchor for shared concepts and map aliases
+   or symbols that differ by part.
+   Check first use in rendered headings, captions, tables, and prose.
+   A roadmap may name a later concept if it explicitly points to the definition.
+   Automate the check only for a small set of material terms or symbols with reliable
+   matchers. Keep definitions in the prose where readers need them to understand the next
    step.
 
 Deliver the cited glossary and validated term records.
@@ -1506,6 +1552,15 @@ Start with the reader’s task, the evidence, and the intended editions.
    equivalent. Ask the figure’s reader question in the web edition, with scripts
    disabled, and in the PDF at reading width.
    Require the same central answer.
+   If a figure carries a technical reduction, label what the transition preserves and
+   what its counts or marks represent.
+   Label magnified or illustrative settings and give the actual verified case where the
+   distinction matters.
+   Derive reused exact values in figures, captions, and prose from one pinned record
+   where practical. Round at display time and check the emitted values against the
+   record. If several papers share landmarks, consider reusing an orientation figure from
+   the same data and changing the focal highlight.
+   Say whether spacing encodes order or magnitude.
    Inspect the smallest supported phone width, both web themes, non-color cues, figure
    and caption page breaks, and source link annotations in PDF.
 
@@ -1627,6 +1682,9 @@ State the scope of the review.
    Reproduce central calculations or checks when feasible.
    Inspect exact statements and premises when the work relies on a formal proof or test.
    Try the strongest plausible counterexample or alternative interpretation.
+   For a finite coverage claim, compare the expected and checked case identities and
+   premise dependencies.
+   Matching totals alone can hide omitted cases, duplicates, or circular reliance.
 3. Read as a leading expert in the subject would.
    Ask whether the precise statements, derivations, evidence and placement in prior work
    make a satisfactory technical account.
@@ -1642,6 +1700,17 @@ State the scope of the review.
    test. Rank findings by consequence.
    Reconcile disagreements with the author or integration owner and retain credible
    unresolved objections.
+
+If computation carries a central claim, list the premises or obligations and what
+discharges each. Distinguish search or discovery, checks on retained files and their
+joins, fresh replay of a component, and a full rerun where available.
+Name the shared data, code or primitives, method and assumptions behind claims of
+independence.
+When feasible point to a small replay bundle with the scoped claim, inputs,
+checker, reader-runnable command, prerequisites, and expected domain output as well as
+exit status. Explain what it checks, what remains, and who produced it.
+A bundle produced by the source authors enables an outside check.
+Report independent confirmation only with evidence of the check and who performed it.
 
 Deliver a critical review.
 Distinguish checks you ran, upstream checks you inspected, and claims that remain
@@ -1899,6 +1968,12 @@ for the renderer’s shipped configuration and build procedures.
 
 1. Use one Markdown source per prose view.
    Use the project’s design system or adopt a profile suited to its readers.
+   For multiple independently revised papers, consider recording a sibling destination
+   once as a document ID and anchor.
+   Use the same small publication registry for series links and reading order when it
+   removes duplication.
+   Resolve targets for the assembled preview, hosted edition, and detached downloads and
+   check their anchors in those outputs.
    The [Squares publication profile](publication-profile.md) is one option for technical
    papers. Use real links for separate reading views, indicate the current view, and put
    Markdown and PDF downloads in their own format row.
@@ -1982,6 +2057,10 @@ Start with the last complete edition and its sources and manifest where availabl
    user directions, selected outputs, and renderer pin.
    Compare headings, locators, assumptions, statements, figures, and checking inputs.
    Identify added, changed, moved, and removed material.
+   For an explainer that still teaches a superseded result, put a dated update beside
+   the original result and link the current evidence.
+   Retain the historical statement and its own scope.
+   Check that readers can tell which result the paper explains and which is current.
 2. Inventory every published claim, citation, term, mapping, visual, and check.
    Reconcile open questions and reopen resolved items when their evidence no longer
    holds. Recheck affected passages and reader notes.
@@ -2149,7 +2228,9 @@ See github.com/jlevy/practical-prose and review guidelines before editing.
   views, [publication design][paper1-design], and the
   [glossary preview plan][paper1-previews].
 - [Squares Part I][squares-paper], [paper design system][squares-design],
-  [site navigation styles][squares-tabs], and [three-paper plan][squares-series].
+  [site navigation styles][squares-tabs], and [three-paper plan][squares-series]. The
+  [series review](review-2026-12-01-ultimate-explainer-skill.md#squares-explainer-comparison)
+  records practices carried into the skill and their source locations.
 - [Ojoshe structural-device guide][ojoshe-devices], [device gallery][ojoshe-gallery],
   and [KPress upgrade PR][ojoshe-upgrade-pr].
 - [KPress][kpress], [footnote popover plan][kpress-footnotes],
